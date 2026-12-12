@@ -1,0 +1,8 @@
+# docs/PUNTA_MOTORE.md, job punta_08_grana.sh: the hard rungs of 14-18 pieces (not closed by one job of 10^8
+# expansions nor by the manager in three minutes, job 36694), eight minutes each.
+# name  FEN  goal  initialisation  B0  R  D  minutes
+P14_0W B:W6,19,20,23,24,27,28:B1,4,5,9,12,16,26 W raccomandata 1000000 2 2 8
+P14_2B B:WK4,7,17,21,24,25,28:B1,2,6,9,10,13,K27 B raccomandata 1000000 2 2 8
+P16_0W B:W9,17,19,26,27,29,30,32:B1,2,4,5,7,10,12,25 W raccomandata 1000000 2 2 8
+P16_1B W:W19,21,22,24,25,26,29,32:B1,2,4,5,8,9,13,16 B raccomandata 1000000 2 2 8
+P18_4W B:W17,18,22,23,24,25,28,29,31:B1,2,6,7,8,9,10,11,16 W raccomandata 1000000 2 2 8

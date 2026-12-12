@@ -1,0 +1,14 @@
+CERTIFICATO 1
+nome r2c2
+istanza dama
+tipo NON_PERDE
+obiettivo B
+radice W:W30:BK22
+regole @REGOLE@
+database nessuno
+tutte W:W30:BK22
+scelta B:W26:BK22 W:W:BK29
+scelta B:W27:BK22 W:W:BK31
+tutte W:W:BK29
+tutte W:W:BK31
+fine

@@ -1,0 +1,13 @@
+CERTIFICATO 1
+nome g08c2
+istanza astratta
+tipo NON_PERDE
+obiettivo W
+radice r
+database nessuno
+scelta r b
+tutte b
+scelta d t
+scelta e d
+tutte t
+fine

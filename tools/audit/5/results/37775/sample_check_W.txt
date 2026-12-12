@@ -1,0 +1,21 @@
+RULES 8bfb2ad7694d4a3da4609365c09ba0e59f81e6d33446441995b07724da88d73f
+DB /scratch_local/<user>/dama/db_2_10 manifest 98caf23fc3224f3e815593ab780fd7c07622353634b728fc1555f9a42a09c985 max_pieces 10
+PACKAGE files 2098  headers read in 0.1 s
+PRINCIPAL ae19e3200c2dd0ede30ce88f89992bcd6854307f721d271074f3e9ed29629139.txt type 1 goal 0 root W:W21,22,23,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,9,10,11,12
+CLOSURE 2098 certificates (package 2098); not in closure: 0
+CYCLES nontrivial strongly connected components 0, with PERDE 0
+CLOSURE_SIZE files 2098 bytes 134805448012 records 4212569887 (binary 2097, text 1; NON_PERDE 2098, PERDE 0)
+SELECTED files 61 bytes 6038520708 records 188684768
+PHASE1 integrity done in 30.4 s
+PHASE2 semantics done in 37.5 s
+TOTAL records 188684768 scelta 90283754 tutte 68618382 foglia 29782632 successors_checked 212415143 exits 2097 exits_at_target_root 2097 leaf_rule 0 leaf_over5 0
+LEAVES pieces 2  V 15 P 195 S 8
+LEAVES pieces 3  V 2830 P 666 S 235
+LEAVES pieces 4  V 34539 P 4480 S 7275
+LEAVES pieces 5  V 275809 P 16919 S 100079
+LEAVES pieces 6  V 1880242 P 87472 S 811195
+LEAVES pieces 7  V 4796295 P 173615 S 1569781
+LEAVES pieces 8  V 5504959 P 1015059 S 2071216
+LEAVES pieces 9  V 5811170 P 625614 S 480778
+LEAVES pieces 10  V 1097368 P 2839149 S 575669
+VERDICT NO_DISAGREEMENT  (37.5 s)

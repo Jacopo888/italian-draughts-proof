@@ -1,0 +1,10 @@
+CERTIFICATO 1
+nome g02c3
+istanza astratta
+tipo PERDE
+obiettivo W
+radice t
+database nessuno
+scelta t u rango 1
+tutte u rango 0
+fine

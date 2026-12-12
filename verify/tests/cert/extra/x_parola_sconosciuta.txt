@@ -1,0 +1,11 @@
+CERTIFICATO 1
+nome x_parola_sconosciuta
+istanza astratta
+tipo NON_PERDE
+obiettivo W
+radice r
+database nessuno
+scelta r s
+mossa s
+tutte s
+fine

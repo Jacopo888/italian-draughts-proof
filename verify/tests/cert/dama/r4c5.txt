@@ -1,0 +1,12 @@
+CERTIFICATO 1
+nome r4c5
+istanza dama
+tipo PERDE
+obiettivo B
+radice B:WK14:B10
+regole @REGOLE@
+database nessuno
+rif 1 nome:r3p PERDE B W:WK14:B13
+tutte B:WK14:B10 rango 0
+uscita W:WK14:B13 1
+fine

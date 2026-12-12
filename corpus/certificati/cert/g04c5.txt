@@ -1,0 +1,9 @@
+CERTIFICATO 1
+nome g04c5
+istanza astratta
+tipo NON_PERDE
+obiettivo W
+radice p
+database grafo
+foglia p
+fine

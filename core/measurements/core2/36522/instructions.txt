@@ -1,0 +1,8 @@
+movegen.asm
+dama::(anonymous namespace)::CaptureGen<dama::SuccessorList>::complete(int, unsigned int, unsigned long) instructions 75 back_edges [('0xc0', '0xcb', 5), ('0xc0', '0xd0', 7), ('0xc0', '0xd5', 9), ('0xc0', '0xdb', 11), ('0x27', '0xf2', 57), ('0x67', '0x102', 43)]
+equal-cpp.asm
+dama::(anonymous namespace)::CaptureGen<dama::SuccessorList>::complete(int, unsigned int, unsigned long) instructions 75 back_edges [('0xd0', '0xe0', 6), ('0xd0', '0xe5', 8), ('0x27', '0x101', 57), ('0x6a', '0x112', 43)]
+equal-simd.asm
+dama::(anonymous namespace)::CaptureGen<dama::SuccessorList>::complete(int, unsigned int, unsigned long) instructions 73 back_edges [('0xc8', '0xdf', 7), ('0x27', '0xf9', 55), ('0x6a', '0x102', 41)]
+equal-asm.asm
+dama::(anonymous namespace)::CaptureGen<dama::SuccessorList>::complete(int, unsigned int, unsigned long) instructions 74 back_edges [('0xd0', '0xeb', 8), ('0x27', '0x101', 56), ('0x6a', '0x112', 42)]

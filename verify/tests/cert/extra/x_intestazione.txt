@@ -1,0 +1,10 @@
+CERTIFICATO 1
+nome x_intestazione
+tipo NON_PERDE
+istanza astratta
+obiettivo W
+radice r
+database nessuno
+scelta r s
+tutte s
+fine

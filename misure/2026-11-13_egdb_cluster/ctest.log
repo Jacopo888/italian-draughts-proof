@@ -1,0 +1,21 @@
+Test project /work/<user>/dama/build2/egdb
+    Start 1: unit
+    Start 2: unit_native
+    Start 3: db_diff
+    Start 4: db_cursor
+    Start 5: db_threads
+    Start 6: db_diff_native
+    Start 7: db_cursor_native
+    Start 8: db_threads_native
+1/8 Test #2: unit_native ......................   Passed    1.55 sec
+2/8 Test #1: unit .............................   Passed    1.77 sec
+3/8 Test #8: db_threads_native ................   Passed    7.63 sec
+4/8 Test #5: db_threads .......................   Passed    9.28 sec
+5/8 Test #6: db_diff_native ...................   Passed   26.19 sec
+6/8 Test #3: db_diff ..........................   Passed   33.15 sec
+7/8 Test #7: db_cursor_native .................   Passed  109.58 sec
+8/8 Test #4: db_cursor ........................   Passed  120.52 sec
+
+100% tests passed, 0 tests failed out of 8
+
+Total Test time (real) = 120.55 sec

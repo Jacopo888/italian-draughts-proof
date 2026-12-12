@@ -1,0 +1,14 @@
+# Training workload for profile-guided builds (tools/build_ottimizzato.sh pgo):
+# positions DIFFERENT from benchmark_posizioni.txt (so the reference benchmark does
+# not measure its own training set), same kinds of jobs: no database and database
+# under ablation, modes certo and indizi. Same format as benchmark_posizioni.txt.
+# The kingsrow2 lines run only with DAMA_EGDB_DIR.
+t01 B:WK2:B18             B certo  nessuno   -  200000
+t02 W:WK6:B19,27          W certo  nessuno   -  200000
+t03 B:W26,31:BK8          B certo  nessuno   -  200000
+t04 B:WK15,22:B6,10       W certo  nessuno   -  200000
+t05 W:WK21,K24:B3,K30     B certo  nessuno   -  200000
+t06 W:WK1:BK31            W indizi nessuno   -  200000
+t07 W:W22,23:BK2,7        W certo  kingsrow2 3  200000
+t08 B:W23,K28:BK1,2,14    W certo  kingsrow2 4  200000
+t09 B:W10,K17,24:B7,K26   B indizi kingsrow2 4  200000

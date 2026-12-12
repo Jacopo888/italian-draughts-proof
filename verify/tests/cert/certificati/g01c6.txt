@@ -1,0 +1,9 @@
+CERTIFICATO 1
+nome g01c6
+istanza astratta
+tipo PERDE
+obiettivo W
+radice a
+database nessuno
+tutte a
+fine

@@ -1,0 +1,886 @@
+# Corpus of CERTIFICATI.md 8.2 and 8.3, one block per test, in the order of
+# the specification. Files: grafi/<G>.txt (graphs, 5.2), certificati/<f>.txt
+# (abstract certificates), dama/<f>.txt (real positions; @REGOLE@, @T1@, @T2@
+# are replaced by the test runner as 8.1 says), tabelle/T1.txt, T2.txt.
+# Every certificate and graph file is copied verbatim from the code blocks of
+# CERTIFICATI.md. Two files are the variants described in words by the spec:
+#   dama/r4c4.txt = dama/r4c3.txt with `database finta @T2@`      (R4-4)
+#   dama/r5c6.txt = dama/r5c1.txt with `regole` followed by 64 zeros (R5-6)
+#
+#   caso <id>
+#   grafo <G>                    abstract instance (absent: dama instance)
+#   principale <file>            principal certificate (without .txt)
+#   pacchetto <file> ...         other files of the package (optional)
+#   db finta <T>                 --db finta tabelle/<T>.txt (optional)
+#   richiesta <tipo> <X> <radice>
+#   atteso <first output line>   for NON_VALIDO: code, certificate, node
+#   premessa <PREMESSA line>     the exact set of premises expected (VALIDO only)
+#   discrepanza <text>           known discrepancy with the normative sections:
+#                                the expectation is kept as written, the
+#                                mismatch is reported but does not fail
+#   fine
+#
+# A VALIDO case without `premessa` lines expects no premise.
+
+caso G01-1
+grafo G01
+principale g01c1
+richiesta NON_PERDE B a
+atteso VALIDO
+fine
+
+caso G01-2
+grafo G01
+principale g01c2
+richiesta PERDE W a
+atteso VALIDO
+fine
+
+caso G01-3
+grafo G01
+principale g01c3
+richiesta NON_PERDE W a
+atteso NON_VALIDO E_TIPO_NODO g01c3 a
+fine
+
+caso G01-4
+grafo G01
+principale g01c4
+richiesta NON_PERDE W a
+atteso NON_VALIDO E_X_SENZA_MOSSE g01c4 a
+fine
+
+caso G01-5
+grafo G01
+principale g01c5
+richiesta PERDE B a
+atteso NON_VALIDO E_AVVERSARIO_SENZA_MOSSE g01c5 a
+fine
+
+caso G01-6
+grafo G01
+principale g01c6
+richiesta PERDE W a
+atteso NON_VALIDO E_RECORD_MALFORMATO g01c6 a
+fine
+
+caso G02-1
+grafo G02
+principale g02c1
+richiesta NON_PERDE W r
+atteso VALIDO
+fine
+
+caso G02-2
+grafo G02
+principale g02c2
+richiesta PERDE B r
+atteso VALIDO
+fine
+
+caso G02-3
+grafo G02
+principale g02c3
+richiesta PERDE W t
+atteso VALIDO
+fine
+
+caso G02-4
+grafo G02
+principale g02c4
+richiesta NON_PERDE B t
+atteso VALIDO
+fine
+
+caso G02-5
+grafo G02
+principale g02c5
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_RISPOSTA_MANCANTE g02c5 t
+fine
+
+caso G02-6
+grafo G02
+principale g02c6
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_X_SENZA_MOSSE g02c6 u
+fine
+
+caso G02-7
+grafo G02
+principale g02c7
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_TIPO_NODO g02c7 r
+fine
+
+caso G02-8
+grafo G02
+principale g02c8
+richiesta PERDE B r
+atteso NON_VALIDO E_RANGO_NON_DECRESCENTE g02c8 r
+fine
+
+caso G02-9
+grafo G02
+principale g02c9
+richiesta PERDE B r
+atteso NON_VALIDO E_AVVERSARIO_SENZA_MOSSE g02c9 u
+fine
+
+caso G02-10
+grafo G02
+principale g02c10
+richiesta NON_PERDE B r
+atteso NON_VALIDO E_TIPO_NODO g02c10 r
+fine
+
+caso G03-1
+grafo G03
+principale g03c1
+richiesta NON_PERDE W a
+atteso NON_VALIDO E_RISPOSTA_MANCANTE g03c1 a
+fine
+
+caso G03-2
+grafo G03
+principale g03c2
+richiesta NON_PERDE W b
+atteso NON_VALIDO E_X_SENZA_MOSSE g03c2 l
+fine
+
+caso G03-3
+grafo G03
+principale g03c3
+richiesta PERDE W a
+atteso VALIDO
+fine
+
+caso G03-4
+grafo G03
+principale g03c4
+richiesta PERDE W b
+atteso VALIDO
+fine
+
+caso G03-5
+grafo G03
+principale g03c5
+richiesta PERDE W b
+atteso NON_VALIDO E_RANGO_NON_DECRESCENTE g03c5 a
+fine
+
+caso G03-6
+grafo G03
+principale g03c6
+richiesta NON_PERDE B a
+atteso VALIDO
+fine
+
+caso G03-7
+grafo G03
+principale g03x
+pacchetto g03y
+richiesta NON_PERDE W a
+atteso NON_VALIDO E_USCITA_NON_COPERTA g03x l
+fine
+
+caso G04-1
+grafo G04
+principale g04c1
+richiesta NON_PERDE W p
+atteso VALIDO
+fine
+
+caso G04-2
+grafo G04
+principale g04c2
+richiesta NON_PERDE B p
+atteso VALIDO
+fine
+
+caso G04-3
+grafo G04
+principale g04c3
+richiesta PERDE W p
+atteso NON_VALIDO E_SCONFITTA_NON_CERTIFICATA g04c3 p
+fine
+
+caso G04-4
+grafo G04
+principale g04c4
+richiesta PERDE W p
+atteso NON_VALIDO E_RANGO_NON_DECRESCENTE g04c4 q
+fine
+
+caso G04-5
+grafo G04
+principale g04c5
+richiesta NON_PERDE W p
+atteso NON_VALIDO E_FOGLIA_FALSA g04c5 p
+fine
+
+caso G04-6
+grafo G04
+principale g04x
+pacchetto g04y
+richiesta PERDE W p
+atteso NON_VALIDO E_CICLO_PERDE g04x -
+fine
+
+caso G05-1
+grafo G05
+principale g05c1
+richiesta NON_PERDE W r
+atteso VALIDO
+fine
+
+caso G05-2
+grafo G05
+principale g05c2
+richiesta PERDE B r
+atteso VALIDO
+fine
+
+caso G05-3
+grafo G05
+principale g05c3
+richiesta PERDE W b
+atteso VALIDO
+fine
+
+caso G05-4
+grafo G05
+principale g05c4
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_RISPOSTA_MANCANTE g05c4 b
+fine
+
+caso G05-5
+grafo G05
+principale g05c5
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_DUPLICATO g05c5 c
+fine
+
+caso G05-6
+grafo G05
+principale g05c6
+richiesta PERDE B r
+atteso NON_VALIDO E_RANGO_NON_DECRESCENTE g05c6 a
+fine
+
+caso G05-7
+grafo G05
+principale g05c7
+richiesta NON_PERDE B b
+atteso VALIDO
+fine
+
+caso G06-1
+grafo G06
+principale g06c1
+richiesta NON_PERDE W a
+atteso VALIDO
+fine
+
+caso G06-2
+grafo G06
+principale g06c2
+richiesta NON_PERDE B a
+atteso VALIDO
+fine
+
+caso G06-3
+grafo G06
+principale g06c3
+richiesta NON_PERDE W a
+atteso NON_VALIDO E_RISPOSTA_MANCANTE g06c3 d
+fine
+
+caso G06-4
+grafo G06
+principale g06c4
+richiesta NON_PERDE B a
+atteso NON_VALIDO E_TESTIMONE_FUORI g06c4 d
+fine
+
+caso G06-5
+grafo G06
+principale g06c5
+richiesta NON_PERDE B a
+atteso NON_VALIDO E_X_SENZA_MOSSE g06c5 w
+fine
+
+caso G06-6
+grafo G06
+principale g06c6
+richiesta PERDE W a
+atteso NON_VALIDO E_RANGO_NON_DECRESCENTE g06c6 d
+fine
+
+caso G07-1
+grafo G07
+principale g07x
+pacchetto g07y
+richiesta NON_PERDE W a
+atteso VALIDO
+fine
+
+caso G07-2
+grafo G07
+principale g07y
+pacchetto g07x
+richiesta NON_PERDE W c
+atteso VALIDO
+fine
+
+caso G07-3
+grafo G07
+principale g07x
+richiesta NON_PERDE W a
+atteso NON_VALIDO E_RIF_MANCANTE g07x -
+fine
+
+caso G07-4
+grafo G07
+principale g07z
+pacchetto g07w
+richiesta NON_PERDE W c
+atteso NON_VALIDO E_TESTIMONE_FUORI g07w a
+fine
+
+caso G07-5
+grafo G07
+principale g07c5
+richiesta NON_PERDE B a
+atteso VALIDO
+fine
+
+caso G08-1
+grafo G08
+principale g08c1
+richiesta PERDE B r
+atteso VALIDO
+fine
+
+caso G08-2
+grafo G08
+principale g08c2
+richiesta NON_PERDE W r
+atteso VALIDO
+fine
+
+caso G08-3
+grafo G08
+principale g08c3
+richiesta NON_PERDE W r
+atteso VALIDO
+fine
+
+caso G08-4
+grafo G08
+principale g08c4
+richiesta PERDE B r
+atteso NON_VALIDO E_RANGO_NON_DECRESCENTE g08c4 a
+fine
+
+caso G08-5
+grafo G08
+principale g08c5
+richiesta PERDE B r
+atteso NON_VALIDO E_RISPOSTA_MANCANTE g08c5 b
+fine
+
+caso G08-6
+grafo G08
+principale g08c6
+richiesta PERDE B r
+atteso NON_VALIDO E_RANGO_NON_DECRESCENTE g08c6 e
+fine
+
+caso G08-7
+grafo G08
+principale g08c7
+richiesta PERDE B r
+atteso NON_VALIDO E_RECORD_MALFORMATO g08c7 e
+fine
+
+caso G09-1
+grafo G09
+principale g09c1
+richiesta NON_PERDE W r
+atteso VALIDO
+premessa PREMESSA COERENZA grafo obiettivo W
+fine
+
+caso G09-2
+grafo G09
+principale g09c2
+richiesta NON_PERDE W r
+atteso VALIDO
+fine
+
+caso G09-3
+grafo G09
+principale g09c3
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_FOGLIA_FUORI_DOMINIO g09c3 b
+fine
+
+caso G09-4
+grafo G09
+principale g09c4
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_FOGLIA_FALSA g09c4 c
+fine
+
+caso G09-5
+grafo G09
+principale g09c5
+richiesta NON_PERDE W b2
+atteso NON_VALIDO E_X_SENZA_MOSSE g09c5 b2
+fine
+
+caso G09-6
+grafo G09
+principale g09c6
+richiesta PERDE W c
+atteso VALIDO
+premessa PREMESSA RANGHI grafo
+fine
+
+caso G09-7
+grafo G09
+principale g09c7
+richiesta PERDE W d
+atteso NON_VALIDO E_SCONFITTA_NON_CERTIFICATA g09c7 d
+fine
+
+caso G09-8
+grafo G09
+principale g09c8
+richiesta PERDE W d
+atteso VALIDO
+fine
+
+caso G09-9
+grafo G09
+principale g09c9
+richiesta PERDE W a
+atteso NON_VALIDO E_FOGLIA_FALSA g09c9 a
+fine
+
+caso G09-10
+grafo G09
+principale g09c10
+richiesta NON_PERDE B r
+atteso VALIDO
+premessa PREMESSA COERENZA grafo obiettivo B
+fine
+
+caso G09-11
+grafo G09
+principale g09c11
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_FOGLIA_SENZA_DATABASE g09c11 a
+fine
+
+caso G09-12
+grafo G09
+principale g09c12
+richiesta PERDE W b2
+atteso VALIDO
+fine
+
+caso G10-1
+grafo G10
+principale g10c1
+richiesta NON_PERDE W u
+atteso VALIDO
+premessa PREMESSA COERENZA grafo obiettivo W
+fine
+
+caso G10-2
+grafo G10
+principale g10c2
+richiesta PERDE W u
+atteso VALIDO
+fine
+
+caso G11-1
+grafo G11
+principale g11c1
+richiesta NON_PERDE W a
+atteso VALIDO
+fine
+
+caso G11-2
+grafo G11
+principale g11c2
+richiesta NON_PERDE B a
+atteso VALIDO
+fine
+
+caso G11-3
+grafo G11
+principale g11c3
+richiesta PERDE W a
+atteso NON_VALIDO E_RANGO_NON_DECRESCENTE g11c3 a
+fine
+
+caso G11-4
+grafo G11
+principale g11c4
+richiesta NON_PERDE W a
+atteso NON_VALIDO E_TESTIMONE_FUORI g11c4 a
+fine
+
+caso G12-1
+grafo G12
+principale g12c1
+richiesta NON_PERDE W r
+atteso VALIDO
+fine
+
+caso G12-2
+grafo G12
+principale g12c2
+richiesta NON_PERDE W r
+atteso VALIDO
+fine
+
+caso G12-3
+grafo G12
+principale g12c3
+richiesta NON_PERDE B r
+atteso VALIDO
+fine
+
+caso G12-4
+grafo G12
+principale g12c4
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_TESTIMONE_ILLEGALE g12c4 d
+fine
+
+caso G12-5
+grafo G12
+principale g12c5
+richiesta PERDE B d
+atteso VALIDO
+fine
+
+caso G12-6
+grafo G12
+principale g12c6
+richiesta PERDE B r
+atteso NON_VALIDO E_RANGO_NON_DECRESCENTE g12c6 c
+fine
+
+caso G12-7
+grafo G12
+principale g12c3
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_OBIETTIVO_ERRATO g12c3 -
+fine
+
+caso G12-8
+grafo G12
+principale g12c1
+richiesta PERDE B r
+atteso NON_VALIDO E_TIPO_ERRATO g12c1 -
+fine
+
+caso G12-9
+grafo G12
+principale g12c9
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_RADICE_ERRATA g12c9 a
+fine
+
+caso G12-10
+grafo G12
+principale g12c10
+richiesta NON_PERDE W g
+atteso NON_VALIDO E_RADICE_ASSENTE g12c10 g
+fine
+
+caso G13-1
+grafo G13
+principale g13c1
+richiesta NON_PERDE W r
+atteso VALIDO
+fine
+
+caso G13-2
+grafo G13
+principale g13c2
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_RISPOSTA_MANCANTE g13c2 w
+fine
+
+caso G13-3
+grafo G13
+principale g13c3
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_X_SENZA_MOSSE g13c3 x
+fine
+
+caso G13-4
+grafo G13
+principale g13c4
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_NODO_NON_VALIDO g13c4 zz
+fine
+
+caso G14-1
+grafo G14
+principale g14t
+pacchetto g14c
+richiesta PERDE W r
+atteso VALIDO
+fine
+
+caso G14-2
+grafo G14
+principale g14n
+pacchetto g14c
+richiesta NON_PERDE B r
+atteso VALIDO
+fine
+
+caso G14-3
+grafo G14
+principale g14m
+pacchetto g14c
+richiesta NON_PERDE W a
+atteso NON_VALIDO E_RIF_INCOMPATIBILE g14m -
+fine
+
+caso G14-4
+grafo G14
+principale g14u
+pacchetto g14c
+richiesta PERDE W r
+atteso NON_VALIDO E_USCITA_NON_COPERTA g14u e
+fine
+
+caso G14-5
+grafo G14
+principale g14v
+pacchetto g14c
+richiesta PERDE W r
+atteso NON_VALIDO E_RIF_MANCANTE g14v -
+fine
+
+caso G14-6
+grafo G14
+principale g14w
+pacchetto g14k
+richiesta PERDE W r
+atteso NON_VALIDO E_RANGO_NON_DECRESCENTE g14k c
+fine
+
+caso G14-7
+grafo G14
+principale g14z
+pacchetto g14c
+richiesta PERDE W r
+atteso NON_VALIDO E_RIF_INCOMPATIBILE g14z -
+fine
+
+caso G15-1
+grafo G15
+principale g15c1
+richiesta NON_PERDE W p
+atteso VALIDO
+fine
+
+caso G15-2
+grafo G15
+principale g15c2
+richiesta NON_PERDE B p
+atteso VALIDO
+fine
+
+caso G15-3
+grafo G15
+principale g15c3
+richiesta NON_PERDE W p
+atteso NON_VALIDO E_DUPLICATO g15c3 p
+fine
+
+caso G15-4
+grafo G15
+principale g15c4
+richiesta NON_PERDE W p
+atteso NON_VALIDO E_TIPO_NODO g15c4 q
+fine
+
+caso G15-5
+grafo G15
+principale g15x
+pacchetto g15c1
+richiesta NON_PERDE W p
+atteso NON_VALIDO E_DUPLICATO g15x q
+fine
+
+caso R1-1
+principale r1c1
+richiesta PERDE W W:W30:BK26,K27
+atteso VALIDO
+fine
+
+caso R1-2
+principale r1c2
+richiesta NON_PERDE B W:W30:BK26,K27
+atteso VALIDO
+fine
+
+caso R1-3
+principale r1c3
+richiesta NON_PERDE W W:W30:BK26,K27
+atteso NON_VALIDO E_X_SENZA_MOSSE r1c3 W:W30:BK26,K27
+fine
+
+caso R1-4
+principale r1c4
+db finta T1
+richiesta NON_PERDE W W:W30:BK26,K27
+atteso NON_VALIDO E_X_SENZA_MOSSE r1c4 W:W30:BK26,K27
+fine
+
+caso R2-1
+principale r2c1
+richiesta PERDE W W:W30:BK22
+atteso VALIDO
+fine
+
+caso R2-2
+principale r2c2
+richiesta NON_PERDE B W:W30:BK22
+atteso VALIDO
+fine
+
+caso R2-3
+principale r2c3
+richiesta PERDE W W:W30:BK22
+atteso NON_VALIDO E_RISPOSTA_MANCANTE r2c3 W:W30:BK22
+fine
+
+caso R2-4
+principale r2c4
+richiesta NON_PERDE B W:W30:BK22
+atteso NON_VALIDO E_TESTIMONE_ILLEGALE r2c4 B:W26:BK22
+fine
+
+caso R3-1
+principale r3p
+richiesta PERDE B W:WK14:B13
+atteso VALIDO
+fine
+
+caso R3-2
+principale r3c2
+richiesta NON_PERDE W W:WK14:B13
+atteso VALIDO
+fine
+
+caso R3-3
+principale r3c3
+richiesta PERDE B W:WK14:B13
+atteso NON_VALIDO E_TESTIMONE_FUORI r3c3 W:WK14:B13
+fine
+
+caso R3-4
+principale r3c4
+richiesta NON_PERDE B W:WK14:B13
+atteso NON_VALIDO E_RISPOSTA_MANCANTE r3c4 W:WK14:B13
+fine
+
+caso R3-5
+principale r3c5
+richiesta PERDE B W:WK14:B13
+atteso NON_VALIDO E_RANGO_NON_DECRESCENTE r3c5 B:WK18:B13
+fine
+
+caso R4-1
+principale r4c1
+db finta T1
+richiesta NON_PERDE W B:WK14:B10
+atteso VALIDO
+premessa PREMESSA COERENZA finta @T1@ obiettivo W
+fine
+
+caso R4-2
+principale r4c2
+db finta T1
+richiesta NON_PERDE W B:WK14:B10
+atteso NON_VALIDO E_FOGLIA_FUORI_DOMINIO r4c2 B:WK14:B10
+fine
+
+caso R4-3
+principale r4c3
+db finta T1
+richiesta PERDE B B:WK14:B10
+atteso VALIDO
+premessa PREMESSA RANGHI finta @T1@
+fine
+
+caso R4-4
+principale r4c4
+db finta T2
+richiesta PERDE B B:WK14:B10
+atteso NON_VALIDO E_SCONFITTA_NON_CERTIFICATA r4c3 W:WK14:B13
+fine
+
+caso R4-5
+principale r4c5
+pacchetto r3p
+richiesta PERDE B B:WK14:B10
+atteso VALIDO
+fine
+
+caso R4-6
+principale r4c6
+db finta T1
+richiesta NON_PERDE B B:WK14:B10
+atteso NON_VALIDO E_FOGLIA_FALSA r4c6 W:WK14:B13
+fine
+
+caso R5-1
+principale r5c1
+richiesta NON_PERDE B B:W30:BK22,K27
+atteso VALIDO
+fine
+
+caso R5-2
+principale r5c2
+richiesta PERDE W B:W30:BK22,K27
+atteso VALIDO
+fine
+
+caso R5-3
+principale r5c3
+db finta T1
+richiesta NON_PERDE B B:W30:BK22,K27
+atteso NON_VALIDO E_FOGLIA_FUORI_DOMINIO r5c3 B:W30:BK22,K27
+fine
+
+caso R5-4
+principale r5c4
+richiesta NON_PERDE B B:W30:BK22,K27
+atteso NON_VALIDO E_TESTIMONE_ILLEGALE r5c4 B:W30:BK22,K27
+fine
+
+caso R5-5
+principale r5c5
+richiesta NON_PERDE B B:W30:BK22,K27
+atteso NON_VALIDO E_NODO_NON_VALIDO r5c5 W:W30:BK27,K26
+fine
+
+caso R5-6
+principale r5c6
+richiesta NON_PERDE B B:W30:BK22,K27
+atteso NON_VALIDO E_REGOLE r5c1 -
+fine

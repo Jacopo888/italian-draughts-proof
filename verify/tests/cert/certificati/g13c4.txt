@@ -1,0 +1,11 @@
+CERTIFICATO 1
+nome g13c4
+istanza astratta
+tipo NON_PERDE
+obiettivo W
+radice r
+database nessuno
+scelta r s
+tutte s
+scelta zz s
+fine

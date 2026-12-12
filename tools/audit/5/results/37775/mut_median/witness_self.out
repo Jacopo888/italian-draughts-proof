@@ -1,0 +1,25 @@
+RULES 8bfb2ad7694d4a3da4609365c09ba0e59f81e6d33446441995b07724da88d73f
+DB /scratch_local/<user>/dama/db_2_10 manifest 98caf23fc3224f3e815593ab780fd7c07622353634b728fc1555f9a42a09c985 max_pieces 10
+NOT_A_CERT identity.out
+NOT_A_CERT list.txt
+NOT_A_CERT witness_self.out
+PACKAGE files 8  headers read in 0.0 s
+PRINCIPAL c7a3a6a541c6b58cc3607babd37fbfedebb9d03e9a54b72e271058552919c0e3.bin type 1 goal 0 root W:W19,23,24,25,26,27,29,30,31,32:B1,2,4,6,8,9,11,12,13,14
+CLOSURE 1 certificates (package 8); not in closure: 7
+CYCLES nontrivial strongly connected components 0, with PERDE 0
+CLOSURE_SIZE files 1 bytes 7062312 records 220684 (binary 1, text 0; NON_PERDE 1, PERDE 0)
+SELECTED files 1 bytes 7062312 records 220684
+PHASE1 integrity done in 0.1 s
+PHASE2 semantics done in 0.8 s
+TOTAL records 220684 scelta 99637 tutte 83774 foglia 37273 successors_checked 230564 exits 0 exits_at_target_root 0 leaf_rule 0 leaf_over5 0
+LEAVES pieces 3  V 2 P 0 S 1
+LEAVES pieces 4  V 8 P 1 S 1
+LEAVES pieces 5  V 151 P 22 S 92
+LEAVES pieces 6  V 1347 P 59 S 680
+LEAVES pieces 7  V 3884 P 207 S 1848
+LEAVES pieces 8  V 6079 P 901 S 3283
+LEAVES pieces 9  V 9653 P 1072 S 108
+LEAVES pieces 10  V 2353 P 3189 S 2332
+ERRORS E_TESTIMONE_ILLEGALE 1
+ERR E_TESTIMONE_ILLEGALE c7a3a6a541c6b58cc3607babd37fbfedebb9d03e9a54b72e271058552919c0e3.bin W:WK3,19,25,30,31,32:B4,5,9,12,23 W:WK3,19,25,30,31,32:B4,5,9,12,23
+VERDICT DISAGREEMENT  (0.8 s)

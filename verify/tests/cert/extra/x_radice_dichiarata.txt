@@ -1,0 +1,10 @@
+CERTIFICATO 1
+nome x_radice_dichiarata
+istanza dama
+tipo PERDE
+obiettivo W
+radice W:W30:BK27,K26
+regole @REGOLE@
+database nessuno
+tutte W:W30:BK26,K27 rango 0
+fine

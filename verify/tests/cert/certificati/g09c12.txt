@@ -1,0 +1,9 @@
+CERTIFICATO 1
+nome g09c12
+istanza astratta
+tipo PERDE
+obiettivo W
+radice b2
+database grafo
+foglia b2 rango 0
+fine

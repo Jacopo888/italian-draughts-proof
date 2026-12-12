@@ -1,0 +1,43 @@
+# EXPECTED.txt -- what dama_verify must answer on each case of the example (read by run_verifier.sh example).
+# Fields, separated by one TAB:
+#   id | expected start of the first output line | goal | requested root | instance (dama, or the graph file) |
+#   database (- none, db28 = the 90 files of 2-8 pieces, passed as --db kingsrow2 $DB28) | package folder (- none) | principal
+# The full first lines obtained with the project's checker are in the comments; the certificate identifier
+# (a digest, or the `nome` of a text certificate) and the node are part of them. A correct independent checker
+# must accept exactly the VALIDO cases and reject every other one, for the reason given in the comment.
+#
+# miniature: abstract graph (VERIFICATION_GUIDE.md section 2.3)
+#   mini_white  -> VALIDO
+#   mini_black  -> VALIDO
+#   mini_black_wrong -> NON_VALIDO E_RISPOSTA_MANCANTE black_wrong c successore d   (Black left a reply of White uncovered)
+# nodb: king against king, no database; db28: eight pieces, leaves in the 2-8 piece database
+#   -> VALIDO, plus for db28: PREMESSA COERENZA kingsrow2 7a46c08f8bb16d9b378df4f0ea2f4e7971a309adef5b2c7f20153cb1349d946d obiettivo W|B
+# wrong requests on valid files:
+#   req_wrong_goal -> NON_VALIDO E_OBIETTIVO_ERRATO 2ff9f5ba...3af32 - dichiarato W   (asked for Black, file proves White)
+#   req_no_database -> NON_VALIDO E_DATABASE a78b553d...6678 - dichiarato kingsrow2 7a46c08f..., caricato nessuno
+# broken variants:
+#   1 -> NON_VALIDO E_RISPOSTA_MANCANTE 5a177684...d77a B:WK26:BK4 successore W:WK26:BK8   (exit for one Black reply removed)
+#   2 -> NON_VALIDO E_TESTIMONE_ILLEGALE b2b05ffd...47c1 W:WK29:BK4 testimone B:WK22:BK4  (a king moves one square only)
+#   3 -> NON_VALIDO E_TIPO_NODO fc7513f6...a2d3 W:WK29:BK4 scelta su un nodo che non e' di scelta  (in Black's proof White's moves are 'tutte')
+#   4 -> NON_VALIDO E_USCITA_NON_COPERTA 8897763d...469a W:WK26:BK7 non e' un record di d32327a8...3614  (exit sent to the wrong certificate)
+#   5 -> NON_VALIDO E_CHECKSUM d32327a8...3614 - blocco 0 della sezione nodi   (one byte changed at offset 300)
+#   6 -> NON_VALIDO E_ORDINE cfa8f231...a600 <node>   (two node records swapped, every hash recomputed)
+#   7 -> NON_VALIDO E_FOGLIA_FUORI_DOMINIO 27715d22...6e66 W:W7,9,10,28:B5,12,20,24 chi muove ha una presa  (leaf where White must capture)
+#   8 -> NON_VALIDO E_FOGLIA_FALSA ca003c49...f6a W:W30:BK4 etichetta che non sostiene non_perde  (unreachable record, label: White loses)
+mini_white	VALIDO	W	a	miniature/graph.txt	-	-	miniature/white.txt
+mini_black	VALIDO	B	a	miniature/graph.txt	-	-	miniature/black.txt
+mini_black_wrong	NON_VALIDO E_RISPOSTA_MANCANTE	B	a	miniature/graph.txt	-	-	miniature/black_wrong.txt
+nodb_white	VALIDO	W	W:WK29:BK4	dama	-	nodb/white	nodb/white/2ff9f5baa3db83d169dd934114de66d7f0b8b0adf2b101815f30cf00dcd3af32.txt
+nodb_black	VALIDO	B	W:WK29:BK4	dama	-	nodb/black	nodb/black/77af7780a3ded492f8d01847931c9e363bab3ea5baf6380c35eda6f7c6c0152e.txt
+db28_white	VALIDO	W	W:W7,9,10,28:B5,12,20,24	dama	db28	db28/white	db28/white/a78b553d21949e0ae59c13983df3f795ed5793f1bbdd4e3a77cfd3439f9f6678.txt
+db28_black	VALIDO	B	W:W7,9,10,28:B5,12,20,24	dama	db28	db28/black	db28/black/271f61642597fbab70dc9d6ae94ec4d2f2c4af7defe42e7cc5833bf99c28e1f5.txt
+req_wrong_goal	NON_VALIDO E_OBIETTIVO_ERRATO	B	W:WK29:BK4	dama	-	nodb/white	nodb/white/2ff9f5baa3db83d169dd934114de66d7f0b8b0adf2b101815f30cf00dcd3af32.txt
+req_no_database	NON_VALIDO E_DATABASE	W	W:W7,9,10,28:B5,12,20,24	dama	-	db28/white	db28/white/a78b553d21949e0ae59c13983df3f795ed5793f1bbdd4e3a77cfd3439f9f6678.txt
+broken_1_missing_reply	NON_VALIDO E_RISPOSTA_MANCANTE	W	W:WK29:BK4	dama	-	nodb/white	broken/1_missing_reply.txt
+broken_2_illegal_witness	NON_VALIDO E_TESTIMONE_ILLEGALE	W	W:WK29:BK4	dama	-	nodb/white	broken/2_illegal_witness.txt
+broken_3_wrong_kind	NON_VALIDO E_TIPO_NODO	B	W:WK29:BK4	dama	-	nodb/black	broken/3_wrong_kind.txt
+broken_4_exit_wrong_reference	NON_VALIDO E_USCITA_NON_COPERTA	W	W:WK29:BK4	dama	-	nodb/white	broken/4_exit_wrong_reference.txt
+broken_5_corrupted_byte	NON_VALIDO E_CHECKSUM	W	W:WK29:BK4	dama	-	broken/5_corrupted_byte	broken/5_corrupted_byte/2ff9f5baa3db83d169dd934114de66d7f0b8b0adf2b101815f30cf00dcd3af32.txt
+broken_6_records_out_of_order	NON_VALIDO E_ORDINE	W	W:WK26:BK8	dama	-	-	broken/6_records_out_of_order_cfa8f231d6dd314f69d413186157d2004979de4fff961e2e098e332a9191a600.bin
+broken_7_leaf_with_capture	NON_VALIDO E_FOGLIA_FUORI_DOMINIO	W	W:W7,9,10,28:B5,12,20,24	dama	db28	db28/white	broken/7_leaf_with_capture.txt
+broken_8_false_leaf	NON_VALIDO E_FOGLIA_FALSA	W	W:W7,9,10,28:B5,12,20,24	dama	db28	db28/white	broken/8_false_leaf.txt

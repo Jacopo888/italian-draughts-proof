@@ -1,0 +1,14 @@
+CERTIFICATO 1   # intestazione
+nome x_commenti
+
+	istanza astratta
+tipo	NON_PERDE
+obiettivo W
+radice r
+database nessuno
+# corpo, con un commento con lettere accentate: perché
+scelta r s
+tutte s
+fine
+
+# fine del file

@@ -1,0 +1,155 @@
+nodo cpu03  inizio Mon Nov 23 04:29:14 CET 2026  g++ 13.3.0  carico del nodo: 4.66 2.93 1.42
+== build
+DB=/scratch_local/<user>/dama/db_2_10  PKG=/scratch_local/<user>/dama/campagna/campagna2/finale
+2098
+134805448012	/scratch_local/<user>/dama/campagna/campagna2/finale
+== own sha vs sha256sum on the principal and one binary
+ae19e3200c2dd0ede30ce88f89992bcd6854307f721d271074f3e9ed29629139
+ae19e3200c2dd0ede30ce88f89992bcd6854307f721d271074f3e9ed29629139  /scratch_local/<user>/dama/campagna/campagna2/finale/ae19e3200c2dd0ede30ce88f89992bcd6854307f721d271074f3e9ed29629139.txt
+-rw------- 2 <user> <user> 9235656 Nov 19 05:19 /scratch_local/<user>/dama/campagna/campagna2/finale/0013bf4d113c21e193b100f2992d7adab625dec507a56527c39415546619e5ef.bin
+9bb66f9f3ec0fe94561f62c4155f7bfd4506dd35d8a1dab566361030e02183e2
+0013bf4d113c21e193b100f2992d7adab625dec507a56527c39415546619e5ef  -
+2c28a20e518b13e7b97ea58131afa223ec492332bddfdafe71d4b0e640637284  -
+0013bf4d113c21e193b100f2992d7adab625dec507a56527c39415546619e5ef
+== sample of 60 files, seed 20261123
+60 /work/<user>/dama/sol/audit5/out/37775/sample_W.txt
+sample exit 0
+RULES 8bfb2ad7694d4a3da4609365c09ba0e59f81e6d33446441995b07724da88d73f
+DB /scratch_local/<user>/dama/db_2_10 manifest 98caf23fc3224f3e815593ab780fd7c07622353634b728fc1555f9a42a09c985 max_pieces 10
+PACKAGE files 2098  headers read in 0.1 s
+PRINCIPAL ae19e3200c2dd0ede30ce88f89992bcd6854307f721d271074f3e9ed29629139.txt type 1 goal 0 root W:W21,22,23,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,9,10,11,12
+CLOSURE 2098 certificates (package 2098); not in closure: 0
+CYCLES nontrivial strongly connected components 0, with PERDE 0
+CLOSURE_SIZE files 2098 bytes 134805448012 records 4212569887 (binary 2097, text 1; NON_PERDE 2098, PERDE 0)
+SELECTED files 61 bytes 6038520708 records 188684768
+PHASE1 integrity done in 30.4 s
+PHASE2 semantics done in 37.5 s
+TOTAL records 188684768 scelta 90283754 tutte 68618382 foglia 29782632 successors_checked 212415143 exits 2097 exits_at_target_root 2097 leaf_rule 0 leaf_over5 0
+LEAVES pieces 2  V 15 P 195 S 8
+LEAVES pieces 3  V 2830 P 666 S 235
+LEAVES pieces 4  V 34539 P 4480 S 7275
+LEAVES pieces 5  V 275809 P 16919 S 100079
+LEAVES pieces 6  V 1880242 P 87472 S 811195
+LEAVES pieces 7  V 4796295 P 173615 S 1569781
+LEAVES pieces 8  V 5504959 P 1015059 S 2071216
+LEAVES pieces 9  V 5811170 P 625614 S 480778
+LEAVES pieces 10  V 1097368 P 2839149 S 575669
+VERDICT NO_DISAGREEMENT  (37.5 s)
+0
+	Command being timed: "/work/<user>/dama/sol/audit5/build/a5/sc5 check --rules /work/<user>/dama/sol/audit5/src/docs/REGOLE.md --pkg /scratch_local/<user>/dama/campagna/campagna2/finale --principal /scratch_local/<user>/dama/campagna/campagna2/finale/ae19e3200c2dd0ede30ce88f89992bcd6854307f721d271074f3e9ed29629139.txt --request NON_PERDE W W:W21,22,23,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,9,10,11,12 --db /scratch_local/<user>/dama/db_2_10 --maxp 10 --dbhash 98caf23fc3224f3e815593ab780fd7c07622353634b728fc1555f9a42a09c985 --threads 28 --only /work/<user>/dama/sol/audit5/out/37775/sample_W.txt --files-out /work/<user>/dama/sol/audit5/out/37775/sample_files_W.tsv --emit /scratch_local/<user>/sol/audit5/37775/emit.txt 400"
+	User time (seconds): 205.87
+	System time (seconds): 3.01
+	Percent of CPU this job got: 545%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:38.31
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 22226348
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 534843
+	Voluntary context switches: 337
+	Involuntary context switches: 316
+	Swaps: 0
+	File system inputs: 72
+	File system outputs: 28408
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+== generator cross-check against ref/ on positions of the real certificates
+473308 /scratch_local/<user>/sol/audit5/37775/emit.txt
+400000 /scratch_local/<user>/sol/audit5/37775/emit_succ.txt
+GENCHECK SAME on 400000 positions
+400000
+positions 400000 with captures 172116 differences 0
+pieces histogram [(2, 1), (3, 10), (4, 132), (5, 1144), (6, 8862), (7, 40981), (8, 80464), (9, 97054), (10, 82022), (11, 49774), (12, 23870), (13, 9425), (14, 3828), (15, 1501), (16, 584), (17, 238), (18, 78), (19, 25), (20, 6), (22, 1)]
+== mutation tests on the smallest binary file of the sample
+smallest 604ca391189f671827f3ff697af2348f5abdaf6eff4080c34ffb10959408dd66.bin
+type 1 goal 0 R 0 U 0 M 14
+identity OK 604ca391189f671827f3ff697af2348f5abdaf6eff4080c34ffb10959408dd66.bin
+witness_self E_TESTIMONE_ILLEGALE 6b4b31f05f73cce6e9e1d5da2b084a2b3cade18f41e6a66e499bc5700ef1492b.bin
+scelta_to_tutte E_TIPO_NODO ba9ec8e9e01879e53a2df7ff6cc8a0c70ce83319e5c8cdb500c4819cb510c4e7.bin
+tutte_to_foglia E_FOGLIA_FUORI_DOMINIO|E_FOGLIA_FALSA|OK abdea592633afe0707962c983ca772763b9891a7ad824955486398bc812e1300.bin
+delete_witness_target E_TESTIMONE_FUORI|E_RISPOSTA_MANCANTE|E_RADICE_ASSENTE 12fafae0801dbcc597e5abb96372f2f0fb9617977f5b26e8fbe897a2d59b7f82.bin
+leaf_flip_side any_error 8c539640df24d0b212419100537699680ec9658d7efc9639f9033ce42caeb7c7.bin
+delete_root E_RADICE_ASSENTE 4631808ef758958fe6dcc411f01fc352f7623bcbce79925d4dfcee553532b4f9.bin
+goal_swapped E_TIPO_NODO 73c9163172505d1de696682848f0e9ff5fdfd15634e9f8e9a7b19bba9dbd811a.bin
+MUTANT identity expected [OK] -> VERDICT NO_DISAGREEMENT  (0.0 s) 
+MUTANT witness_self expected [E_TESTIMONE_ILLEGALE] -> VERDICT DISAGREEMENT  (0.0 s) ERRORS E_TESTIMONE_ILLEGALE 1 
+MUTANT scelta_to_tutte expected [E_TIPO_NODO] -> VERDICT DISAGREEMENT  (0.0 s) ERRORS E_TIPO_NODO 1 
+MUTANT tutte_to_foglia expected [E_FOGLIA_FUORI_DOMINIO|E_FOGLIA_FALSA|OK] -> VERDICT DISAGREEMENT  (0.0 s) ERRORS E_FOGLIA_FUORI_DOMINIO 1 
+MUTANT delete_witness_target expected [E_TESTIMONE_FUORI|E_RISPOSTA_MANCANTE|E_RADICE_ASSENTE] -> VERDICT DISAGREEMENT  (0.0 s) ERRORS E_TESTIMONE_FUORI 1 
+MUTANT leaf_flip_side expected [any_error] -> VERDICT DISAGREEMENT  (0.0 s) ERRORS E_TESTIMONE_FUORI 1 
+MUTANT delete_root expected [E_RADICE_ASSENTE] -> VERDICT DISAGREEMENT  (0.0 s) ERRORS E_RADICE_ASSENTE 1 
+MUTANT goal_swapped expected [E_TIPO_NODO] -> VERDICT DISAGREEMENT  (0.0 s) ERRORS E_TIPO_NODO 12 
+median 7348859c0feeea4426c34502c2c20d1c208689e3e5f505b2351a79201bcda742.bin
+type 1 goal 0 R 0 U 0 M 220684
+identity OK 7348859c0feeea4426c34502c2c20d1c208689e3e5f505b2351a79201bcda742.bin
+witness_self E_TESTIMONE_ILLEGALE c7a3a6a541c6b58cc3607babd37fbfedebb9d03e9a54b72e271058552919c0e3.bin
+scelta_to_tutte E_TIPO_NODO f75b9ab01f20f3de507189d67ad26505c44d89db3b9e1c60ab8d63fabd0402d9.bin
+tutte_to_foglia E_FOGLIA_FUORI_DOMINIO|E_FOGLIA_FALSA|OK a0d4b782725cba069e9a1a0014e1ccb3f500281db193948957400817717ee710.bin
+delete_witness_target E_TESTIMONE_FUORI|E_RISPOSTA_MANCANTE|E_RADICE_ASSENTE 1979961e78016d7db33968edad09c0830daa1c5a88da3fcf5d8fd5f54bb086ba.bin
+leaf_flip_side any_error 1da83bb888f84c1488323bcb24e6ebb8516515999c46d44eca92a3176f750652.bin
+delete_root E_RADICE_ASSENTE ccade8fd8fc5764d73dc2d2e4794963d04024c96fd385c36ff876bf8c3e512d8.bin
+goal_swapped E_TIPO_NODO edd25bb3072cd53ff9b570e9494aa54c5239620d101032118ee2974f01474eeb.bin
+MUTANT identity expected [OK] -> VERDICT NO_DISAGREEMENT  (0.8 s) 
+MUTANT witness_self expected [E_TESTIMONE_ILLEGALE] -> VERDICT DISAGREEMENT  (0.8 s) ERRORS E_TESTIMONE_ILLEGALE 1 
+MUTANT scelta_to_tutte expected [E_TIPO_NODO] -> VERDICT DISAGREEMENT  (0.8 s) ERRORS E_TIPO_NODO 1 
+MUTANT tutte_to_foglia expected [E_FOGLIA_FUORI_DOMINIO|E_FOGLIA_FALSA|OK] -> VERDICT DISAGREEMENT  (0.8 s) ERRORS E_FOGLIA_FUORI_DOMINIO 1 
+MUTANT delete_witness_target expected [E_TESTIMONE_FUORI|E_RISPOSTA_MANCANTE|E_RADICE_ASSENTE] -> VERDICT DISAGREEMENT  (0.8 s) ERRORS E_TESTIMONE_FUORI 1 
+MUTANT leaf_flip_side expected [any_error] -> VERDICT DISAGREEMENT  (0.8 s) ERRORS E_RISPOSTA_MANCANTE 1 ERRORS E_FOGLIA_FUORI_DOMINIO 1 
+MUTANT delete_root expected [E_RADICE_ASSENTE] -> VERDICT DISAGREEMENT  (0.9 s) ERRORS E_RADICE_ASSENTE 1 
+MUTANT goal_swapped expected [E_TIPO_NODO] -> VERDICT DISAGREEMENT  (0.9 s) ERRORS E_TIPO_NODO 183411 ERRORS E_FOGLIA_FALSA 31822 
+== full closure, 112 minutes at most
+full exit 0
+RULES 8bfb2ad7694d4a3da4609365c09ba0e59f81e6d33446441995b07724da88d73f
+DB /scratch_local/<user>/dama/db_2_10 manifest 98caf23fc3224f3e815593ab780fd7c07622353634b728fc1555f9a42a09c985 max_pieces 10
+PACKAGE files 2098  headers read in 0.1 s
+PRINCIPAL ae19e3200c2dd0ede30ce88f89992bcd6854307f721d271074f3e9ed29629139.txt type 1 goal 0 root W:W21,22,23,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,9,10,11,12
+CLOSURE 2098 certificates (package 2098); not in closure: 0
+CYCLES nontrivial strongly connected components 0, with PERDE 0
+CLOSURE_SIZE files 2098 bytes 134805448012 records 4212569887 (binary 2097, text 1; NON_PERDE 2098, PERDE 0)
+SELECTED files 2098 bytes 134805448012 records 4212569887
+PHASE1 integrity done in 48.8 s
+PROGRESS tasks 3275/7639 records 1867999753  110 s
+PROGRESS tasks 6871/7639 records 3712950286  170 s
+PHASE2 semantics done in 186.1 s
+TOTAL records 4212569887 scelta 1959495172 tutte 1538023146 foglia 715051569 successors_checked 4610293377 exits 2097 exits_at_target_root 2097 leaf_rule 0 leaf_over5 0
+LEAVES pieces 2  V 515 P 6448 S 88
+LEAVES pieces 3  V 79162 P 18156 S 5036
+LEAVES pieces 4  V 923300 P 109199 S 161750
+LEAVES pieces 5  V 7084444 P 368081 S 2487365
+LEAVES pieces 6  V 47735005 P 2098222 S 20683462
+LEAVES pieces 7  V 112568480 P 4255375 S 38908054
+LEAVES pieces 8  V 125589897 P 24779555 S 51767212
+LEAVES pieces 9  V 135262209 P 17181067 S 12956266
+LEAVES pieces 10  V 28648413 P 65661533 S 15713275
+VERDICT NO_DISAGREEMENT  (186.1 s)
+0
+	Command being timed: "/work/<user>/dama/sol/audit5/build/a5/sc5 check --rules /work/<user>/dama/sol/audit5/src/docs/REGOLE.md --pkg /scratch_local/<user>/dama/campagna/campagna2/finale --principal /scratch_local/<user>/dama/campagna/campagna2/finale/ae19e3200c2dd0ede30ce88f89992bcd6854307f721d271074f3e9ed29629139.txt --request NON_PERDE W W:W21,22,23,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,9,10,11,12 --db /scratch_local/<user>/dama/db_2_10 --maxp 10 --dbhash 98caf23fc3224f3e815593ab780fd7c07622353634b728fc1555f9a42a09c985 --threads 28 --files-out /work/<user>/dama/sol/audit5/out/37775/full_files_W.tsv"
+	User time (seconds): 5157.56
+	System time (seconds): 20.06
+	Percent of CPU this job got: 2707%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:11.21
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 159188164
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 4476275
+	Voluntary context switches: 341
+	Involuntary context switches: 7566
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 584
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+fine Mon Nov 23 04:33:32 CET 2026

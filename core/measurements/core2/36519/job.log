@@ -1,0 +1,223 @@
+nodo cpu03  inizio Fri Nov 13 18:30:20 CET 2026  g++ 13.3.0  carico del nodo: 0.08 0.47 0.87
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.6s)
+-- Generating done (0.1s)
+-- Build files have been written to: /work/<user>/dama/sol/core2/build/final-native
+[1/21] Building CXX object CMakeFiles/damacore.dir/src/movegen.cpp.o
+[2/21] Building CXX object CMakeFiles/damacore.dir/src/solver.cpp.o
+[3/21] Building CXX object CMakeFiles/damacore.dir/src/fen.cpp.o
+[4/21] Building CXX object CMakeFiles/dama_core.dir/src/main.cpp.o
+[5/21] Building CXX object CMakeFiles/perft_check.dir/tests/perft_check.cpp.o
+[6/21] Building CXX object CMakeFiles/damacore.dir/src/selftest.cpp.o
+[7/21] Linking CXX static library libdamacore.a
+[8/21] Linking CXX executable dama_core
+[9/21] Linking CXX executable perft_check
+[10/21] Building CXX object CMakeFiles/solver_diff.dir/tests/solver_differential.cpp.o
+[11/21] Building CXX object CMakeFiles/core_bench.dir/tests/benchmark.cpp.o
+[12/21] Building CXX object CMakeFiles/dama_baseline.dir/work/<user>/dama/sol/core2/build/baseline-src/core/src/movegen.cpp.o
+[13/21] Linking CXX executable core_bench
+[14/21] Building CXX object CMakeFiles/dama_baseline.dir/tests/baseline_bridge.cpp.o
+[15/21] Building CXX object CMakeFiles/dama_baseline.dir/work/<user>/dama/sol/core2/build/baseline-src/core/src/fen.cpp.o
+[16/21] Linking CXX static library libdama_baseline.a
+[17/21] Linking CXX executable solver_diff
+[18/21] Building CXX object CMakeFiles/core_diff.dir/tests/differential.cpp.o
+[19/21] Linking CXX executable core_diff
+[20/21] Building CXX object CMakeFiles/solver_bench.dir/tests/solver_benchmark.cpp.o
+[21/21] Linking CXX executable solver_bench
+Internal ctest changing into directory: /work/<user>/dama/sol/core2/build/final-native
+Test project /work/<user>/dama/sol/core2/build/final-native
+    Start 1: solver_smoke
+1/5 Test #1: solver_smoke .....................   Passed    0.03 sec
+    Start 2: differential_smoke
+2/5 Test #2: differential_smoke ...............   Passed    0.01 sec
+    Start 3: selftest
+3/5 Test #3: selftest .........................   Passed    0.10 sec
+    Start 4: perft_regression
+4/5 Test #4: perft_regression .................   Passed    0.21 sec
+    Start 5: cli
+5/5 Test #5: cli ..............................   Passed    0.07 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   0.43 sec
+pair 1/7: old
+pair 1/7: new
+pair 2/7: new
+pair 2/7: old
+pair 3/7: old
+pair 3/7: new
+pair 4/7: new
+pair 4/7: old
+pair 5/7: old
+pair 5/7: new
+pair 6/7: new
+pair 6/7: old
+pair 7/7: old
+pair 7/7: new
+initial	perft	0.569646	0.568308	1.0023543571443654	0.569643569	0.5683278
+opening_quiet	list	0.21944	0.219192	1.0011314281543122	0.219438337	0.21928569
+opening_quiet	capture	0.029056	0.028993	1.0021729382954505	0.029055732	0.02899263
+opening_quiet	count	0.0629	0.063024	0.998032495557248	0.062899463	0.06302295
+opening_quiet	mobility	0.028133	0.028046	1.0031020466376666	0.028147482	0.028045286
+opening_quiet	either	0.045368	0.045652	0.9937790239200911	0.045367563	0.045650985
+middle_mixed	list	0.295338	0.29516	1.0006030627456295	0.29535076	0.295172787
+middle_mixed	capture	0.033991	0.033344	1.0194037907869482	0.03398993	0.033342881
+middle_mixed	count	0.11901	0.119	1.0000840336134456	0.119009004	0.118999273
+middle_mixed	mobility	0.024804	0.024858	0.9978276611151339	0.024803221	0.024857403
+middle_mixed	either	0.056413	0.056434	0.9996278838997767	0.056412347	0.056432993
+kings_capture	list	0.373064	0.373103	0.9998954712237639	0.373100406	0.373176856
+kings_capture	capture	0.059686	0.058923	1.0129491030667142	0.059685428	0.058922752
+kings_capture	count	0.353883	0.35397	0.999754216459022	0.353880811	0.353967527
+kings_capture	mobility	0.034008	0.033963	1.0013249712922885	0.034007077	0.033962539
+kings_capture	either	0.062024	0.061966	1.0009359971597327	0.062022998	0.061964752
+solver pair 1
+solver pair 2
+solver pair 3
+solver pair 4
+solver pair 5
+solver pair 6
+solver pair 7
+opening_quiet old 125.66256523132323
+opening_quiet legacy 56.36453628540039
+opening_quiet incremental 54.09717559814453
+opening_quiet root 71.4869499206543
+opening_quiet facts-old 218.9805507659912
+opening_quiet facts-new 129.84728813171387
+middle_mixed old 116.32680892944336
+middle_mixed legacy 58.97927284240723
+middle_mixed incremental 57.14154243469238
+middle_mixed root 80.55353164672852
+middle_mixed facts-old 192.2152042388916
+middle_mixed facts-new 124.02462959289551
+kings_capture old 57.752370834350586
+kings_capture legacy 58.11810493469238
+kings_capture incremental 59.30948257446289
+kings_capture root 85.38985252380371
+kings_capture facts-old 83.21785926818848
+kings_capture facts-new 81.4664363861084
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.5s)
+-- Generating done (0.1s)
+-- Build files have been written to: /work/<user>/dama/sol/core2/build/final-portable
+[1/21] Building CXX object CMakeFiles/damacore.dir/src/movegen.cpp.o
+[2/21] Building CXX object CMakeFiles/damacore.dir/src/solver.cpp.o
+[3/21] Building CXX object CMakeFiles/damacore.dir/src/fen.cpp.o
+[4/21] Building CXX object CMakeFiles/dama_core.dir/src/main.cpp.o
+[5/21] Building CXX object CMakeFiles/perft_check.dir/tests/perft_check.cpp.o
+[6/21] Building CXX object CMakeFiles/damacore.dir/src/selftest.cpp.o
+[7/21] Linking CXX static library libdamacore.a
+[8/21] Linking CXX executable dama_core
+[9/21] Linking CXX executable perft_check
+[10/21] Building CXX object CMakeFiles/solver_diff.dir/tests/solver_differential.cpp.o
+[11/21] Building CXX object CMakeFiles/dama_baseline.dir/work/<user>/dama/sol/core2/build/baseline-src/core/src/movegen.cpp.o
+[12/21] Building CXX object CMakeFiles/core_bench.dir/tests/benchmark.cpp.o
+[13/21] Linking CXX executable core_bench
+[14/21] Building CXX object CMakeFiles/dama_baseline.dir/work/<user>/dama/sol/core2/build/baseline-src/core/src/fen.cpp.o
+[15/21] Building CXX object CMakeFiles/dama_baseline.dir/tests/baseline_bridge.cpp.o
+[16/21] Linking CXX static library libdama_baseline.a
+[17/21] Linking CXX executable solver_diff
+[18/21] Building CXX object CMakeFiles/core_diff.dir/tests/differential.cpp.o
+[19/21] Linking CXX executable core_diff
+[20/21] Building CXX object CMakeFiles/solver_bench.dir/tests/solver_benchmark.cpp.o
+[21/21] Linking CXX executable solver_bench
+Internal ctest changing into directory: /work/<user>/dama/sol/core2/build/final-portable
+Test project /work/<user>/dama/sol/core2/build/final-portable
+    Start 1: solver_smoke
+1/5 Test #1: solver_smoke .....................   Passed    0.03 sec
+    Start 2: differential_smoke
+2/5 Test #2: differential_smoke ...............   Passed    0.01 sec
+    Start 3: selftest
+3/5 Test #3: selftest .........................   Passed    0.09 sec
+    Start 4: perft_regression
+4/5 Test #4: perft_regression .................   Passed    0.24 sec
+    Start 5: cli
+5/5 Test #5: cli ..............................   Passed    0.07 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   0.47 sec
+pair 1/7: old
+pair 1/7: new
+pair 2/7: new
+pair 2/7: old
+pair 3/7: old
+pair 3/7: new
+pair 4/7: new
+pair 4/7: old
+pair 5/7: old
+pair 5/7: new
+pair 6/7: new
+pair 6/7: old
+pair 7/7: old
+pair 7/7: new
+initial	perft	0.657682	0.657522	1.000243337865501	0.657716156	0.657527488
+opening_quiet	list	0.239828	0.239942	0.9995248851805855	0.23987483	0.240001977
+opening_quiet	capture	0.03114	0.031217	0.9975333952654002	0.031140256	0.031217192
+opening_quiet	count	0.136198	0.13551	1.0050771160799943	0.136197466	0.135508741
+opening_quiet	mobility	0.027683	0.027306	1.0138064894162455	0.027682494	0.02730461
+opening_quiet	either	0.046789	0.047136	0.992638323150034	0.046788641	0.047135084
+middle_mixed	list	0.312534	0.314013	0.9952900039170353	0.312551229	0.314026127
+middle_mixed	capture	0.035246	0.035022	1.0063959796699218	0.035255928	0.035020836
+middle_mixed	count	0.189515	0.188906	1.0032238256063863	0.189539787	0.188927166
+middle_mixed	mobility	0.024027	0.023852	1.0073369109508636	0.024026065	0.023851051
+middle_mixed	either	0.05802	0.057844	1.0030426664822627	0.05801939	0.057843574
+kings_capture	list	0.558284	0.558949	0.9988102671263388	0.558296263	0.558959664
+kings_capture	capture	0.060734	0.060932	0.9967504759403926	0.060733298	0.06093095
+kings_capture	count	0.510821	0.51374	0.9943181375793203	0.510889343	0.513789808
+kings_capture	mobility	0.033683	0.034293	0.9822121132592657	0.033681793	0.034292908
+kings_capture	either	0.064288	0.064341	0.9991762639685426	0.064287251	0.064340128
+solver pair 1
+solver pair 2
+solver pair 3
+solver pair 4
+solver pair 5
+solver pair 6
+solver pair 7
+opening_quiet old 131.32762908935547
+opening_quiet legacy 87.98003196716309
+opening_quiet incremental 75.26326179504395
+opening_quiet root 105.80778121948242
+opening_quiet facts-old 294.6887016296387
+opening_quiet facts-new 150.25067329406738
+middle_mixed old 120.01752853393555
+middle_mixed legacy 88.38987350463867
+middle_mixed incremental 81.5134048461914
+middle_mixed root 116.3797378540039
+middle_mixed facts-old 244.7946071624756
+middle_mixed facts-new 150.71702003479004
+kings_capture old 78.16147804260254
+kings_capture legacy 75.77085494995117
+kings_capture incremental 79.67019081115723
+kings_capture root 118.76606941223145
+kings_capture facts-old 113.05904388427734
+kings_capture facts-new 101.6237735748291
+equality C++/SIMD/asm 10000000 OK
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /work/<user>/dama/sol/core2/build/final-equal-simd
+[1/7] Building CXX object CMakeFiles/damacore.dir/src/solver.cpp.o
+FAILED: CMakeFiles/damacore.dir/src/solver.cpp.o 
+/bin/c++ -DDAMA_ORDER_PDEP=1 -I/work/<user>/dama/sol/core2/build/final-equal-simd-src/core/include -DEQUAL_SIMD -O3 -DNDEBUG -std=c++20 -Wall -Wextra -march=native -MD -MT CMakeFiles/damacore.dir/src/solver.cpp.o -MF CMakeFiles/damacore.dir/src/solver.cpp.o.d -o CMakeFiles/damacore.dir/src/solver.cpp.o -c /work/<user>/dama/sol/core2/build/final-equal-simd-src/core/src/solver.cpp
+In file included from /work/<user>/dama/sol/core2/build/final-equal-simd-src/core/src/solver.cpp:12:
+/work/<user>/dama/sol/core2/build/final-equal-simd-src/core/src/movegen_kernels.hpp: In static member function 'static void dama::{anonymous}::CaptureAccess<dama::SuccessorList>::insert(dama::SuccessorList&, const dama::Position&, uint64_t, bool)':
+/work/<user>/dama/sol/core2/build/final-equal-simd-src/core/src/movegen_kernels.hpp:88:17: error: 'experiment' has not been declared
+   88 |             if (experiment::equal(list.pos[i], r)) return;
+      |                 ^~~~~~~~~~
+[2/7] Building CXX object CMakeFiles/damacore.dir/src/movegen.cpp.o
+ninja: build stopped: subcommand failed.

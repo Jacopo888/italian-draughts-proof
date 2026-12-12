@@ -1,0 +1,11 @@
+CERTIFICATO 1
+nome g02c6
+istanza astratta
+tipo NON_PERDE
+obiettivo W
+radice r
+database nessuno
+scelta r t
+tutte t
+scelta u r
+fine

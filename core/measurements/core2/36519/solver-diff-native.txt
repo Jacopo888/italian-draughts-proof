@@ -1,0 +1,1 @@
+solver random_positions=10000000 worked_cases=80 children=35349131 OK

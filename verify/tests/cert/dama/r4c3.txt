@@ -1,0 +1,11 @@
+CERTIFICATO 1
+nome r4c3
+istanza dama
+tipo PERDE
+obiettivo B
+radice B:WK14:B10
+regole @REGOLE@
+database finta @T1@
+tutte B:WK14:B10 rango 1
+foglia W:WK14:B13 rango 0
+fine

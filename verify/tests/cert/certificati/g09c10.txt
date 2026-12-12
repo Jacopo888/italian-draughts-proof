@@ -1,0 +1,14 @@
+CERTIFICATO 1
+nome g09c10
+istanza astratta
+tipo NON_PERDE
+obiettivo B
+radice r
+database grafo
+tutte r
+foglia a
+scelta b b2
+tutte b2
+foglia c
+foglia d
+fine

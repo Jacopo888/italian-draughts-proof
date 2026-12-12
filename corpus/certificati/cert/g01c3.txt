@@ -1,0 +1,9 @@
+CERTIFICATO 1
+nome g01c3
+istanza astratta
+tipo NON_PERDE
+obiettivo W
+radice a
+database nessuno
+tutte a
+fine

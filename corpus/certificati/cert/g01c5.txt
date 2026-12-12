@@ -1,0 +1,9 @@
+CERTIFICATO 1
+nome g01c5
+istanza astratta
+tipo PERDE
+obiettivo B
+radice a
+database nessuno
+scelta a a rango 1
+fine

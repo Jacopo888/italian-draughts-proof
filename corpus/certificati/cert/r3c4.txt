@@ -1,0 +1,10 @@
+CERTIFICATO 1
+nome r3c4
+istanza dama
+tipo NON_PERDE
+obiettivo B
+radice W:WK14:B13
+regole @REGOLE@
+database nessuno
+tutte W:WK14:B13
+fine

@@ -1,0 +1,6 @@
+TABELLA-FINTA 1
+copertura 1
+W:WK14:B13 V cert
+B:WK14:B10 P
+B:W30:BK22,K27 V
+fine

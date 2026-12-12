@@ -1,0 +1,5 @@
+# K2 with Kingsrow's 1 s lists (decision of 20 Nov), soft shares, counters of 30fb662; 12 G cap, 48 GiB.
+kW18_1s W18 - 4 cap=12000000000 env=DAMA_GARA_DIVISA=1 env=DAMA_GARA_KR=2 env=DAMA_GARA_RIESAME=1000000 env=DAMA_GARA_ELENCO=$SRC/tools/gara/kr_ordine_W18_1s.txt
+kW17_1s W17 - 2 cap=12000000000 env=DAMA_GARA_DIVISA=1 env=DAMA_GARA_KR=2 env=DAMA_GARA_RIESAME=1000000 env=DAMA_GARA_ELENCO=$SRC/tools/gara/kr_ordine_W17_1s.txt
+k134_1s 134 - 2 cap=12000000000 env=DAMA_GARA_DIVISA=1 env=DAMA_GARA_KR=2 env=DAMA_GARA_RIESAME=1000000 env=DAMA_GARA_ELENCO=$SRC/tools/gara/kr_ordine_134_1s.txt
+k178_1s 178 - 2 cap=12000000000 env=DAMA_GARA_DIVISA=1 env=DAMA_GARA_KR=2 env=DAMA_GARA_RIESAME=1000000 env=DAMA_GARA_ELENCO=$SRC/tools/gara/kr_ordine_178_1s.txt

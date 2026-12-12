@@ -1,0 +1,13 @@
+CERTIFICATO 1
+istanza dama
+tipo NON_PERDE
+obiettivo W
+radice W:W7,9,10,28:B5,12,20,24
+regole 8bfb2ad7694d4a3da4609365c09ba0e59f81e6d33446441995b07724da88d73f
+database kingsrow2 7a46c08f8bb16d9b378df4f0ea2f4e7971a309adef5b2c7f20153cb1349d946d
+rif 1 sha256:5582fee3965e45cea9686054506363b4ea0601c13b2b4ed2b7ab58c0de116faa NON_PERDE W W:WK1,7,9:B12,20,K31
+uscita W:WK1,7,9:B12,20,K31 1
+scelta W:W7,9,10,28:B5,12,20,24 B:WK1,7,9,28:B12,20,24
+tutte B:WK1,7,9,28:B12,20,24
+foglia W:W30:BK4
+fine

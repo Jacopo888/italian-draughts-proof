@@ -1,0 +1,9 @@
+CERTIFICATO 1
+nome g09c5
+istanza astratta
+tipo NON_PERDE
+obiettivo W
+radice b2
+database grafo
+foglia b2
+fine

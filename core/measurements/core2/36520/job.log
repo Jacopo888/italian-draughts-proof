@@ -1,0 +1,118 @@
+nodo cpu02  inizio Fri Nov 13 18:35:58 CET 2026  g++ 13.3.0  carico del nodo: 0.24 3.94 14.21
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Configuring done (0.8s)
+-- Generating done (0.1s)
+-- Build files have been written to: /work/<user>/dama/sol/core2/build/verify
+[1/36] Building CXX object CMakeFiles/dama_verify_lib.dir/src/board.cpp.o
+[2/36] Building CXX object CMakeFiles/rules_hash.dir/tools/rules_hash.cpp.o
+[3/36] Building CXX object CMakeFiles/dama_sha256.dir/src/sha256.cpp.o
+[4/36] Linking CXX static library libdama_sha256.a
+[5/36] Linking CXX executable rules_hash
+[6/36] Building CXX object CMakeFiles/dama_verify_lib.dir/src/fen.cpp.o
+[7/36] Building CXX object egdb_raw/CMakeFiles/egdb_raw.dir/src/generated/tunstall_tables.cpp.o
+[8/36] Building CXX object egdb_raw/CMakeFiles/egdb_raw.dir/src/generated/crc_table.cpp.o
+[9/36] Building CXX object CMakeFiles/dama_verify_lib.dir/src/movegen.cpp.o
+[10/36] Building CXX object egdb_raw/CMakeFiles/egdb_raw.dir/src/sha256.cpp.o
+[11/36] Building CXX object egdb_raw/CMakeFiles/egdb_raw.dir/src/decode.cpp.o
+[12/36] Building CXX object egdb_raw/CMakeFiles/egdb_raw.dir/src/idx1.cpp.o
+[13/36] Building CXX object egdb_raw/CMakeFiles/egdb_raw.dir/src/index.cpp.o
+[14/36] Building CXX object CMakeFiles/dama_verify_lib.dir/src/selftest.cpp.o
+[15/36] Linking CXX static library libdama_verify_lib.a
+[16/36] Building CXX object egdb_raw/CMakeFiles/egdb_raw.dir/src/database.cpp.o
+[17/36] Linking CXX static library egdb_raw/libegdb_raw.a
+[18/36] Rules hash of docs/REGOLE.md
+[19/36] Building CXX object CMakeFiles/dama_cert_lib.dir/src/cert_kingsrow2.cpp.o
+[20/36] Building CXX object CMakeFiles/dama_cert_lib.dir/src/cert_common.cpp.o
+[21/36] Building CXX object CMakeFiles/dama_cert_lib.dir/src/cert_graph.cpp.o
+[22/36] Building CXX object CMakeFiles/dama_cert_lib.dir/src/cert_selftest.cpp.o
+[23/36] Building CXX object CMakeFiles/dama_cert_lib.dir/src/cert_text.cpp.o
+[24/36] Building CXX object CMakeFiles/dama_cert_lib.dir/src/cert_cli.cpp.o
+[25/36] Building CXX object CMakeFiles/dama_cert_lib.dir/src/cert_dama.cpp.o
+[26/36] Building CXX object CMakeFiles/dama_cert_lib.dir/src/cert_check.cpp.o
+[27/36] Building CXX object CMakeFiles/dama_cert_lib.dir/src/cert_binary.cpp.o
+[28/36] Building CXX object CMakeFiles/dama_scan_lib.dir/src/scan_core.cpp.o
+[29/36] Linking CXX static library libdama_cert_lib.a
+[30/36] Building CXX object CMakeFiles/dama_verify.dir/src/main.cpp.o
+[31/36] Building CXX object CMakeFiles/dama_scan_lib.dir/src/scan_r4alt.cpp.o
+[32/36] Building CXX object CMakeFiles/dama_scan_lib.dir/src/scan_dama.cpp.o
+[33/36] Building CXX object CMakeFiles/dama_scan_lib.dir/src/scan_cli.cpp.o
+[34/36] Building CXX object CMakeFiles/dama_scan_lib.dir/src/scan_fast.cpp.o
+[35/36] Linking CXX static library libdama_scan_lib.a
+[36/36] Linking CXX executable dama_verify
+-- Configuring done (0.0s)
+-- Generating done (0.1s)
+-- Build files have been written to: /work/<user>/dama/sol/core2/build/final-native
+[1/5] Building CXX object CMakeFiles/solver_cpp_twin.dir/tests/solver_twin_bridge.cpp.o
+[2/5] Building CXX object CMakeFiles/solver_diff.dir/tests/solver_differential.cpp.o
+[3/5] Building CXX object CMakeFiles/solver_cpp_twin.dir/src/solver.cpp.o
+[4/5] Linking CXX static library libsolver_cpp_twin.a
+[5/5] Linking CXX executable solver_diff
+Internal ctest changing into directory: /work/<user>/dama/sol/core2/build/final-native
+Test project /work/<user>/dama/sol/core2/build/final-native
+    Start 1: solver_smoke
+1/5 Test #1: solver_smoke .....................   Passed    0.03 sec
+    Start 2: differential_smoke
+2/5 Test #2: differential_smoke ...............   Passed    0.01 sec
+    Start 3: selftest
+3/5 Test #3: selftest .........................   Passed    0.15 sec
+    Start 4: perft_regression
+4/5 Test #4: perft_regression .................   Passed    0.22 sec
+    Start 5: cli
+5/5 Test #5: cli ..............................   Passed    0.08 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   0.51 sec
+largest number of pieces removed by one capture               8          5          9          9          9
+random games played (playout)                                 0       3322          0          0       3322
+generator retries (rejected drafts)                           0          0      26142     261372     287514
+elapsed: 17.0 s
+RESULT: OK, no disagreement (1000000 positions)
+largest number of pieces removed by one capture               4          3          9          9          9
+random games played (playout)                                 0          0          0          0          0
+generator retries (rejected drafts)                           0          0        531       5312       5843
+elapsed: 1.6 s
+RESULT: OK, no disagreement (20000 positions)
+-- Configuring done (0.0s)
+-- Generating done (0.1s)
+-- Build files have been written to: /work/<user>/dama/sol/core2/build/final-portable
+[1/5] Building CXX object CMakeFiles/solver_cpp_twin.dir/tests/solver_twin_bridge.cpp.o
+[2/5] Building CXX object CMakeFiles/solver_cpp_twin.dir/src/solver.cpp.o
+[3/5] Linking CXX static library libsolver_cpp_twin.a
+[4/5] Building CXX object CMakeFiles/solver_diff.dir/tests/solver_differential.cpp.o
+[5/5] Linking CXX executable solver_diff
+Internal ctest changing into directory: /work/<user>/dama/sol/core2/build/final-portable
+Test project /work/<user>/dama/sol/core2/build/final-portable
+    Start 1: solver_smoke
+1/5 Test #1: solver_smoke .....................   Passed    0.04 sec
+    Start 2: differential_smoke
+2/5 Test #2: differential_smoke ...............   Passed    0.02 sec
+    Start 3: selftest
+3/5 Test #3: selftest .........................   Passed    0.10 sec
+    Start 4: perft_regression
+4/5 Test #4: perft_regression .................   Passed    0.25 sec
+    Start 5: cli
+5/5 Test #5: cli ..............................   Passed    0.07 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   0.56 sec
+largest number of pieces removed by one capture               8          5          9          9          9
+random games played (playout)                                 0       3322          0          0       3322
+generator retries (rejected drafts)                           0          0      26142     261372     287514
+elapsed: 16.9 s
+RESULT: OK, no disagreement (1000000 positions)
+largest number of pieces removed by one capture               4          3          9          9          9
+random games played (playout)                                 0          0          0          0          0
+generator retries (rejected drafts)                           0          0        531       5312       5843
+elapsed: 1.6 s
+RESULT: OK, no disagreement (20000 positions)
+fine Fri Nov 13 18:37:27 CET 2026

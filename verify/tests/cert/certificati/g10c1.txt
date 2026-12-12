@@ -1,0 +1,10 @@
+CERTIFICATO 1
+nome g10c1
+istanza astratta
+tipo NON_PERDE
+obiettivo W
+radice u
+database grafo
+scelta u v
+foglia v
+fine

@@ -1,0 +1,5 @@
+f5ec493942a79d5145126f5dd59def2873ca2eb0505daac25692095aa592085f  core/src/movegen.cpp
+f3504a673b269f35558796fecb6420e40d5ebcca33b8e3213da249c80abb7e63  core/src/movegen_kernels.hpp
+512990bab2a0c541ab17e19adf144cfccb3e1e93205029c958b866f3a954eb13  core/src/solver.cpp
+f3c330a10bee000d0248eb284bf4f86901947812cd43f44774516c85cadedeab  core/src/solver_impl.hpp
+87c60dc008dd241e469d2ec6ea5bbd884ff27a1c8e3ecc3bc628aa5dbde62dac  core/include/dama/solver.hpp

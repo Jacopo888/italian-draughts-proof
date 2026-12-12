@@ -1,0 +1,12 @@
+CERTIFICATO 1
+nome r2c3
+istanza dama
+tipo PERDE
+obiettivo W
+radice W:W30:BK22
+regole @REGOLE@
+database nessuno
+tutte W:W30:BK22 rango 2
+scelta B:W26:BK22 W:W:BK29 rango 1
+tutte W:W:BK29 rango 0
+fine

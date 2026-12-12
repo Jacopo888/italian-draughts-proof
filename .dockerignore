@@ -1,0 +1,11 @@
+# Build context of docker/Dockerfile: only what the verifier image is built from (allow-list).
+# Keeps any local database or certificate folder out of the context, whatever its name.
+*
+!verify/
+!egdb_raw/
+!docs/REGOLE.md
+!tools/audit/5/sc5.cpp
+!tools/audit/3/results/db_2_10.SHA256SUMS
+!tools/verification/
+!certificates/MANIFEST.tsv
+!docker/dama-check.sh

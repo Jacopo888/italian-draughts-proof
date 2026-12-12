@@ -1,0 +1,13 @@
+CERTIFICATO 1
+nome r3c2
+istanza dama
+tipo NON_PERDE
+obiettivo W
+radice W:WK14:B13
+regole @REGOLE@
+database nessuno
+scelta W:WK14:B13 B:WK18:B13
+tutte B:WK18:B13
+scelta W:WK18:B17 B:WK21:B17
+tutte B:WK21:B17
+fine

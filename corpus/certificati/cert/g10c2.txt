@@ -1,0 +1,11 @@
+CERTIFICATO 1
+nome g10c2
+istanza astratta
+tipo PERDE
+obiettivo W
+radice u
+database nessuno
+tutte u rango 2
+scelta v w rango 1
+tutte w rango 0
+fine

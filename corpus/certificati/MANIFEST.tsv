@@ -1,0 +1,124 @@
+caso	grafo	db	tipo	obiettivo	radice	principale	pacchetto	atteso	codice	certificato	nodo	premesse	discrepanza	testo
+G01-1	grafi/g01.txt	-	NON_PERDE	B	a	cert/g01c1.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+G01-2	grafi/g01.txt	-	PERDE	W	a	cert/g01c2.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+G01-3	grafi/g01.txt	-	NON_PERDE	W	a	cert/g01c3.txt	-	NON_VALIDO	E_TIPO_NODO	g01c3	a	-	-	— atteso `NON_VALIDO E_TIPO_NODO g01c3 a` (in NON_PERDE per G_W, a è nodo di scelta).
+G01-4	grafi/g01.txt	-	NON_PERDE	W	a	cert/g01c4.txt	-	NON_VALIDO	E_X_SENZA_MOSSE	g01c4	a	-	-	— atteso `NON_VALIDO E_X_SENZA_MOSSE g01c4 a`.
+G01-5	grafi/g01.txt	-	PERDE	B	a	cert/g01c5.txt	-	NON_VALIDO	E_AVVERSARIO_SENZA_MOSSE	g01c5	a	-	-	— atteso `NON_VALIDO E_AVVERSARIO_SENZA_MOSSE g01c5 a` (per G_B l'avversario è W, che qui non ha mosse: W perde, non vince).
+G01-6	grafi/g01.txt	-	PERDE	W	a	cert/g01c6.txt	-	NON_VALIDO	E_RECORD_MALFORMATO	g01c6	a	-	-	— atteso `NON_VALIDO E_RECORD_MALFORMATO g01c6 a` (rango mancante in PERDE).
+G02-1	grafi/g02.txt	-	NON_PERDE	W	r	cert/g02c1.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+G02-2	grafi/g02.txt	-	PERDE	B	r	cert/g02c2.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+G02-3	grafi/g02.txt	-	PERDE	W	t	cert/g02c3.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+G02-4	grafi/g02.txt	-	NON_PERDE	B	t	cert/g02c4.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+G02-5	grafi/g02.txt	-	NON_PERDE	W	r	cert/g02c5.txt	-	NON_VALIDO	E_RISPOSTA_MANCANTE	g02c5	t	-	-	— atteso `NON_VALIDO E_RISPOSTA_MANCANTE g02c5 t` (successore u).
+G02-6	grafi/g02.txt	-	NON_PERDE	W	r	cert/g02c6.txt	-	NON_VALIDO	E_X_SENZA_MOSSE	g02c6	u	-	-	— atteso `NON_VALIDO E_X_SENZA_MOSSE g02c6 u`.
+G02-7	grafi/g02.txt	-	NON_PERDE	W	r	cert/g02c7.txt	-	NON_VALIDO	E_TIPO_NODO	g02c7	r	-	-	— atteso `NON_VALIDO E_TIPO_NODO g02c7 r`.
+G02-8	grafi/g02.txt	-	PERDE	B	r	cert/g02c8.txt	-	NON_VALIDO	E_RANGO_NON_DECRESCENTE	g02c8	r	-	-	— atteso `NON_VALIDO E_RANGO_NON_DECRESCENTE g02c8 r`.
+G02-9	grafi/g02.txt	-	PERDE	B	r	cert/g02c9.txt	-	NON_VALIDO	E_AVVERSARIO_SENZA_MOSSE	g02c9	u	-	-	— atteso `NON_VALIDO E_AVVERSARIO_SENZA_MOSSE g02c9 u` (per G_B, u è un nodo dell'avversario W senza mosse).
+G02-10	grafi/g02.txt	-	NON_PERDE	B	r	cert/g02c10.txt	-	NON_VALIDO	E_TIPO_NODO	g02c10	r	-	-	(colore scambiato: i record di G02-1 con l'obiettivo B) — atteso `NON_VALIDO E_TIPO_NODO g02c10 r`.
+G03-1	grafi/g03.txt	-	NON_PERDE	W	a	cert/g03c1.txt	-	NON_VALIDO	E_RISPOSTA_MANCANTE	g03c1	a	-	-	(il ciclo a–b sembra chiuso ma l'uscita l è omessa) — atteso `NON_VALIDO E_RISPOSTA_MANCANTE g03c1 a` (successore l).
+G03-2	grafi/g03.txt	-	NON_PERDE	W	b	cert/g03c2.txt	-	NON_VALIDO	E_X_SENZA_MOSSE	g03c2	l	-	-	— atteso `NON_VALIDO E_X_SENZA_MOSSE g03c2 l`.
+G03-3	grafi/g03.txt	-	PERDE	W	a	cert/g03c3.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+G03-4	grafi/g03.txt	-	PERDE	W	b	cert/g03c4.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+G03-5	grafi/g03.txt	-	PERDE	W	b	cert/g03c5.txt	-	NON_VALIDO	E_RANGO_NON_DECRESCENTE	g03c5	a	-	-	(strategia "vincente" che gira nel ciclo) — atteso `NON_VALIDO E_RANGO_NON_DECRESCENTE g03c5 a`.
+G03-6	grafi/g03.txt	-	NON_PERDE	B	a	cert/g03c6.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+G03-7	grafi/g03.txt	-	NON_PERDE	W	a	cert/g03x.txt	cert/g03y.txt	NON_VALIDO	E_USCITA_NON_COPERTA	g03x	l	-	-	(attestazione reciproca tra due certificati: ciascuno conta sull'altro per l'uscita perdente). Pacchetto {g03x, g03y}, richiesta `NON_PERDE W a`, principale g03x — atteso `NON_VALIDO E_USCITA_NON_COPERTA g03x l`.
+G04-1	grafi/g04.txt	-	NON_PERDE	W	p	cert/g04c1.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+G04-2	grafi/g04.txt	-	NON_PERDE	B	p	cert/g04c2.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+G04-3	grafi/g04.txt	-	PERDE	W	p	cert/g04c3.txt	-	NON_VALIDO	E_SCONFITTA_NON_CERTIFICATA	g04c3	p	-	-	— atteso `NON_VALIDO E_SCONFITTA_NON_CERTIFICATA g04c3 p`.
+G04-4	grafi/g04.txt	-	PERDE	W	p	cert/g04c4.txt	-	NON_VALIDO	E_RANGO_NON_DECRESCENTE	g04c4	q	-	-	— atteso `NON_VALIDO E_RANGO_NON_DECRESCENTE g04c4 q` (qualunque assegnazione di ranghi fallisce sul ciclo).
+G04-5	grafi/g04.txt	-	NON_PERDE	W	p	cert/g04c5.txt	-	NON_VALIDO	E_FOGLIA_FALSA	g04c5	p	-	-	— atteso `NON_VALIDO E_FOGLIA_FALSA g04c5 p`.
+G04-6	grafi/g04.txt	-	PERDE	W	p	cert/g04x.txt	cert/g04y.txt	NON_VALIDO	E_CICLO_PERDE	g04x	-	-	-	(due certificati PERDE che si attestano a vicenda; ciascuno passa i propri controlli locali). Pacchetto {g04x, g04y}, richiesta `PERDE W p`, principale g04x — atteso `NON_VALIDO E_CICLO_PERDE g04x -`.
+G05-1	grafi/g05.txt	-	NON_PERDE	W	r	cert/g05c1.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+G05-2	grafi/g05.txt	-	PERDE	B	r	cert/g05c2.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+G05-3	grafi/g05.txt	-	PERDE	W	b	cert/g05c3.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+G05-4	grafi/g05.txt	-	NON_PERDE	W	r	cert/g05c4.txt	-	NON_VALIDO	E_RISPOSTA_MANCANTE	g05c4	b	-	-	— atteso `NON_VALIDO E_RISPOSTA_MANCANTE g05c4 b` (successore d).
+G05-5	grafi/g05.txt	-	NON_PERDE	W	r	cert/g05c5.txt	-	NON_VALIDO	E_DUPLICATO	g05c5	c	-	-	— atteso `NON_VALIDO E_DUPLICATO g05c5 c`.
+G05-6	grafi/g05.txt	-	PERDE	B	r	cert/g05c6.txt	-	NON_VALIDO	E_RANGO_NON_DECRESCENTE	g05c6	a	-	-	— atteso `NON_VALIDO E_RANGO_NON_DECRESCENTE g05c6 a`.
+G05-7	grafi/g05.txt	-	NON_PERDE	B	b	cert/g05c7.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+G06-1	grafi/g06.txt	-	NON_PERDE	W	a	cert/g06c1.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+G06-2	grafi/g06.txt	-	NON_PERDE	B	a	cert/g06c2.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+G06-3	grafi/g06.txt	-	NON_PERDE	W	a	cert/g06c3.txt	-	NON_VALIDO	E_RISPOSTA_MANCANTE	g06c3	d	-	-	— atteso `NON_VALIDO E_RISPOSTA_MANCANTE g06c3 d` (successore w).
+G06-4	grafi/g06.txt	-	NON_PERDE	B	a	cert/g06c4.txt	-	NON_VALIDO	E_TESTIMONE_FUORI	g06c4	d	-	-	— atteso `NON_VALIDO E_TESTIMONE_FUORI g06c4 d`.
+G06-5	grafi/g06.txt	-	NON_PERDE	B	a	cert/g06c5.txt	-	NON_VALIDO	E_X_SENZA_MOSSE	g06c5	w	-	-	— atteso `NON_VALIDO E_X_SENZA_MOSSE g06c5 w`.
+G06-6	grafi/g06.txt	-	PERDE	W	a	cert/g06c6.txt	-	NON_VALIDO	E_RANGO_NON_DECRESCENTE	g06c6	d	-	-	— atteso `NON_VALIDO E_RANGO_NON_DECRESCENTE g06c6 d`.
+G07-1	grafi/g07.txt	-	NON_PERDE	W	a	cert/g07x.txt	cert/g07y.txt	VALIDO	-	-	-	-	-	— pacchetto {g07x, g07y}, richiesta `NON_PERDE W a`, principale g07x — atteso `VALIDO` (l'unione {a, b, c, d} è chiusa).
+G07-2	grafi/g07.txt	-	NON_PERDE	W	c	cert/g07y.txt	cert/g07x.txt	VALIDO	-	-	-	-	-	— pacchetto {g07x, g07y}, richiesta `NON_PERDE W c`, principale g07y — atteso `VALIDO`.
+G07-3	grafi/g07.txt	-	NON_PERDE	W	a	cert/g07x.txt	-	NON_VALIDO	E_RIF_MANCANTE	g07x	-	-	-	— pacchetto {g07x}, richiesta `NON_PERDE W a`, principale g07x — atteso `NON_VALIDO E_RIF_MANCANTE g07x -`.
+G07-4	grafi/g07.txt	-	NON_PERDE	W	c	cert/g07z.txt	cert/g07w.txt	NON_VALIDO	E_TESTIMONE_FUORI	g07w	a	-	-	— pacchetto {g07z, g07w}, richiesta `NON_PERDE W c`, principale g07z — atteso `NON_VALIDO E_TESTIMONE_FUORI g07w a` (l'uscita a di g07z è coperta, ma il partner del ciclo sceglie l'uscita perdente z, che non copre).
+G07-5	grafi/g07.txt	-	NON_PERDE	B	a	cert/g07c5.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+G08-1	grafi/g08.txt	-	PERDE	B	r	cert/g08c1.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+G08-2	grafi/g08.txt	-	NON_PERDE	W	r	cert/g08c2.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+G08-3	grafi/g08.txt	-	NON_PERDE	W	r	cert/g08c3.txt	-	VALIDO	-	-	-	-	-	(il ciclo r–a basta per non perdere, non per vincere) — atteso `VALIDO`.
+G08-4	grafi/g08.txt	-	PERDE	B	r	cert/g08c4.txt	-	NON_VALIDO	E_RANGO_NON_DECRESCENTE	g08c4	a	-	-	(la stessa strategia come PERDE) — atteso `NON_VALIDO E_RANGO_NON_DECRESCENTE g08c4 a`.
+G08-5	grafi/g08.txt	-	PERDE	B	r	cert/g08c5.txt	-	NON_VALIDO	E_RISPOSTA_MANCANTE	g08c5	b	-	-	— atteso `NON_VALIDO E_RISPOSTA_MANCANTE g08c5 b` (successore e).
+G08-6	grafi/g08.txt	-	PERDE	B	r	cert/g08c6.txt	-	NON_VALIDO	E_RANGO_NON_DECRESCENTE	g08c6	e	-	-	— atteso `NON_VALIDO E_RANGO_NON_DECRESCENTE g08c6 e`.
+G08-7	grafi/g08.txt	-	PERDE	B	r	cert/g08c7.txt	-	NON_VALIDO	E_RECORD_MALFORMATO	g08c7	e	-	-	— atteso `NON_VALIDO E_RECORD_MALFORMATO g08c7 e`.
+G09-1	grafi/g09.txt	-	NON_PERDE	W	r	cert/g09c1.txt	-	VALIDO	-	-	-	PREMESSA COERENZA grafo obiettivo W	-	— atteso `VALIDO`, `PREMESSA COERENZA grafo obiettivo W`.
+G09-2	grafi/g09.txt	-	NON_PERDE	W	r	cert/g09c2.txt	-	VALIDO	-	-	-	-	-	(lo stesso nodo espanso invece che usato come foglia) — atteso `VALIDO`, nessuna premessa.
+G09-3	grafi/g09.txt	-	NON_PERDE	W	r	cert/g09c3.txt	-	NON_VALIDO	E_FOGLIA_FUORI_DOMINIO	g09c3	b	-	-	— atteso `NON_VALIDO E_FOGLIA_FUORI_DOMINIO g09c3 b`.
+G09-4	grafi/g09.txt	-	NON_PERDE	W	r	cert/g09c4.txt	-	NON_VALIDO	E_FOGLIA_FALSA	g09c4	c	-	-	— atteso `NON_VALIDO E_FOGLIA_FALSA g09c4 c`.
+G09-5	grafi/g09.txt	-	NON_PERDE	W	b2	cert/g09c5.txt	-	NON_VALIDO	E_X_SENZA_MOSSE	g09c5	b2	-	-	(etichetta favorevole su un nodo senza mosse: prevale la regola) — atteso `NON_VALIDO E_X_SENZA_MOSSE g09c5 b2`.
+G09-6	grafi/g09.txt	-	PERDE	W	c	cert/g09c6.txt	-	VALIDO	-	-	-	PREMESSA RANGHI grafo	-	— atteso `VALIDO`, `PREMESSA RANGHI grafo`.
+G09-7	grafi/g09.txt	-	PERDE	W	d	cert/g09c7.txt	-	NON_VALIDO	E_SCONFITTA_NON_CERTIFICATA	g09c7	d	-	-	— atteso `NON_VALIDO E_SCONFITTA_NON_CERTIFICATA g09c7 d`.
+G09-8	grafi/g09.txt	-	PERDE	W	d	cert/g09c8.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+G09-9	grafi/g09.txt	-	PERDE	W	a	cert/g09c9.txt	-	NON_VALIDO	E_FOGLIA_FALSA	g09c9	a	-	-	— atteso `NON_VALIDO E_FOGLIA_FALSA g09c9 a`.
+G09-10	grafi/g09.txt	-	NON_PERDE	B	r	cert/g09c10.txt	-	VALIDO	-	-	-	PREMESSA COERENZA grafo obiettivo B	-	(per NON_PERDE una vittoria non certificata basta) — atteso `VALIDO`, `PREMESSA COERENZA grafo obiettivo B`.
+G09-11	grafi/g09.txt	-	NON_PERDE	W	r	cert/g09c11.txt	-	NON_VALIDO	E_FOGLIA_SENZA_DATABASE	g09c11	a	-	-	— atteso `NON_VALIDO E_FOGLIA_SENZA_DATABASE g09c11 a`.
+G09-12	grafi/g09.txt	-	PERDE	W	b2	cert/g09c12.txt	-	VALIDO	-	-	-	-	-	(`foglia` su un nodo di X senza mosse in PERDE: accettata per regola) — atteso `VALIDO`, nessuna premessa.
+G10-1	grafi/g10.txt	-	NON_PERDE	W	u	cert/g10c1.txt	-	VALIDO	-	-	-	PREMESSA COERENZA grafo obiettivo W	-	— atteso `VALIDO`, `PREMESSA COERENZA grafo obiettivo W`. Il risultato è falso nel grafo: la premessa non è scaricabile, perché la scansione di coerenza su questo database fallirebbe (v etichettata "W non perde", tocca al Nero, e la sua unica mossa porta in w, dove il Bianco non ha mosse).
+G10-2	grafi/g10.txt	-	PERDE	W	u	cert/g10c2.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+G11-1	grafi/g11.txt	-	NON_PERDE	W	a	cert/g11c1.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+G11-2	grafi/g11.txt	-	NON_PERDE	B	a	cert/g11c2.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+G11-3	grafi/g11.txt	-	PERDE	W	a	cert/g11c3.txt	-	NON_VALIDO	E_RANGO_NON_DECRESCENTE	g11c3	a	-	-	— atteso `NON_VALIDO E_RANGO_NON_DECRESCENTE g11c3 a`.
+G11-4	grafi/g11.txt	-	NON_PERDE	W	a	cert/g11c4.txt	-	NON_VALIDO	E_TESTIMONE_FUORI	g11c4	a	-	-	— atteso `NON_VALIDO E_TESTIMONE_FUORI g11c4 a`.
+G12-1	grafi/g12.txt	-	NON_PERDE	W	r	cert/g12c1.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+G12-2	grafi/g12.txt	-	NON_PERDE	W	r	cert/g12c2.txt	-	VALIDO	-	-	-	-	-	(testimone diverso, sempre corretto) — atteso `VALIDO`.
+G12-3	grafi/g12.txt	-	NON_PERDE	B	r	cert/g12c3.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+G12-4	grafi/g12.txt	-	NON_PERDE	W	r	cert/g12c4.txt	-	NON_VALIDO	E_TESTIMONE_ILLEGALE	g12c4	d	-	-	— atteso `NON_VALIDO E_TESTIMONE_ILLEGALE g12c4 d` (e è nel grafo ma non è un successore di d).
+G12-5	grafi/g12.txt	-	PERDE	B	d	cert/g12c5.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+G12-6	grafi/g12.txt	-	PERDE	B	r	cert/g12c6.txt	-	NON_VALIDO	E_RANGO_NON_DECRESCENTE	g12c6	c	-	-	— atteso `NON_VALIDO E_RANGO_NON_DECRESCENTE g12c6 c`.
+G12-7	grafi/g12.txt	-	NON_PERDE	W	r	cert/g12c3.txt	-	NON_VALIDO	E_OBIETTIVO_ERRATO	g12c3	-	-	-	— certificato g12c3, richiesta `NON_PERDE W r` — atteso `NON_VALIDO E_OBIETTIVO_ERRATO g12c3 -`.
+G12-8	grafi/g12.txt	-	PERDE	B	r	cert/g12c1.txt	-	NON_VALIDO	E_TIPO_ERRATO	g12c1	-	-	-	— certificato g12c1, richiesta `PERDE B r` — atteso `NON_VALIDO E_TIPO_ERRATO g12c1 -`.
+G12-9	grafi/g12.txt	-	NON_PERDE	W	r	cert/g12c9.txt	-	NON_VALIDO	E_RADICE_ERRATA	g12c9	a	-	-	— richiesta `NON_PERDE W r` — atteso `NON_VALIDO E_RADICE_ERRATA g12c9 a`.
+G12-10	grafi/g12.txt	-	NON_PERDE	W	g	cert/g12c10.txt	-	NON_VALIDO	E_RADICE_ASSENTE	g12c10	g	-	-	— atteso `NON_VALIDO E_RADICE_ASSENTE g12c10 g`.
+G13-1	grafi/g13.txt	-	NON_PERDE	W	r	cert/g13c1.txt	-	VALIDO	-	-	-	-	-	(record irraggiungibili ma corretti) — atteso `VALIDO`.
+G13-2	grafi/g13.txt	-	NON_PERDE	W	r	cert/g13c2.txt	-	NON_VALIDO	E_RISPOSTA_MANCANTE	g13c2	w	-	-	(record irraggiungibile e sbagliato) — atteso `NON_VALIDO E_RISPOSTA_MANCANTE g13c2 w` (successore x).
+G13-3	grafi/g13.txt	-	NON_PERDE	W	r	cert/g13c3.txt	-	NON_VALIDO	E_X_SENZA_MOSSE	g13c3	x	-	-	— atteso `NON_VALIDO E_X_SENZA_MOSSE g13c3 x`.
+G13-4	grafi/g13.txt	-	NON_PERDE	W	r	cert/g13c4.txt	-	NON_VALIDO	E_NODO_NON_VALIDO	g13c4	zz	-	-	— atteso `NON_VALIDO E_NODO_NON_VALIDO g13c4 zz`.
+G14-1	grafi/g14.txt	-	PERDE	W	r	cert/g14t.txt	cert/g14c.txt	VALIDO	-	-	-	-	-	— pacchetto {g14t, g14c} — atteso `VALIDO`.
+G14-2	grafi/g14.txt	-	NON_PERDE	B	r	cert/g14n.txt	cert/g14c.txt	VALIDO	-	-	-	-	-	(un PERDE per G_W usato come lemma in un NON_PERDE per G_B) — pacchetto {g14n, g14c} — atteso `VALIDO`.
+G14-3	grafi/g14.txt	-	NON_PERDE	W	a	cert/g14m.txt	cert/g14c.txt	NON_VALIDO	E_RIF_INCOMPATIBILE	g14m	-	-	-	— pacchetto {g14m, g14c} — atteso `NON_VALIDO E_RIF_INCOMPATIBILE g14m -` (un NON_PERDE per G_W non può citare un PERDE per G_W).
+G14-4	grafi/g14.txt	-	PERDE	W	r	cert/g14u.txt	cert/g14c.txt	NON_VALIDO	E_USCITA_NON_COPERTA	g14u	e	-	-	— pacchetto {g14u, g14c} — atteso `NON_VALIDO E_USCITA_NON_COPERTA g14u e`.
+G14-5	grafi/g14.txt	-	PERDE	W	r	cert/g14v.txt	cert/g14c.txt	NON_VALIDO	E_RIF_MANCANTE	g14v	-	-	-	— pacchetto {g14v, g14c} — atteso `NON_VALIDO E_RIF_MANCANTE g14v -`.
+G14-6	grafi/g14.txt	-	PERDE	W	r	cert/g14w.txt	cert/g14k.txt	NON_VALIDO	E_RANGO_NON_DECRESCENTE	g14k	c	-	-	(lemma sbagliato: l'errore si riporta nel lemma) — pacchetto {g14w, g14k} — atteso `NON_VALIDO E_RANGO_NON_DECRESCENTE g14k c`.
+G14-7	grafi/g14.txt	-	PERDE	W	r	cert/g14z.txt	cert/g14c.txt	NON_VALIDO	E_RIF_INCOMPATIBILE	g14z	-	-	-	— pacchetto {g14z, g14c} — atteso `NON_VALIDO E_RIF_INCOMPATIBILE g14z -` (radice dichiarata d, ma la radice di g14c è c).
+G15-1	grafi/g15.txt	-	NON_PERDE	W	p	cert/g15c1.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+G15-2	grafi/g15.txt	-	NON_PERDE	B	p	cert/g15c2.txt	-	VALIDO	-	-	-	-	-	(lo stesso p, con l'obbligo dell'altro colore, in un altro certificato) — atteso `VALIDO`.
+G15-3	grafi/g15.txt	-	NON_PERDE	W	p	cert/g15c3.txt	-	NON_VALIDO	E_DUPLICATO	g15c3	p	-	-	(p con entrambi gli obblighi nello stesso certificato) — atteso `NON_VALIDO E_DUPLICATO g15c3 p`.
+G15-4	grafi/g15.txt	-	NON_PERDE	W	p	cert/g15c4.txt	-	NON_VALIDO	E_TIPO_NODO	g15c4	q	-	-	— atteso `NON_VALIDO E_TIPO_NODO g15c4 q`.
+G15-5	grafi/g15.txt	-	NON_PERDE	W	p	cert/g15x.txt	cert/g15c1.txt	NON_VALIDO	E_DUPLICATO	g15x	q	-	-	(lo stesso nodo come record e come uscita) — pacchetto {g15x, g15c1} — atteso `NON_VALIDO E_DUPLICATO g15x q`.
+R1-1	-	-	PERDE	W	W:W30:BK26,K27	cert/r1c1.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+R1-2	-	-	NON_PERDE	B	W:W30:BK26,K27	cert/r1c2.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+R1-3	-	-	NON_PERDE	W	W:W30:BK26,K27	cert/r1c3.txt	-	NON_VALIDO	E_X_SENZA_MOSSE	r1c3	W:W30:BK26,K27	-	-	— atteso `NON_VALIDO E_X_SENZA_MOSSE r1c3 W:W30:BK26,K27`.
+R1-4	-	finta tabelle/t1.txt	NON_PERDE	W	W:W30:BK26,K27	cert/r1c4.txt	-	NON_VALIDO	E_X_SENZA_MOSSE	r1c4	W:W30:BK26,K27	-	-	(con `--db finta T1`; etichetta assente e materiale non coperto, ma prevale la regola) — atteso `NON_VALIDO E_X_SENZA_MOSSE r1c4 W:W30:BK26,K27`.
+R2-1	-	-	PERDE	W	W:W30:BK22	cert/r2c1.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+R2-2	-	-	NON_PERDE	B	W:W30:BK22	cert/r2c2.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+R2-3	-	-	PERDE	W	W:W30:BK22	cert/r2c3.txt	-	NON_VALIDO	E_RISPOSTA_MANCANTE	r2c3	W:W30:BK22	-	-	— atteso `NON_VALIDO E_RISPOSTA_MANCANTE r2c3 W:W30:BK22` (successore `B:W27:BK22`).
+R2-4	-	-	NON_PERDE	B	W:W30:BK22	cert/r2c4.txt	-	NON_VALIDO	E_TESTIMONE_ILLEGALE	r2c4	B:W26:BK22	-	-	(testimone che ignora la presa obbligatoria) — atteso `NON_VALIDO E_TESTIMONE_ILLEGALE r2c4 B:W26:BK22`.
+R3-1	-	-	PERDE	B	W:WK14:B13	cert/r3p.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+R3-2	-	-	NON_PERDE	W	W:WK14:B13	cert/r3c2.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+R3-3	-	-	PERDE	B	W:WK14:B13	cert/r3c3.txt	-	NON_VALIDO	E_TESTIMONE_FUORI	r3c3	W:WK14:B13	-	-	— atteso `NON_VALIDO E_TESTIMONE_FUORI r3c3 W:WK14:B13`.
+R3-4	-	-	NON_PERDE	B	W:WK14:B13	cert/r3c4.txt	-	NON_VALIDO	E_RISPOSTA_MANCANTE	r3c4	W:WK14:B13	-	-	— atteso `NON_VALIDO E_RISPOSTA_MANCANTE r3c4 W:WK14:B13` (primo successore non coperto nell'ordine di chiave: `B:WK10:B13`).
+R3-5	-	-	PERDE	B	W:WK14:B13	cert/r3c5.txt	-	NON_VALIDO	E_RANGO_NON_DECRESCENTE	r3c5	B:WK18:B13	-	-	— atteso `NON_VALIDO E_RANGO_NON_DECRESCENTE r3c5 B:WK18:B13`.
+R4-1	-	finta tabelle/t1.txt	NON_PERDE	W	B:WK14:B10	cert/r4c1.txt	-	VALIDO	-	-	-	PREMESSA COERENZA finta @T1@ obiettivo W	-	(con `--db finta T1`) — atteso `VALIDO`, `PREMESSA COERENZA finta @T1@ obiettivo W`.
+R4-2	-	finta tabelle/t1.txt	NON_PERDE	W	B:WK14:B10	cert/r4c2.txt	-	NON_VALIDO	E_FOGLIA_FUORI_DOMINIO	r4c2	B:WK14:B10	-	-	(con `--db finta T1`) — atteso `NON_VALIDO E_FOGLIA_FUORI_DOMINIO r4c2 B:WK14:B10` (dettaglio: l'altro giocatore avrebbe una presa).
+R4-3	-	finta tabelle/t1.txt	PERDE	B	B:WK14:B10	cert/r4c3.txt	-	VALIDO	-	-	-	PREMESSA RANGHI finta @T1@	-	(con `--db finta T1`) — atteso `VALIDO`, `PREMESSA RANGHI finta @T1@`.
+R4-4	-	finta tabelle/t2.txt	PERDE	B	B:WK14:B10	cert/r4c3_t2.txt	-	NON_VALIDO	E_SCONFITTA_NON_CERTIFICATA	r4c3	W:WK14:B13	-	-	— il file di R4-3 con `database finta @T2@`, eseguito con `--db finta T2` — atteso `NON_VALIDO E_SCONFITTA_NON_CERTIFICATA r4c3 W:WK14:B13`.
+R4-5	-	-	PERDE	B	B:WK14:B10	cert/r4c5.txt	cert/r3p.txt	VALIDO	-	-	-	-	-	(composizione senza database) — pacchetto {r4c5, r3p} — atteso `VALIDO`, nessuna premessa.
+R4-6	-	finta tabelle/t1.txt	NON_PERDE	B	B:WK14:B10	cert/r4c6.txt	-	NON_VALIDO	E_FOGLIA_FALSA	r4c6	W:WK14:B13	-	-	(con `--db finta T1`) — atteso `NON_VALIDO E_FOGLIA_FALSA r4c6 W:WK14:B13`.
+R5-1	-	-	NON_PERDE	B	B:W30:BK22,K27	cert/r5c1.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+R5-2	-	-	PERDE	W	B:W30:BK22,K27	cert/r5c2.txt	-	VALIDO	-	-	-	-	-	— atteso `VALIDO`.
+R5-3	-	finta tabelle/t1.txt	NON_PERDE	B	B:W30:BK22,K27	cert/r5c3.txt	-	NON_VALIDO	E_FOGLIA_FUORI_DOMINIO	r5c3	B:W30:BK22,K27	-	-	(con `--db finta T1`) — atteso `NON_VALIDO E_FOGLIA_FUORI_DOMINIO r5c3 B:W30:BK22,K27` (dettaglio: materiale non coperto).
+R5-4	-	-	NON_PERDE	B	B:W30:BK22,K27	cert/r5c4.txt	-	NON_VALIDO	E_TESTIMONE_ILLEGALE	r5c4	B:W30:BK22,K27	-	-	— atteso `NON_VALIDO E_TESTIMONE_ILLEGALE r5c4 B:W30:BK22,K27` (21 non è vicina di 22).
+R5-5	-	-	NON_PERDE	B	B:W30:BK22,K27	cert/r5c5.txt	-	NON_VALIDO	E_NODO_NON_VALIDO	r5c5	W:W30:BK27,K26	-	-	(FEN non canonico) — atteso `NON_VALIDO E_NODO_NON_VALIDO r5c5 W:W30:BK27,K26`.
+R5-6	-	-	NON_PERDE	B	B:W30:BK22,K27	cert/r5c1_regole0.txt	-	NON_VALIDO	E_REGOLE	r5c1	-	-	-	— il file di R5-1 con `regole` seguito da 64 zeri — atteso `NON_VALIDO E_REGOLE r5c1 -`.

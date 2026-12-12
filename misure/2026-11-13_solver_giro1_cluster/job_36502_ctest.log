@@ -1,0 +1,114 @@
+nodo cpu03  inizio Fri Nov 13 17:17:29 CET 2026  g++ 13.3.0  carico del nodo: 0.03 0.31 0.55
+selftest: 2014 controlli, 0 falliti
+selftest: 2014 controlli, 0 falliti
+== base_fin
+id	esito	espansioni	cpu_base	ricerca_base	esp_al_s_base	cpu_nuovo	ricerca_nuovo	esp_al_s_nuovo	rapporto_cpu	rapporto_ricerca	contatori
+b01	NON_PERDE	32955	0.060	0.046	721337	0.030	0.022	1507065	2.000	2.089	uguali
+b02	NON_PERDE	456	0.020	0.004	102888	0.020	0.003	130734	1.000	1.271	uguali
+b03	PERDE	35549	0.120	0.098	363078	0.100	0.076	468768	1.200	1.291	uguali
+b04	NON_PERDE	333732	0.450	0.393	848220	0.270	0.224	1488546	1.667	1.755	uguali
+b05	NON_PERDE	61486	0.140	0.117	527198	0.110	0.083	743608	1.273	1.410	uguali
+b06	NON_PERDE	3178	0.030	0.020	162011	0.020	0.017	190311	1.500	1.175	uguali
+b07	NON_PERDE	22130	0.090	0.072	308441	0.080	0.059	377871	1.125	1.225	uguali
+b08	NON_PERDE	1000000	3.750	2.194	455819	1.990	1.120	893113	1.884	1.959	uguali
+b09	PERDE	712201	1.860	1.653	430743	1.050	0.830	858123	1.771	1.992	uguali
+b10	NON_PERDE	256112	0.490	0.312	820296	0.350	0.175	1464074	1.400	1.785	uguali
+b11	PERDE	24914	0.250	0.070	355371	0.220	0.053	466449	1.136	1.313	uguali
+b12	IGNOTO	1000000	4.890	3.070	325750	2.540	1.706	586200	1.925	1.800	uguali
+b13	IGNOTO	1000000	5.380	3.371	296655	2.740	1.877	532810	1.964	1.796	uguali
+b14	IGNOTO	599360	3.730	2.366	253277	2.110	1.420	422199	1.768	1.667	uguali
+TOTALE	-	5082073	21.260	13.786	368633	11.630	7.664	663138	1.828	1.799	uguali
+== campagna_base_fin
+id	esito	espansioni	cpu_base	ricerca_base	esp_al_s_base	cpu_nuovo	ricerca_nuovo	esp_al_s_nuovo	rapporto_cpu	rapporto_ricerca	contatori
+c01	IGNOTO	2000000	8.240	5.312	376538	5.045	4.004	499479	1.633	1.327	uguali
+c02	IGNOTO	2000000	9.185	5.986	334108	5.630	4.474	447068	1.631	1.338	uguali
+c03	IGNOTO	2000000	8.120	5.075	394067	4.450	3.390	589949	1.825	1.497	uguali
+c04	IGNOTO	1468790	8.805	5.975	245835	5.435	4.394	334281	1.620	1.360	uguali
+c05	NON_PERDE	88636	0.680	0.477	185842	0.620	0.416	212969	1.097	1.146	uguali
+TOTALE	-	7557426	35.030	22.825	331109	21.180	16.678	453139	1.654	1.369	uguali
+== hp0_fin
+id	esito	espansioni	cpu_base	ricerca_base	esp_al_s_base	cpu_nuovo	ricerca_nuovo	esp_al_s_nuovo	rapporto_cpu	rapporto_ricerca	contatori
+b01	NON_PERDE	32955	0.030	0.029	1154210	0.040	0.029	1128325	0.750	0.978	uguali
+b02	NON_PERDE	456	0.020	0.004	126002	0.020	0.004	127624	1.000	1.013	uguali
+b03	PERDE	35549	0.100	0.077	459135	0.100	0.076	469052	1.000	1.022	uguali
+b04	NON_PERDE	333732	0.270	0.228	1463487	0.260	0.226	1476906	1.038	1.009	uguali
+b05	NON_PERDE	61486	0.100	0.081	760815	0.110	0.085	721091	0.909	0.948	uguali
+b06	NON_PERDE	3178	0.040	0.019	165944	0.030	0.018	180732	1.333	1.089	uguali
+b07	NON_PERDE	22130	0.080	0.057	385668	0.070	0.055	402005	1.143	1.042	uguali
+b08	NON_PERDE	1000000	2.010	1.128	886315	2.010	1.137	879560	1.000	0.992	uguali
+b09	PERDE	712201	1.060	0.836	851971	1.060	0.836	851409	1.000	0.999	uguali
+b10	NON_PERDE	256112	0.350	0.177	1444504	0.350	0.177	1445368	1.000	1.001	uguali
+b11	PERDE	24914	0.230	0.054	463715	0.220	0.055	454610	1.045	0.980	uguali
+b12	IGNOTO	1000000	2.580	1.740	574812	2.580	1.737	575619	1.000	1.001	uguali
+b13	IGNOTO	1000000	2.760	1.901	526061	2.790	1.911	523248	0.989	0.995	uguali
+b14	IGNOTO	599360	2.130	1.426	420268	2.130	1.440	416193	1.000	0.990	uguali
+TOTALE	-	5082073	11.760	7.757	655161	11.770	7.786	652689	0.999	0.996	uguali
+== hp1_fin
+id	esito	espansioni	cpu_base	ricerca_base	esp_al_s_base	cpu_nuovo	ricerca_nuovo	esp_al_s_nuovo	rapporto_cpu	rapporto_ricerca	contatori
+b01	NON_PERDE	32955	0.040	0.029	1138145	0.030	0.029	1141259	1.333	1.003	uguali
+b02	NON_PERDE	456	0.020	0.004	111138	0.020	0.004	121535	1.000	1.094	uguali
+b03	PERDE	35549	0.100	0.068	519115	0.100	0.078	454289	1.000	0.875	uguali
+b04	NON_PERDE	333732	0.260	0.211	1584605	0.270	0.226	1475339	0.963	0.931	uguali
+b05	NON_PERDE	61486	0.100	0.075	823459	0.100	0.083	736562	1.000	0.894	uguali
+b06	NON_PERDE	3178	0.040	0.015	210450	0.030	0.017	187559	1.333	0.891	uguali
+b07	NON_PERDE	22130	0.070	0.049	450952	0.070	0.057	391335	1.000	0.868	uguali
+b08	NON_PERDE	1000000	1.980	1.096	912010	2.010	1.140	877375	0.985	0.962	uguali
+b09	PERDE	712201	1.010	0.796	894316	1.050	0.835	852797	0.962	0.954	uguali
+b10	NON_PERDE	256112	0.350	0.163	1573208	0.350	0.178	1437555	1.000	0.914	uguali
+b11	PERDE	24914	0.220	0.046	547248	0.230	0.054	465126	0.957	0.850	uguali
+b12	IGNOTO	1000000	2.550	1.701	587776	2.590	1.740	574727	0.985	0.978	uguali
+b13	IGNOTO	1000000	2.770	1.874	533634	2.800	1.912	522937	0.989	0.980	uguali
+b14	IGNOTO	599360	2.110	1.409	425249	2.150	1.444	415110	0.981	0.976	uguali
+TOTALE	-	5082073	11.620	7.537	674296	11.800	7.797	651818	0.985	0.967	uguali
+== campagna_hp0_fin
+id	esito	espansioni	cpu_base	ricerca_base	esp_al_s_base	cpu_nuovo	ricerca_nuovo	esp_al_s_nuovo	rapporto_cpu	rapporto_ricerca	contatori
+c01	IGNOTO	2000000	4.710	3.552	563105	5.110	4.042	494819	0.922	0.879	uguali
+c02	IGNOTO	2000000	5.190	3.931	508754	5.630	4.484	445990	0.922	0.877	uguali
+c03	IGNOTO	2000000	4.140	2.919	685170	4.440	3.381	591579	0.932	0.863	uguali
+c04	IGNOTO	1468790	5.090	3.902	376417	5.410	4.377	335539	0.941	0.891	uguali
+c05	NON_PERDE	88636	0.610	0.420	211152	0.620	0.412	215125	0.984	1.019	uguali
+TOTALE	-	7557426	19.740	14.724	513284	21.210	16.696	452636	0.931	0.882	uguali
+== profilo
+sezione	cicli	quota	chiamate	ns_per_espansione
+mid	4253006604	15.0%	5082077	381.2
+successori	1384321926	4.9%	5082073	124.1
+figli	6088081076	21.5%	9886952	545.7
+hash_prefetch	1396090328	4.9%	14969025	125.1
+figlio_percorso	0	0.0%	0	0.0
+figlio_lemmi	0	0.0%	0	0.0
+figlio_archivio	0	0.0%	0	0.0
+figlio_pend	0	0.0%	0	0.0
+figlio_tabella	0	0.0%	0	0.0
+classifica	528878576	1.9%	4689141	47.4
+database	717543088	2.5%	793195	64.3
+tabella_ins	1940856812	6.8%	4686312	174.0
+numeri	1669015678	5.9%	9886952	149.6
+esito	341795904	1.2%	4804887	30.6
+uscita	1071340540	3.8%	5082076	96.0
+archivio_scr	518099934	1.8%	1611404	46.4
+chiusura	4540985126	16.0%	7	407.0
+estrazione	1848193312	6.5%	14	165.7
+apertura_db	2027031028	7.2%	14	181.7
+altro	10715150	0.0%	0	1.0
+TOTALE	28335955082	100%	-	2539.9
+espansioni 5082073, secondi 12.908, frequenza TSC stimata 2195190701 Hz
+== suite
+ 1/10 Test  #1: selftest .........................   Passed    0.10 sec
+ 2/10 Test  #2: grafi_obbligatori ................   Passed   66.46 sec
+ 3/10 Test  #3: grafi_corpus .....................   Passed   73.87 sec
+ 4/10 Test  #5: differenziale ....................   Passed  396.09 sec
+ 5/10 Test  #8: classifica_database ..............   Passed   25.67 sec
+ 6/10 Test  #6: robustezza .......................   Passed  424.88 sec
+ 7/10 Test #10: contatori_benchmark ..............   Passed   14.71 sec
+ 8/10 Test  #9: ablazione_A ......................***Failed  369.63 sec
+ 9/10 Test  #7: reali_V ..........................   Passed  902.40 sec
+10/10 Test  #4: grafi_casuali ....................   Passed  1799.82 sec
+90% tests passed, 1 tests failed out of 10
+Total Test time (real) = 1799.84 sec
+  frazioni risolte (m, obiettivo, etichetta, pezzi): risolti / casi   [budget per lavoro: max_espansioni 10000000,100000000, max_secondi 60]
+ERRORE: quota non raggiunta: m=1 B perde k=5: 16/20 < 95 % (budget max_espansioni 10000000, max_secondi 60)
+ERRORE: quota non raggiunta: m=1 W perde k=5: 13/20 < 95 % (budget max_espansioni 10000000, max_secondi 60)
+ERRORE: quota non raggiunta: m=2 W perde k=5: 13/20 < 80 % (budget max_espansioni 100000000, max_secondi 60)
+  risolti m=1: 229
+  risolti m=2: 229
+fine Fri Nov 13 17:55:51 CET 2026

@@ -1,0 +1,11 @@
+nodo cpu03  inizio Fri Nov 13 23:48:06 CET 2026  g++ 13.3.0  carico del nodo: 1.80 2.24 1.65
+core build rc=0
+a59287d470ce85ab95dbfa1b2f55d457eb8faafda7a3e6e479662861c69d06ec  /work/<user>/dama/sol/scanv/build/bin/dama_verify
+confronta rc=0
+generator retries (rejected drafts)                           0          0      25746     261445     287191
+elapsed: 13.7 s
+RESULT: OK, no disagreement (1000000 positions)
+confronta ref rc=0
+elapsed: 3.9 s
+RESULT: OK, no disagreement (80000 positions)
+fine Fri Nov 13 23:48:26 CET 2026

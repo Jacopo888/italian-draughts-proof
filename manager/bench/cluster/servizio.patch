@@ -1,0 +1,230 @@
+--- a/solver/src/main.cpp
++++ b/solver/src/main.cpp
+@@ -7,6 +7,7 @@
+ //   dama_solver conta --db kingsrow2 <dir> --pezzi <n>             (8.5.2 counts)
+ //   dama_solver raggiungibili <fen> [--max n]
+ //   dama_solver selftest
++//   dama_solver servizio [--db ...] [--ablazione k]   fork server for the manager (requests on stdin)
+ //   dama_solver confronta-figli <n> [<seme>]   search generator against the old conversion path
+ //   dama_solver campiona <n> <min plies> <max plies> <seme> [<min pieces> <max pieces>]   random-game positions
+ //
+@@ -15,7 +16,17 @@
+ #include "job.hpp"
+ #include "simple_solver.hpp"
+ 
++#include <fcntl.h>
++#include <poll.h>
+ #include <pthread.h>
++#include <sys/prctl.h>
++#include <sys/resource.h>
++#include <sys/wait.h>
++#include <unistd.h>
++
++#include <cerrno>
++#include <chrono>
++#include <csignal>
+ 
+ #include <bit>
+ #include <filesystem>
+@@ -544,6 +555,193 @@
+     return seen.size() == n ? 0 : 1;
+ }
+ 
++// servizio: fork server for the proof manager (manager/gestore/esecutore.py,
++// docs/PROFILO_CATENA.md). The instance and its database are opened once; every
++// request runs in a child forked from the server right after the opening, so a
++// job starts from the same state as a fresh `risolvi` process and nothing passes
++// from one job to the next, while the opening (seconds with the 2-10 piece
++// database) is paid once and its index pages are shared copy-on-write.
++//   dama_solver servizio [--db ...] [--ablazione k] [--grafo f] [--lettore-db r] [--batch-db s]
++// stdin, one request per line, fields separated by TAB:
++//   lavoro <tag> <stdout file> <stderr file> <risolvi options...>   (same instance options as the server)
++//   classifica <tag> <file of FENs> <output file> <stderr file>     (output lines as `classifica`)
++// stdout: "pronto <pid>" once, then per request "avviato <tag> <pid>" and
++//   "fine <tag> <exit code, or -signal> <user s> <sys s> <peak RSS KiB> <wall s>".
++// EOF on stdin: waits for the running children, then exits 0. A child gets
++// SIGKILL when the server dies (PR_SET_PDEATHSIG), as the server does when the
++// manager dies.
++const char* const kInstanceOptions[] = {"--db", "--ablazione", "--grafo", "--lettore-db", "--batch-db"};
++
++void same_instance(const Args& server, const Args& req) {
++    for (const char* k : kInstanceOptions)
++        if (server.has(k) != req.has(k) || server.get(k) != req.get(k))
++            throw UsageError(std::string("servizio: ") + k + " diverso da quello del servizio");
++}
++
++int serve_job(Instance& inst, const Args& server, std::vector<std::string> args) {
++    std::vector<char*> av;
++    for (auto& s : args) av.push_back(s.data());
++    const int ac = int(av.size());
++    av.push_back(nullptr);
++    Args a = parse_args(ac, av.data(), 2);
++    same_instance(server, a);
++    if (!a.pos.empty()) throw UsageError("servizio: argomenti posizionali inattesi");
++    // from here on exactly as cmd_risolvi, with the server's instance
++    if (!a.has("--obiettivo")) throw UsageError("manca --obiettivo");
++    if (!a.has("--uscita")) throw UsageError("manca --uscita");
++    Config cfg = make_config(a);
++    Key root;
++    if (inst.abstract()) {
++        if (!a.has("--radice") || !inst.parse(a.get("--radice"), root)) throw UsageError("radice non valida");
++    } else {
++        if (!a.has("--fen") || !inst.parse(a.get("--fen"), root)) throw UsageError("FEN non valido");
++    }
++    auto lem = make_lemmas(a, inst);
++    JobOptions opt;
++    opt.dir = a.get("--uscita");
++    std::filesystem::create_directories(opt.dir);
++    opt.lemma_package = a.get("--pacchetto-lemmi", "-");
++    opt.command_line = cmdline(ac, av.data());
++    JobResult r = run_job(inst, lem.get(), cfg, root, opt);
++    std::cout << esito_name(r.esito);
++    if (r.esito == Esito::Ignoto) std::cout << " " << r.motivo;
++    if (r.cert_file != "-") std::cout << " " << r.cert_file << " " << r.cert_hash;
++    std::cout << "\n";
++    return r.exit_code;
++}
++
++int serve_classify(Instance& inst, const std::string& in, const std::string& out) {
++    std::ifstream fi(in);
++    if (!fi) throw UsageError("servizio: impossibile leggere " + in);
++    std::ofstream fo(out, std::ios::binary | std::ios::trunc);
++    if (!fo) throw UsageError("servizio: impossibile scrivere " + out);
++    // same lines as cmd_classifica
++    std::vector<Key> pending;
++    std::vector<std::uint8_t> values;
++    auto flush = [&] {
++        values.clear();
++        inst.prepare_classifications(pending, values);
++        for (std::size_t i = 0; i < pending.size(); ++i)
++            fo << inst.text(pending[i]) << ' ' << class_text(inst.classify_prepared(pending[i], values.empty() ? 255 : values[i])) << "\n";
++        pending.clear();
++    };
++    std::string line;
++    while (std::getline(fi, line)) {
++        std::istringstream ls(line);
++        std::string f;
++        if (!(ls >> f)) continue;
++        Key k;
++        if (!inst.parse(f, k)) {
++            flush();
++            fo << "ERRORE " << f << "\n";
++            continue;
++        }
++        pending.push_back(k);
++        if (pending.size() == 256) flush();
++    }
++    flush();
++    fo.flush();
++    if (!fo) throw InternalError("servizio: scrittura di " + out + " fallita");
++    return 0;
++}
++
++int cmd_servizio(int argc, char** argv) {
++    Args a = parse_args(argc, argv, 2);
++    if (!a.pos.empty()) throw UsageError("servizio: argomenti posizionali inattesi");
++    auto inst = make_instance(a);
++    const pid_t me = getpid();
++    std::cout << "pronto " << me << std::endl;
++    struct Running {
++        std::string tag;
++        std::chrono::steady_clock::time_point t0;
++    };
++    std::map<pid_t, Running> running;
++    std::string buf;
++    bool eof = false;
++    std::vector<char> chunk(1 << 16);
++    auto secs = [](const timeval& t) { return double(t.tv_sec) + double(t.tv_usec) * 1e-6; };
++    for (;;) {
++        for (;;) {
++            int status = 0;
++            struct rusage ru {};
++            const pid_t p = wait4(-1, &status, WNOHANG, &ru);
++            if (p <= 0) break;
++            auto it = running.find(p);
++            if (it == running.end()) continue;
++            const int code = WIFEXITED(status) ? WEXITSTATUS(status) : WIFSIGNALED(status) ? -WTERMSIG(status) : -1;
++            const double wall = std::chrono::duration<double>(std::chrono::steady_clock::now() - it->second.t0).count();
++            std::cout << "fine " << it->second.tag << ' ' << code << ' ' << secs(ru.ru_utime) << ' ' << secs(ru.ru_stime) << ' '
++                      << ru.ru_maxrss << ' ' << wall << std::endl;
++            running.erase(it);
++        }
++        if (eof && running.empty()) return 0;
++        pollfd pf{0, POLLIN, 0};
++        const int r = eof ? poll(nullptr, 0, 20) : poll(&pf, 1, 20);
++        if (r > 0 && !eof) {
++            const ssize_t n = read(0, chunk.data(), chunk.size());
++            if (n > 0) buf.append(chunk.data(), std::size_t(n));
++            else if (n == 0 || errno != EINTR) eof = true;
++        }
++        std::size_t nl;
++        while ((nl = buf.find('\n')) != std::string::npos) {
++            std::vector<std::string> f;
++            std::size_t s = 0;
++            for (;;) {
++                const std::size_t t = buf.find('\t', s);
++                if (t == std::string::npos || t > nl) {
++                    f.push_back(buf.substr(s, nl - s));
++                    break;
++                }
++                f.push_back(buf.substr(s, t - s));
++                s = t + 1;
++            }
++            buf.erase(0, nl + 1);
++            const bool job = f[0] == "lavoro" && f.size() >= 4;
++            const bool cls = f[0] == "classifica" && f.size() == 5;
++            const std::string tag = f.size() > 1 ? f[1] : "-";
++            if (!job && !cls) {
++                std::cout << "fine " << tag << " 2 0 0 0 0" << std::endl;  // malformed request: usage error
++                continue;
++            }
++            const pid_t c = fork();
++            if (c < 0) {
++                std::cout << "fine " << tag << " 3 0 0 0 0" << std::endl;
++                continue;
++            }
++            if (c == 0) {
++                prctl(PR_SET_PDEATHSIG, SIGKILL);
++                if (getppid() != me) _exit(99);
++                const int fo = job ? open(f[2].c_str(), O_WRONLY | O_CREAT | O_TRUNC, 0644) : open("/dev/null", O_WRONLY);
++                const int fe = open((job ? f[3] : f[4]).c_str(), O_WRONLY | O_CREAT | O_TRUNC, 0644);
++                if (fo < 0 || fe < 0 || dup2(fo, 1) < 0 || dup2(fe, 2) < 0) _exit(2);
++                close(fo);
++                close(fe);
++                int code = 3;
++                try {
++                    if (job) {
++                        std::vector<std::string> args{argv[0], "risolvi"};
++                        args.insert(args.end(), f.begin() + 4, f.end());
++                        code = serve_job(*inst, a, std::move(args));
++                    } else {
++                        code = serve_classify(*inst, f[2], f[3]);
++                    }
++                } catch (const UsageError& e) {
++                    std::cerr << "errore d'uso: " << e.what() << "\n";
++                    code = 2;
++                } catch (const std::exception& e) {
++                    std::cerr << "errore interno: " << e.what() << "\n";
++                    code = 3;
++                }
++                std::cout.flush();
++                std::cerr.flush();
++                _exit(code);
++            }
++            running[c] = Running{tag, std::chrono::steady_clock::now()};
++            std::cout << "avviato " << tag << ' ' << c << std::endl;
++        }
++    }
++}
++
+ int real_main(int argc, char** argv) {
+     if (argc < 2) {
+         std::cerr << "uso: dama_solver risolvi|lotto|banale|classifica|conta|raggiungibili|selftest ...\n";
+@@ -563,6 +761,7 @@
+             return run_children_check(to_u64(argv[2], "n"), argc > 3 ? to_u64(argv[3], "seme") : 1);
+         }
+         if (cmd == "campiona") return cmd_campiona(argc, argv);
++        if (cmd == "servizio") return cmd_servizio(argc, argv);
+         std::cerr << "sottocomando sconosciuto: " << cmd << "\n";
+         return 2;
+     } catch (const UsageError& e) {

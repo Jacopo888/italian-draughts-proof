@@ -1,0 +1,18 @@
+# Profile-ready benchmark of the baseline solver (frozen 2026-11-13: it is the reference
+# for the optimisation work; for a different benchmark add a new file, do not edit this).
+# <id> <fen> <goal> <mode> <db: nessuno|kingsrow2> <ablation or -> <max_espansioni>
+# Run serially by tests/benchmark.py, reference configuration otherwise.
+b01 B:WK1:B17          B certo  nessuno   -  1000000
+b02 W:WK1:BK32         W indizi nessuno   -  1000000
+b03 W:WK5:B20,28       W certo  nessuno   -  1000000
+b04 B:W25,30:BK7       B certo  nessuno   -  1000000
+b05 W:W25,30:BK7       W certo  nessuno   -  1000000
+b06 B:W22,K14:B5,9     W certo  nessuno   -  1000000
+b07 B:W21,K14:B10,K27  W certo  nessuno   -  1000000
+b08 W:WK22,K23:B4,K29  B certo  nessuno   -  1000000
+b09 W:W21,22:BK1,6     W certo  kingsrow2 3  1000000
+b10 B:W25,30:BK7       B certo  kingsrow2 2  1000000
+b11 W:WK5:B20,28       W certo  kingsrow2 2  1000000
+b12 B:W23,K28:BK1,2,13 W certo  kingsrow2 4  1000000
+b13 B:W6,24:B5,13,K14  W certo  kingsrow2 4  1000000
+b14 B:W9,K16,23:B6,K25 B indizi kingsrow2 4  1000000

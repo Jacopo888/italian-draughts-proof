@@ -1,0 +1,10 @@
+CERTIFICATO 1
+nome g02c10
+istanza astratta
+tipo NON_PERDE
+obiettivo B
+radice r
+database nessuno
+scelta r s
+tutte s
+fine

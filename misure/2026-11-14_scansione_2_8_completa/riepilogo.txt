@@ -1,0 +1,18 @@
+RIEPILOGO-SCANSIONE 1
+pezzi_max 8
+database kingsrow2 98caf23fc3224f3e815593ab780fd7c07622353634b728fc1555f9a42a09c985
+regole 8bfb2ad7694d4a3da4609365c09ba0e59f81e6d33446441995b07724da88d73f
+strumento dama_verify-scansione 1
+eseguibile a59287d470ce85ab95dbfa1b2f55d457eb8faafda7a3e6e479662861c69d06ec
+database_ridotto 8 7a46c08f8bb16d9b378df4f0ea2f4e7971a309adef5b2c7f20153cb1349d946d
+fette attese 304 complete 304
+pezzi 2 fette 4 posizioni 6976 foglie 6390 etichette_non_perde W 5219 B 5219 violazioni 0 discordanze_normativa 0 discordanze_alternativa 0 mosse_diverse_r4 0 secondi 0 posizioni_per_secondo_per_thread 0
+pezzi 3 fette 12 posizioni 392064 foglie 330666 etichette_non_perde W 175835 B 175835 violazioni 0 discordanze_normativa 0 discordanze_alternativa 0 mosse_diverse_r4 0 secondi 0 posizioni_per_secondo_per_thread 0
+pezzi 4 fette 25 posizioni 12418632 foglie 9353092 etichette_non_perde W 6021699 B 6021699 violazioni 0 discordanze_normativa 0 discordanze_alternativa 0 mosse_diverse_r4 0 secondi 0 posizioni_per_secondo_per_thread 0
+pezzi 5 fette 44 posizioni 278901616 foglie 181780170 etichette_non_perde W 100379844 B 100379844 violazioni 0 discordanze_normativa 0 discordanze_alternativa 0 mosse_diverse_r4 0 secondi 4 posizioni_per_secondo_per_thread 2490193
+pezzi 6 fette 70 posizioni 4852171352 foglie 2655455198 etichette_non_perde W 1583532735 B 1583532735 violazioni 0 discordanze_normativa 0 discordanze_alternativa 0 mosse_diverse_r4 0 secondi 243 posizioni_per_secondo_per_thread 713135
+pezzi 7 fette 76 posizioni 60920419440 foglie 25895514800 etichette_non_perde W 14667932547 B 14667932547 violazioni 0 discordanze_normativa 0 discordanze_alternativa 0 mosse_diverse_r4 0 secondi 3206 posizioni_per_secondo_per_thread 678642
+pezzi 8 fette 73 posizioni 578721982242 foglie 185239685168 etichette_non_perde W 113100097745 B 113100097745 violazioni 0 discordanze_normativa 0 discordanze_alternativa 0 mosse_diverse_r4 0 secondi 38251 posizioni_per_secondo_per_thread 540342
+esito COMPLETA_FINO_A 8
+SCARICATA COERENZA kingsrow2 98caf23fc3224f3e815593ab780fd7c07622353634b728fc1555f9a42a09c985 obiettivo W pezzi_max 8
+SCARICATA COERENZA kingsrow2 98caf23fc3224f3e815593ab780fd7c07622353634b728fc1555f9a42a09c985 obiettivo B pezzi_max 8

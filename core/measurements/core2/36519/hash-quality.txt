@@ -1,0 +1,2 @@
+legacy positions=1000000 bins=65536 chi2_per_df=0.997662 empty=0 max=34
+incremental positions=1000000 bins=65536 chi2_per_df=0.998908 empty=1 max=35

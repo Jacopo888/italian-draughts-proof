@@ -1,0 +1,79 @@
+Test project /work/<user>/dama/build2/solver
+    Start 1: selftest
+    Start 2: grafi_obbligatori
+    Start 3: grafi_corpus
+    Start 4: grafi_casuali
+1/9 Test #1: selftest .........................   Passed    0.01 sec
+    Start 5: differenziale
+2/9 Test #2: grafi_obbligatori ................   Passed   63.89 sec
+    Start 6: robustezza
+3/9 Test #3: grafi_corpus .....................   Passed   66.04 sec
+    Start 7: reali_V
+4/9 Test #5: differenziale ....................   Passed  502.26 sec
+    Start 8: classifica_database
+5/9 Test #8: classifica_database ..............   Passed   24.18 sec
+    Start 9: ablazione_A
+6/9 Test #6: robustezza .......................   Passed  475.03 sec
+7/9 Test #7: reali_V ..........................   Passed  1269.31 sec
+8/9 Test #9: ablazione_A ......................***Failed  1189.65 sec
+  configurazione: pezzi 3-5, 20 casi per strato, m [1, 2], max_secondi 60, max_espansioni 10000000,100000000, processi 2
+  casi: 240
+  m=1 ablazione 2 parte 0: fatto
+  m=1 ablazione 2 parte 1: fatto
+  m=1 ablazione 3 parte 0: fatto
+  m=1 ablazione 3 parte 1: fatto
+  m=1 ablazione 4 parte 0: fatto
+  m=1 ablazione 4 parte 1: fatto
+  m=2 ablazione 1 parte 0: fatto
+  m=2 ablazione 1 parte 1: fatto
+  m=2 ablazione 2 parte 0: fatto
+  m=2 ablazione 2 parte 1: fatto
+  m=2 ablazione 3 parte 0: fatto
+  m=2 ablazione 3 parte 1: fatto
+  frazioni risolte (m, obiettivo, etichetta, pezzi): risolti / casi   [budget per lavoro: max_espansioni 10000000,100000000, max_secondi 60]
+    m=1 B non_perde k=3: 20 / 20 = 100.0 %
+    m=1 B non_perde k=4: 20 / 20 = 100.0 %
+    m=1 B non_perde k=5: 20 / 20 = 100.0 %
+    m=1 B perde     k=3: 20 / 20 = 100.0 %
+    m=1 B perde     k=4: 20 / 20 = 100.0 %
+    m=1 B perde     k=5: 16 / 20 = 80.0 %   QUOTA NON RAGGIUNTA (95 %)
+ERRORE: quota non raggiunta: m=1 B perde k=5: 16/20 < 95 % (budget max_espansioni 10000000, max_secondi 60)
+    m=1 W non_perde k=3: 20 / 20 = 100.0 %
+    m=1 W non_perde k=4: 20 / 20 = 100.0 %
+    m=1 W non_perde k=5: 20 / 20 = 100.0 %
+    m=1 W perde     k=3: 20 / 20 = 100.0 %
+    m=1 W perde     k=4: 20 / 20 = 100.0 %
+    m=1 W perde     k=5: 13 / 20 = 65.0 %   QUOTA NON RAGGIUNTA (95 %)
+ERRORE: quota non raggiunta: m=1 W perde k=5: 13/20 < 95 % (budget max_espansioni 10000000, max_secondi 60)
+    m=2 B non_perde k=3: 20 / 20 = 100.0 %
+    m=2 B non_perde k=4: 20 / 20 = 100.0 %
+    m=2 B non_perde k=5: 19 / 20 = 95.0 %
+    m=2 B perde     k=3: 20 / 20 = 100.0 %
+    m=2 B perde     k=4: 20 / 20 = 100.0 %
+    m=2 B perde     k=5: 16 / 20 = 80.0 %
+    m=2 W non_perde k=3: 20 / 20 = 100.0 %
+    m=2 W non_perde k=4: 20 / 20 = 100.0 %
+    m=2 W non_perde k=5: 20 / 20 = 100.0 %
+    m=2 W perde     k=3: 20 / 20 = 100.0 %
+    m=2 W perde     k=4: 20 / 20 = 100.0 %
+    m=2 W perde     k=5: 13 / 20 = 65.0 %   QUOTA NON RAGGIUNTA (80 %)
+ERRORE: quota non raggiunta: m=2 W perde k=5: 13/20 < 80 % (budget max_espansioni 100000000, max_secondi 60)
+  certificati: NON_PERDE 477, PERDE 218; rapporti in /home/<user>/dama-build/solver/ablazione_report
+  NOTA: le quote mancate sono misurate con il limite di 60 s per lavoro, non con i soli budget della specifica (10^7 / 10^8 espansioni)
+== ablazione_A
+  casi m=1: 240
+  casi m=2: 240
+  certificati verificati con dama_verify --db kingsrow2: 695
+  risolti m=1: 229
+  risolti m=2: 228
+  ERRORI: 3
+
+9/9 Test #4: grafi_casuali ....................   Passed  1819.22 sec
+
+89% tests passed, 1 tests failed out of 9
+
+Total Test time (real) = 1819.24 sec
+
+The following tests FAILED:
+	  9 - ablazione_A (Failed)
+Errors while running CTest

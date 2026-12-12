@@ -1,0 +1,37 @@
+nodo cpu02  inizio Fri Nov 13 15:11:29 CET 2026  g++ 13.3.0  carico del nodo: 0.03 0.05 0.07
+      4 2      12 3      25 4      44 5      70 6      46 7       1 8 
+build rc=0
+0
+ctest rc=0
+21/24 Test #24: cli_scansione_usage_exit2 ..............   Passed    0.01 sec
+22/24 Test #19: scan_tests .............................   Passed   47.27 sec
+23/24 Test #23: egdb_fast_paths_database ...............   Passed   29.15 sec
+24/24 Test #21: scan_engines_database ..................   Passed  120.76 sec
+
+100% tests passed, 0 tests failed out of 24
+
+Total Test time (real) = 121.67 sec
+Fri Nov 13 15:13:43 CET 2026
+oracolo rc=1
+manca /work/<user>/dama/sol/scanfast/build/rapporti/fetta_7_3211.txt
+manca /work/<user>/dama/sol/scanfast/build/rapporti/fetta_7_1015.txt
+rapporti memorizzati: 10 confrontati, 0 diversi, 2 mancanti, 641.982 s
+/work/<user>/dama/sol/scanfast/src/verify/tests/scan_tests.cpp:925: CHECK failed: compared > 0 && different == 0 && missing == 0
+scan tests: FAILED
+Fri Nov 13 15:24:25 CET 2026
+motore	fetta	pezzi	thread	rip	posizioni	prep_s	scan_s	pos_s_thread	cpu_s	rss_max_mib	esito
+veloce	1122	6	28	1	217836864	0.0285691	7.86901	988674	212.079	542	COMPLETA
+riferimento	1122	6	28	1	217836864	0	61.5112	126479	1705.6	2609	COMPLETA
+veloce	2211	6	28	1	217836864	0.0291712	8.08541	962213	217.58	544	COMPLETA
+riferimento	2211	6	28	1	217836864	0	59.184	131452	1639.35	2592	COMPLETA
+veloce	1122	6	28	2	217836864	0.0269815	7.90051	984732	213.004	544	COMPLETA
+riferimento	1122	6	28	2	217836864	0	61.3611	126788	1701.87	2602	COMPLETA
+veloce	2211	6	28	2	217836864	0.0288404	8.06388	964782	216.927	544	COMPLETA
+riferimento	2211	6	28	2	217836864	0	59.2695	131262	1642.42	2586	COMPLETA
+motore	fetta	pezzi	thread	rip	posizioni	prep_s	scan_s	pos_s_thread	cpu_s	rss_max_mib	esito
+riferimento	1122	6	28	1	217836864	0	85.8003	90674	2378.93	3889	COMPLETA
+motore	fetta	pezzi	thread	rip	posizioni	prep_s	scan_s	pos_s_thread	cpu_s	rss_max_mib	esito
+veloce	2122	7	28	1	2470051584	0.216194	120.666	731076	3294.6	5537	COMPLETA
+veloce	1222	7	28	1	2831879232	0.215233	142.681	708843	3914.54	5286	COMPLETA
+Fri Nov 13 15:34:54 CET 2026
+fine Fri Nov 13 15:34:54 CET 2026

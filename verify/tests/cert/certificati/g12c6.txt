@@ -1,0 +1,13 @@
+CERTIFICATO 1
+nome g12c6
+istanza astratta
+tipo PERDE
+obiettivo B
+radice r
+database nessuno
+scelta r a rango 3
+tutte a rango 2
+scelta c r rango 1
+scelta d f rango 1
+tutte f rango 0
+fine

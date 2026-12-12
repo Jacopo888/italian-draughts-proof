@@ -1,0 +1,5 @@
+GRAFO 1
+nodo p W -> q r
+nodo q B -> p
+nodo r B -> p
+fine

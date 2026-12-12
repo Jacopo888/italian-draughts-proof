@@ -1,0 +1,10 @@
+CERTIFICATO 1
+nome x_rango_np
+istanza astratta
+tipo NON_PERDE
+obiettivo W
+radice r
+database nessuno
+scelta r s rango 1
+tutte s
+fine

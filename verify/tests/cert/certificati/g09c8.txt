@@ -1,0 +1,10 @@
+CERTIFICATO 1
+nome g09c8
+istanza astratta
+tipo PERDE
+obiettivo W
+radice d
+database nessuno
+scelta d d2 rango 1
+tutte d2 rango 0
+fine

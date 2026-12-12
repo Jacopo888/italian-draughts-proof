@@ -1,0 +1,10 @@
+CERTIFICATO 1
+nome x_rango_massimo
+istanza astratta
+tipo PERDE
+obiettivo B
+radice r
+database nessuno
+scelta r s rango 4294967295
+tutte s rango 0
+fine

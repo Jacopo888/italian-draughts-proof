@@ -1,0 +1,17 @@
+-- Configuring done (0.2s)
+-- Generating done (0.2s)
+-- Build files have been written to: <home>/dama-build/sol-gestore2-solver
+[1/6] Building CXX object CMakeFiles/solver_lib.dir/src/libro_guida.cpp.o
+[2/6] Building CXX object CMakeFiles/solver_lib.dir/src/output.cpp.o
+[3/6] Linking CXX static library libsolver_lib.a
+[4/6] Building CXX object CMakeFiles/dama_solver.dir/src/selftest.cpp.o
+[5/6] Building CXX object CMakeFiles/dama_solver.dir/src/main.cpp.o
+[6/6] Linking CXX executable dama_solver
+-- Configuring done (0.1s)
+-- Generating done (0.2s)
+-- Build files have been written to: <home>/dama-build/sol-gestore2-verify
+ninja: no work to do.
+-- Configuring done (0.1s)
+-- Generating done (0.1s)
+-- Build files have been written to: <home>/dama-build/sol-gestore2-egdb_raw
+ninja: no work to do.

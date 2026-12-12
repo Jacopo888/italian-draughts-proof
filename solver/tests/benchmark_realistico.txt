@@ -1,0 +1,8 @@
+# Opening region, same 10^8 expansion budget, full 2-8 DB with ablation to 6.
+# 2 GiB table exercises DRAM/TLB; 8 MiB table exercises replacement.
+# 60 s search cap (plus the unchanged extraction budget); censored, never a solve time.
+# Frozen for this round. Repeat serially and alternate the compared variants.
+r01 W:W21,22,23,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,9,10,11,12 W indizi kingsrow2 6 100000000 tabella=2048 secondi=60
+r02 W:W21,22,23,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,9,10,11,12 W indizi kingsrow2 6 100000000 tabella=8 secondi=60
+r03 B:W18,22,23,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,9,10,11,12 W indizi kingsrow2 6 100000000 tabella=2048 secondi=60
+r04 B:W18,22,23,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,9,10,11,12 W indizi kingsrow2 6 100000000 tabella=8 secondi=60

@@ -1,0 +1,13 @@
+CERTIFICATO 1
+nome g12c9
+istanza astratta
+tipo NON_PERDE
+obiettivo W
+radice a
+database nessuno
+scelta r a
+tutte a
+scelta c r
+scelta d f
+tutte f
+fine

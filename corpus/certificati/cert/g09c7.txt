@@ -1,0 +1,9 @@
+CERTIFICATO 1
+nome g09c7
+istanza astratta
+tipo PERDE
+obiettivo W
+radice d
+database grafo
+foglia d rango 0
+fine

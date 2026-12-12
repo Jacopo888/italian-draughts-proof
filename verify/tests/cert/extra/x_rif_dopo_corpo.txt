@@ -1,0 +1,11 @@
+CERTIFICATO 1
+nome x_rif_dopo_corpo
+istanza astratta
+tipo NON_PERDE
+obiettivo W
+radice r
+database nessuno
+scelta r s
+rif 1 nome:g02c1 NON_PERDE W r
+tutte s
+fine

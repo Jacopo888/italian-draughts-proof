@@ -1,0 +1,32 @@
+confronta.py: seed=sol-core2-final impls=core,verify jobs=8 gens=uniform:250000, playout:250000, capture:250000, stress:250000
+input conformity: 112 batch lines and 32 command-line cases OK
+
+coverage (counted on the agreed outputs)                uniform    playout    capture     stress      total
+positions tested                                         250000     250000     250000     250000    1000000
+positions without kings                                   55439      97783      19385      21300     193907
+positions with kings only                                 54926      25779       6780      12857     100342
+positions with no legal move                              16171       3321        205          0      19697
+positions with quiet moves only                          100797     189315      13438          0     303550
+positions with a compulsory capture                      133032      57364     236357     250000     676753
+captures with 2+ legal successors                         41195       8926      36549      61835     148505
+captures removing 2+ pieces                               33078       7878     191372     200527     432855
+captures removing 3+ pieces                                5677        437     147808     134532     288454
+captures removing 4+ pieces                                 813         15     101482      79462     181772
+captures removing 5+ pieces                                 144          1      58817      53297     112259
+captures made by a king                                   90108      10357     176555     183643     460663
+captures made by a man                                    42924      47007      59802      66357     216090
+a king capturing at least 1 king                          70785       3720     139010     137156     350671
+a king capturing at least 2 kings                         16809        148      91689      80900     189546
+a capture taking both kings and men                        7083        365      95243      82082     184773
+king captures, N>=2, with 2+ legal successors              4176        114      19142      32099      55531
+captures ending on the origin square                        289          2      23446      30098      53835
+a man promoting at the end of a capture                   13326       4645      19774      60224      97969
+a man promoting with a quiet move                         30437      19840       5284          0      55561
+positions with perft 1..3 compared                          223        238        251        270        982
+positions with deep perft compared (core vs verify)           1          1          2          3          7
+leaves counted by the deep perft checks                       0       7187      29243       2775      39205
+largest number of pieces removed by one capture               8          5          9          9          9
+random games played (playout)                                 0       3322          0          0       3322
+generator retries (rejected drafts)                           0          0      26142     261372     287514
+elapsed: 17.0 s
+RESULT: OK, no disagreement (1000000 positions)

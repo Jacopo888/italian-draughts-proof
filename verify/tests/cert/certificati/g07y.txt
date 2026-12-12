@@ -1,0 +1,12 @@
+CERTIFICATO 1
+nome g07y
+istanza astratta
+tipo NON_PERDE
+obiettivo W
+radice c
+database nessuno
+rif 1 nome:g07x NON_PERDE W a
+scelta c d
+tutte d
+uscita a 1
+fine

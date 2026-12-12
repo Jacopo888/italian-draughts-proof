@@ -1,0 +1,10 @@
+CERTIFICATO 1
+nome r1c3
+istanza dama
+tipo NON_PERDE
+obiettivo W
+radice W:W30:BK26,K27
+regole @REGOLE@
+database nessuno
+scelta W:W30:BK26,K27 B:W26:BK27
+fine

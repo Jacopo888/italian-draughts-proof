@@ -1,0 +1,6 @@
+# Kingsrow decides from the start, with soft line shares (f6d3044), the leader's return on a line's proof and the
+# 'shares' trace rows (03d5992). Same settings as plan4 (12 G cap, 48 GiB table and archive, 28 cores per team).
+kW18_K2s W18 - 4 cap=12000000000 env=DAMA_GARA_DIVISA=1 env=DAMA_GARA_KR=2 env=DAMA_GARA_RIESAME=1000000 env=DAMA_GARA_ELENCO=$SRC/tools/gara/kr_ordine_W18.txt
+k134_K2s 134 - 3 cap=12000000000 env=DAMA_GARA_DIVISA=1 env=DAMA_GARA_KR=2 env=DAMA_GARA_RIESAME=1000000 env=DAMA_GARA_ELENCO=$SRC/tools/gara/kr_ordine_134.txt
+k178_K2s 178 - 3 cap=12000000000 env=DAMA_GARA_DIVISA=1 env=DAMA_GARA_KR=2 env=DAMA_GARA_RIESAME=1000000 env=DAMA_GARA_ELENCO=$SRC/tools/gara/kr_ordine_178.txt
+kW18_K3s W18 - 2 cap=12000000000 env=DAMA_GARA_DIVISA=1 env=DAMA_GARA_KR=3 env=DAMA_GARA_RIESAME=1000000 env=DAMA_GARA_ELENCO=$SRC/tools/gara/kr_ordine_W18.txt

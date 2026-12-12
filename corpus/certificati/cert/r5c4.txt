@@ -1,0 +1,10 @@
+CERTIFICATO 1
+nome r5c4
+istanza dama
+tipo NON_PERDE
+obiettivo B
+radice B:W30:BK22,K27
+regole @REGOLE@
+database nessuno
+scelta B:W30:BK22,K27 W:W30:BK21,K27
+fine

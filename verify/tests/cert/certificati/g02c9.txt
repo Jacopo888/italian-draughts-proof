@@ -1,0 +1,11 @@
+CERTIFICATO 1
+nome g02c9
+istanza astratta
+tipo PERDE
+obiettivo B
+radice r
+database nessuno
+scelta r t rango 2
+tutte t rango 1
+scelta u u rango 0
+fine

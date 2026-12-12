@@ -1,0 +1,10 @@
+CERTIFICATO 1
+nome g05c7
+istanza astratta
+tipo NON_PERDE
+obiettivo B
+radice b
+database nessuno
+scelta b d
+tutte d
+fine

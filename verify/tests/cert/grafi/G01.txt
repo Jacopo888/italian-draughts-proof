@@ -1,0 +1,3 @@
+GRAFO 1
+nodo a W ->
+fine

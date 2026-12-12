@@ -1,0 +1,10 @@
+CERTIFICATO 1
+nome g14c
+istanza astratta
+tipo PERDE
+obiettivo W
+radice c
+database nessuno
+scelta c d rango 1
+tutte d rango 0
+fine

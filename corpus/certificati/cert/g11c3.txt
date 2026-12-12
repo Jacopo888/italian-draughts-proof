@@ -1,0 +1,10 @@
+CERTIFICATO 1
+nome g11c3
+istanza astratta
+tipo PERDE
+obiettivo W
+radice a
+database nessuno
+tutte a rango 1
+tutte b rango 0
+fine

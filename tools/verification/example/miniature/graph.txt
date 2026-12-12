@@ -1,0 +1,7 @@
+GRAFO 1
+# node <id> <side to move> -> <successors>
+nodo a W -> b
+nodo b B -> a c
+nodo c W -> b d
+nodo d B ->
+fine

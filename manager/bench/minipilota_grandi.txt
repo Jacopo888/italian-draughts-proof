@@ -1,0 +1,5 @@
+# Mini-pilot, large targets: no single job of 10^7 expansions solves them (job 36599).
+# name  FEN  goal  initialisation  B0  R  D  minutes
+l1 W:W9,20,21,24,25,31,32:B1,2,4,5,8,19 W mobilita 1000000 2 2 15
+l2 W:W19,25,26,30,31,32:B3,4,7,8,9,10,24 W costante 1000000 2 2 15
+l3 B:W18,24,27,29,30,32:B1,2,3,5,8,15 B mobilita 1000000 2 2 15

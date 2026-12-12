@@ -1,0 +1,10 @@
+CERTIFICATO 1
+nome g02c8
+istanza astratta
+tipo PERDE
+obiettivo B
+radice r
+database nessuno
+scelta r s rango 0
+tutte s rango 0
+fine

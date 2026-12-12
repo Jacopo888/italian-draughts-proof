@@ -1,0 +1,10 @@
+# Mini-pilot, job granularity on one target (p052, goal W, constant initialisation):
+# budget per job B0, attempts R, depth D of the upper graph. Reference: m1 of minipilota.txt.
+# name  FEN  goal  initialisation  B0  R  D  minutes
+g_b4 B:W22,24,25,28,31,32:B1,2,5,8,9,15 W costante 10000 2 2 5
+g_b6 B:W22,24,25,28,31,32:B1,2,5,8,9,15 W costante 1000000 2 2 5
+g_b7 B:W22,24,25,28,31,32:B1,2,5,8,9,15 W costante 10000000 1 0 5
+g_r1 B:W22,24,25,28,31,32:B1,2,5,8,9,15 W costante 100000 1 2 5
+g_r3 B:W22,24,25,28,31,32:B1,2,5,8,9,15 W costante 100000 3 2 5
+g_d1 B:W22,24,25,28,31,32:B1,2,5,8,9,15 W costante 100000 2 1 5
+g_d3 B:W22,24,25,28,31,32:B1,2,5,8,9,15 W costante 100000 2 3 5

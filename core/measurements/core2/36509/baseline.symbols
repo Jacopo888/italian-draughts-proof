@@ -1,0 +1,22 @@
+0000000000000000 0000000000000008 V DW.ref.__gxx_personality_v0
+0000000000000aa0 0000000000000011 T dama::initial_position()
+0000000000000ac0 000000000000003d T dama::is_valid(dama::Position const&)
+0000000000000000 000000000000004f t dama::(anonymous namespace)::CaptureGen::complete(int, unsigned int, unsigned long) [clone .cold]
+0000000000001f20 00000000000000e8 T dama::color_swap(dama::Position const&)
+00000000000005b0 00000000000000ef t void dama::(anonymous namespace)::CaptureGen::dfs<true, 0>(int, unsigned int, unsigned long, unsigned int) [clone .constprop.0]
+0000000000000000 0000000000000100 u dama::geo::T
+00000000000004a0 000000000000010e t void dama::(anonymous namespace)::CaptureGen::dfs<true, 0>(int, unsigned int, unsigned long, unsigned int) [clone .constprop.1]
+0000000000000390 000000000000010e t void dama::(anonymous namespace)::CaptureGen::dfs<true, 0>(int, unsigned int, unsigned long, unsigned int) [clone .constprop.2]
+0000000000000270 000000000000011e t void dama::(anonymous namespace)::CaptureGen::dfs<true, 0>(int, unsigned int, unsigned long, unsigned int) [clone .constprop.3]
+0000000000000140 0000000000000122 t void dama::(anonymous namespace)::CaptureGen::dfs<true, 0>(int, unsigned int, unsigned long, unsigned int)
+0000000000000000 0000000000000133 t dama::(anonymous namespace)::CaptureGen::complete(int, unsigned int, unsigned long)
+0000000000000960 0000000000000137 t dama::(anonymous namespace)::generate_captures(dama::Position const&, dama::SuccessorList&, unsigned int)
+0000000000000810 0000000000000143 t void dama::(anonymous namespace)::CaptureGen::dfs<false, 2>(int, unsigned int, unsigned long, unsigned int) [clone .constprop.0]
+00000000000006a0 0000000000000161 t void dama::(anonymous namespace)::CaptureGen::dfs<false, 0>(int, unsigned int, unsigned long, unsigned int) [clone .constprop.0]
+0000000000000b00 000000000000019b T dama::has_capture(dama::Position const&)
+0000000000000ca0 0000000000000243 T dama::has_capture_either_side(dama::Position const&)
+0000000000000ef0 000000000000026e T dama::has_legal_move(dama::Position const&)
+0000000000001c00 000000000000031e T dama::count_successors(dama::Position const&)
+0000000000002010 000000000000051d T dama::perft(dama::Position const&, int)
+0000000000000000 0000000000000990 r dama::(anonymous namespace)::M
+0000000000001160 0000000000000a98 T dama::generate_successors(dama::Position const&, dama::SuccessorList&)

@@ -1,0 +1,44 @@
+# Articoli scaricati: restano su disco, non nel repository (dimensione e diritti)
+papers/
+
+# Materiale di terzi senza licenza esplicita
+third_party/
+
+# Prodotti di compilazione e cache
+build/
+__pycache__/
+*.pyc
+*.o
+*.obj
+*.exe
+*.dll
+*.sif
+
+# Dati grandi
+*.cpr
+*.cpr1
+*.idx
+*.idx1
+*.bin
+# ...tranne i certificati minuscoli dell'esempio del kit di verifica
+!tools/verification/example/**/*.bin
+
+# Risultati riportati dal cluster dagli agenti di ottimizzazione
+_cluster/
+
+# Dati derivati dal libro di Kingsrow (docs/LIBRO_COME_GUIDA.md): mai nel repository
+_libro/
+_libro_carico/
+tools/libro/_carico_uscite/
+
+# Liste private dei bersagli derivate dal libro, copiate dal wrapper solo per le misure
+manager/bench/_privati/
+
+# Dati derivati dai sorgenti di Gilbert per il confronto (tools/confronto_gilbert): mai nel repository
+tools/confronto_gilbert/_dati/
+
+# Bersagli della misura "da sola" (docs/ORDINE_DELLE_MOSSE.md 8.8): posizioni derivate dal libro
+tools/ordine_mosse/_carico_da_sola/
+
+# Campione parallelo (docs/CAMPIONE_PARALLELO.md): code e parametri derivati dal libro
+tools/camp/_carico/

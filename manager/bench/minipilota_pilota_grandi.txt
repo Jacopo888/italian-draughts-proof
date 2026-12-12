@@ -1,0 +1,9 @@
+# Large targets of docs/GESTORE_PER_IL_PILOTA.md with the recommended search options
+# (`raccomandata`): l1-l3 of minipilota_grandi.txt and two larger ones (job 36599: no
+# single job of 10^7 expansions solves them, with either initialisation).
+# name  FEN  goal  initialisation  B0  R  D  minutes
+l1 W:W9,20,21,24,25,31,32:B1,2,4,5,8,19 W raccomandata 1000000 2 2 10
+l2 W:W19,25,26,30,31,32:B3,4,7,8,9,10,24 W raccomandata 1000000 2 2 10
+l3 B:W18,24,27,29,30,32:B1,2,3,5,8,15 B raccomandata 1000000 2 2 10
+x1 W:W24,25,27,29,31,32:B1,2,4,8,13,19 B raccomandata 1000000 2 2 10
+x2 B:W14,21,25,29,31,32:B1,2,4,7,8,9 W raccomandata 1000000 2 2 10

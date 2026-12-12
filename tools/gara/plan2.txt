@@ -1,0 +1,15 @@
+# Step 2 (docs/GARA_MOSSE_X.md §3): conditional split on (DAMA_GARA_DIVISA=1, defaults) against off, 12 G cap,
+# 48 GiB table and archive, 28 cores per team; then the checks where the worker already closes.
+# Runs are interleaved by repetition.
+s178_off 178 - 5 cap=12000000000
+s178_on  178 - 5 cap=12000000000 env=DAMA_GARA_DIVISA=1
+s134_off 134 - 5 cap=12000000000
+s134_on  134 - 5 cap=12000000000 env=DAMA_GARA_DIVISA=1
+sW18_off W18 - 5 cap=12000000000
+sW18_on  W18 - 5 cap=12000000000 env=DAMA_GARA_DIVISA=1
+c117_28_off 117 - 3
+c117_28_on  117 - 3 env=DAMA_GARA_DIVISA=1
+c117_14_off 117 - 3 cores=14
+c117_14_on  117 - 3 cores=14 env=DAMA_GARA_DIVISA=1
+cL20_off L20 - 3
+cL20_on  L20 - 3 env=DAMA_GARA_DIVISA=1

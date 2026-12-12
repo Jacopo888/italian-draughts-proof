@@ -1,0 +1,58 @@
+# egdb_bench variant native+stats, stats on, hardware threads 112
+# db /work/<user>/dama/db_2_8/app pieces 2-8 manifest 7a46c08f8bb16d9b378df4f0ea2f4e7971a309adef5b2c7f20153cb1349d946d
+# open: egdb_raw 0.202773 s, egdb 0.223691 s; mapped 4959497160 B, blocks 1211142, index 21851368 B, checkpoints (virtual) 77513088 B, flat 29303578 B in 60 subslices
+# n 1000000 reps 2 seed 20261113 flat 5 prebuild 0 checkpoints 1 buckets 1 huge_pages 1 seg_bytes 256
+workload	impl	variant	threads	rep	ops	seconds	ops_per_s	ns_per_op	speedup_vs_raw	cpu_seconds	cpu_ns_per_op	cpu_speedup_vs_raw	checksum	extra
+# self-check random: 19608 positions, 0 mismatches
+random	egdb_raw	native+stats	1	1	1000000	1.4511	689129	1451.1	0.00	1.4509	1450.9	0.00	1775503	0
+# stats random egdb_raw threads 1 rep 1: lookups 0 early 0 single 0 flat 0 block 0 checkpoint_hits 0 checkpoint_builds 0 bytes_scanned 0 not_cheap 0 cursor_values 0
+random	egdb_raw	native+stats	1	2	1000000	1.2085	827465	1208.5	0.00	1.2084	1208.4	0.00	1775503	0
+# stats random egdb_raw threads 1 rep 2: lookups 0 early 0 single 0 flat 0 block 0 checkpoint_hits 0 checkpoint_builds 0 bytes_scanned 0 not_cheap 0 cursor_values 0
+random	egdb_raw	native+stats	1	median	1000000	1.4511	689129	1451.1	1.00	1.4509	1450.9	1.00	1775503	0
+random	egdb_single	native+stats	1	1	1000000	0.8789	1137796	878.9	1.65	0.8788	878.8	1.65	1775503	0
+# stats random egdb_single threads 1 rep 1: lookups 1000000 early 0 single 176202 flat 204658 block 619140 checkpoint_hits 457496 checkpoint_builds 161644 bytes_scanned 740669038 not_cheap 0 cursor_values 0
+random	egdb_single	native+stats	1	2	1000000	0.2631	3801281	263.1	5.52	0.2630	263.0	5.52	1775503	0
+# stats random egdb_single threads 1 rep 2: lookups 1000000 early 0 single 176202 flat 204658 block 619140 checkpoint_hits 619140 checkpoint_builds 0 bytes_scanned 78940386 not_cheap 0 cursor_values 0
+random	egdb_single	native+stats	1	median	1000000	0.8789	1137796	878.9	1.65	0.8788	878.8	1.65	1775503	0
+random	egdb_prepare_finish	native+stats	1	1	1000000	0.2296	4354911	229.6	6.32	0.2295	229.5	6.32	1775503	0
+# stats random egdb_prepare_finish threads 1 rep 1: lookups 1000000 early 0 single 176202 flat 204658 block 619140 checkpoint_hits 619140 checkpoint_builds 0 bytes_scanned 78940386 not_cheap 0 cursor_values 0
+random	egdb_prepare_finish	native+stats	1	2	1000000	0.2276	4393424	227.6	6.38	0.2275	227.5	6.38	1775503	0
+# stats random egdb_prepare_finish threads 1 rep 2: lookups 1000000 early 0 single 176202 flat 204658 block 619140 checkpoint_hits 619140 checkpoint_builds 0 bytes_scanned 78940386 not_cheap 0 cursor_values 0
+random	egdb_prepare_finish	native+stats	1	median	1000000	0.2296	4354911	229.6	6.32	0.2295	229.5	6.32	1775503	0
+random	egdb_batch16	native+stats	1	1	1000000	0.1515	6601723	151.5	9.58	0.1514	151.4	9.59	1775503	0
+# stats random egdb_batch16 threads 1 rep 1: lookups 1000000 early 0 single 176202 flat 204658 block 619140 checkpoint_hits 619140 checkpoint_builds 0 bytes_scanned 78940386 not_cheap 0 cursor_values 0
+random	egdb_batch16	native+stats	1	2	1000000	0.1532	6527817	153.2	9.47	0.1531	153.1	9.48	1775503	0
+# stats random egdb_batch16 threads 1 rep 2: lookups 1000000 early 0 single 176202 flat 204658 block 619140 checkpoint_hits 619140 checkpoint_builds 0 bytes_scanned 78940386 not_cheap 0 cursor_values 0
+random	egdb_batch16	native+stats	1	median	1000000	0.1532	6527817	153.2	9.47	0.1531	153.1	9.48	1775503	0
+random	egdb_if_cheap	native+stats	1	1	1000000	0.2457	4069639	245.7	5.91	0.2456	245.6	5.91	1775503	1000000
+# stats random egdb_if_cheap threads 1 rep 1: lookups 1000000 early 0 single 176202 flat 204658 block 619140 checkpoint_hits 619140 checkpoint_builds 0 bytes_scanned 78940386 not_cheap 0 cursor_values 0
+random	egdb_if_cheap	native+stats	1	2	1000000	0.2469	4050952	246.9	5.88	0.2468	246.8	5.88	1775503	1000000
+# stats random egdb_if_cheap threads 1 rep 2: lookups 1000000 early 0 single 176202 flat 204658 block 619140 checkpoint_hits 619140 checkpoint_builds 0 bytes_scanned 78940386 not_cheap 0 cursor_values 0
+random	egdb_if_cheap	native+stats	1	median	1000000	0.2469	4050952	246.9	5.88	0.2468	246.8	5.88	1775503	1000000
+# search: 174420 nodes, 1000002 successors (5.7333 per node), quiet 827747, with a value 1000002
+# self-check search: 19608 positions, 0 mismatches
+search	egdb_raw	native+stats	1	1	1000000	1.1446	873703	1144.6	0.00	1.1444	1144.4	0.00	1897124	0
+# stats search egdb_raw threads 1 rep 1: lookups 0 early 0 single 0 flat 0 block 0 checkpoint_hits 0 checkpoint_builds 0 bytes_scanned 0 not_cheap 0 cursor_values 0
+search	egdb_raw	native+stats	1	2	1000000	1.1075	902971	1107.5	0.00	1.1073	1107.3	0.00	1897124	0
+# stats search egdb_raw threads 1 rep 2: lookups 0 early 0 single 0 flat 0 block 0 checkpoint_hits 0 checkpoint_builds 0 bytes_scanned 0 not_cheap 0 cursor_values 0
+search	egdb_raw	native+stats	1	median	1000000	1.1446	873703	1144.6	1.00	1.1444	1144.4	1.00	1897124	0
+search	egdb_single	native+stats	1	1	1000002	0.1745	5731892	174.5	6.56	0.1743	174.3	6.56	1897128	0
+# stats search egdb_single threads 1 rep 1: lookups 1000002 early 2853 single 139889 flat 186429 block 670831 checkpoint_hits 670831 checkpoint_builds 0 bytes_scanned 85934809 not_cheap 0 cursor_values 0
+search	egdb_single	native+stats	1	2	1000002	0.1578	6338057	157.8	7.25	0.1577	157.7	7.26	1897128	0
+# stats search egdb_single threads 1 rep 2: lookups 1000002 early 2853 single 139889 flat 186429 block 670831 checkpoint_hits 670831 checkpoint_builds 0 bytes_scanned 85934809 not_cheap 0 cursor_values 0
+search	egdb_single	native+stats	1	median	1000002	0.1745	5731892	174.5	6.56	0.1743	174.3	6.56	1897128	0
+search	egdb_prepare_finish	native+stats	1	1	1000002	0.1441	6937973	144.1	7.94	0.1440	144.0	7.95	1897128	0
+# stats search egdb_prepare_finish threads 1 rep 1: lookups 1000002 early 2853 single 139889 flat 186429 block 670831 checkpoint_hits 670831 checkpoint_builds 0 bytes_scanned 85934809 not_cheap 0 cursor_values 0
+search	egdb_prepare_finish	native+stats	1	2	1000002	0.1534	6518564	153.4	7.46	0.1533	153.3	7.46	1897128	0
+# stats search egdb_prepare_finish threads 1 rep 2: lookups 1000002 early 2853 single 139889 flat 186429 block 670831 checkpoint_hits 670831 checkpoint_builds 0 bytes_scanned 85934809 not_cheap 0 cursor_values 0
+search	egdb_prepare_finish	native+stats	1	median	1000002	0.1534	6518564	153.4	7.46	0.1533	153.3	7.46	1897128	0
+search	egdb_batch_node	native+stats	1	1	1000002	0.1223	8178823	122.3	9.36	0.1222	122.2	9.37	1897128	0
+# stats search egdb_batch_node threads 1 rep 1: lookups 1000002 early 2853 single 139889 flat 186429 block 670831 checkpoint_hits 670831 checkpoint_builds 0 bytes_scanned 85934809 not_cheap 0 cursor_values 0
+search	egdb_batch_node	native+stats	1	2	1000002	0.1219	8204446	121.9	9.39	0.1218	121.8	9.40	1897128	0
+# stats search egdb_batch_node threads 1 rep 2: lookups 1000002 early 2853 single 139889 flat 186429 block 670831 checkpoint_hits 670831 checkpoint_builds 0 bytes_scanned 85934809 not_cheap 0 cursor_values 0
+search	egdb_batch_node	native+stats	1	median	1000002	0.1223	8178823	122.3	9.36	0.1222	122.2	9.37	1897128	0
+search	egdb_if_cheap	native+stats	1	1	1000002	0.1539	6498106	153.9	7.44	0.1538	153.8	7.44	1897128	1000002
+# stats search egdb_if_cheap threads 1 rep 1: lookups 1000002 early 2853 single 139889 flat 186429 block 670831 checkpoint_hits 670831 checkpoint_builds 0 bytes_scanned 85934809 not_cheap 0 cursor_values 0
+search	egdb_if_cheap	native+stats	1	2	1000002	0.1556	6426565	155.6	7.36	0.1555	155.5	7.36	1897128	1000002
+# stats search egdb_if_cheap threads 1 rep 2: lookups 1000002 early 2853 single 139889 flat 186429 block 670831 checkpoint_hits 670831 checkpoint_builds 0 bytes_scanned 85934809 not_cheap 0 cursor_values 0
+search	egdb_if_cheap	native+stats	1	median	1000002	0.1556	6426565	155.6	7.36	0.1555	155.5	7.36	1897128	1000002

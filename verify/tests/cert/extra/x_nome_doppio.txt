@@ -1,0 +1,11 @@
+CERTIFICATO 1
+nome x_nome_doppio
+istanza astratta
+tipo NON_PERDE
+obiettivo W
+radice r
+database nessuno
+rif 1 nome:x_gemello NON_PERDE W r
+scelta r s
+uscita s 1
+fine

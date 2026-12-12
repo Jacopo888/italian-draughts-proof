@@ -1,0 +1,11 @@
+CERTIFICATO 1
+nome g15c2
+istanza astratta
+tipo NON_PERDE
+obiettivo B
+radice p
+database nessuno
+tutte p
+scelta q p
+scelta r p
+fine

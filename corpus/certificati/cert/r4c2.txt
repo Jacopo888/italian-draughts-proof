@@ -1,0 +1,10 @@
+CERTIFICATO 1
+nome r4c2
+istanza dama
+tipo NON_PERDE
+obiettivo W
+radice B:WK14:B10
+regole @REGOLE@
+database finta @T1@
+foglia B:WK14:B10
+fine

@@ -1,0 +1,11 @@
+CERTIFICATO 1
+nome x_uscita_non_usata
+istanza astratta
+tipo NON_PERDE
+obiettivo W
+radice s
+database nessuno
+rif 1 nome:g02c1 NON_PERDE W r
+uscita r 1
+tutte s
+fine

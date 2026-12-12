@@ -1,0 +1,131 @@
+EFFFFFF..FFFFFF.F
+======================================================================
+ERROR: test_book_change_after_cached_guide_is_rejected (__main__.RevisioneSpreco.test_book_change_after_cached_guide_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<home>/dama-sol-gestore2/manager/tests/test_spreco_review.py", line 72, in test_book_change_after_cached_guide_is_rejected
+    g.st.lavori[l.id] = l
+    ^^^^
+AttributeError: 'GestoreContinuo' object has no attribute 'st'. Did you mean: 'ist'?
+
+======================================================================
+FAIL: test_config_rejects_invalid_book_parameters (__main__.RevisioneSpreco.test_config_rejects_invalid_book_parameters) (attr='passo')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<home>/dama-sol-gestore2/manager/tests/test_spreco_review.py", line 60, in test_config_rejects_invalid_book_parameters
+    with self.assertRaises(ErroreConfig):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: ErroreConfig not raised
+
+======================================================================
+FAIL: test_config_rejects_invalid_book_parameters (__main__.RevisioneSpreco.test_config_rejects_invalid_book_parameters) (attr='fattore')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<home>/dama-sol-gestore2/manager/tests/test_spreco_review.py", line 60, in test_config_rejects_invalid_book_parameters
+    with self.assertRaises(ErroreConfig):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: ErroreConfig not raised
+
+======================================================================
+FAIL: test_config_rejects_invalid_book_parameters (__main__.RevisioneSpreco.test_config_rejects_invalid_book_parameters) (attr='livelli')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<home>/dama-sol-gestore2/manager/tests/test_spreco_review.py", line 60, in test_config_rejects_invalid_book_parameters
+    with self.assertRaises(ErroreConfig):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: ErroreConfig not raised
+
+======================================================================
+FAIL: test_config_rejects_invalid_book_parameters (__main__.RevisioneSpreco.test_config_rejects_invalid_book_parameters) (attr='seme')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<home>/dama-sol-gestore2/manager/tests/test_spreco_review.py", line 60, in test_config_rejects_invalid_book_parameters
+    with self.assertRaises(ErroreConfig):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: ErroreConfig not raised
+
+======================================================================
+FAIL: test_config_rejects_invalid_book_parameters (__main__.RevisioneSpreco.test_config_rejects_invalid_book_parameters) (attr='semplifica')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<home>/dama-sol-gestore2/manager/tests/test_spreco_review.py", line 60, in test_config_rejects_invalid_book_parameters
+    with self.assertRaises(ErroreConfig):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: ErroreConfig not raised
+
+======================================================================
+FAIL: test_config_rejects_invalid_book_parameters (__main__.RevisioneSpreco.test_config_rejects_invalid_book_parameters) (attr='sha')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<home>/dama-sol-gestore2/manager/tests/test_spreco_review.py", line 60, in test_config_rejects_invalid_book_parameters
+    with self.assertRaises(ErroreConfig):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: ErroreConfig not raised
+
+======================================================================
+FAIL: test_manager_rejects_worker_invalid_hints (__main__.RevisioneSpreco.test_manager_rejects_worker_invalid_hints) (line='pos garbage 1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<home>/dama-sol-gestore2/manager/tests/test_spreco_review.py", line 37, in test_manager_rejects_worker_invalid_hints
+    with self.assertRaises(libro_guida.ErroreLibro):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ErroreLibro not raised
+
+======================================================================
+FAIL: test_manager_rejects_worker_invalid_hints (__main__.RevisioneSpreco.test_manager_rejects_worker_invalid_hints) (line='pos W:W1:B5 1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<home>/dama-sol-gestore2/manager/tests/test_spreco_review.py", line 37, in test_manager_rejects_worker_invalid_hints
+    with self.assertRaises(libro_guida.ErroreLibro):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ErroreLibro not raised
+
+======================================================================
+FAIL: test_manager_rejects_worker_invalid_hints (__main__.RevisioneSpreco.test_manager_rejects_worker_invalid_hints) (line='pos W:W21:B21 1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<home>/dama-sol-gestore2/manager/tests/test_spreco_review.py", line 37, in test_manager_rejects_worker_invalid_hints
+    with self.assertRaises(libro_guida.ErroreLibro):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ErroreLibro not raised
+
+======================================================================
+FAIL: test_manager_rejects_worker_invalid_hints (__main__.RevisioneSpreco.test_manager_rejects_worker_invalid_hints) (line='pos W:W21:B5 100001')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<home>/dama-sol-gestore2/manager/tests/test_spreco_review.py", line 37, in test_manager_rejects_worker_invalid_hints
+    with self.assertRaises(libro_guida.ErroreLibro):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ErroreLibro not raised
+
+======================================================================
+FAIL: test_manager_rejects_worker_invalid_hints (__main__.RevisioneSpreco.test_manager_rejects_worker_invalid_hints) (line='pos W:W21:B5 1 -1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<home>/dama-sol-gestore2/manager/tests/test_spreco_review.py", line 37, in test_manager_rejects_worker_invalid_hints
+    with self.assertRaises(libro_guida.ErroreLibro):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ErroreLibro not raised
+
+======================================================================
+FAIL: test_manager_rejects_worker_invalid_hints (__main__.RevisioneSpreco.test_manager_rejects_worker_invalid_hints) (line='fine junk')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<home>/dama-sol-gestore2/manager/tests/test_spreco_review.py", line 37, in test_manager_rejects_worker_invalid_hints
+    with self.assertRaises(libro_guida.ErroreLibro):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ErroreLibro not raised
+
+======================================================================
+FAIL: test_reservation_cannot_hide_current_reporter (__main__.RevisioneSpreco.test_reservation_cannot_hide_current_reporter)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<home>/dama-sol-gestore2/manager/tests/test_spreco_review.py", line 92, in test_reservation_cannot_hide_current_reporter
+    self.assertGreaterEqual(g.memoria_tentativo(l, 256000000), g.memoria_tentativo(l))
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 6.2 not greater than or equal to 10.2
+
+----------------------------------------------------------------------
+Ran 7 tests in 9.730s
+
+FAILED (failures=13, errors=1)

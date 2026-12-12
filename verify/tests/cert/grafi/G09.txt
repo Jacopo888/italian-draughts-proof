@@ -1,0 +1,16 @@
+GRAFO 1
+nodo r W -> a b c d
+nodo a B -> a2
+nodo a2 W -> a
+nodo b B -> b2
+nodo b2 W ->
+nodo c B -> c2
+nodo c2 W ->
+nodo d B -> d2
+nodo d2 W ->
+db a P
+db b fuori
+db b2 V
+db c V cert
+db d V
+fine

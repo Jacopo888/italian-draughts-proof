@@ -1,0 +1,26 @@
+Corpus of docs/CERTIFICATI.md section 8, extracted by ref/estrai_corpus.py.
+Do not edit by hand: change the specification and run the script again.
+
+grafi/       abstract graphs (5.2), one per G01..G15
+cert/        certificates (5.3), one file per 'nome'; r4c3_t2.txt and
+             r5c1_regole0.txt are the derived files of R4-4 and R5-6
+tabelle/     fake tables T1, T2 (5.4)
+VALORI.tsv   true values of section 8 (graph, node, side, value, G_W, G_B)
+MANIFEST.tsv one line per case, tab separated:
+  caso         case id of section 8
+  grafo        graph file (abstract instance, --grafo) or '-' (draughts instance)
+  db           'finta <table file>' to load with --db, or '-'
+  tipo obiettivo radice   the request (--richiesta)
+  principale   main certificate
+  pacchetto    other certificates of the package, comma separated, or '-'
+  atteso       VALIDO | NON_VALIDO
+  codice certificato nodo   expected error ('-' when VALIDO)
+  premesse     expected PREMESSA lines, ';' separated, or '-'
+  discrepanza  '-' or a note: the entry disagrees with the normative
+               definitions (kept as written; see ref/README.md)
+  testo        the sentence of the specification (for humans)
+
+Placeholders, to be replaced by the test harness before checking (8.1):
+  @REGOLE@  SHA-256 of docs/REGOLE.md after CR LF -> LF
+  @T1@ @T2@ SHA-256 of tabelle/t1.txt, tabelle/t2.txt after CR LF -> LF
+The package of a case is exactly the listed files: build a fresh folder per case.

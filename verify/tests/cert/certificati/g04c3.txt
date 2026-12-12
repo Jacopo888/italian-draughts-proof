@@ -1,0 +1,9 @@
+CERTIFICATO 1
+nome g04c3
+istanza astratta
+tipo PERDE
+obiettivo W
+radice p
+database grafo
+foglia p rango 0
+fine

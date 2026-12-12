@@ -1,0 +1,5 @@
+# Local smoke test of misura_lente.sh (laptop, 2-8 database), list manager/bench/minipilota.txt.
+# <phase> <lane> <target> <cores> <cap minutes>
+1 a m1 2 4
+2 a m1 1 4
+2 b s1 1 3

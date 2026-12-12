@@ -1,0 +1,2 @@
+# binary certificates: never convert line endings (their names are digests of their bytes)
+*.bin binary

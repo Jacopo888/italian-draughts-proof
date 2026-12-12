@@ -1,0 +1,11 @@
+CERTIFICATO 1
+nome g04y
+istanza astratta
+tipo PERDE
+obiettivo W
+radice q
+database nessuno
+rif 1 nome:g04x PERDE W p
+scelta q p rango 0
+uscita p 1
+fine

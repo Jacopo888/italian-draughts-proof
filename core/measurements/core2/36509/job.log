@@ -1,0 +1,65 @@
+nodo cpu03  inizio Fri Nov 13 18:10:52 CET 2026  g++ 13.3.0  carico del nodo: 0.06 0.48 1.46
+5950ba8b314a1fc58644badef6cf97e9d8802a7c1e1ada3eec3e23ab3d764b25  /work/<user>/dama/sol/core2/build/baseline-src/core/src/movegen.cpp
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /work/<user>/dama/sol/core2/build/baseline-native
+[1/10] Building CXX object CMakeFiles/damacore.dir/src/fen.cpp.o
+[2/10] Building CXX object CMakeFiles/damacore.dir/src/movegen.cpp.o
+[3/10] Building CXX object CMakeFiles/dama_core.dir/src/main.cpp.o
+[4/10] Building CXX object CMakeFiles/perft_check.dir/tests/perft_check.cpp.o
+[5/10] Building CXX object CMakeFiles/damacore.dir/src/selftest.cpp.o
+[6/10] Linking CXX static library libdamacore.a
+[7/10] Linking CXX executable dama_core
+[8/10] Linking CXX executable perft_check
+[9/10] Building CXX object CMakeFiles/core_bench.dir/tests/benchmark.cpp.o
+[10/10] Linking CXX executable core_bench
+Internal ctest changing into directory: /work/<user>/dama/sol/core2/build/baseline-native
+Test project /work/<user>/dama/sol/core2/build/baseline-native
+    Start 1: selftest
+1/3 Test #1: selftest .........................   Passed    0.10 sec
+    Start 2: perft_regression
+2/3 Test #2: perft_regression .................   Passed    0.21 sec
+    Start 3: cli
+3/3 Test #3: cli ..............................   Passed    0.07 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Total Test time (real) =   0.39 sec
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /work/<user>/dama/sol/core2/build/baseline-portable
+[1/10] Building CXX object CMakeFiles/damacore.dir/src/movegen.cpp.o
+[2/10] Building CXX object CMakeFiles/damacore.dir/src/fen.cpp.o
+[3/10] Building CXX object CMakeFiles/dama_core.dir/src/main.cpp.o
+[4/10] Building CXX object CMakeFiles/perft_check.dir/tests/perft_check.cpp.o
+[5/10] Building CXX object CMakeFiles/damacore.dir/src/selftest.cpp.o
+[6/10] Linking CXX static library libdamacore.a
+[7/10] Linking CXX executable dama_core
+[8/10] Linking CXX executable perft_check
+[9/10] Building CXX object CMakeFiles/core_bench.dir/tests/benchmark.cpp.o
+[10/10] Linking CXX executable core_bench
+Internal ctest changing into directory: /work/<user>/dama/sol/core2/build/baseline-portable
+Test project /work/<user>/dama/sol/core2/build/baseline-portable
+    Start 1: selftest
+1/3 Test #1: selftest .........................   Passed    0.10 sec
+    Start 2: perft_regression
+2/3 Test #2: perft_regression .................   Passed    0.23 sec
+    Start 3: cli
+3/3 Test #3: cli ..............................   Passed    0.07 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Total Test time (real) =   0.41 sec
+fine Fri Nov 13 18:11:11 CET 2026

@@ -1,0 +1,30 @@
+RULES 8bfb2ad7694d4a3da4609365c09ba0e59f81e6d33446441995b07724da88d73f
+DB /scratch_local/<user>/dama/db_2_10 manifest 98caf23fc3224f3e815593ab780fd7c07622353634b728fc1555f9a42a09c985 max_pieces 10
+NOT_A_CERT delete_witness_target.out
+NOT_A_CERT identity.out
+NOT_A_CERT leaf_flip_side.out
+NOT_A_CERT list.txt
+NOT_A_CERT scelta_to_tutte.out
+NOT_A_CERT tutte_to_foglia.out
+NOT_A_CERT witness_self.out
+PACKAGE files 8  headers read in 0.0 s
+PRINCIPAL 499add6a848f1079873667c7ce287078fa3d0b2bc3d0fabfc7395c9900e2ac65.bin type 1 goal 1 root B:W19,20,21,23,26,27,28,30,31,32:B1,3,4,5,6,7,11,12,13,16
+CLOSURE 1 certificates (package 8); not in closure: 7
+CYCLES nontrivial strongly connected components 0, with PERDE 0
+CLOSURE_SIZE files 1 bytes 8136552 records 254254 (binary 1, text 0; NON_PERDE 1, PERDE 0)
+SELECTED files 1 bytes 8136552 records 254254
+PHASE1 integrity done in 0.1 s
+PHASE2 semantics done in 0.9 s
+TOTAL records 254254 scelta 114746 tutte 95310 foglia 44198 successors_checked 265564 exits 0 exits_at_target_root 0 leaf_rule 0 leaf_over5 0
+LEAVES pieces 2  V 1 P 0 S 0
+LEAVES pieces 3  V 7 P 2 S 0
+LEAVES pieces 4  V 56 P 5 S 9
+LEAVES pieces 5  V 457 P 24 S 216
+LEAVES pieces 6  V 3739 P 136 S 1959
+LEAVES pieces 7  V 7251 P 164 S 3254
+LEAVES pieces 8  V 7316 P 1317 S 3507
+LEAVES pieces 9  V 7407 P 668 S 984
+LEAVES pieces 10  V 1441 P 3202 S 1076
+ERRORS E_RISPOSTA_MANCANTE 1
+ERR E_RISPOSTA_MANCANTE 499add6a848f1079873667c7ce287078fa3d0b2bc3d0fabfc7395c9900e2ac65.bin W:W20,23,26,31:B1,3,12,13,16,27 B:W20,22,23,26:B1,3,12,13,16
+VERDICT DISAGREEMENT  (0.9 s)

@@ -1,0 +1,12 @@
+GRAFO 1
+nodo n6 B -> n5
+nodo n5 B -> n6 n0 n1
+nodo n7 W -> n1 n4
+nodo n0 W -> n5 n1 n2 n7
+nodo n1 W ->
+nodo n3 B ->
+nodo n2 B -> n4 n2 n6
+nodo n4 B -> n6 n2 n0 n4
+db n0 S
+db n3 S cert
+fine

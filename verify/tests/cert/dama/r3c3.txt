@@ -1,0 +1,13 @@
+CERTIFICATO 1
+nome r3c3
+istanza dama
+tipo PERDE
+obiettivo B
+radice W:WK14:B13
+regole @REGOLE@
+database nessuno
+scelta W:WK14:B13 B:WK10:B13 rango 3
+tutte B:WK18:B13 rango 2
+scelta W:WK18:B17 B:WK21:B17 rango 1
+tutte B:WK21:B17 rango 0
+fine

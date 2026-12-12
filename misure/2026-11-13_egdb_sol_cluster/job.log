@@ -1,0 +1,50 @@
+nodo cpu02  inizio Fri Nov 13 13:44:25 CET 2026  g++ 13.3.0  carico del nodo: 0.08 0.33 1.09
+base build rc=0
+new build rc=0
+0
+ctest rc=0
+    Start 7: db_cursor_native
+    Start 8: db_threads_native
+1/8 Test #2: unit_native ......................   Passed    1.48 sec
+2/8 Test #1: unit .............................   Passed    1.74 sec
+3/8 Test #8: db_threads_native ................   Passed    6.71 sec
+4/8 Test #5: db_threads .......................   Passed    8.23 sec
+5/8 Test #6: db_diff_native ...................   Passed   25.05 sec
+6/8 Test #3: db_diff ..........................   Passed   31.83 sec
+7/8 Test #7: db_cursor_native .................   Passed  109.55 sec
+8/8 Test #4: db_cursor ........................   Passed  113.72 sec
+
+100% tests passed, 0 tests failed out of 8
+
+Total Test time (real) = 113.74 sec
+# self-check random: 19802 positions, 0 mismatches
+# self-check search: 19802 positions, 0 mismatches
+== base
+random egdb_batch16	137.4 ns
+random egdb_if_cheap	214.2 ns
+random egdb_prepare_finish	195.4 ns
+random egdb_raw	1155.6 ns
+random egdb_single	314.8 ns
+scan_2222 egdb_batch_node	702.7 ns
+scan_2222 egdb_raw	7492.3 ns
+scan_2222 egdb_single	723.1 ns
+search egdb_batch_node	111.4 ns
+search egdb_if_cheap	141.4 ns
+search egdb_prepare_finish	132.1 ns
+search egdb_raw	1061.7 ns
+search egdb_single	145.8 ns
+== new
+random egdb_batch16	115.8 ns
+random egdb_if_cheap	201.1 ns
+random egdb_prepare_finish	186.7 ns
+random egdb_raw	1161.2 ns
+random egdb_single	304.6 ns
+scan_2222 egdb_batch_node	629.2 ns
+scan_2222 egdb_raw	7535.4 ns
+scan_2222 egdb_single	652.4 ns
+search egdb_batch_node	97.1 ns
+search egdb_if_cheap	127.0 ns
+search egdb_prepare_finish	121.6 ns
+search egdb_raw	1067.9 ns
+search egdb_single	133.2 ns
+fine Fri Nov 13 13:51:01 CET 2026

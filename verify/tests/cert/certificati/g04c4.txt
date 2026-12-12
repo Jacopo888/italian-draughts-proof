@@ -1,0 +1,10 @@
+CERTIFICATO 1
+nome g04c4
+istanza astratta
+tipo PERDE
+obiettivo W
+radice p
+database nessuno
+tutte p rango 2
+scelta q p rango 1
+fine

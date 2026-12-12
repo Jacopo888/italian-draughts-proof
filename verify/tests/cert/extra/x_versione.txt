@@ -1,0 +1,10 @@
+CERTIFICATO 2
+nome x_versione
+istanza astratta
+tipo NON_PERDE
+obiettivo W
+radice r
+database nessuno
+scelta r s
+tutte s
+fine

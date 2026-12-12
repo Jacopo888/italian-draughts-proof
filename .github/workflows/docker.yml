@@ -1,0 +1,70 @@
+# Build the verifier image (docker/Dockerfile) and run its commands that need no data.
+# Runs only when something the image is built from changes, to save Actions minutes.
+name: Docker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docker/**'
+      - '.dockerignore'
+      - 'verify/**'
+      - 'egdb_raw/**'
+      - 'docs/REGOLE.md'
+      - 'tools/verification/**'
+      - 'tools/audit/5/sc5.cpp'
+      - 'tools/audit/3/results/db_2_10.SHA256SUMS'
+      - 'certificates/MANIFEST.tsv'
+      - '.github/workflows/docker.yml'
+  pull_request:
+    paths:
+      - 'docker/**'
+      - '.dockerignore'
+      - 'verify/**'
+      - 'egdb_raw/**'
+      - 'tools/verification/**'
+  workflow_dispatch:
+
+concurrency:
+  group: docker-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the image
+        run: docker build -t italian-draughts-proof -f docker/Dockerfile .
+
+      - name: The image holds no database or certificate file
+        run: |
+          set -eu
+          found=$(docker run --rm --entrypoint sh italian-draughts-proof -c \
+            "find / -xdev \( -name 'db*.cpr*' -o -name 'db*.idx*' \) -print | head -5; \
+             find / -xdev -name '*.bin' -size +100k -path '*certif*' -print | head -5")
+          if [ -n "$found" ]; then echo "$found"; exit 1; fi
+          echo "none found"
+
+      - name: selftest
+        run: docker run --rm italian-draughts-proof selftest
+
+      - name: example
+        run: docker run --rm italian-draughts-proof example
+
+      - name: quick (on the example, must fail against the real manifest: wrong claim)
+        run: |
+          if docker run --rm -v "$PWD/tools/verification/example/nodb/white:/data/quick:ro" italian-draughts-proof quick; then
+            echo "example files accepted as real certificates"; exit 1
+          fi
+          echo "rejected, as expected"
+
+      - name: Executables and image size
+        run: |
+          docker run --rm italian-draughts-proof sums
+          docker image ls italian-draughts-proof

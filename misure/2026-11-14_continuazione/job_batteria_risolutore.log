@@ -1,0 +1,28 @@
+nodo cpu02  inizio Sat Nov 14 11:57:57 CET 2026  g++ 13.3.0  carico del nodo: 0.81 1.93 1.13
+verify build rc=0
+solver build rc=0
+0
+ctest rc=8
+ 1/15 Test  #1: selftest .........................   Passed    0.13 sec
+ 2/15 Test  #2: figli_generatore .................   Passed    3.88 sec
+ 3/15 Test  #4: grafi_corpus .....................   Passed   10.15 sec
+ 4/15 Test  #3: grafi_obbligatori ................   Passed   18.25 sec
+ 5/15 Test  #7: robustezza .......................   Passed  196.60 sec
+ 6/15 Test  #9: classifica_database ..............   Passed    8.23 sec
+ 7/15 Test #10: lettori_database .................   Passed    3.53 sec
+ 8/15 Test #11: lettori_sintetici ................   Passed    2.84 sec
+ 9/15 Test  #6: differenziale ....................   Passed  217.78 sec
+10/15 Test #13: contatori_benchmark ..............   Passed   12.83 sec
+11/15 Test #14: lavoratore .......................   Passed   43.45 sec
+12/15 Test #15: continuazione ....................   Passed   23.95 sec
+13/15 Test #12: ablazione_A ......................***Failed  296.97 sec
+ERRORE: quota non raggiunta: m=1 B perde k=5: 16/20 < 95 % (budget max_espansioni 10000000, max_secondi 60)
+ERRORE: quota non raggiunta: m=1 W perde k=5: 13/20 < 95 % (budget max_espansioni 10000000, max_secondi 60)
+ERRORE: quota non raggiunta: m=2 W perde k=5: 13/20 < 80 % (budget max_espansioni 100000000, max_secondi 60)
+  risolti m=1: 229
+  risolti m=2: 229
+14/15 Test  #5: grafi_casuali ....................   Passed  562.62 sec
+15/15 Test  #8: reali_V ..........................   Passed  654.17 sec
+93% tests passed, 1 tests failed out of 15
+14M
+fine Sat Nov 14 12:09:28 CET 2026

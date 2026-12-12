@@ -1,0 +1,12 @@
+CERTIFICATO 1
+nome g15x
+istanza astratta
+tipo NON_PERDE
+obiettivo W
+radice p
+database nessuno
+rif 1 nome:g15c1 NON_PERDE W p
+scelta p q
+tutte q
+uscita q 1
+fine

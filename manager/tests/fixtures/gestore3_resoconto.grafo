@@ -1,0 +1,15 @@
+GRAFO 1
+nodo n7 W -> n28 n3
+nodo n23 B ->
+nodo n22 B ->
+nodo n16 W ->
+nodo n5 W -> n19
+nodo n0 B -> n16
+nodo n28 W -> n27
+nodo n27 W -> n0 n12
+nodo n29 W -> n22
+nodo n19 W ->
+nodo n3 B -> n29
+nodo n12 B -> n26 n3 n5
+nodo n26 W -> n23
+fine

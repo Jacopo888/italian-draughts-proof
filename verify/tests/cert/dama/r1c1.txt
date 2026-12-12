@@ -1,0 +1,10 @@
+CERTIFICATO 1
+nome r1c1
+istanza dama
+tipo PERDE
+obiettivo W
+radice W:W30:BK26,K27
+regole @REGOLE@
+database nessuno
+tutte W:W30:BK26,K27 rango 0
+fine

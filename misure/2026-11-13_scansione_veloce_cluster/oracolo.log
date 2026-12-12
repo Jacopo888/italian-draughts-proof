@@ -1,0 +1,5 @@
+manca /work/<user>/dama/sol/scanfast/build/rapporti/fetta_7_3211.txt
+manca /work/<user>/dama/sol/scanfast/build/rapporti/fetta_7_1015.txt
+rapporti memorizzati: 10 confrontati, 0 diversi, 2 mancanti, 641.982 s
+/work/<user>/dama/sol/scanfast/src/verify/tests/scan_tests.cpp:925: CHECK failed: compared > 0 && different == 0 && missing == 0
+scan tests: FAILED

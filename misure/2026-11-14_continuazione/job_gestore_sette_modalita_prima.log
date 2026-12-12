@@ -1,0 +1,59 @@
+nodo cpu02  inizio Sat Nov 14 11:51:30 CET 2026  g++ 13.3.0  carico del nodo: 0.06 0.09 0.03
+verify build rc=0
+solver build rc=0
+egdb_tool build rc=0
+== test_onde.log
+grafi: OK
+reali: OK
+iniezioni: OK
+invarianti: OK
+interruzioni: OK
+continuo: OK
+continuazione: OK
+falliti: 0
+run_all onde rc=0 322 s
+== test_onde_servizio.log
+grafi: OK
+reali: OK
+invarianti: OK
+interruzioni: OK
+falliti: 0
+run_all onde_servizio rc=0 147 s
+== test_pn.log
+grafi: OK
+reali: OK
+iniezioni: OK
+invarianti: OK
+interruzioni: OK
+falliti: 0
+run_all pn rc=0 180 s
+== test_pn_continua.log
+grafi: OK
+reali: OK
+invarianti: OK
+interruzioni: OK
+falliti: 0
+run_all pn_continua rc=0 152 s
+== test_pn_istantanee.log
+grafi: OK
+reali: OK
+iniezioni: OK
+ERRORE grafo: interruzioni registrate 0, uccisi 1
+interruzioni: FALLITO (1 errori)
+falliti: 1
+run_all pn_istantanee rc=1 137 s
+== test_pn_libera.log
+grafi: OK
+reali: OK
+iniezioni: OK
+falliti: 0
+run_all pn_libera rc=0 88 s
+== test_pn_servizio.log
+grafi: OK
+reali: OK
+invarianti: OK
+interruzioni: OK
+falliti: 0
+run_all pn_servizio rc=0 150 s
+nessun processo rimasto
+fine Sat Nov 14 11:57:14 CET 2026

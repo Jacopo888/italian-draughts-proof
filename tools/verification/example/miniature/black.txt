@@ -1,0 +1,10 @@
+CERTIFICATO 1
+nome black
+istanza astratta
+tipo NON_PERDE
+obiettivo B
+radice a
+database nessuno
+tutte a
+scelta b a
+fine

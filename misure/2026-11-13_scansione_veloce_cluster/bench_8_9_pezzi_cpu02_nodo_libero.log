@@ -1,0 +1,22 @@
+cpu02
+Fri Nov 13 21:04:04 CET 2026
+carico: 0.11 0.12 0.90
+192
+verifica copia rc=0
+manifesto sha256 98caf23fc3224f3e815593ab780fd7c07622353634b728fc1555f9a42a09c985
+CRC: 192/192 uguali
+== 21:14:34 carico 1.08 :: --fette 0305,0404 --motori veloce --thread 28 --memoria-piatta 65536
+motore	fetta	pezzi	thread	rip	posizioni	prep_s	scan_s	pos_s_thread	cpu_s	rss_max_mib	esito
+veloce	0305	8	28	1	1178049600	0.707263	59.2063	710620	1647.69	6503	COMPLETA
+veloce	0404	8	28	1	1472562000	0.699723	80.5586	652835	2238.17	6605	COMPLETA
+== 21:17:12 carico 24.66 :: --fette 1223 --motori veloce --thread 28 --memoria-piatta 65536
+motore	fetta	pezzi	thread	rip	posizioni	prep_s	scan_s	pos_s_thread	cpu_s	rss_max_mib	esito
+veloce	1223	8	28	1	23598993600	0.71139	1480.33	569346	40803.5	43517	COMPLETA
+== 21:42:05 carico 24.44 :: --fette 0405 --motori veloce --thread 28 --memoria-piatta 100000
+motore	fetta	pezzi	thread	rip	posizioni	prep_s	scan_s	pos_s_thread	cpu_s	rss_max_mib	esito
+veloce	0405	9	28	1	7068297600	2.3145	823.064	306706	22932.5	25587	COMPLETA
+== 21:55:59 carico 26.84 :: --fette 2222 --motori veloce --thread 28 --memoria-piatta 100000
+motore	fetta	pezzi	thread	rip	posizioni	prep_s	scan_s	pos_s_thread	cpu_s	rss_max_mib	esito
+veloce	2222	8	28	1	30875644800	0.707675	2212.09	498488	61056.6	53839	COMPLETA
+Fri Nov 13 22:33:04 CET 2026
+FINE

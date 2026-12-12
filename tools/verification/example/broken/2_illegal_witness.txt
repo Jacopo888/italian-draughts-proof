@@ -1,0 +1,14 @@
+CERTIFICATO 1
+istanza dama
+tipo NON_PERDE
+obiettivo W
+radice W:WK29:BK4
+regole 8bfb2ad7694d4a3da4609365c09ba0e59f81e6d33446441995b07724da88d73f
+database nessuno
+rif 1 sha256:eff0ab05b7cd7c99005f95541b6617ee67f99ca0d493cf0d79b77e7c9d9443fc NON_PERDE W W:WK26:BK7
+rif 2 sha256:d32327a8f907025740fe08ec8e3d1cc8767e3b2458b9043edd78a5bbf2963614 NON_PERDE W W:WK26:BK8
+uscita W:WK26:BK7 1
+uscita W:WK26:BK8 2
+scelta W:WK29:BK4 B:WK22:BK4
+tutte B:WK26:BK4
+fine

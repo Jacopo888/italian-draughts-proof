@@ -1,0 +1,12 @@
+CERTIFICATO 1
+nome g06c3
+istanza astratta
+tipo NON_PERDE
+obiettivo W
+radice a
+database nessuno
+scelta a b
+tutte b
+scelta c d
+tutte d
+fine

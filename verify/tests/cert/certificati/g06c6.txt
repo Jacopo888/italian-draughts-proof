@@ -1,0 +1,13 @@
+CERTIFICATO 1
+nome g06c6
+istanza astratta
+tipo PERDE
+obiettivo W
+radice a
+database nessuno
+tutte a rango 3
+tutte l rango 0
+scelta b c rango 2
+tutte c rango 1
+scelta d c rango 0
+fine

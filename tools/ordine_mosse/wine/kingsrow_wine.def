@@ -1,0 +1,54 @@
+Bootstrap: docker
+From: ubuntu:24.04
+
+# Contenitore per far girare Kingsrow Italian (DLL Windows, non modificata) sul cluster sotto Wine,
+# attraverso il nostro ospite wine/kr_ospite.c.  Vedi docs/KINGSROW_SUL_CLUSTER.md.
+#
+# Contenuto: Wine 64 bit dall'archivio Ubuntu (niente i386, niente pacchetti consigliati, niente
+# grafica installata apposta) e il compilatore mingw-w64 per costruire kr_ospite.exe.
+# Nessun altro sorgente di pacchetti (niente PPA, niente WineHQ), nessun file del motore dentro
+# l'immagine: il motore, il database e l'ospite compilato si montano al lancio.
+#
+# Costruzione (sul nodo di login, vedi wine/cluster/1_costruisci_immagine.sh):
+#   apptainer build --fakeroot kingsrow_wine.sif kingsrow_wine.def
+
+%labels
+    Progetto risoluzione debole della dama italiana
+    Contenuto Wine 64 bit senza grafica e mingw-w64, ospite di Kingsrow Italian
+
+%post
+    set -eu
+    export DEBIAN_FRONTEND=noninteractive
+    # le sole sorgenti dell'immagine base (archive.ubuntu.com e security.ubuntu.com)
+    grep -rh '^URIs:' /etc/apt/sources.list.d/ 2>/dev/null || true
+    apt-get update
+    # wine (wrapper, arch all) + wine64 (binari 64 bit) + libwine come dipendenza; mingw solo nella
+    # variante win32 (thread di Windows): basta per kr_ospite.c e risparmia la variante posix
+    apt-get install -y --no-install-recommends wine wine64 gcc-mingw-w64-x86-64-win32
+    apt-get clean
+    rm -rf /var/lib/apt/lists/*
+    # registro dei pacchetti installati, con versione e dimensione (KiB)
+    dpkg-query -W -f '${Package}\t${Version}\t${Installed-Size}\n' | sort > /opt/pacchetti.tsv
+    # punti di montaggio usati da kr_avvia.sh e dagli script del cluster
+    mkdir -p /kr/app /kr/db /kr/bin /kr/script /kr/lavoro
+
+%environment
+    export WINEDEBUG=-all
+    export WINEARCH=win64
+    # niente Mono/Gecko (chiederebbero di scaricare), niente collegamenti di menu
+    export WINEDLLOVERRIDES="mscoree,mshtml=;winemenubuilder.exe=d"
+    # nessun display: Wine non carica il driver X11; il motore non apre finestre
+    export DISPLAY=
+    export LANG=C.UTF-8
+    export LC_ALL=C.UTF-8
+
+%test
+    set -eu
+    W=$(command -v wine64 || command -v wine || echo /usr/lib/wine/wine64)
+    "$W" --version
+    (command -v x86_64-w64-mingw32-gcc || command -v x86_64-w64-mingw32-gcc-win32) >/dev/null
+    test -s /opt/pacchetti.tsv
+
+%help
+    Wine 64 bit senza grafica e mingw-w64 per l'ospite di Kingsrow Italian.
+    Lancio di un motore: /kr/script/kr_avvia.sh (vedi tools/ordine_mosse/wine/).

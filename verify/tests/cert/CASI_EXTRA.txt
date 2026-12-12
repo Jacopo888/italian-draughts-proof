@@ -1,0 +1,313 @@
+# Extra cases, NOT part of CERTIFICATI.md 8. They pin down the choices made
+# where the specification is silent (listed in verify/README.md, "Choices
+# where CERTIFICATI.md is silent"), and a few spec rules not covered by 8.2.
+# Same format as CASI.txt, plus:
+#   atteso ... with `*` as a token: any value accepted in that position
+#   atteso USO: usage error, exit code 2 and nothing on standard output
+#   contiene <line>: the output must contain exactly this line
+# The choices are now decisions of CERTIFICATI.md 9.4 (N1, N2, ...).
+# Files are looked up in extra/ first, then certificati/ or dama/.
+
+caso X-versione
+grafo G02
+principale x_versione
+richiesta NON_PERDE W r
+# 9.4: the version is read right after the magic, before the `nome` line, so
+# the certificate is named by its content hash.
+atteso NON_VALIDO E_VERSIONE * -
+fine
+
+caso X-intestazione-fuori-ordine
+grafo G02
+principale x_intestazione
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_FORMATO x_intestazione -
+fine
+
+caso X-testo-dopo-fine
+grafo G02
+principale x_dopo_fine
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_FORMATO x_dopo_fine -
+fine
+
+caso X-senza-fine
+grafo G02
+principale x_senza_fine
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_FORMATO x_senza_fine -
+fine
+
+caso X-rif-dopo-corpo
+grafo G02
+principale x_rif_dopo_corpo
+pacchetto g02c1
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_FORMATO x_rif_dopo_corpo -
+fine
+
+caso X-rif-indice-non-consecutivo
+grafo G02
+principale x_rif_indice
+pacchetto g02c1
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_FORMATO x_rif_indice -
+fine
+
+caso X-carattere-di-controllo
+grafo G02
+principale x_carattere
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_FORMATO x_carattere -
+fine
+
+caso X-commenti-spazi-tabulazioni
+grafo G02
+principale x_commenti
+richiesta NON_PERDE W r
+atteso VALIDO
+fine
+
+# 4.4: a PERDE certificate that refers to itself is a cycle.
+caso X-autociclo-perde
+grafo G02
+principale x_autociclo
+richiesta PERDE B r
+atteso NON_VALIDO E_CICLO_PERDE x_autociclo -
+fine
+
+# A NON_PERDE certificate that refers to itself (unused): accepted, with a warning.
+caso X-autociclo-non-perde
+grafo G02
+principale x_autociclo_np
+richiesta NON_PERDE W r
+atteso VALIDO
+contiene AVVISO riferimento-non-usato x_autociclo_np nome:x_autociclo_np
+fine
+
+# 9.4 (g): a principal of another instance is a usage error.
+caso X-istanza-del-principale
+grafo G02
+principale x_istanza
+richiesta NON_PERDE W r
+atteso USO
+fine
+
+# Choice: two package certificates with the same `nome`, found when the name is resolved.
+caso X-nome-doppio-nel-pacchetto
+grafo G02
+principale x_nome_doppio
+pacchetto x_gemello_a x_gemello_b
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_DUPLICATO x_gemello -
+fine
+
+# Choice: an exit index out of range is E_RECORD_MALFORMATO.
+caso X-uscita-indice
+grafo G02
+principale x_uscita_indice
+pacchetto g02c1
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_RECORD_MALFORMATO x_uscita_indice s
+fine
+
+caso X-rango-zero-iniziale
+grafo G02
+principale x_rango_zeri
+richiesta PERDE B r
+atteso NON_VALIDO E_RECORD_MALFORMATO x_rango_zeri r
+fine
+
+caso X-rango-oltre-32-bit
+grafo G02
+principale x_rango_grande
+richiesta PERDE B r
+atteso NON_VALIDO E_RECORD_MALFORMATO x_rango_grande r
+fine
+
+caso X-rango-massimo
+grafo G02
+principale x_rango_massimo
+richiesta PERDE B r
+atteso VALIDO
+fine
+
+caso X-rango-in-non-perde
+grafo G02
+principale x_rango_np
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_RECORD_MALFORMATO x_rango_np r
+fine
+
+caso X-database-finta-nell-istanza-astratta
+grafo G02
+principale x_db_finta_astratta
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_FORMATO x_db_finta_astratta -
+fine
+
+caso X-riferimento-ripetuto
+grafo G02
+principale x_rif_doppio
+pacchetto g02c1
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_DUPLICATO x_rif_doppio -
+fine
+
+# 4.2: NON_PERDE for G_W cites PERDE for G_B; an unused reference is a warning.
+caso X-avvisi
+grafo G02
+principale x_avvisi
+pacchetto g02c1 g02c2
+richiesta NON_PERDE W r
+atteso VALIDO
+contiene AVVISO riferimento-non-usato x_avvisi nome:g02c1
+fine
+
+# 2.5: the root cannot be an exit.
+caso X-radice-come-uscita
+grafo G02
+principale x_radice_uscita
+pacchetto g02c1
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_RADICE_ASSENTE x_radice_uscita r
+fine
+
+# 2.5: empty certificate.
+caso X-certificato-vuoto
+grafo G02
+principale x_vuoto
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_RADICE_ASSENTE x_vuoto r
+fine
+
+# 4.2 / 7.2 E_DATABASE: declared database not loaded, or a different one loaded.
+caso X-database-non-caricato
+principale r4c1
+richiesta NON_PERDE W B:WK14:B10
+atteso NON_VALIDO E_DATABASE r4c1 -
+fine
+
+caso X-database-diverso
+principale r4c1
+db finta T2
+richiesta NON_PERDE W B:WK14:B10
+atteso NON_VALIDO E_DATABASE r4c1 -
+fine
+
+# A certificate without database is compatible with any loaded database (9.3 Q9).
+caso X-nessun-database-con-tabella
+principale r1c1
+db finta T1
+richiesta PERDE W W:W30:BK26,K27
+atteso VALIDO
+fine
+
+# ---------------------------------------------------------------------------
+# Decisions of CERTIFICATI.md 9.4, added with scripts/confronta_cert.py (both
+# checkers run these cases).
+
+# N2: the version is read right after the magic: an unknown version is
+# E_VERSIONE whatever the rest of the file looks like, also with leading zeros.
+caso X-versione-formato-diverso
+grafo G02
+principale x_versione_altra
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_VERSIONE * -
+fine
+
+caso X-versione-con-zeri
+grafo G02
+principale x_versione_zeri
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_VERSIONE * -
+fine
+
+# N4: a record keyword with fields of the wrong number or shape is
+# E_RECORD_MALFORMATO on the record; an unknown keyword is E_FORMATO.
+caso X-scelta-senza-testimone
+grafo G02
+principale x_scelta_senza_testimone
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_RECORD_MALFORMATO x_scelta_senza_testimone r
+fine
+
+caso X-campo-in-piu
+grafo G02
+principale x_campo_in_piu
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_RECORD_MALFORMATO x_campo_in_piu s
+fine
+
+caso X-parola-sconosciuta
+grafo G02
+principale x_parola_sconosciuta
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_FORMATO x_parola_sconosciuta -
+fine
+
+caso X-uscita-senza-indice
+grafo G02
+principale x_uscita_senza_indice
+pacchetto g02c1
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_RECORD_MALFORMATO x_uscita_senza_indice s
+fine
+
+# N13: <etichetta> has the <id> grammar; the certificate is then named by its hash.
+caso X-etichetta-non-id
+grafo G02
+principale x_etichetta
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_FORMATO * -
+fine
+
+# N17: an exit used by no record is a warning.
+caso X-uscita-non-usata
+grafo G02
+principale x_uscita_non_usata
+pacchetto g02c1
+richiesta NON_PERDE W s
+atteso VALIDO
+contiene AVVISO uscita-non-usata x_uscita_non_usata r
+fine
+
+# N16: the requested root is read as any FEN and made canonical; the declared
+# root must be canonical, otherwise E_RADICE_ERRATA (phase 0).
+caso X-radice-richiesta-non-canonica
+principale r1c1
+richiesta PERDE W W:W30:BK27,K26
+atteso VALIDO
+fine
+
+caso X-radice-dichiarata-non-canonica
+principale x_radice_dichiarata
+richiesta PERDE W W:W30:BK26,K27
+atteso NON_VALIDO E_RADICE_ERRATA x_radice_dichiarata W:W30:BK27,K26
+fine
+
+# N7: a requested root that is not a node is a usage error.
+caso X-uso-radice-assente
+grafo G02
+principale g02c1
+richiesta NON_PERDE W zz
+atteso USO
+fine
+
+# N8, N14: a package file is found by its `nome` line even if the rest of its
+# header is broken; the header error is reported on the referred certificate.
+caso X-riferito-con-intestazione-rotta
+grafo G02
+principale x_rif_rotto
+pacchetto x_rotto
+richiesta NON_PERDE W r
+atteso NON_VALIDO E_FORMATO x_rotto -
+fine
+
+# N18: any byte is allowed in a comment.
+caso X-commento-non-ascii
+grafo G02
+principale x_commento_non_ascii
+richiesta NON_PERDE W r
+atteso VALIDO
+fine

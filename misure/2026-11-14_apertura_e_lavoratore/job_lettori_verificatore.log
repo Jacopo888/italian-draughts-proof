@@ -1,0 +1,24 @@
+nodo cpu04  inizio Sat Nov 14 07:38:35 CET 2026  g++ 13.3.0  carico del nodo: 0.84 2.78 2.50
+egdb_raw build rc=0
+0
+egdb_raw ctest rc=0
+	  7 - diff_prototype_synthetic (Skipped)
+	  8 - db_diff_prototype_pigra (Skipped)
+	  9 - diff_prototype_synthetic_pigra (Skipped)
+egdb build rc=0
+0
+egdb ctest rc=0
+100% tests passed, 0 tests failed out of 8
+
+Total Test time (real) = 114.82 sec
+verify build rc=0
+0
+verify ctest rc=0
+100% tests passed, 0 tests failed out of 27
+
+Total Test time (real) = 168.98 sec
+db completo: /scratch_local/<user>/dama/db_2_10
+sha256 98caf23fc3224f3e815593ab780fd7c07622353634b728fc1555f9a42a09c985
+Command exited with non-zero status 2
+apertura+verifica piccolo certificato: 0.00 s, 3584 KB
+fine Sat Nov 14 07:44:50 CET 2026

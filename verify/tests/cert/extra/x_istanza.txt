@@ -1,0 +1,11 @@
+CERTIFICATO 1
+nome x_istanza
+istanza dama
+tipo NON_PERDE
+obiettivo W
+radice r
+regole 0000000000000000000000000000000000000000000000000000000000000000
+database nessuno
+scelta r s
+tutte s
+fine

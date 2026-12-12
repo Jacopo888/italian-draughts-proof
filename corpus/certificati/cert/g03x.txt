@@ -1,0 +1,12 @@
+CERTIFICATO 1
+nome g03x
+istanza astratta
+tipo NON_PERDE
+obiettivo W
+radice a
+database nessuno
+rif 1 nome:g03y NON_PERDE W b
+tutte a
+uscita b 1
+uscita l 1
+fine

@@ -1,0 +1,11 @@
+CERTIFICATO 1
+nome g03c2
+istanza astratta
+tipo NON_PERDE
+obiettivo W
+radice b
+database nessuno
+scelta b a
+tutte a
+scelta l a
+fine

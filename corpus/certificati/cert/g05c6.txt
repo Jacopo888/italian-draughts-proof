@@ -1,0 +1,12 @@
+CERTIFICATO 1
+nome g05c6
+istanza astratta
+tipo PERDE
+obiettivo B
+radice r
+database nessuno
+scelta r a rango 3
+tutte a rango 1
+scelta c e rango 1
+tutte e rango 0
+fine

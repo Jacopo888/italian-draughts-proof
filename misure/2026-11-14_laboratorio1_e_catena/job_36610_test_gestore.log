@@ -1,0 +1,22 @@
+nodo cpu02  inizio Sat Nov 14 05:01:00 CET 2026  g++ 13.3.0  carico del nodo: 1.87 5.60 5.82
+-rwxrwxr-x 1 <user> <user>  268000 Nov 13 01:33 /work/<user>/dama/build/egdb_raw/egdb_tool
+-rwx------ 1 <user> <user>  861808 Nov 13 10:28 /work/<user>/dama/build2/solver/dama_solver
+-rwx------ 1 <user> <user> 1119800 Nov 13 08:28 /work/<user>/dama/build2/verify/dama_verify
+run_all rc=0
+== grafi
+grafi: OK
+== grafi: codice 0 (48 s, registro in /scratch_local/<user>/sol/gestore/36610/home/dama-build/manager-logs/grafi.log)
+== reali
+reali: OK
+== reali: codice 0 (29 s, registro in /scratch_local/<user>/sol/gestore/36610/home/dama-build/manager-logs/reali.log)
+== iniezioni
+iniezioni: OK
+== iniezioni: codice 0 (4 s, registro in /scratch_local/<user>/sol/gestore/36610/home/dama-build/manager-logs/iniezioni.log)
+== invarianti
+invarianti: OK
+== invarianti: codice 0 (45 s, registro in /scratch_local/<user>/sol/gestore/36610/home/dama-build/manager-logs/invarianti.log)
+== interruzioni
+interruzioni: OK
+== interruzioni: codice 0 (55 s, registro in /scratch_local/<user>/sol/gestore/36610/home/dama-build/manager-logs/interruzioni.log)
+falliti: 0
+fine Sat Nov 14 05:04:01 CET 2026

@@ -1,0 +1,15 @@
+nodo cpu03  inizio Fri Nov 13 23:44:22 CET 2026  g++ 13.3.0  carico del nodo: 0.14 0.11 0.82
+build rc=0
+0
+ctest rc=0
+26/27 Test #26: egdb_fast_paths_database ...............   Passed   48.17 sec
+27/27 Test #24: scan_engines_database ..................   Passed  165.33 sec
+
+100% tests passed, 0 tests failed out of 27
+
+Total Test time (real) = 168.72 sec
+core build rc=1
+confronta rc=1
+executable for core not found: /scratch_local/<user>/sol/scanv/36576/c/dama_core (build it first)
+a59287d470ce85ab95dbfa1b2f55d457eb8faafda7a3e6e479662861c69d06ec  /work/<user>/dama/sol/scanv/build/bin/dama_verify
+fine Fri Nov 13 23:47:28 CET 2026

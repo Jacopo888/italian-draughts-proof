@@ -1,0 +1,47 @@
+# Certificate manifest
+
+The certificates themselves (about 404 GB) are hosted outside this repository: @@DATA_URL@@ (to be published).
+This folder lists them.
+
+[`MANIFEST.tsv`](MANIFEST.tsv): one line per certificate file, 6,011 lines after the header, tab-separated:
+
+| column | meaning |
+|---|---|
+| `side` | `white` (closure "White does not lose") or `black` (closure "Black does not lose"): the folder of the file |
+| `file` | the file name, `<64 hex digits>.txt` or `.bin` |
+| `bytes` | the file size |
+| `records` | the number of node records (`scelta` + `tutte` + `foglia`) in the file |
+
+| side | files | bytes | records | principal |
+|---|---|---|---|---|
+| white | 2,098 (1 text + 2,097 binary) | 134,805,448,012 | 4,212,569,887 | `ae19e3200c2dd0ede30ce88f89992bcd6854307f721d271074f3e9ed29629139.txt` |
+| black | 3,913 (1 text + 3,912 binary) | 269,136,660,700 | 8,410,324,036 | `b5f14a941acc266ece2fdcd582c773cce293e630c2b33e43ade2e5f4056e0234.txt` |
+
+SHA-256 of `MANIFEST.tsv` itself: run `sha256sum certificates/MANIFEST.tsv` on a clone (git also fixes it through
+the commit id).
+
+## Where the list comes from
+
+It is a copy of the file lists written by the independent second checker `sc5` when it checked the two full closures
+during audit 5 (`tools/audit/5/results/37775/full_files_W.tsv` and `37777/full_files_B.tsv`: columns `file`, `bytes`,
+`records`; every row with `errors` 0), sorted by name. The totals equal the closure sizes printed by `sc5`
+(`CLOSURE_SIZE` lines in `full_check_W.txt` / `full_check_B.txt` of the same folders) and the counts that
+`tools/verification/check_integrity.sh` expects.
+
+## Why there is no plain `sha256sum` list
+
+No list of `sha256sum` digests of the whole files was ever made, and none is invented here. It is not needed: every
+certificate is **named by its own content digest**, so the name is the checksum
+([`CERTIFICATE_FORMAT.md`](../docs/verification/CERTIFICATE_FORMAT.md) section 3):
+
+- a **text** file (the two principals): its name is the SHA-256 of its bytes after replacing CR LF by LF, so
+  `sed 's/\r$//' <file> | sha256sum` prints the name;
+- a **binary** file: its last 32 bytes are the SHA-256 of all the bytes before them, and equal its name, so
+  `head -c -32 <file> | sha256sum` prints the name (plain `sha256sum <file>` does **not**).
+
+The list of files is fixed by the principal: its `rif` lines name, by digest, exactly the binary files of its closure,
+and the principal's own digest is written in the documents and scripts. So, given the principal, `MANIFEST.tsv` adds
+only the sizes and record counts, which each file confirms itself.
+
+To check downloaded files against this manifest: `python3 tools/verification/quick_check.py <folder>` (any subset,
+minutes) or `tools/verification/check_integrity.sh white black` (the whole closures).

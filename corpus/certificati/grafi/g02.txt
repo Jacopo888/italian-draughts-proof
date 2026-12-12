@@ -1,0 +1,6 @@
+GRAFO 1
+nodo r W -> s t
+nodo s B ->
+nodo t B -> u
+nodo u W ->
+fine

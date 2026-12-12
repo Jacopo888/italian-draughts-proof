@@ -1,0 +1,12 @@
+CERTIFICATO 1
+nome g08c4
+istanza astratta
+tipo PERDE
+obiettivo B
+radice r
+database nessuno
+scelta r a rango 2
+tutte a rango 1
+scelta c t rango 1
+tutte t rango 0
+fine
