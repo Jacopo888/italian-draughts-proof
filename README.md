@@ -174,6 +174,8 @@ without trusting how the code was written.
 
 ## License and citation
 
-The project's own code and documents: MIT, see [`LICENSE`](LICENSE). Third-party material:
+The project's own code and documents: MIT, see [`LICENSE`](LICENSE). The proof certificates (the data hosted outside
+this repository and listed in [`certificates/`](certificates/)): Creative Commons Attribution 4.0 International
+(CC BY 4.0), see [`LICENSE-DATA.md`](LICENSE-DATA.md). Third-party material:
 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). To cite this work, use [`CITATION.cff`](CITATION.cff)
 (GitHub's "Cite this repository" button). Author: Jacopo D'Abundo.

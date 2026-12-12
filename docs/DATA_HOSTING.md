@@ -85,7 +85,7 @@ ia upload $ID README.md VERIFICATION_GUIDE.md CERTIFICATE_FORMAT.md SHA256SUMS.d
   --metadata="creator:<author, as in CITATION.cff>" \
   --metadata="date:2026-11-23" \
   --metadata="subject:Italian draughts;weak solution;proof certificates;endgame databases" \
-  --metadata="licenseurl:<the licence chosen for the data>" \
+  --metadata="licenseurl:https://creativecommons.org/licenses/by/4.0/" \
   --metadata="description:Two certificate closures (White does not lose: principal ae19e320...; Black does not lose: principal b5f14a94...). Code and verification guide: <GitHub URL>. The endgame database is not included: download it from its author, Ed Gilbert." \
   --retries 10
 ```

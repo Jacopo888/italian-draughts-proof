@@ -1,7 +1,7 @@
 # Certificate manifest
 
 The certificates themselves (about 404 GB) are hosted outside this repository: @@DATA_URL@@ (to be published).
-This folder lists them.
+This folder lists them. The certificates are licensed under CC BY 4.0: see [`../LICENSE-DATA.md`](../LICENSE-DATA.md).
 
 [`MANIFEST.tsv`](MANIFEST.tsv): one line per certificate file, 6,011 lines after the header, tab-separated:
 
