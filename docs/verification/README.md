@@ -25,8 +25,9 @@ example/                   tiny real closures and broken variants that check in 
 tools/                     check_integrity.sh, build.sh, run_verifier.sh, run_second_checker.sh, database.manifest
 ```
 
-SHA-256 of `source/dama-italiana-src.tar.gz`: written in the README of the data folder (the archive is a snapshot of
-the files of this repository; a clone of the repository can be used instead).
+Where these parts are: `white/` and `black/` are on the Internet Archive
+(<https://archive.org/details/italian-draughts-proof-certificates>, see [`docs/DATA_HOSTING.md`](../DATA_HOSTING.md));
+everything else is in this repository, and a clone of it takes the place of `source/`.
 
 ## What you need
 

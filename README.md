@@ -123,13 +123,13 @@ database premise (rung 5).
 
 ## Where the data is
 
-- **Certificates:** @@DATA_URL@@ (to be published). The list of all 6,011 files with their sizes and record counts is
+- **Certificates:** Internet Archive, <https://archive.org/details/italian-draughts-proof-certificates>. The list of all 6,011 files with their sizes and record counts is
   in this repository: [`certificates/MANIFEST.tsv`](certificates/MANIFEST.tsv) (see
   [`certificates/README.md`](certificates/README.md)). Every file name is the file's own content digest, so each
   downloaded file can be checked on its own.
 - **Endgame database:** not redistributed, here or anywhere by this project. Download it from its author, Ed Gilbert,
   and check it against [`SHA256SUMS.database`](tools/audit/3/results/db_2_10.SHA256SUMS) (192 files).
-- Hosting plan for the certificates: [`docs/DATA_HOSTING.md`](docs/DATA_HOSTING.md).
+- How to download the certificates, whole or in part: [`docs/DATA_HOSTING.md`](docs/DATA_HOSTING.md).
 
 ## Credits
 

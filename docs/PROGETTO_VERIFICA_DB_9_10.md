@@ -81,7 +81,8 @@ where (§6.3); nobody has ever checked this database (CONFRONTO_SORGENTI_GILBERT
 9-piece slice with two men and its closure — 0423: 5.3·10^10 positions, 1.3·10^11 with the closure, about 2 hours
 of one 28-thread job, under 60 GB — and look at three numbers: table inconsistencies (must be 0), µs per position
 (must stay under 3), sweeps (must stay in the tens). If one fails at 9 pieces with men, the 10-piece estimate is
-void. The probes did this for @@NOVE_FETTE@@ (the 60-minute limit of a probe job). The first experiment
+void. The probes did this only for the kings-only slice 0405 (§7.2); a probe of 0414, with one man, was started
+(job 37728, §7.3), but its result was not recorded here (a probe job is limited to 60 minutes). The first experiment
 that tests risk (2) needs the production store: the largest 9-piece slices read from files (§6.4, 1).
 
 ---
@@ -630,7 +631,8 @@ Every slice with 2–6 pieces, the closure of 1312 (7 pieces), the kings-only sl
   threads. On CPUs 0–27 (28 cores): 152 s, repeated 139 s (the three passes 149 s and 137 s). On CPUs 0–13 and
   56–69 (14 cores, both threads of each): 248 s (passes 244 s). So 28 threads on 14 cores do 0.56–0.61 of the work
   of 28 threads on 28 cores: a second thread adds 12–22 % to a core.
-@@JOB4@@
+- **The prototype on 0414** (37728): the job was started; its result was not read before this design was set aside and
+  is not recorded here.
 
 ### 7.4 Read on the cluster, no job
 

@@ -173,8 +173,9 @@ of section 2, including the reading of the capture-priority rule.
 
 ## 7. How to verify independently
 
-The data folder (certificates, source snapshot, database digest list, example and scripts) is at @@DATA_URL@@; the
-repository is at https://github.com/Jacopo888/italian-draughts-proof. The endgame database is downloaded from its author. The verification guide
+The certificates and their manifest are at https://archive.org/details/italian-draughts-proof-certificates; the
+source code, the database digest list, the example and the scripts are at
+https://github.com/Jacopo888/italian-draughts-proof. The endgame database is downloaded from its author. The verification guide
 (`docs/verification/VERIFICATION_GUIDE.md`) is a ladder:
 
 - **Rungs 0–1**: check file counts, sizes, names against digests and the database files against their SHA-256 list

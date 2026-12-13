@@ -25,7 +25,7 @@ pezzi ed è **assunto, non verificato, a 9 e 10 pezzi**.
 ## Dove sono i dati
 
 I certificati (Bianco: 2.098 file, 134.805.448.012 byte; Nero: 3.913 file, 269.136.660.700 byte) sono ospitati a
-parte: @@DATA_URL@@. L'elenco completo dei file, con dimensioni e numero di record, è in
+parte, su Internet Archive: <https://archive.org/details/italian-draughts-proof-certificates>. L'elenco completo dei file, con dimensioni e numero di record, è in
 [`certificates/MANIFEST.tsv`](certificates/MANIFEST.tsv); l'elenco SHA-256 dei file del database e gli script del kit
 sono in questo repository.
 Il database dei finali non è ridistribuito: si scarica dalla pagina del suo autore,

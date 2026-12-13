@@ -55,7 +55,9 @@ Print a small download list (the two principals and the three smallest binary fi
 python3 tools/verification/quick_check.py --suggest
 ```
 
-Download those files from the data location (@@DATA_URL@@) into one folder, keeping their names, then:
+Download those files from the Internet Archive into one folder, keeping their names. The address of a file is
+`https://archive.org/download/italian-draughts-proof-certificates/<white or black>/<file>` (item page:
+<https://archive.org/details/italian-draughts-proof-certificates>). Then:
 
 ```sh
 python3 tools/verification/quick_check.py <folder>
