@@ -11,7 +11,7 @@ on:
       - 'docs/REGOLE.md'
       - 'docs/italian/**'
       - 'corpus/certificati/**'
-      - 'scripts/check_corpus.sh'
+      - 'docs/CERTIFICATI.md'
       - 'tools/verification/**'
       - 'tools/audit/5/sc5.cpp'
       - 'tools/audit/3/results/db_2_10.SHA256SUMS'
@@ -52,7 +52,8 @@ jobs:
           set -eu
           cmp docs/REGOLE.md docs/italian/REGOLE.md
           echo "8bfb2ad7694d4a3da4609365c09ba0e59f81e6d33446441995b07724da88d73f  docs/italian/REGOLE.md" | sha256sum -c -
-          sh scripts/check_corpus.sh
+          cmp docs/CERTIFICATI.md docs/italian/CERTIFICATI.md
+          python3 ref/estrai_corpus.py --controlla
 
       - name: Install Ninja
         run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ninja-build

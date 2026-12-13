@@ -1,8 +1,8 @@
 # Documentation index
 
 Everything here is in English. The two original Italian texts whose exact bytes matter are in
-[`italian/`](italian/README.md), for anyone who wants to check their digests; one of them, `REGOLE.md`, also has to stay in this
-folder, because the frozen checker reads it from here when it is compiled.
+[`italian/`](italian/README.md), for anyone who wants to check their digests; an identical copy of each also has to stay in this
+folder, because the frozen programs read them from here.
 
 ## Read these first
 
@@ -102,7 +102,7 @@ cluster scripts were translated; the following was left as it was.
 | where | why |
 |---|---|
 | [`docs/italian/REGOLE.md`](italian/REGOLE.md) and its identical copy [`docs/REGOLE.md`](REGOLE.md) (the rules) | the SHA-256 digest of this file is written inside every certificate: changing one letter would make all 6,011 files refer to a different text. The copy in `docs/` is the one the frozen checker reads when it is compiled. Read [RULES.md](RULES.md) |
-| [`docs/italian/CERTIFICATI.md`](italian/CERTIFICATI.md) (certificate specification) | the test corpus was extracted from its text (`scripts/check_corpus.sh` repeats the comparison). Read [CERTIFICATE_SPEC.md](CERTIFICATE_SPEC.md) |
+| [`docs/italian/CERTIFICATI.md`](italian/CERTIFICATI.md) and its identical copy [`docs/CERTIFICATI.md`](CERTIFICATI.md) (certificate specification) | the test corpus was extracted from its text, and the self-test of the frozen folder `ref/` repeats the comparison, reading the copy in `docs/`. Read [CERTIFICATE_SPEC.md](CERTIFICATE_SPEC.md) |
 | `verify/`, `egdb_raw/` | frozen: they are byte for byte the checker and the database reader that were audited and that accepted the certificates; their git ids are recorded and checked |
 | `core/`, `ref/` | frozen: the two other move generators, against which the checker's own was compared; their git ids are recorded too |
 | words of the certificate format, command-line options and program output (`scelta`, `NON_PERDE`, `VALIDO`, …) | they are part of the file format and of the recorded results; all explained in the [glossary](verification/VERIFICATION_GUIDE.md#6-glossary-italian--english) |

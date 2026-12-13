@@ -18,14 +18,17 @@ sha256sum docs/italian/REGOLE.md
 It must equal the value on the line `regole` at the top of the two principal certificates (and the one printed by
 `dama_verify impronta-regole`). The digest is taken on the file with LF line endings, as git stores it here.
 
-`docs/REGOLE.md` is the same file, byte for byte. It has to exist there too: the checker, which is frozen, reads it from
-that place when it is compiled. The automatic tests of this repository check that the two copies are identical.
+## The copies in `docs/`
+
+`docs/REGOLE.md` and `docs/CERTIFICATI.md` are the same two files, byte for byte. They have to exist there too, because
+parts of the project that are frozen read them from that place: the checker (`verify/`) the first, when it is compiled;
+the reference implementation (`ref/`) the second, in its self-test. The automatic tests of this repository check that the
+copies are identical.
 
 ## Check the test corpus
 
 ```sh
-sh scripts/check_corpus.sh
+python3 ref/estrai_corpus.py --controlla
 ```
 
-It repeats the extraction of the corpus from `CERTIFICATI.md` and compares the result with `corpus/certificati/`
-(`ref/estrai_corpus.py`, also frozen, expects the file at its earlier place, `docs/CERTIFICATI.md`; the script takes care of that).
+It repeats the extraction of the corpus from `CERTIFICATI.md` and compares the result with `corpus/certificati/`.

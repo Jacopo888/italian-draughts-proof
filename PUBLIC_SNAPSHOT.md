@@ -163,8 +163,7 @@ The repository's first commit is the generator's output with these changes, made
   untrusted programs and scripts and in the messages of the wrappers in `scripts/cluster/` and `tools/ordine_mosse/wine/cluster/`
   translated (the messages printed by the other untrusted programs and job scripts are still in Italian). `docs/REGOLE.md` and
   `docs/CERTIFICATI.md` stay in Italian because programs depend on their text; both are in `docs/italian/`,
-  unchanged (a copy of the first stays in `docs/`, where the checker reads it), and `scripts/check_corpus.sh` was added
-  to repeat the check that reads the second. The README has a plain-language
+  unchanged, and an identical copy of each stays in `docs/`, where the frozen folders `verify/` and `ref/` read it. The README has a plain-language
   introduction, and the status line says "not yet independently verified by third parties". The folders `verify/`,
   `egdb_raw/`, `core/` and `ref/` were not touched; they quote documents by their earlier names. The substitutions of
   comments were checked by the test suite, but the search programs here are no longer byte-identical to those that ran.
