@@ -34,8 +34,8 @@ Each row other than perft comprises **4.194.304 calls**. Times are CPU
 seconds; the factor is the ratio between the old and new medians. Corpus creation
 times are excluded. For the solver the relevant measurement is `list`.
 
-Native build, without LTO/PGO ([medians](../core/measurements/native.tsv),
-[samples](../core/measurements/native.raw.tsv)):
+Native build, without LTO/PGO ([medians](../../core/measurements/native.tsv),
+[samples](../../core/measurements/native.raw.tsv)):
 
 | Workload | Old, CPU s | New, CPU s | Factor |
 |---|---:|---:|---:|
@@ -57,8 +57,8 @@ faster than the old test by counting, in the three corpora. The new
 `has_capture_either_side` is about 1,90–2,04× faster than the two old calls.
 
 Portable build, without BMI2 or popcount imposed by the target
-([medians](../core/measurements/portable.tsv),
-[samples](../core/measurements/portable.raw.tsv)):
+([medians](../../core/measurements/portable.tsv),
+[samples](../../core/measurements/portable.raw.tsv)):
 
 | Workload | Old, CPU s | New, CPU s | Factor |
 |---|---:|---:|---:|
@@ -90,7 +90,7 @@ LTO speeds up above all the boolean queries: `has_capture` improves
 by 1,75–5,52× relative to the native build. PGO improves the counts by
 1,21–1,76× relative to LTO, but not all the paths of the list or of the new
 mobility query. The data are in
-[`lto.tsv`](../core/measurements/lto.tsv), [`pgo.tsv`](../core/measurements/pgo.tsv)
+[`lto.tsv`](../../core/measurements/lto.tsv), [`pgo.tsv`](../../core/measurements/pgo.tsv)
 and in the respective `.raw.tsv` files. The two options remain **disabled by
 default**: for the solver's node expansion I would start from the plain native
 build and then measure the whole consumer on the cluster.
@@ -98,8 +98,8 @@ build and then measure the whole consumer on the cluster.
 An additional direct comparison, native baseline against new with LTO+PGO,
 measures perft **3,286 → 1,663 CPU s**, about 24,85 → 49,09 million leaves/s,
 and lists 2,03×, 2,07× and 2,68× faster
-([medians](../core/measurements/pgo-vs-base.tsv),
-[samples](../core/measurements/pgo-vs-base.raw.tsv)). It is a separate comparison:
+([medians](../../core/measurements/pgo-vs-base.tsv),
+[samples](../../core/measurements/pgo-vs-base.raw.tsv)). It is a separate comparison:
 do not multiply ratios from different tests and do not compare absolute times
 across tables. Even the same baseline executable changes speed noticeably
 during the session. The sign of the overall advantage is much more reliable

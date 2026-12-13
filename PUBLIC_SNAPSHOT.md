@@ -152,6 +152,10 @@ The repository's first commit is the generator's output with these changes, made
   `tools/verification/quick_check.py` and `tools/verification/make_kit.sh`, `tests/quick_check/` (test manifest of
   the kit example), `docker/` and `.dockerignore` (the verifier image), `.github/workflows/` (CI),
   `docs/QUICK_VERIFICATION.md`, `docs/DATA_HOSTING.md`.
+- **Changed on 13 December 2026:** the address of the certificates filled in (README, `LEGGIMI.md`, `certificates/README.md`,
+  `docs/QUICK_VERIFICATION.md`, `docs/DATA_HOSTING.md`, `docs/verification/README.md`, the note and its PDF); two unfilled
+  placeholders in `docs/PROGETTO_VERIFICA_DB_9_10.md` replaced by a statement of what was not recorded; relative links in
+  `docs/en/OTTIMIZZAZIONE_CORE*.md` and the text encoding of `docs/CAMPIONE_PARALLELO.md` fixed.
 
 Nothing in `verify/`, `egdb_raw/`, `docs/REGOLE.md`, `core/` or `ref/` was changed: their ids are those in the table
 above, and the CI checks the ids of `verify/`, `egdb_raw/`, `docs/REGOLE.md` and `ref/` on every run.

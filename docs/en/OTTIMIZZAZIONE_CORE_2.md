@@ -70,7 +70,7 @@ exact deduplication. The two boolean queries continue to avoid
 DFS and lists.
 
 The raw data, medians, logs and verification reports are kept in
-[`core/measurements/core2/`](../core/measurements/core2/), separated by job.
+[`core/measurements/core2/`](../../core/measurements/core2/), separated by job.
 The complete disassemblies remain in the `_cluster/core2/` outputs;
 the commands at the end allow them to be regenerated.
 

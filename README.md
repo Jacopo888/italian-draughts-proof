@@ -123,7 +123,8 @@ database premise (rung 5).
 
 ## Where the data is
 
-- **Certificates:** Internet Archive, <https://archive.org/details/italian-draughts-proof-certificates>. The list of all 6,011 files with their sizes and record counts is
+- **Certificates:** Internet Archive, <https://archive.org/details/italian-draughts-proof-certificates>.
+  **The upload started on 13 December 2026 and is in progress: until it ends, some files are not there yet.** The list of all 6,011 files with their sizes and record counts is
   in this repository: [`certificates/MANIFEST.tsv`](certificates/MANIFEST.tsv) (see
   [`certificates/README.md`](certificates/README.md)). Every file name is the file's own content digest, so each
   downloaded file can be checked on its own.

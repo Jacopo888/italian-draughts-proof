@@ -187,7 +187,7 @@ al giro 2: fino a 206 GB (192 GiB), al limite del lavoro da 200 GiB.
 
 **Lavoro per uscita** (core-s occupati, somma dei giri) contro il gestore (CPU ricevuta):
 
-| gruppo | uscite | chiuse parallelo | lavoro parallelo: mediana / somma (core-s) | chiuse gestore | gestore: mediana / somma (core-s) | stesse uscite chiuse da entrambi: parallelo / gestore (somma) | peso dei due più cari (parallelo) |
+| gruppo | uscite | chiuse parallelo | lavoro parallelo: mediana / somma (core-s) | chiuse gestore | gestore: mediana / somma (core-s) | stesse uscite chiuse da entrambi: parallelo / gestore (somma) | peso dei due piÃ¹ cari (parallelo) |
 |---|---:|---:|---|---:|---|---|---:|
 | C | 21 | 19 | 1226 / 131642 | 15 di 16 | 3696 / 502071 | 31601 / 212282 su 15 (rapporto 6.7) | 72% |
 | N | 21 | 20 | 2024 / 167229 | 13 di 15 | 11061 / 923079 | 32680 / 334857 su 13 (rapporto 10.2) | 51% |

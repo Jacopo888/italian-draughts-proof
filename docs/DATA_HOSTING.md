@@ -3,6 +3,8 @@
 The certificates are on the Internet Archive, in one item:
 <https://archive.org/details/italian-draughts-proof-certificates>
 
+**The upload started on 13 December 2026 and is in progress: until it ends, some files are not there yet.**
+
 | part | files | bytes |
 |---|---|---|
 | `white/` (closure "White does not lose") | 2,098 (1 text + 2,097 binary) | 134,805,448,012 |
