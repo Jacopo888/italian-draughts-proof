@@ -1,23 +1,25 @@
 # Italian draughts is a draw: a machine-checkable weak solution
 
-**Italian draughts is a draw under perfect play.** From the initial position, White has a strategy that never loses
-and so does Black: the game is **weakly solved**. Each half of the claim is a machine-checkable certificate, and both
-are accepted by an independent checker, with one stated premise on Ed Gilbert's endgame database (below).
+Italian draughts is a draw under perfect play. From the initial position, both White and Black have a strategy that
+never loses, so the game is weakly solved. Each half of this claim is proved by a machine-checkable certificate, and
+both certificates are accepted by a checker separate from the solver, subject to one stated premise about Ed Gilbert's
+endgame database (below).
 
-Status: **v1 (23 November 2026), not yet independently verified by third parties.** Nobody outside the project has
-repeated the checks so far: this repository exists so that you can.
+Status: version 1.0.0 (13 December 2026). **Nobody outside the project has independently verified the result yet**; this repository
+exists so that you can repeat the checks.
 
 ## In plain words
 
-Italian draughts is the national version of checkers played in Italy: 8×8 board, 12 men each, kings that move one
-square at a time, and strict rules on which capture is compulsory. The question is: if both players never make a
-mistake, who wins? The answer is **nobody**: each side can always avoid losing.
+Italian draughts is the version of checkers played in Italy: an 8×8 board, 12 men each, kings that move one square at a
+time, and strict rules on which capture is compulsory. If neither player makes a mistake, nobody wins; each side can
+always avoid losing.
 
-This is not a statistic from many games. For each colour a computer built a complete plan: "in this position play this
-move", for every position that the opponent can force. Following the plan, that player never loses. The two plans are
-very large (6,011 files, 404 GB), and a separate small program reads them record by record and checks that no reply of
-the opponent was forgotten and no move is illegal. Where 10 pieces or fewer are left, the plans stop and rely on the endgame tables
-computed by Ed Gilbert. We checked the needed property of those tables up to 8 pieces; for 9 and 10 pieces we assume it.
+This is not an estimate from playing many games. For each colour, a computer built a complete plan ("in this position,
+play this move") covering every position the opponent can force. A player who follows the plan never loses. The two
+plans are very large (6,011 files, 404 GB), so a separate small program reads them record by record and checks that
+every move is legal and no reply of the opponent is missing. When 10 pieces or fewer remain, the plans stop and rely on
+the endgame tables computed by Ed Gilbert. We verified the required property of those tables up to 8 pieces, and assume
+it for 9 and 10 pieces.
 
 ## Start here
 
@@ -31,9 +33,9 @@ computed by Ed Gilbert. We checked the needed property of those tables up to 8 p
 
 ## The claim, exactly
 
-Rules: those of the Federazione Italiana Dama for movement and capture, as transcribed in
-[`docs/RULES.md`](docs/RULES.md) (the normative text is the Italian original, [`docs/REGOLE.md`](docs/REGOLE.md)); no move limit;
-a game that never ends counts as a draw. Each proof is a *closure*: a set of certificate files, one of which, the
+The movement and capture rules are those of the Federazione Italiana Dama, as transcribed in
+[`docs/RULES.md`](docs/RULES.md) (the normative text is the Italian original, [`docs/REGOLE.md`](docs/REGOLE.md)).
+There is no move limit, and a game that never ends counts as a draw. Each proof is a *closure*: a set of certificate files, one of which, the
 *principal*, contains the initial position and refers to all the others. From the initial position with White to move:
 
 - **"White does not lose"** is proved by a closure of 2,098 certificate files (134,805,448,012 bytes,
@@ -41,26 +43,25 @@ a game that never ends counts as a draw. Each proof is a *closure*: a set of cer
 - **"Black does not lose"** is proved by a closure of 3,913 files (269,136,660,700 bytes, 8,410,324,036 records),
   principal `b5f14a941acc266ece2fdcd582c773cce293e630c2b33e43ade2e5f4056e0234.txt`.
 
-Together they say the initial position is a draw. It is not a strong solution: nothing is claimed about positions
-outside the certificates. Since the federation's extra draw rules can only end a game as a draw, the result also holds
+Together they show that the initial position is a draw. This is not a strong solution: nothing is claimed about
+positions outside the certificates. Since the federation's extra draw rules can only end a game as a draw, the result also holds
 under the complete federation rules (argued in [`docs/DESIGN.md`](docs/DESIGN.md) 1, not machine-checked).
 
 ## What the proof is
 
-A certificate is a strategy for one side written out position by position: at each position where that side moves it
-names one move (`scelta`), at each position where the opponent moves it covers every reply (`tutte`), and it stops at
-leaves (`foglia`) whose value is read from the endgame database, or at exits that point, by SHA-256 digest, to other
-certificate files. The thousands of files of a closure compose into one proof whose fingerprint is the digest of its
-principal file. Cycles are allowed (a game that never ends is a draw, which is enough for "does not lose").
+A certificate writes out a strategy for one side position by position. Where that side moves, it names one move
+(`scelta`); where the opponent moves, it covers every reply (`tutte`). It stops at leaves (`foglia`), whose value is
+read from the endgame database, or at exits that point by SHA-256 digest to other certificate files. The thousands of
+files in a closure combine into one proof whose fingerprint is the digest of its principal file. Cycles are allowed (a
+game that never ends is a draw, which is enough for "does not lose").
 
-The checker that accepts it is small and separate from the code that searched for it:
+The checkers are small and separate from the code that searched for the proofs:
 
-- **`dama_verify`** ([`verify/`](verify/)): the project's checker, single-threaded, with its **own move generator**
-  written from `docs/REGOLE.md` alone, and its own reader of the database ([`egdb_raw/`](egdb_raw/), no move
-  generation). It accepted both closures record by record (about 4 h for White and 9 h for Black, up to about 36 GiB
-  of memory).
-- **`sc5`** ([`tools/audit/5/sc5.cpp`](tools/audit/5/sc5.cpp)): a **second checker written independently** during an
-  adversarial audit, sharing only the database reader with `dama_verify`. It accepted both closures too, with no
+- **`dama_verify`** ([`verify/`](verify/)): the project's checker, single-threaded, with its own move generator
+  written from `docs/REGOLE.md` alone and its own database reader ([`egdb_raw/`](egdb_raw/), no move generation). It
+  accepted both closures record by record (about 4 h for White and 9 h for Black, up to about 36 GiB of memory).
+- **`sc5`** ([`tools/audit/5/sc5.cpp`](tools/audit/5/sc5.cpp)): a second checker written independently during an
+  adversarial audit, sharing only the database reader with `dama_verify`. It also accepted both closures, with no
   disagreement (minutes on 28 cores).
 
 The trusted base is `verify/`, `egdb_raw/` and `docs/REGOLE.md`; their git object ids are recorded in the guides
@@ -115,11 +116,11 @@ printed by `python3 tools/verification/quick_check.py --suggest`) and check them
 python3 tools/verification/quick_check.py <folder with the downloaded files>    # any OS, Python 3 only
 ```
 
-What this quick path proves: the checkers build from source and behave as documented on known valid and invalid
-proofs, and the files you downloaded are byte for byte the published ones and state exactly the claim (rules digest,
-database identity, goal, initial position); a principal also fixes the complete list of the closure's files. What it
-does **not** prove: that the closures are valid. That needs the full path. Details:
-[`docs/QUICK_VERIFICATION.md`](docs/QUICK_VERIFICATION.md).
+This quick path proves that the checkers build from source and behave as documented on known valid and invalid proofs,
+and that the downloaded files match the published ones byte for byte and state the exact claim (rules digest, database
+identity, goal, initial position); a principal also fixes the complete list of files in its closure. It does **not**
+prove that the closures are valid; that requires the full path (see
+[`docs/QUICK_VERIFICATION.md`](docs/QUICK_VERIFICATION.md)).
 
 ### Full path: hours, about 404 GB of certificates and 127 GB of database
 
@@ -137,19 +138,19 @@ docker run --rm $V italian-draughts-proof second white      # rung 2: the indepe
 docker run --rm $V italian-draughts-proof second black
 ```
 
-Each command ends with `INTEGRITY: PASS` or `RUN: PASS`; the expected output is in the guide. Without Docker, the
-same scripts run natively on Linux: the commands are in [`docs/verification/README.md`](docs/verification/README.md). The guide goes further: writing your own checker from
-[`CERTIFICATE_FORMAT.md`](docs/verification/CERTIFICATE_FORMAT.md) (rung 3), checking the rules (rung 4) and the
-database premise (rung 5).
+Each command ends with `INTEGRITY: PASS` or `RUN: PASS`; the expected output is in the guide. Without Docker, the same scripts run natively on Linux (commands are in
+[`docs/verification/README.md`](docs/verification/README.md)). The guide also covers writing your own checker from
+[`CERTIFICATE_FORMAT.md`](docs/verification/CERTIFICATE_FORMAT.md) (rung 3), checking the rules (rung 4), and checking
+the database premise (rung 5).
 
 ## Where the data is
 
 - **Certificates:** Internet Archive, <https://archive.org/details/italian-draughts-proof-certificates>.
-  **The upload started on 13 December 2026 and is in progress: until it ends, some files are not there yet.**
+  **The upload started on 13 December 2026 and is in progress; until it finishes, some files are not yet available.**
   The list of all 6,011 files with their sizes and record counts is in this repository: [`certificates/MANIFEST.tsv`](certificates/MANIFEST.tsv) (see
   [`certificates/README.md`](certificates/README.md)). Every file name is the file's own content digest, so each
   downloaded file can be checked on its own.
-- **Endgame database:** not redistributed, here or anywhere by this project. Download it from its author, Ed Gilbert,
+- **Endgame database:** not redistributed by this project, here or elsewhere. Download it from its author, Ed Gilbert,
   and check it against [`SHA256SUMS.database`](tools/audit/3/results/db_2_10.SHA256SUMS) (192 files).
 - How to download the certificates, whole or in part: [`docs/DATA_HOSTING.md`](docs/DATA_HOSTING.md).
 
@@ -157,9 +158,9 @@ database premise (rung 5).
 
 The endgame database, the Kingsrow engine and its opening book are the work of **Ed Gilbert**
 (<http://www.edgilbert.org/ItalianCheckers/KingsRowItalian.htm>); none of their files is in this repository, and
-Kingsrow is neither modified nor redistributed. The positions of that database are the leaves of the proofs. The decompression and CRC tables of
-the database format in the reader, and its test vectors, come from Gilbert's work, published in the `egdb_8x8` library
-under the Boost Software License 1.0: see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). The capture rules are those of the Federazione Italiana Dama,
+Kingsrow is neither modified nor redistributed. Positions from that database form the leaves of the proofs. The database reader's decompression and CRC tables, along
+with its test vectors, come from Gilbert's work, published in the `egdb_8x8` library under the Boost Software License
+1.0 (see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)). The capture rules are those of the Federazione Italiana Dama,
 whose rulebook `docs/REGOLE.md` transcribes.
 
 The proof searches, the certificate checks and the 2–8 piece scan were run on a shared computing cluster.
@@ -184,7 +185,7 @@ certificates. Some Italian words also remain in names, in the file format and in
 `NON_PERDE` = does not lose, `scelta` = choice, ...): there is a
 [glossary](docs/verification/VERIFICATION_GUIDE.md#6-glossary-italian--english), and
 [the index](docs/README.md#italian-that-remains-and-why) says what remains and why.
-The whole test suite (Linux or WSL, with CMake, Ninja, g++ and Python 3): `bash scripts/test_all.sh`.
+The full test suite (Linux or WSL, with CMake, Ninja, g++ and Python 3) can be run with `bash scripts/test_all.sh`.
 
 This repository is a cleaned snapshot of a private development repository, without its history:
 [`PUBLIC_SNAPSHOT.md`](PUBLIC_SNAPSHOT.md) says what was changed and how to check that the trusted base is
@@ -192,15 +193,15 @@ byte-identical.
 
 ## Use of AI coding assistants
 
-The project was carried out with AI coding assistants under the author's direction: the code was written by AI agents,
-with independent implementations written by agents that did not see each other's code
-([`docs/DESIGN.md`](docs/DESIGN.md) 3.3, 4.2, 6). The result is therefore packaged so that it can be checked
+The project was carried out with AI coding assistants under the author's direction. The code was written by AI agents,
+and the independent implementations were built by agents that did not see one another's code
+([`docs/DESIGN.md`](docs/DESIGN.md) 3.3, 4.2, 6). For this reason, the result is packaged so that it can be checked
 without trusting how the code was written.
 
 ## License and citation
 
-The project's own code and documents: MIT, see [`LICENSE`](LICENSE). The proof certificates (the data hosted outside
-this repository and listed in [`certificates/`](certificates/)): Creative Commons Attribution 4.0 International
-(CC BY 4.0), see [`LICENSE-DATA.md`](LICENSE-DATA.md). Third-party material:
-[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). To cite this work, use [`CITATION.cff`](CITATION.cff)
-(GitHub's "Cite this repository" button). Author: Jacopo D'Abundo.
+The project's own code and documents are licensed under MIT (see [`LICENSE`](LICENSE)). The proof certificates
+hosted outside this repository and listed in [`certificates/`](certificates/) are under Creative Commons Attribution
+4.0 International (CC BY 4.0; see [`LICENSE-DATA.md`](LICENSE-DATA.md)). For third-party material, see
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). To cite this work, use [`CITATION.cff`](CITATION.cff) (or
+GitHub's "Cite this repository" button). Author: Jacopo D'Abundo.

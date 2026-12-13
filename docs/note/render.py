@@ -33,7 +33,7 @@ CHROME = [
 CSS = """
 @page { size: A4; margin: 18mm 19mm 20mm 19mm; }
 html { font-size: 9.6pt; }
-body { font-family: Cambria, "Latin Modern Roman", Georgia, "Times New Roman", serif; line-height: 1.34;
+body { font-family: Cambria, "Latin Modern Roman", Georgia, "Times New Roman", serif; line-height: 1.325;
        color: #000; background: #fff; margin: 0; text-align: justify; hyphens: auto; }
 h1 { font-size: 15pt; line-height: 1.2; text-align: center; margin: 0 0 6pt 0; font-weight: bold; }
 h1 + p { text-align: center; margin: 0 0 10pt 0; }

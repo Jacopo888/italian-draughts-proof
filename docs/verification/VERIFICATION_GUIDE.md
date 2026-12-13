@@ -11,16 +11,15 @@ each of which lets you trust less: from checking that you have the right files (
 findings of five adversarial audits. Section 5 answers common questions; section 6 is a glossary of the Italian words
 that appear in files and program output.
 
-**Provenance of numbers.** Every number in this guide says where it comes from: a log of the project (quoted from
-the project's documents, which are in the source snapshot), a document section, or a run made while writing this
-guide ("this guide's runs", listed in 3.9). Commands marked **not re-run here** are given as the project documents
+**Provenance of numbers.** Every number in this guide cites its source: a project log (quoted from the project's
+documents in the source snapshot), a document section, or a run made while writing this guide ("this guide's runs",
+listed in 3.9). Commands marked **not re-run here** are given as the project documents
 them but were not executed for this guide.
 
-**The endgame database is not part of this kit.** The proofs stop at positions with at most 10 pieces whose value is
-read from **Ed Gilbert's Kingsrow Italian endgame database** (win/loss/draw, 2 to 10 pieces). The database and the
-Kingsrow engine are the work of Ed Gilbert; this kit redistributes neither. You download the database from its
-author (3.3, rung 0) and the kit gives you the list of the exact files the proofs used and a script that checks your
-copy against it.
+**The endgame database is not part of this kit.** The proofs stop at positions with at most 10 pieces, whose values are
+read from Ed Gilbert's Kingsrow Italian endgame database (win/loss/draw, 2 to 10 pieces). The database and the
+Kingsrow engine are the work of Ed Gilbert; this kit redistributes neither. You download the database from its author
+(3.3, rung 0); the kit provides a list of the exact files the proofs used and a script to check your copy against it.
 
 ---
 
@@ -88,7 +87,7 @@ PREMESSA COERENZA kingsrow2 98caf23fc3224f3e815593ab780fd7c07622353634b728fc1555
 PREMESSA COERENZA kingsrow2 98caf23fc3224f3e815593ab780fd7c07622353634b728fc1555f9a42a09c985 obiettivo B
 ```
 
-`obiettivo` means goal: the side whose non-loss is proved. The proofs stop at positions of the Kingsrow database
+`obiettivo` means goal: the side whose non-loss is proved. The proofs stop at positions in the Kingsrow database
 (identity `98caf23f…`, 2.5 and rung 0) and use its label "X does not lose". The premise says these labels are
 **coherent**: from every position labelled "X does not lose", X can keep the game among such positions (or positions
 expanded on the way to them) forever. It does not require the labels to be the true values.
@@ -144,9 +143,9 @@ S of positions, each with a **record** of one of three kinds:
 | all | `tutte q` | Y is to move at q | **every** legal move of Y from q leads into S (if Y has no move, Y has lost: condition true) |
 | leaf | `foglia q` | anyone to move | either the side to move has no move and it is Y (Y lost), or q is a database position whose label says "X does not lose" |
 
-If every record of S satisfies its condition and the starting position is in S, then X, by always playing the
-recorded choice, never stands to move without a move: whenever X is to move inside S, X has a move that stays in S;
-whenever Y is to move, every reply stays in S. A finished game is therefore never lost by X. A game that never ends is
+If every record of S satisfies its condition and the starting position is in S, then by always playing the recorded
+choice, X is never to move without a legal move: whenever X is to move inside S, X has a move that stays in S; whenever
+Y is to move, every reply stays in S. X therefore never loses a game that ends. A game that never ends is
 a draw by the definition of the game. That is all "X does not lose" means, and it is exactly what the checker
 verifies, record by record, with no search.
 
@@ -185,11 +184,11 @@ move, and an endless game is a draw. Both certificates hold, so a is a draw (Bla
 `miniature/black_wrong.txt` sends Black to c instead and records `tutte c`: White's reply d is not in the set, so the
 checker answers `NON_VALIDO E_RISPOSTA_MANCANTE black_wrong c successore d` ("missing reply: successor d of c").
 
-Why cycles are sound: the argument of 2.2 never uses that the game ends. It is a safety property ("X can stay in S
-forever"), the largest set closed under the conditions, not a reachability property. In a game where infinite play is
-a draw, safety is exactly non-loss. (A proof that X *loses* needs the opposite, a well-founded rank that decreases
-along every line, and the format has that too, type `PERDE`, but the draw proof does not use it; `CERTIFICATE_FORMAT.md`
-section 9.) The real certificates contain cycles: positions repeat freely in endgames with kings.
+Why cycles are sound: the argument in 2.2 never assumes that the game ends. Non-loss is a safety property ("X can stay
+in S forever"), captured by the largest set closed under the conditions, rather than a reachability property. In a game
+where infinite play is a draw, safety is exactly non-loss. (A proof that X *loses* requires the opposite: a well-founded
+rank that decreases along every line. The format supports this too, as type `PERDE`, though the draw proof does not use
+it; see `CERTIFICATE_FORMAT.md` section 9.) The real certificates contain cycles: positions repeat freely in endgames with kings.
 
 ### 2.4 A real miniature with the database
 
@@ -260,7 +259,7 @@ The real proofs were computed by thousands of separate solver jobs. They are glu
 
 The real closures are a star: a text principal (the upper part of the proof, the "skeleton", 540 choice and 530 all
 records for White, 1,228 and 1,199 for Black; audit 4, section 3) with one exit per job, and 2,097 / 3,912 binary job
-certificates, each of whose roots is one of the exits and which reference nothing (audit 5, 3.4 and 3.5).
+certificates, each rooted at one of those exits and making no further references (audit 5, 3.4 and 3.5).
 
 ### 2.7 What the checker checks, record by record
 
@@ -274,7 +273,7 @@ For the request "type `NON_PERDE`, goal X, root r" with a principal and a packag
    resolves each reference by content digest (`E_RIF_MANCANTE`), checking that the referenced header declares the
    type, goal and root written in the reference (`E_RIF_INCOMPATIBILE`);
 3. for each certificate: every exit is a record of its target (`E_USCITA_NON_COPERTA`); the root has a record
-   (`E_RADICE_ASSENTE`); every record satisfies its condition of 2.2, with successors regenerated by its own generator
+   (`E_RADICE_ASSENTE`); every record satisfies its condition from 2.2, with successors regenerated by the checker's own generator
    (`E_TIPO_NODO`, `E_X_SENZA_MOSSE`, `E_TESTIMONE_ILLEGALE`, `E_TESTIMONE_FUORI`, `E_RISPOSTA_MANCANTE`,
    `E_FOGLIA_SENZA_DATABASE`, `E_FOGLIA_FUORI_DOMINIO`, `E_FOGLIA_FALSA`).
 
@@ -390,7 +389,7 @@ You can stop at any rung; each says what it proves and what it leaves.
 project never ran the installers: it extracted them with `innoextract` 1.9, which wrote the database files into a
 subfolder `app/` (`docs/EGDB_FORMAT.md` 0.1; `third_party/kingsrow_italian/db_2_8/innoextract.log` lists
 `app/db2.cpr1`, …), and put the files of all parts together in one flat folder, `db_2_10`, of 192 files
-(`misure/2026-11-13_db_2_10_verifica/README.md`). No file was renamed or modified. In commands (innoextract finds the
+(`misure/2026-11-13_db_2_10_verifica/README.md`). No file was renamed or modified. As commands (innoextract finds the
 `.bin` parts next to the `.exe`):
 
 ```sh
@@ -404,8 +403,8 @@ ls "$DB" | wc -l                                  # 192
 What this guide's runs established: the 90 files of 2–8 pieces extracted this way from the 2–8 package (the project's
 copy on its development PC) have exactly the SHA-256 digests listed for them in `SHA256SUMS.database`. For the 9–10
 piece packages the repository does not record the list of extracted paths; if `app/` is not where the files land,
-look for the `db9-*` and `db10-*` files in the extracted tree. Installing with the Windows installers instead was not
-tried; the files it installs should be the same, and the check below will tell.
+look for the `db9-*` and `db10-*` files in the extracted tree. Running the Windows installers instead was not
+tried; the files they install should be the same, and the check below will tell.
 
 **Run the check.**
 
@@ -415,7 +414,7 @@ KIT=$KIT DB=$DB sh $KIT/tools/check_integrity.sh -j 8 all
 
 It checks, with `sha256sum` and friends only:
 
-- for each closure: the number of files and of bytes; every name is `<64 hex digits>.txt|.bin`; the only text file is
+- for each closure: the file count and total bytes; every name is `<64 hex digits>.txt|.bin`; the only text file is
   the published principal and its SHA-256 (after CR LF → LF) is its name; the principal's `rif` lines name exactly the
   `.bin` files; for every `.bin` file the last 32 bytes equal its name and equal the SHA-256 of all bytes before them;
 - for the database: every file of `SHA256SUMS.database` is present, has the size in `tools/database.manifest` and the
@@ -447,7 +446,7 @@ PASS  database: no database file outside the list
 PASS  database: all 192 SHA-256 digests equal SHA256SUMS.database
 ```
 
-Resources: a few MB of memory; it reads every byte once (about 531 GB for `all`), so the time is that of your disks.
+Resources: a few MB of memory; it reads every byte once (about 531 GB for `all`), so runtime depends on disk speed.
 Measured in this guide's runs (3.9) in jobs of 28 threads on cluster nodes with 56 cores and local disks, `-j 28`: White closure, database
 and example together in 1 min 12 s; Black closure, database and example in 2 min 3 s. (The project's own database folder contains a marker file `.completo`; the script reports it with a `NOTE`.)
 
@@ -457,11 +456,11 @@ program of the project, that you have the right bytes. The principal's digest is
 (2.6).
 
 **If the database check fails.** The proofs are tied to the exact 192 files of `SHA256SUMS.database` (their
-manifest is the identity in every certificate). A missing file: download the missing part again. A file with a
-different size or digest: the author may have updated his files since 2016. Do not go on with different files: the
+manifest is the identity in every certificate). If a file is missing, download that part again. If a file has a
+different size or digest, the author may have updated his files since 2016. Do not proceed with different files: the
 checker would still run if names and sizes matched (the identity covers only names and sizes), but its answer would
-be about other labels. Keep the mismatching files aside, and ask the author or the owner of this kit for the files
-with the listed digests. A file outside the list in `$DB` (for example an installer's readme): move it out.
+apply to other labels. Set the mismatching files aside and ask the author or the owner of this kit for the files with
+the listed digests. If `$DB` contains an unlisted file (for example, an installer's readme), move it out.
 
 **Source.** Unpack the snapshot and check that the verifier's sources are the ones used:
 
@@ -493,7 +492,7 @@ $BUILD/verify -G Ninja -DCMAKE_BUILD_TYPE=Release; cmake --build $BUILD/verify -
 the database tool (`egdb_raw`, target `egdb_tool`) and the g++ line for the second checker of rung 2, then prints the
 rules digest compiled in (must be `8bfb2ad7…`), runs the internal tests (`selftest`: `cert selftest: OK`,
 `selftest: OK`), and a perft (36473 at depth 6). Measured in this guide's runs: 2 min 1 s with 4 threads in WSL 2
-(Ubuntu, g++ 15.2, CMake 4.2.3, Ninja 1.13.2), 9 MB of build folder; and on the cluster (g++ 13.3.0, Ubuntu 24.04).
+(Ubuntu, g++ 15.2, CMake 4.2.3, Ninja 1.13.2), a 9 MB build folder (also run on the cluster with g++ 13.3.0, Ubuntu 24.04).
 
 Your executable's SHA-256 will differ from the project's (`289fd71aeacfee28015e74904407eea81b74cb226ce534b547346680ea306326`)
 unless compiler, libraries and options are identical. On the project's cluster toolchain (g++ 13.3.0-6ubuntu2~24.04.1,
@@ -568,7 +567,7 @@ the node's local disk):**
 | White | 16,045 s inside the composition job; a repeat of the check alone took 4 h 04 min (`docs/CAMPAIGN.md` 32.3 and 34.5, as summarised in `docs/GUIDE.md` 3) | 32.2 GB (same) |
 | Black | 31,740.7 s (8 h 49 min) for the check; 8 h 58 min 33 s for the whole composition job (`docs/CAMPAIGN.md` 43) | 37,359,624 kB for the whole job (`/usr/bin/time -v`, i.e. KiB: about 35.6 GiB) |
 
-The minimum memory that suffices was not measured; the jobs had up to 200 GB available. Disk: the closure plus the
+The minimum memory required was not measured; the jobs had up to 200 GB available. Disk: the closure plus the
 database (253 GB for White, 387 GB for Black); the checks can run one at a time. **Not re-run here:** these two full
 runs were not repeated for this guide (they were run once for Black and twice for White by the project, and audit 5
 re-checked every record of both with another program, rung 2).
@@ -679,8 +678,8 @@ requires the `CLOSURE_SIZE` line above and no `WARNING` line (printed if the dat
 (`/usr/bin/time -v`; most of it is pages of the memory-mapped certificate and database files, which the kernel can
 reclaim); Black 25 min 21 s (`VERDICT NO_DISAGREEMENT`, 1,514.1 s inside sc5) on a node shared with another 28-core job, peak resident memory 289,920,836 kB, also mostly mapped file pages. Plan for a machine with plenty of RAM, or fewer threads.
 
-**What rung 2 proves, and what it leaves.** Two independently written checkers accepting every record of both
-closures makes a logic error in either checker very unlikely to matter. They share the database reader and the
+**What rung 2 proves, and what it leaves.** When two independently written checkers accept every record of both
+closures, a logic error in either one is very unlikely to affect the result. They share the database reader and the
 documents (and, in this kit, your machine and compiler).
 
 ### 3.6 Rung 3: write your own checker
@@ -710,9 +709,9 @@ violates one specific condition:
 | `broken/7_leaf_with_capture.txt` | the root of the `db28` White proof written as a database leaf, but White has a capture there | C9: not a valid leaf (step 1) |
 | `broken/8_false_leaf.txt` | an extra record, unreachable from the root, `foglia W:W30:BK4`: the database says White to move loses | C9: label does not support X (and: unreachable records are checked) |
 
-The valid cases test: a closure without database with cycles (`nodb`), leaves accepted for both goals with the same
-leaf (`db28`), an abstract graph with a cycle (`miniature`), records of binary files in key order (all White-to-move
-records first), exits at the roots of referenced files.
+The valid cases test a cyclic closure without a database (`nodb`), the same database leaf accepted for both goals
+(`db28`), an abstract graph with a cycle (`miniature`), binary-file records in key order (all White-to-move records
+first), and exits at the roots of referenced files.
 
 Beyond the example, two stronger tests: run your checker on the real closures (it should accept every record and
 report the counts of 2.9 if you count them); and mutate real files as audit 5 did (`tools/audit/5/binedit.py` rewrites
@@ -787,24 +786,25 @@ Audit 1 notes that the source of those "Gilbert" numbers is not recorded (C1).
 number and value of pieces captured, "one must capture on the side where, comparing the capture sequences, the pieces
 of greater value appear first". With one king per sequence this is unambiguous. With two or more it can be read in two
 ways: compare the positions of *all* kings in order (lexicographic comparison; `REGOLE.md` 5.3 and 9.1 choose this),
-or only the position of the *first* king. Example E8: sequence A captures king, king, man; B captures king, man, king.
-The first reading allows only A; the second allows both. The project's arguments for its reading: the plural in the
-2025 text, and the 1931 *Enciclopedia Italiana* entry, which treats this very case ("on the side where the 2 kings are
-ahead"). Some implementations and English-language sources use the other reading. The project also states that Ed
-Gilbert's perft program gives 1 move in E8 (`docs/COHERENCE_SCAN_RESULTS.md`, "R4"), i.e. that Kingsrow uses the same
-reading, but audit 1 found no record of how that answer was obtained. How often it matters: on king-rich random
-positions about 2 in 10,000 capture positions have different moves under the two readings; in random games from the
-start, none in 1.6 million (audit 1, B1). Under the other reading a certificate need not stay valid (the extra
-capture helps one side and hurts the other). What would settle it: a written ruling of the federation, and a
-reproducible record of Kingsrow's answer on E8. To test the other reading yourself, you would change the comparator
-in a generator of your own and re-run rungs 2–3: **not done** by the project or here.
+or only the position of the *first* king. In example E8, sequence A captures king, king, man, while B captures king, man, king; the first reading allows only A
+and the second allows both. The project bases its reading on the plural wording in the 2025 text and on the 1931
+*Enciclopedia Italiana* entry, which treats this exact case ("on the side where the 2 kings are ahead"). Some
+implementations and English-language sources use the other reading. The project also states that Ed Gilbert's perft
+program gives 1 move in E8 (`docs/COHERENCE_SCAN_RESULTS.md`, "R4"), meaning Kingsrow uses the same reading, but audit
+1 found no record of how that answer was obtained. On king-rich random positions, about 2 in 10,000 capture positions
+have different moves under the two readings; in random games from the start, none appeared in 1.6 million (audit 1,
+B1). Under the other reading a certificate need not remain valid, because the extra capture helps one side and hurts
+the other. Settling the question would require a written ruling from the federation and a reproducible record of
+Kingsrow's answer on E8. Testing the other reading yourself would mean changing the comparator in your own generator
+and re-running rungs 2–3; this was **not done** by the project or here.
 
 ### 3.8 Rung 5: the database premise
 
-**What the premise says.** For goal X: the set of database positions labelled "X does not lose" is closed under the
-game (2.5). Formally, in `docs/COHERENCE_SCAN.md` 1: for every valid leaf with that label, if X is to move some
-successor is such a leaf or an excluded position (pending capture) from which X can reach such leaves, and if Y is to
-move every successor is; excluded positions are expanded with a small fixed-point computation that handles cycles.
+**What the premise says.** For goal X, the set of database positions labelled "X does not lose" is closed under the
+game (2.5). Formally (`docs/COHERENCE_SCAN.md` 1), for every valid leaf with that label: if X is to move, some
+successor is either another such leaf or an excluded position (one with a pending capture) from which X can reach such
+leaves; if Y is to move, every successor has that property. Excluded positions are expanded with a small fixed-point
+computation that handles cycles.
 
 **What was verified: 2 to 8 pieces.** The coherence scan (`dama_verify scansione`) checked every valid leaf of every
 slice from 2 to 8 pieces, for both goals: 304 slices, 644,786,292,322 positions, 0 violations and 0 "discrepancies"
@@ -848,7 +848,7 @@ $V scansione esegui --db kingsrow2 $DB --uscita <reports> --pezzi 2-8 --thread 2
 $V scansione riepilogo --uscita <reports> --pezzi 8
 ```
 
-Expect hours of a 28-thread machine with about 100 GB of memory (the budget above is 80 GiB of tables plus the
+Expect hours on a 28-thread machine with about 100 GB of memory (the budget above is 80 GiB of tables plus the
 database pages). The summary must end with `esito COMPLETA_FINO_A 8` and two lines `SCARICATA COERENZA kingsrow2
 98caf23f… obiettivo W|B pezzi_max 8` ("discharged up to 8 pieces"). Compare your reports with the project's summary on
 every line except the executable digest, timings, thread counts and digests (`docs/GUIDE.md` 6.2 lists the fields).
@@ -858,10 +858,10 @@ The project's 304 reports themselves are not part of this kit.
 captures form connected zones of millions of positions that must be expanded, and the measured speed drops to about
 11,000 positions per second per thread, i.e. about 45 days for 9 pieces and 7 months for 10 pieces on 4 nodes of 28
 threads (`docs/COHERENCE_SCAN_FAST.md` 11.1 and 12). The proofs rely on 148,173,700 (White) and 262,176,358 (Black)
-distinct 9/10-piece leaves, about 38 % of all database leaf records (audit 5). The project's partial evidence, none of
-it a proof (`docs/LEAVES_9_10.md` 4–5): on a uniform sample of 400 White 9/10-piece leaves, the project's solver with
-**only the 2–8 database** re-proved 396 "White does not lose", each certificate `VALIDO` and without leaves above 8
-pieces; the other 4 were not closed within 600 s; no result contradicted a label. A design for verifying exactly the
+distinct 9/10-piece leaves, about 38 % of all database leaf records (audit 5). The project gathered partial evidence, none of
+it a proof (`docs/LEAVES_9_10.md` 4–5): on a uniform sample of 400 White 9/10-piece leaves, the project's solver (using
+**only the 2–8 database**) re-proved 396 as "White does not lose", each with a `VALIDO` certificate containing no leaves
+above 8 pieces. The other 4 were not closed within 600 s, and no result contradicted a label. A design for verifying exactly the
 leaves used is in `docs/DESIGN_DB_9_10_VERIFICATION.md` (not implemented, not reviewed). Note also that at 9–10 pieces the
 premise covers the labels *as read by `egdb_raw`*; that read path has been checked only by CRC and full decoding of
 the files and by the author's published test positions with known values (377, of which 59 have 9 or 10 pieces;
@@ -875,7 +875,7 @@ the files and by the author's published test positions with known values (377, o
    zone down to 8 pieces (the project's solver did this for 396 of 400 sampled leaves; doing it for all 410 million
    leaves is the open work). `foglie_db` (`tools/foglie_db/`) extracts the leaf lists.
 3. Rebuild the 9–10 piece database independently and compare labels (a large computation), or compare with another Italian draughts database if one
-   exists (none independent is known to the project, `docs/DESIGN.md` 8 quater).
+   exists (no independent one is known to the project, `docs/DESIGN.md` 8 quater).
 4. Sample: pick random 9/10-piece leaves of the proofs and solve them with the 2–8 database only, as in
    `docs/LEAVES_9_10.md` 5.
 
@@ -971,8 +971,8 @@ are the same in both folders.
 
 **The author has updated the database.** See "If the database check fails" in 3.3.
 
-**Where is the opening book, the campaign, the logs?** They are provenance, not needed to verify; they are described in
-`docs/CAMPAIGN.md` and `docs/GUIDE.md` 2, and not part of this kit.
+**Where are the opening book, the campaign, and the logs?** They are provenance records, not needed for verification;
+they are described in `docs/CAMPAIGN.md` and `docs/GUIDE.md` 2 and are not part of this kit.
 
 ---
 

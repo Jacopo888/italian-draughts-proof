@@ -39,7 +39,7 @@ Internal adversarial reviews, each with its findings and what was done about the
 | [AUDIT_1_RULES.md](audit/AUDIT_1_RULES.md) | the rules of the game and their implementation |
 | [AUDIT_2_CHECKER.md](audit/AUDIT_2_CHECKER.md) | the certificate checker (`verify/`, `dama_verify cert`) |
 | [AUDIT_3_DATABASE.md](audit/AUDIT_3_DATABASE.md) | the endgame database, its reader, and the coherence argument |
-| [AUDIT_4_CHAIN.md](audit/AUDIT_4_CHAIN.md) | from the artefacts to the sentence "Italian draughts is a draw" |
+| [AUDIT_4_CHAIN.md](audit/AUDIT_4_CHAIN.md) | from the artefacts to the statement "Italian draughts is a draw" |
 | [AUDIT_5_SECOND_CHECKER.md](audit/AUDIT_5_SECOND_CHECKER.md) | independent second check of the real certificates (`secondo_controllo`) |
 
 ## Working logs
@@ -96,16 +96,16 @@ record of what was tried and measured. **They are not needed to understand or to
 
 ## Italian that remains, and why
 
-The project was developed in Italian. The documents, the comments of the programs outside the trusted folders and the
-cluster scripts were translated; the following was left as it was.
+The project was developed in Italian. The documents, the cluster scripts, and the comments in programs outside the trusted folders were translated; the
+following remain in Italian.
 
 | where | why |
 |---|---|
 | [`docs/italian/REGOLE.md`](italian/REGOLE.md) and its identical copy [`docs/REGOLE.md`](REGOLE.md) (the rules) | the SHA-256 digest of this file is written inside every certificate: changing one letter would make all 6,011 files refer to a different text. The copy in `docs/` is the one the frozen checker reads when it is compiled. Read [RULES.md](RULES.md) |
-| [`docs/italian/CERTIFICATI.md`](italian/CERTIFICATI.md) and its identical copy [`docs/CERTIFICATI.md`](CERTIFICATI.md) (certificate specification) | the test corpus was extracted from its text, and the self-test of the frozen folder `ref/` repeats the comparison, reading the copy in `docs/`. Read [CERTIFICATE_SPEC.md](CERTIFICATE_SPEC.md) |
+| [`docs/italian/CERTIFICATI.md`](italian/CERTIFICATI.md) and its identical copy [`docs/CERTIFICATI.md`](CERTIFICATI.md) (certificate specification) | the test corpus was extracted from its text, and the self-test in the frozen folder `ref/` repeats the comparison, reading the copy in `docs/`. Read [CERTIFICATE_SPEC.md](CERTIFICATE_SPEC.md) |
 | `verify/`, `egdb_raw/` | frozen: they are byte for byte the checker and the database reader that were audited and that accepted the certificates; their git ids are recorded and checked |
-| `core/`, `ref/` | frozen: the two other move generators, against which the checker's own was compared; their git ids are recorded too |
-| words of the certificate format, command-line options and program output (`scelta`, `NON_PERDE`, `VALIDO`, …) | they are part of the file format and of the recorded results; all explained in the [glossary](verification/VERIFICATION_GUIDE.md#6-glossary-italian--english) |
+| `core/`, `ref/` | frozen: the two other move generators, against which the checker's move generator was compared; their git ids are recorded too |
+| terms in the certificate format, command-line options and program output (`scelta`, `NON_PERDE`, `VALIDO`, …) | they are part of the file format and of the recorded results; all explained in the [glossary](verification/VERIFICATION_GUIDE.md#6-glossary-italian--english) |
 | names of files, folders, functions and variables, and messages printed by the (untrusted) search and test programs | programs, tests and recorded logs refer to them |
 | `corpus/`, logs and raw results of past runs | they are data |
 
@@ -127,7 +127,7 @@ cluster scripts were translated; the following was left as it was.
 
 ### Old document names
 
-The frozen folders and the recorded logs quote the documents by their earlier Italian names:
+The frozen folders and the recorded logs refer to the documents by their earlier Italian names:
 
 | earlier name | now |
 |---|---|

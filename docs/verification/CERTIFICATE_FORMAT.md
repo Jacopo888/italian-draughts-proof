@@ -12,7 +12,7 @@ Italian draughts instance, in text and binary form, composed by references, with
 Kingsrow database. The other parts of the format (type `PERDE`, abstract graphs, fake tables, references by name)
 are summarised in section 9.
 
-Words in `code` that are Italian are part of the format and are not translated; section 11 is a glossary.
+Italian words in `code` are part of the format and are not translated; section 11 is a glossary.
 
 Contents: 1 Positions · 2 Successors · 3 Digests · 4 Text certificate · 5 Binary certificate · 6 Closure and
 package · 7 Acceptance conditions (the checklist) · 8 The database leaf · 9 Parts not used by the proof ·
@@ -44,7 +44,7 @@ stands on squares 29–32. Nothing else is checked: any number of pieces, includ
 `<side>` is `W` (White to move) or `B` (Black to move). Each list is empty or a comma-separated list of items
 `[K]<square>`, `K` marking a king, `<square>` a decimal number 1–32 without leading zeros. Example: the initial
 position is `W:W21,22,23,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,9,10,11,12`; `B:WK26:BK4` is a white king on
-26, a black king on 4, Black to move; `W:WK6:B` has no black piece.
+26, a black king on 4, Black to move; `W:WK6:B` has no black pieces.
 
 In a certificate every position must be written in **canonical form**: no spaces, no wrapper, no final dot, items in
 increasing square order, `K` directly before the number. A checker must reject any other spelling (the project's
@@ -112,8 +112,8 @@ A file is **binary** if its first 8 bytes are `DAMACERT`; otherwise it is text.
 
 The file is split into lines at LF; a CR immediately before the LF is dropped. In each line, everything from the first
 `#` to the end is a comment and is ignored. The rest is split into tokens at spaces and tabs. Outside comments only
-space, tab and printable ASCII (0x21–0x7E) are allowed; any other byte (including a lone CR) makes the line an
-`E_FORMATO` error when it is reached. Lines with no tokens are ignored.
+space, tab and printable ASCII (0x21–0x7E) are allowed; any other byte (including a lone CR) triggers an
+`E_FORMATO` error when the line is reached. Lines with no tokens are ignored.
 
 ### 4.2 Grammar
 
@@ -330,13 +330,13 @@ a verdict.
 ### 7.1 Why these conditions prove "X does not lose"
 
 Let U be the set of all records of all certificates of the closure. By C5 every exit is itself a record somewhere in
-U, so "covered" in C7–C8 implies "in U". Strategy for X: at a `scelta` record play the witness; at a database leaf
-follow the strategy that the coherence premise provides (8.3). Then, as long as play stays in U: when X is to move the
-record is `scelta` (C8 forbids `tutte` on X's positions) or a leaf, and X has a move (C7, C9) that stays in U or in the
-database's coherent set; when Y is to move the record is `tutte` (C7 forbids `scelta` on Y's positions) or a leaf, and
-every move of Y stays in U (C8) or Y has no move and loses. So X is never to move without a move: a finished game is
-never lost by X, and an infinite game is a draw by the definition of the game. U may contain cycles; nothing in the
-argument needs the game to end. This is the greatest-fixed-point (safety) reading of "does not lose", which is exactly
+U, so "covered" in C7–C8 implies "in U". Define X's strategy as follows: at a `scelta` record, play the witness; at a database leaf, follow the strategy provided
+by the coherence premise (8.3). As long as play stays in U, whenever X is to move the record is `scelta` (C8 forbids
+`tutte` on X's positions) or a leaf, and X has a move (C7, C9) that stays in U or in the database's coherent set.
+Whenever Y is to move, the record is `tutte` (C7 forbids `scelta` on Y's positions) or a leaf, and either every move of
+Y stays in U (C8) or Y has no move and loses. Thus X is never to move without a legal move: X never loses a game that
+ends, and an infinite game is a draw by the definition of the game. U may contain cycles; nothing in the argument
+requires the game to end. This is the greatest-fixed-point (safety) reading of "does not lose", which is exactly
 right for a game in which infinite play is a draw (`docs/CERTIFICATE_SPEC.md` 2.4 and 4.3).
 
 ---
@@ -394,8 +394,8 @@ manifest text of the proof's database as `tools/database.manifest`.
 
 ## 9. Parts of the format not used by the proof
 
-A complete checker of the format, as the project's is, also handles the following; the real certificates contain none
-of them, so a checker written only to check the proof may reject them.
+A full checker for the format, such as the project's, also handles the following features. The real certificates use
+none of them, so a checker written only to verify the proof may reject them.
 
 - **`PERDE` certificates** ("loses": a proof that X loses). Every record carries a 32-bit rank (`rango <k>` in text,
   bytes 28–31 in binary); `scelta` nodes are Y's positions, `tutte` nodes X's; the witness of a `scelta` and every
@@ -423,7 +423,7 @@ of them, so a checker written only to check the proof may reject them.
 | D5 | 3.4: "no final result is accepted with undischarged premises" | the published result is stated with the premise discharged only up to 8 pieces (audit 3 C1); the checker prints the premise without a piece count |
 
 No difference was found in the byte layout, the order rules, the record semantics or the error codes used here; the
-second checker `sc5`, written from `CERTIFICATE_SPEC.md` without reading `verify/`, reads the same files and reached the
+second checker `sc5`, written from `CERTIFICATE_SPEC.md` without reading `verify/`, read the same files and reached the
 same verdict on every record of both closures (audit 5).
 
 ---

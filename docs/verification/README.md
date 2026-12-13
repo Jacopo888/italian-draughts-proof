@@ -1,11 +1,11 @@
 # Italian draughts is a draw: independent verification kit
 
-**Claim.** In Italian draughts, played by the rules of the Italian draughts federation (transcribed in
-`docs/REGOLE.md` of the source), with no move limit and infinite games counted as draws, the initial position is a
-**draw**: White has a strategy that never loses, and Black has a strategy that never loses. Each of the two statements
-is a machine-checkable certificate. The proofs end at positions with at most 10 pieces whose values are read from
-**Ed Gilbert's Kingsrow Italian endgame database**; the result assumes that the database's "does not lose" labels are
-coherent. This was verified by a complete scan for 2 to 8 pieces and is assumed, not verified, for 9 and 10 pieces.
+**Claim.** Under the rules of the Italian draughts federation (transcribed in `docs/REGOLE.md` in the source), with no
+move limit and infinite games counted as draws, the initial position of Italian draughts is a draw: White has a
+strategy that never loses, and Black has a strategy that never loses. Each statement has a machine-checkable
+certificate. The proofs stop at positions with at most 10 pieces, whose values are read from Ed Gilbert's Kingsrow
+Italian endgame database; the result assumes that the database's "does not lose" labels are coherent. This coherence
+was verified by a complete scan for 2 to 8 pieces and is assumed, not verified, for 9 and 10 pieces.
 
 **Credit.** The endgame database and the Kingsrow engine are the work of Ed Gilbert
 (`http://www.edgilbert.org/ItalianCheckers/KingsRowItalian.htm`). This kit redistributes neither: you download the
@@ -25,10 +25,10 @@ example/                   tiny real closures and broken variants that check in 
 tools/                     check_integrity.sh, build.sh, run_verifier.sh, run_second_checker.sh, database.manifest
 ```
 
-Where these parts are: `white/` and `black/` are on the Internet Archive
+`white/` and `black/` are hosted on the Internet Archive
 (<https://archive.org/details/italian-draughts-proof-certificates>, see [`docs/DATA_HOSTING.md`](../DATA_HOSTING.md));
-everything else is in this repository, and a clone of it takes the place of `source/`. From a clone, this command puts
-the folder together with links, copying nothing:
+everything else is in this repository, and a clone of it takes the place of `source/`. From a clone, this command
+assembles the folder with links, copying nothing:
 
 ```sh
 sh tools/verification/make_kit.sh <kit folder> <white folder> <black folder>
@@ -41,9 +41,9 @@ sh tools/verification/make_kit.sh <kit folder> <white folder> <black folder>
 - From the author's page: the Kingsrow Italian **WLD** database, parts "2 through 8 pieces", "9-piece", "10-piece part
   1 of 2" and "part 2 of 2" (about 127 GB once extracted, 192 files). `VERIFICATION_GUIDE.md` 3.3 says how to extract
   them into one folder and check them against `SHA256SUMS.database`. The small example needs only the 2–8 part.
-- A Linux machine with CMake, a C++20 compiler and POSIX tools. The project's checker is single-threaded and needed
-  about 4 hours (White) and 9 hours (Black), with up to about 36 GiB of memory; the second checker needs minutes on
-  28 cores.
+- A Linux machine with CMake, a C++20 compiler and POSIX tools. The project's checker is single-threaded and took
+  about 4 hours (White) and 9 hours (Black), using up to about 36 GiB of memory; the second checker finishes in minutes
+  on 28 cores.
 
 ## Where to go next
 
@@ -61,6 +61,6 @@ sh tools/verification/make_kit.sh <kit folder> <white folder> <black folder>
    sh $KIT/tools/run_second_checker.sh black
    ```
 
-3. The details of these runs and rungs 3–5: the second checker, your own checker, the rules, the database: `VERIFICATION_GUIDE.md` section 3.
+3. For details of these runs and rungs 3–5 (the second checker, writing your own checker, the rules, and the database), see `VERIFICATION_GUIDE.md` section 3.
 
 Known limits and the findings of five adversarial audits are in `VERIFICATION_GUIDE.md` section 4.

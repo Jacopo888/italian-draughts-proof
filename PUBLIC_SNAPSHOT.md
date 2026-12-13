@@ -1,11 +1,11 @@
 # About this public snapshot
 
-This repository is a snapshot of a private development repository, taken at its commit
+This repository is a snapshot of a private development repository, taken at commit
 `769e98efcfbe948eed89164f1e7777246040b8a7` (2026-12-11T13:42:10+01:00). It is published without the development history. The snapshot was produced mechanically by a script from the files tracked in that
 commit: untracked and ignored files were never part of it.
 
-The private repository is mostly in Italian. This snapshot first had the Italian documents with English translations
-beside them; on 13 December 2026 the English texts became the only ones (last section of this file).
+The private repository is mostly in Italian. This snapshot originally included the Italian documents alongside English translations;
+on 13 December 2026 it switched to the English texts only (see the last section of this file).
 Start from `README.md`, the index `docs/README.md`, the technical note
 `docs/note/italian-draughts-is-a-draw.pdf` and the verification kit `docs/verification/README.md`.
 
@@ -29,7 +29,7 @@ backslash keeps it visible when the page is rendered).
   environment variables named above and stop with a message if the variable is not set
   (for example `${DAMA_CLUSTER_USER:?…}`). `tools/gara/gara.py` reads `DAMA_CLUSTER_USER` for the
   default of `--keep-certs`.
-- The computations ran on a shared computing cluster (PBS scheduler). Its compute nodes keep their
+- The computations ran on a shared cluster (PBS scheduler). Its nodes keep their
   short names (`cpu01` … `cpu05`, as in the data folder names `nero/B_cpu04/` and `nero/B_cpu05/`);
   full host names lose the institution's internal domain (`cpu03.<domain>` is written `cpu03`).
   The institution that runs the cluster is not named in this snapshot.
@@ -52,10 +52,10 @@ files and folders (tree and blob ids) do not depend on the history, so they can 
 ## The trusted base is byte-identical
 
 The folders and files that form the trusted base were copied byte for byte, with no substitution,
-except the few files listed below: raw build logs and a README under `core/` that held the
+except for the few files listed below: raw build logs and a README under `core/` that held the
 institution's host names, the cluster account or a path on the developer's PC were rewritten with
 the same rules as the rest of the snapshot. `verify/`, `egdb_raw/` and `docs/REGOLE.md`, whose ids
-are recorded in the guides, are never rewritten (`verify/README.md` keeps two build commands with a
+are recorded in the guides, were never rewritten (`verify/README.md` keeps two build commands with a
 path on the developer's PC for that reason). Git object ids:
 
 | Path | Git object id in the private commit | Git object id in this snapshot |
@@ -67,8 +67,8 @@ path on the developer's PC for that reason). Git object ids:
 | `ref/` | `c3dcf6864810c6cf25cf35b8d74938858db7a8c9` | same |
 
 Trusted files rewritten in this snapshot (blob id in the private commit -> blob id here). The
-generator checks that each is exactly the rule-rewritten original and that, with the originals put
-back, every trusted path has the id of the private commit:
+generator checks that each matches the original after applying the substitution rules and that, if the originals are
+restored, every trusted path has the same id as in the private commit:
 
 - `core/README.md`: `45f94c91ed1b003aec06be2d9605c8569c99c4e9` -> `10afd96f9c32efbbe97b37c3815597c49d03e0a2` (a build example with a path on the developer's PC)
 - `core/measurements/core2/36509/job.log`: `22b63419f78040afadbf370c91519c19b6390ee0` -> `7ea4d9597262f7c8a39ca073bc095b0592a1a437` (raw build/run logs of the core2 measurement jobs: first line names the node by its institutional host name, build lines hold the cluster account's work path)
@@ -97,8 +97,8 @@ git rev-parse HEAD:docs/REGOLE.md HEAD:verify HEAD:egdb_raw HEAD:core HEAD:ref
   logs: distributed separately to verifiers), private lists derived from the opening book
   (`_libro/`, `_privati/`, `_carico*/`).
 - Twelve frozen source archives (`.tar`, `.tar.gz` under `egdb/cluster_jobs/`, `manager/bench/cluster/` and
-  `solver/cluster_jobs/`): the "before" source baselines of benchmark runs, with which a later version was compared.
-  Nine were made with `git archive` from commits of the private history (the commit id is in their tar header), three
+  `solver/cluster_jobs/`): the "before" source baselines of benchmark runs, against which a later version was compared.
+  Nine were made with `git archive` from commits in the private history (the commit id is in their tar header), three
   are tar snapshots of intermediate working states. They are listed below. The documents and benchmark scripts that
   mention them (for example `docs/worklog/DATABASE_OPENING.md`, `docs/worklog/MANAGER_REVIEW.md`, the job scripts that unpack
   them) refer to files that are not in this snapshot, so those benchmark runs cannot be repeated from it as written.
@@ -141,7 +141,7 @@ Repacked archives:
 
 The repository's first commit is the generator's output with these changes, made by hand and listed here in full:
 
-- **Left out** (folders of the private commit judged internal for a public repository): `reports/` (three internal
+- **Left out** (folders in the private commit judged too internal for a public repository): `reports/` (three internal
   reports, in Italian), `research_notes/` (literature notes, in Italian) and `docs/drive/` (the description of the
   owner's private data folder). Two documents still mention a path under `research_notes/`
   (one is `docs/worklog/MANAGER_FOR_THE_PILOT.md`); that file is not in this repository.
@@ -153,20 +153,22 @@ The repository's first commit is the generator's output with these changes, made
   `tools/verification/quick_check.py` and `tools/verification/make_kit.sh`, `tests/quick_check/` (test manifest of
   the kit example), `docker/` and `.dockerignore` (the verifier image), `.github/workflows/` (CI),
   `docs/QUICK_VERIFICATION.md`, `docs/DATA_HOSTING.md`.
-- **Changed on 13 December 2026:** the address of the certificates filled in (README, `LEGGIMI.md`, `certificates/README.md`,
+- **Changed on 13 December 2026:** the URL of the certificates filled in (README, `LEGGIMI.md`, `certificates/README.md`,
   `docs/QUICK_VERIFICATION.md`, `docs/DATA_HOSTING.md`, `docs/verification/README.md`, the note and its PDF); two unfilled
   placeholders in `docs/DESIGN_DB_9_10_VERIFICATION.md` replaced by a statement of what was not recorded; relative links in
   the translations of `OTTIMIZZAZIONE_CORE*.md` and the text encoding of `docs/worklog/PARALLEL_SAMPLE.md` fixed.
-- **English only, 13 December 2026 (second change of that day):** the Italian documents and `LEGGIMI.md` removed and their
-  English translations put in their place, with English file names (`docs/README.md` lists old and new names) and the
-  working notes in `docs/worklog/`; the remaining Italian in the code blocks of the documents, in the comments of the
-  untrusted programs and scripts and in the messages of the wrappers in `scripts/cluster/` and `tools/ordine_mosse/wine/cluster/`
-  translated (the messages printed by the other untrusted programs and job scripts are still in Italian). `docs/REGOLE.md` and
+- **English only, 13 December 2026 (second change of that day):** the Italian documents and `LEGGIMI.md` were removed and replaced
+  by their English translations under English file names (`docs/README.md` lists old and new names), with the
+  working notes in `docs/worklog/`. Remaining Italian text was translated in documentation code blocks, in comments of the
+  untrusted programs and scripts, and in messages of the wrappers in `scripts/cluster/` and `tools/ordine_mosse/wine/cluster/`
+  (messages printed by the other untrusted programs and job scripts remain in Italian). `docs/REGOLE.md` and
   `docs/CERTIFICATI.md` stay in Italian because programs depend on their text; both are in `docs/italian/`,
   unchanged, and an identical copy of each stays in `docs/`, where the frozen folders `verify/` and `ref/` read it. The README has a plain-language
-  introduction, and the status line says "not yet independently verified by third parties". The folders `verify/`,
-  `egdb_raw/`, `core/` and `ref/` were not touched; they quote documents by their earlier names. The substitutions of
-  comments were checked by the test suite, but the search programs here are no longer byte-identical to those that ran.
+  introduction. The folders `verify/`,
+  `egdb_raw/`, `core/` and `ref/` were not touched; they still cite documents by their earlier names. The comment edits
+  were checked by the test suite, but the search programs here are no longer byte-identical to those that ran.
+- **Version 1.0.0, 13 December 2026:** `.zenodo.json` added, `CITATION.cff` updated, and the wording of the documents revised.
+  Claims, figures and commands are the same.
 
 Nothing in `verify/`, `egdb_raw/`, `docs/REGOLE.md`, `core/` or `ref/` was changed: their ids are those in the table
 above, and the CI checks the ids of `verify/`, `egdb_raw/`, `docs/REGOLE.md` and `ref/` on every run.

@@ -3,7 +3,7 @@
 # Normative rules of Italian draughts
 
 Status: version 1, 2026-11-12. Primary source: FID Technical Regulations 2025, chap. 1.1.
-This document is part of the trusted base (DESIGN.md, 2.4). Whoever implements a move generator must be able to do it by reading only this file. Where the official text leaves room for interpretation, the choice made here is stated and justified (section 9).
+This document is part of the trusted base (DESIGN.md, 2.4). Anyone implementing a move generator must be able to do so by reading only this file. Where the official text leaves room for interpretation, the choice made here is stated and justified (section 9).
 
 Writing conventions: "pedina" = simple piece (man), "dama" = promoted piece (king). In the Italian text B = White (Bianco) and N = Black (Nero); in the FENs, here as there, W = White and B = Black.
 
@@ -29,7 +29,7 @@ All consulted on 2026-11-12.
 
 1.1.2.2–1.1.2.4 and 1.1.2.6 (board, orientation, numbering, initial position); 1.1.2.8 (names of the parts of the board, used to check the numbering); 1.1.3.4 (who moves first); 1.1.4.1, 1.1.4.2, 1.1.4.8 (simple moves and promotion); 1.1.5.1–1.1.5.9 and 1.1.5.12 (captures); 1.1.6.1–1.1.6.10 (capture rules); 1.1.8.1 (irregularities, points 6, 9, 10, 16); 1.1.9.1–1.1.9.4 (result); 1.1.10.1–1.1.10.5 (move count); 1.1.12.2 and 1.1.13 (transcription).
 
-**Note on the numbering of the articles.** In the text extraction of the PDF (`pdftotext -layout`) the article numbers come out shifted with respect to the paragraphs. The numbering used here was checked on the typeset page (image) and with `pdftotext -raw`. Example: "La presa è obbligatoria" ("Capture is compulsory") is 1.1.6.1 and "In caso di prese contemporanee…" ("In case of simultaneous captures…") is 1.1.6.6.
+**Note on the numbering of the articles.** When extracting text from the PDF (`pdftotext -layout`), the article numbers come out shifted relative to the paragraphs. The numbering used here was checked on the typeset page (image) and with `pdftotext -raw`. Example: "La presa è obbligatoria" ("Capture is compulsory") is 1.1.6.1 and "In caso di prese contemporanee…" ("In case of simultaneous captures…") is 1.1.6.6.
 
 ### 1.2 Verbatim quotations (F1, capture rules)
 
@@ -53,7 +53,7 @@ In the previous version (F2, art. 6.9) the same rule was in the singular: "si pr
 
 - 8×8 board with alternating light and dark squares. Play is **only on the 32 dark squares** (1.1.2.2).
 - The board must be placed so that, for each player, **the bottom-right square is dark** (1.1.2.3). It follows that the two corners on the same diagonal are also dark: top left (square 1) and bottom right (square 32). These are the "cantoni" (1.1.2.8). A board with the cantoni on the left is "badly oriented" (1.1.7.2).
-  - Caution: in this Italian draughts is the mirror image of English and international draughts, where the dark corner is at the bottom left. F9 says "the left down square … must always be dark": this is **wrong** for Italian draughts and must be ignored.
+  - Caution: in this respect, Italian draughts is the mirror image of English and international draughts, where the dark corner is at the bottom left. F9 says "the left down square … must always be dark": this is **wrong** for Italian draughts and must be ignored.
 - Numbering (1.1.2.4): dark squares from 1 to 32, "from left to right, row by row, starting from the first dark square at the top left and ending at the last dark square at the bottom right". The board is viewed from White's side: Black is at the top (1.1.2.6 and 1.1.2.8: Black's back row is the "first rank at the top (squares 1, 2, 3 and 4)").
 
 ### 2.2 Coordinates
@@ -143,12 +143,12 @@ It applies only if the player to move has no capture available (section 5).
 ### 4.3 When the captured pieces are removed
 
 - By the regulations the captured pieces are removed **only when the capture is completed**, in the order of capture or in the reverse order (1.1.5.7, 1.1.5.9, 1.1.5.12).
-- **For Italian draughts this rule never changes the set of legal captures.** A jump from (r, c) lands on (r±2, c±2), so all the landing squares of a capture have the same row parity as the start. The jumped squares instead have the opposite parity. It follows that a capture can never land on a square where there is an already captured piece. The only other possible effect would be to jump an already captured piece again, and this is forbidden in any case (1.1.6.4); if the pieces were removed immediately, that square would be empty and the jump would not exist anyway. A generator can therefore remove the pieces immediately or at the end: the result is the same, provided it does not allow jumping the same piece twice.
+- **For Italian draughts this rule never changes the set of legal captures.** A jump from (r, c) lands on (r±2, c±2), so all the landing squares of a capture have the same row parity as the start. The jumped squares, by contrast, have the opposite parity. It follows that a capture can never land on a square holding an already captured piece. The only other possible effect would be to jump an already captured piece again, and this is forbidden in any case (1.1.6.4); if the pieces were removed immediately, that square would be empty and the jump would not exist anyway. A generator can therefore remove the pieces immediately or at the end: the result is the same, provided it does not allow jumping the same piece twice.
 
 ### 4.4 Promotion during a capture
 
 - A man that reaches the opponent's back row with a capture "must wait for the next move before operating as a king" (1.1.6.5). The capture **ends** at that point. The man becomes a king, but in this move it cannot make further jumps, not even backward and not even over pieces that a king could capture (example E12).
-- Besides, a man on the opponent's back row would have no forward jumps anyway. The constraint serves to exclude that it continues as a king.
+- Besides, a man on the opponent's back row would have no forward jumps anyway. The constraint prevents it from continuing as a king.
 - For the purpose of the priorities (section 5) the capturing piece remains a **man**.
 
 ---
@@ -191,9 +191,9 @@ For every complete sequence S we define:
 
 ### 5.3 Notes on R4 (the rule "where the king is met first")
 
-- With `N` and `D` equal, the lexicographic comparison of `V` is equivalent to this: compare the position (1, 2, …) of the **first** captured king, and the sequence in which it comes earlier wins. If it coincides, compare the position of the **second** king, and so on.
+- With `N` and `D` equal, the lexicographic comparison of `V` is equivalent to this: compare the position (1, 2, …) of the **first** captured king, and the sequence in which it comes earlier wins. If those positions coincide, compare the position of the **second** king, and so on.
 - Example: KKp beats KpK, because the first king is at step 1 in both and the second is at step 2 against step 3. KpK beats pKK.
-- Motivation: the 2025 text speaks of "pieces of greater value" that "appear first", in the plural and "comparing the capture sequences". The Treccani entry of 1931 (F3) treats precisely the case with two kings: with "2 kings and 1 man or else 1 king, 1 man and 1 king" one must capture "on the side where the 2 kings are ahead". KKp against KpK is decided **only** by the comparison on the second king.
+- Motivation: the 2025 text speaks of "pieces of greater value" that "appear first", in the plural and "comparing the capture sequences". The Treccani entry of 1931 (F3) treats precisely the case with two kings: with "2 kings and 1 man or else 1 king, 1 man and 1 king" one must capture "on the side where the 2 kings are ahead". KKp against KpK is decided **only** by comparing the second king.
 - Different interpretation in circulation: some implementations compare only the position of the first king. For example pydraughts (F8) leaves both KKp and KpK legal. Wikipedia EN (F5) and F9 say only "wherever the king occurs first" and do not deal with the second king. See 9.1. Example E8 distinguishes the two interpretations.
 - R4 matters only when the capturing piece is a king, because a man does not capture kings and therefore its `V` is all zeros.
 
@@ -225,7 +225,7 @@ A player wins when the opponent:
 4. runs out of time;
 5. is declared lost by the arbiter for refusing the regulations.
 
-For the project only points 2 and 3 count. **The side to move that has no legal moves loses.** Point 3 is included in 2: a player without pieces has no moves. In practice the situation presents itself to the opponent, right after the capture that removed the last piece.
+For the project only points 2 and 3 count. **The side to move that has no legal moves loses.** Point 3 is included in 2: a player without pieces has no moves. In practice this situation arises on the opponent's turn, right after the capture that removed the last piece.
 
 ### 6.2 Draw according to the official regulations (1.1.9.3, 1.1.10, 1.1.11)
 
@@ -243,7 +243,7 @@ The game is drawn:
 
 In the previous version (F2) there was no draw by repetition. The 40 moves were counted for "the counted player" and the minimum in promotional tournaments was 10. Today F1 applies.
 
-**For the project** (DESIGN.md 2.1) these rules do not enter the theoretical value: an infinite game is a draw. I report them only for completeness.
+**For the project** (DESIGN.md 2.1) these rules do not enter the theoretical value: an infinite game is a draw. I include them only for completeness.
 
 ---
 
@@ -262,9 +262,9 @@ In this document captures are always written in extended notation.
 
 - **Numbering and colours: they coincide with the FID convention.** The evidence:
   - the openings of the Kingsrow book (`papers/gil_ital_book.txt`) start with the White moves `21-17`, `21-18`, `22-18`, `22-19`, `23-19`, `23-20`, `24-20`. They are exactly the 7 legal moves of the FID initial position (example E1);
-  - in the 5127 FEN positions published by Gilbert (F7) there is **no** white man on squares 1–4 and **no** black man on squares 29–32. White men on squares 29–32 instead number 2923, and black men on squares 1–4 number 1490. This is consistent only with White promoting on 1–4, as in the FID numbering.
+  - in the 5127 FEN positions published by Gilbert (F7) there is **no** white man on squares 1–4 and **no** black man on squares 29–32. By contrast, there are 2923 white men on squares 29–32 and 1490 black men on squares 1–4. This is consistent only with White promoting on 1–4, as in the FID numbering.
 - The PDN standard (F6) encodes Italian draughts as `GameType "22,W,8,8,N2,1"`: White starts, 8×8 board, numeric numbering with square 1 at the top left, bottom-left corner not playable. It is consistent with the FID numbering.
-- On Gilbert's opening book page captures too are written with the hyphen. Example: `21-18 11-14 18-11`, where `18-11` captures the man on 14. I have not checked the format of captures in the PDN files produced by CheckerBoard (9.6).
+- On Gilbert's opening book page, captures are also written with a hyphen. Example: `21-18 11-14 18-11`, where `18-11` captures the man on 14. I have not checked the format of captures in the PDN files produced by CheckerBoard (9.6).
 
 ### 7.3 CheckerBoard / Kingsrow FEN
 
@@ -276,8 +276,8 @@ Format observed in Gilbert's files:
 
 - `<side to move>` is `W` or `B` and indicates the side to move (W = White, B = Black, as in the FID).
 - Each list contains square numbers (FID numbering) separated by commas. A number preceded by `K` is a king. Example: `[FEN "W:WK12:BK4,K3"]` = white king on 12, black kings on 4 and 3, White to move.
-- In the file `ItalianHighestMtc.txt` every FEN ends with a full stop before the quotation marks (`"B:WK32:BK1."`). In `highest_dtw_italian.txt` the full stop is not there. A reader must accept both forms.
-- The lists in the files are in increasing order of square. I did not find any FEN with an empty list.
+- In the file `ItalianHighestMtc.txt` every FEN ends with a full stop before the quotation marks (`"B:WK32:BK1."`). In `highest_dtw_italian.txt` there is no full stop. A reader must accept both forms.
+- The lists in the files are sorted by increasing square number. I did not find any FEN with an empty list.
 - Initial position: `W:W21,22,23,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,9,10,11,12`.
 
 ---
@@ -505,7 +505,7 @@ FEN `W:W10:B6,7`
 - . - . - . - .
 . - . - . - . -
 ```
-`10x3` captures 6 and arrives on Black's back row. The man becomes a king and the capture ends. As a king it could jump 7 landing on 12, but it cannot do so in this move (1.1.6.5).
+`10x3` captures 6 and arrives on Black's back row. The man becomes a king and the capture ends. As a king it could jump 7 and land on 12, but it cannot do so on this move (1.1.6.5).
 **Legal (1):** `10x3`. Resulting position: `B:WK3:B7`.
 
 ### E13. King capture that returns to the starting square; same position from two paths
@@ -526,7 +526,7 @@ Complete sequences with 4 captures, which is the maximum:
 - P1 = `27x20x11x18x27`: captures 23 (king), 15, 14, 22. V = 1000;
 - P2 = `27x18x11x20x27`: captures 22, 14, 15, 23 (king). V = 0001.
 
-They are the same loop travelled in the two directions. The path to be played is P1 (R4), but the resulting position is the same for both: white king on 27, only the black man on 1 remains.
+They are the same loop traversed in opposite directions. The path that must be played is P1 (R4), but both give the same resulting position: a white king on 27, with only the black man on 1 remaining.
 **Legal successors (1 position):** `B:WK27:B1`, with path `27x20x11x18x27`.
 Typical error to catch: a generator that keeps the starting square occupied finds only 3-piece captures, for example `27x20x11x18`.
 
@@ -606,11 +606,11 @@ The FID 2025 text does not formally define the comparison between sequences that
 
 - **Choice of this document:** lexicographic comparison of V (5.2, R4). It is supported by the plural of the 2025 text and by the explicit case of Treccani 1931 (F3: KKp prevails over KpK).
 - **Alternative:** only the index of the first king is compared. This is what pydraughts does (F8, lines 538–562, checked on the code). Wikipedia EN and F9 say only "wherever the king occurs first" and exclude neither reading.
-- How Kingsrow handles the case is **not documented** in any source I found. Example E8 is the test that separates the two rules: it must be checked with Kingsrow, for example by loading the FEN in CheckerBoard or with the exhaustive comparison on the database (phase 2). If Kingsrow used the other rule, the database would answer for a slightly different game: this must be decided before using it as trusted base.
+- How Kingsrow handles the case is **not documented** in any source I found. Example E8 is the test that separates the two rules: it must be checked with Kingsrow, for example by loading the FEN in CheckerBoard or with the exhaustive comparison on the database (phase 2). If Kingsrow used the other rule, the database would answer for a slightly different game: this must be settled before using it as a trusted base.
 
 ### 9.2 Starting square empty during the capture
 
-The FID requires the landing squares to be "empty" (1.1.5.6–1.1.5.9) and allows "passing several times over the same empty square" (1.1.6.4). It does not say explicitly that the starting square becomes empty as soon as the piece leaves it. This document considers it empty: the piece is no longer there, and it is also the practice of the implementations I have seen. Examples E13 and E14. To be confirmed with Kingsrow.
+The FID requires the landing squares to be "empty" (1.1.5.6–1.1.5.9) and allows "passing several times over the same empty square" (1.1.6.4). It does not say explicitly that the starting square becomes empty as soon as the piece leaves it. This document treats it as empty: the piece is no longer there, and this is also the convention in the implementations I have seen. Examples E13 and E14. To be confirmed with Kingsrow.
 
 ### 9.3 Identity of moves
 
@@ -626,14 +626,14 @@ It is read as the maximum over all the sequences of all the pieces, not "one cho
 
 ### 9.6 Kingsrow and CheckerBoard formats
 
-- That numbering and colours coincide with the FID is deduced with strong evidence (7.2), but not from explicit CheckerBoard documentation. It should be confirmed in phase 2 with a few known positions.
-- I have not checked how CheckerBoard writes multiple captures in PDN (only start and arrival, or all the squares) nor whether it accepts FEN with an empty list.
+- That numbering and colours match the FID convention is supported by strong evidence (7.2), though not by explicit CheckerBoard documentation. It should be confirmed in phase 2 with a few known positions.
+- I have not checked how CheckerBoard writes multiple captures in PDN (only start and end squares, or all squares visited) or whether it accepts a FEN with an empty list.
 - I have not read the formal definition of FEN in the PDN 3.0 standard, only the GameType page. The format in 7.3 is the one observed in the files.
 
 ### 9.7 Secondary sources in disagreement with the FID (not to be followed)
 
 - F9 says that the dark corner is at the bottom left: this is wrong (see 2.1).
-- Wikipedia IT gives 1936 as the year of abolition of the "soffio" (huffing), other sources 1934. For the project it is irrelevant: capture is compulsory and the "soffio" does not exist in the current regulations.
+- Wikipedia IT gives 1936 as the year of abolition of the "soffio" (huffing), other sources 1934. This is irrelevant to the project: capture is compulsory and the "soffio" does not exist in the current regulations.
 
 ### 9.8 Draw rules
 

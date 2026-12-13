@@ -1,7 +1,7 @@
 # Italian draughts is a draw: guide to the final certificates
 
-> **Verifying independently, from zero?** Read `docs/verification/VERIFICATION_GUIDE.md` (in the data folder:
-> `verification/VERIFICATION_GUIDE.md`) first: it is written for an outside verifier and comes with the kit of
+> **Verifying independently from scratch?** Read `docs/verification/VERIFICATION_GUIDE.md` (in the data folder:
+> `verification/VERIFICATION_GUIDE.md`) first: it is written for an outside verifier and comes with the kit described in
 > section 2. This guide remains the operational record of how the final checks were run.
 
 This guide is for a reader who has received the data folder and the repository of the project and wants to know
@@ -21,7 +21,7 @@ the file formats and of the program output: they are Italian and are not transla
 **The claim.** In Italian draughts, as defined below, the initial position is a **draw**: White has a strategy
 that never loses, and Black has a strategy that never loses.
 
-**The game.** The rules are those of the file `docs/REGOLE.md` of the repository (the project's transcription of the
+**The game.** The rules are those in `docs/REGOLE.md` (the project's transcription of the
 FID Technical Regulations 2025, chapter 1.1; SHA-256 `8bfb2ad7…d88d73f` after replacing CR LF with LF). A position is
 the placement of the pieces and the side to move, with no history and no counters. The side to move with no legal move
 loses. There is no move limit; an infinite game is a draw (`docs/DESIGN.md` 2.1).
@@ -42,7 +42,7 @@ PREMESSA COERENZA kingsrow2 98caf23fc3224f3e815593ab780fd7c07622353634b728fc1555
 PREMESSA COERENZA kingsrow2 98caf23fc3224f3e815593ab780fd7c07622353634b728fc1555f9a42a09c985 obiettivo B
 ```
 
-The certificates stop at positions of Ed Gilbert's Kingsrow Italian endgame database (2–10 pieces), using its label
+The certificates stop at positions in Ed Gilbert's Kingsrow Italian endgame database (2–10 pieces), using its label
 "X does not lose" (X = the side whose theorem is being proved). The premise says that these labels are **coherent**:
 the positions labelled "X does not lose" form a set that X can stay in forever (section 6 gives the exact meaning).
 The premise was **verified** for every position with at most 8 pieces by a complete scan of the database (304 slices,
@@ -50,11 +50,11 @@ The premise was **verified** for every position with at most 8 pieces by a compl
 correctness of the trusted base (section 7.2): the rules file, the move generator and certificate checker in
 `verify/`, the database reader in `egdb_raw/`, and the compiler and machine that ran them.
 
-**What is in the data folder.** The verification kit `verification/`, the only part meant for outside verifiers: the
-two certificate closures (the principal certificate of each theorem and every certificate it refers to, directly or
-indirectly), a clean snapshot of the sources, the SHA-256 list of the database files and the kit's documents and
-scripts. Besides it, the owner's private backup and provenance: a copy of the database, the repository with its
-history as a git bundle, and the campaign states and logs. Section 2 lists them.
+**What is in the data folder.** The folder holds the verification kit `verification/`, the only part meant for outside
+verifiers. It contains the two certificate closures (the principal certificate of each theorem and every certificate it
+references, directly or indirectly), a clean snapshot of the sources, the SHA-256 list of the database files, and the
+kit's documents and scripts. Alongside it are the owner's private backup and provenance files: a copy of the database,
+the repository with its history as a git bundle, and the campaign states and logs. Section 2 lists them.
 
 ---
 
@@ -134,7 +134,7 @@ depends on these files: they record how the certificates were produced.
 - **Operating system:** Linux on x86-64. The verifier reads its own executable through `/proc/self/exe` and the
   database reader uses POSIX `mmap`/`openat`. Used: Ubuntu 24.04 on the project's cluster nodes; for this guide the
   build and the small tests were also run under Ubuntu 26.04 in WSL 2. Other systems were not tried.
-- **Tools:** `git`; CMake 3.21 or later (`egdb_raw/` asks for 3.21); a C++20 compiler; Ninja; `sh`, `sed`,
+- **Tools:** `git`; CMake 3.21 or later (`egdb_raw/` requires 3.21); a C++20 compiler; Ninja; `sh`, `sed`,
   `sha256sum`, `find`, `awk`. Versions used: on the cluster g++ 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1) and CMake
   3.28.3; for this guide g++ 15.2.0, CMake 4.2.3, Ninja 1.13.2. No external libraries.
 - **Disk:** the data needed for verification is about 531 GB (database about 127 GB, that is 118 GiB; White closure 134.8 GB, Black
@@ -152,7 +152,7 @@ depends on these files: they record how the certificates were produced.
   Black (line `Maximum resident set size (kbytes): 37359624` of `/usr/bin/time -v`, reported as "37,359,624 kB" in
   `docs/CAMPAIGN.md` 43; the "kbytes" of `time` are KiB, so 37 359 624 KiB = 38 256 254 976 bytes). The verifier is single-threaded. Its block cache is 256 MiB by default (`--memoria`); the resident memory
   also includes the index of every certificate and the pages of the memory-mapped database files. The jobs had up to
-  200 GB available; the minimum memory that suffices was not measured.
+  200 GB available; the minimum memory required was not measured.
 
 ---
 
@@ -160,9 +160,9 @@ depends on these files: they record how the certificates were produced.
 
 ### 4.1 Integrity checks that need no build
 
-Repository. The bundle is the owner's private copy of the repository with its history; an outside verifier has
-instead the source snapshot `verification/source/dama-italiana-src.tar.gz`, unpacked as `<repo>` and checked as in
-`VERIFICATION_GUIDE.md` 3.3 ("Source"), and skips the git commands below. With the bundle, check it and clone it:
+Repository. The bundle is the owner's private copy of the repository with its history; an outside verifier instead uses
+the source snapshot `verification/source/dama-italiana-src.tar.gz`, unpacked as `<repo>` and checked as in
+`VERIFICATION_GUIDE.md` 3.3 ("Source"), and skips the git commands below. If you have the bundle, check and clone it:
 
 ```sh
 sha256sum <data>/dama-italiana.bundle
@@ -183,7 +183,7 @@ ba06e20c200eb13dcd54722623e57485e879c6c6     docs/REGOLE.md
 ```
 
 These ids are the same at every commit from `0d8bb7b` (14 November 2026, the last change to these paths) to the end of
-the campaign, so any commit of that range gives the verifier sources that were used (section 5.2).
+the campaign, so any commit in that range gives the verifier sources that were used (section 5.2).
 
 Closures. The principal certificates are text files without CR, so their name is their `sha256sum`:
 
@@ -196,12 +196,12 @@ done
 ```
 
 Expected: the two digests equal to the file names, then `2098 134805448012` and `3913 269136660700`. The kit's
-`tools/verification/check_integrity.sh` (in the data folder `verification/tools/`) does these checks and those of 4.3
-on the names of every file, with `sha256sum` only (`VERIFICATION_GUIDE.md` 3.3).
+`tools/verification/check_integrity.sh` (in the data folder `verification/tools/`) runs these checks and the file-name checks of section 4.3,
+using `sha256sum` only (`VERIFICATION_GUIDE.md` 3.3).
 
 **Why the principal digest is enough.** The principal lists every certificate it relies on as `rif <i>
 sha256:<content digest> …`, and each binary certificate does the same for its own references. The verifier resolves a
-reference by computing the content digest of the files in the package folder, not by their names; it then re-reads
+reference by computing the content digest of each file in the package folder, not from its name; it then re-reads
 every certificate of the closure in full and checks the SHA-256 of the header, of every 65 536-record block and of the
 whole file (`E_CHECKSUM` on any difference). A missing file gives `E_RIF_MANCANTE`, an altered one `E_CHECKSUM`; both
 are shown on a small example in 4.4. So if the principal has the published digest and the verifier says `VALIDO`, the
@@ -240,7 +240,7 @@ without `-R` then runs the whole suite, including long tests that were not run f
 
 ### 4.3 Integrity checks with the built tools
 
-Rules file. The digest embedded in your build, and the digest of the file, must both be the one in the certificates:
+Rules file. Both the digest embedded in your build and the digest of the file must match the one in the certificates:
 
 ```sh
 <build>/dama_verify impronta-regole
@@ -262,7 +262,7 @@ database kingsrow2 98caf23fc3224f3e815593ab780fd7c07622353634b728fc1555f9a42a09c
 
 (the Black principal is the same with `obiettivo B`). Every binary certificate carries a rules digest and a database
 identity in its header (offsets 32 and 96, `docs/CERTIFICATE_SPEC.md` 5.5.3). For every certificate of the closure the
-verifier compares the rules digest with the one embedded in itself (`E_REGOLE`) and, if a database is declared, the
+verifier compares the rules digest with its own embedded digest (`E_REGOLE`) and, if a database is declared, the
 declared database with the one it loaded (`E_DATABASE`). This is how the rules file is bound to the certificates: a verifier built from a different
 `docs/REGOLE.md` rejects them.
 
@@ -291,7 +291,7 @@ one `OK` line per file, `CRC: 192/192 uguali`, `decodifica: sotto-database compr
 posizioni 6701431043441, byte di codice 126138249158`, `VERIFICA OK`, exit code 0. On the cluster this took 18 min 44 s
 with 123 GB of peak resident memory, mostly mapped file pages.
 
-What the database identity `98caf23f…` is. It is the SHA-256 of a short text, the **manifest**, that `egdb_raw`
+The database identity `98caf23f…` is the SHA-256 of a short text, the **manifest**, that `egdb_raw`
 builds when it opens the folder (`egdb_raw/README.md`, "Manifest"; `egdb_raw/src/database.cpp`, `build_manifest`):
 
 ```
@@ -303,7 +303,7 @@ files 192
 
 It covers the names, the sizes and the **expected** CRC-32 values (those of Kingsrow's library), not the bytes of the
 files. To print it: `<build-egdb>/egdb_tool --pigra manifesto <db>` (the last line is `sha256 <identity>`).
-Consequences for the reader: the verifier, which opens the database the same way, checks only that the folder has the
+What this means in practice: the verifier, which opens the database the same way, checks only that the folder has the
 expected file set and sizes; `egdb_tool verifica` above checks the contents against CRC-32 values, which detect
 corruption but are not a cryptographic digest.
 
@@ -439,7 +439,7 @@ What each part means (`verify/src/cert_cli.cpp`, `docs/CERTIFICATE_SPEC.md` 7.3)
 | `--memoria <MiB>` (not used) | size of the cache of certificate blocks; default 256 MiB. The final checks ran with the default. It changes memory use, not the result |
 
 `--registro`, `--aperti` and `--fusione` exist in the specification but are not implemented in this verifier (they
-exit with code 2, "non implementato"). The only mode is the complete check: every record of every certificate of the
+exit with code 2, "non implementato"). The only mode is the complete check: every record in every certificate of the
 closure is checked from scratch, and every successor is regenerated by the move generator of `verify/`.
 
 ### 4.6 Expected output
@@ -488,7 +488,7 @@ Your run should print the same lines, except `INFO verificatore`, which is the S
 | message `errore: …` on standard error, exit code 2 | wrong usage or unreadable file or database (for example a wrong `--db` folder) |
 | `NON_VALIDO E_INTERNO …`, exit code 3 | internal error (memory, read error); never accompanied by `VALIDO` |
 
-A verdict exists only with exit code 0 and first line `VALIDO`, or exit code 1 and first line `NON_VALIDO` (other than
+A run produces a verdict only when it ends with exit code 0 and first line `VALIDO`, or with exit code 1 and first line `NON_VALIDO` (other than
 `E_INTERNO`). Anything else (killed process, exit code 2 or 3, empty output) is an interrupted run, not a verdict.
 
 ---
@@ -520,8 +520,8 @@ The producer identifiers (`INFO generatore-produttore`) are listed in 4.6.
 The verifier is built from `verify/`, `egdb_raw/` and `docs/REGOLE.md` only (`verify/CMakeLists.txt`). The last
 commit that changed any of them is `0d8bb7b` (14 November 2026); the git ids in 4.1 identify those sources at any
 later commit, including the one in the bundle (if your clone prints them, you have the sources that were used). The
-White executable was built in the campaign's build folder and the Black one afresh in the job that ran the Black
-check (`componi_nero.sh`, commands of 4.2), both with g++ 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1), CMake 3.28.3,
+White executable was built in the campaign's build folder and the Black one from scratch in the job that ran the Black
+check (`componi_nero.sh`, commands in 4.2), both with g++ 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1), CMake 3.28.3,
 Ninja, Release, no `DAMA_ARCH`; the two builds have the same SHA-256, `289fd71a…`.
 
 The digest has been reproduced bit for bit from these sources, on the project's cluster nodes (Ubuntu 24.04), with
@@ -564,11 +564,11 @@ and these leaves forever, so X never loses. It does **not** require Kingsrow's l
 
 The coherence scan (`dama_verify scansione`, specification `docs/COHERENCE_SCAN.md`, fast engine `docs/COHERENCE_SCAN_FAST.md`)
 checks every valid leaf of a set of slices. Its reference engine uses the certificate checker's leaf predicate; the
-run below used the fast engine, which reads the database through its own path (`FastReader`, of an older version of
-`egdb_raw`) and tests captures and simple moves on bit masks. Its reads were compared exhaustively with the checker's
-(the same value on all 322 393 146 161 stored positions of 2 to 8 pieces), its capture and move tests only by the
-project's tests (every position with 1–5 pieces and 50 million random ones); see
-`docs/verification/VERIFICATION_GUIDE.md` 3.8 and audit 3, B2. It was run on the full database (identity `98caf23f…`) for every slice from 2 to 8 pieces: 304
+run below used the fast engine, which reads the database through its own path (`FastReader`, from an older version of
+`egdb_raw`) and tests captures and simple moves on bit masks. Its reads were compared exhaustively against the checker's
+(yielding the same value on all 322 393 146 161 stored positions of 2 to 8 pieces), whereas its capture and move checks
+were verified only by the project's test suite (every position with 1–5 pieces and 50 million random ones); see
+`docs/verification/VERIFICATION_GUIDE.md` 3.8 and audit 3, B2. The scan was run on the full database (identity `98caf23f…`) for every slice from 2 to 8 pieces: 304
 slices, 644 786 292 322 positions, 0 violations, 0 discrepancies, for both goals (`docs/COHERENCE_SCAN_RESULTS.md`, last
 section). Because captures only remove pieces, the successors of a position with at most 8 pieces have at most 8
 pieces, so this part is closed on its own.
@@ -582,11 +582,11 @@ SCARICATA COERENZA kingsrow2 98caf23fc3224f3e815593ab780fd7c07622353634b728fc155
 SCARICATA COERENZA kingsrow2 98caf23fc3224f3e815593ab780fd7c07622353634b728fc1555f9a42a09c985 obiettivo B pezzi_max 8
 ```
 
-**Re-compute the summary from the 304 stored reports.** The reports (`fetta_<pieces>_<wm wk bm bk>.txt`, 1.4 MB in
-all) are in `cluster_work_2026-11-23.tar` (owner's provenance at the root of the data folder, not part of
-`verification/`), in the scan folder of the complete database (on the cluster it was
-`scan/campagna/db10`; the internal path of the tar was not inspected for this guide: `tar -tf
-cluster_work_2026-11-23.tar | grep 'fetta_2_0101'` finds it). Extract them into a folder `<reports>` that contains
+**Recompute the summary from the 304 stored reports.** The reports (`fetta_<pieces>_<wm wk bm bk>.txt`, 1.4 MB in
+all) are in `cluster_work_2026-11-23.tar`, part of the owner's provenance at the root of the data folder (outside
+`verification/`), inside the scan folder of the complete database. On the cluster that folder was
+`scan/campagna/db10`; the internal path in the archive was not inspected for this guide, but `tar -tf
+cluster_work_2026-11-23.tar | grep 'fetta_2_0101'` finds it. Extract them into a folder `<reports>` that contains
 only these 304 files, then:
 
 ```sh
@@ -626,7 +626,7 @@ matter of months of cluster time (`docs/COHERENCE_SCAN_FAST.md` 11.1, 12; `docs/
 project decided not to verify the 9–10 piece labels; the premise stays declared, and the result is stated as "draw,
 with the coherence of the database verified up to 8 pieces and assumed at 9 and 10".
 
-How much the proofs rely on it, and the evidence gathered (`docs/LEAVES_9_10.md`; none of this is a proof):
+How much the proofs rely on this premise, and the evidence gathered (`docs/LEAVES_9_10.md`; none of this is a proof):
 
 - The White closure uses 148 173 700 distinct database leaves with 9 or 10 pieces (81 967 905 with 9, 66 205 795 with
   10; 275 422 763 records). The Black closure uses 262 176 358 distinct 9/10-piece leaves (figure from the project's
@@ -678,8 +678,8 @@ producers of the certificates. An error there can make the search fail; it canno
 
 What supports the trusted base (`README.md`, `docs/PERFT_COMPARISON_GILBERT.md`, `docs/SOURCE_COMPARISON_GILBERT.md`):
 three move generators written independently from `docs/REGOLE.md` (`core/`, `verify/`, `ref/`) and compared on
-random positions; perft counts compared with Ed Gilbert's program, whose answer also agrees with the project's reading on
-the one point of the capture priorities on which readings differ (`docs/COHERENCE_SCAN_RESULTS.md`, "R4"; how that answer
+random positions; perft counts compared with Ed Gilbert's program, whose output also agrees with the project's interpretation on
+the one capture-priority point where readings differ (`docs/COHERENCE_SCAN_RESULTS.md`, "R4"; how that output
 was obtained is not recorded: audit 1, B1, and `VERIFICATION_GUIDE.md` 3.7); a second certificate checker written
 independently in Python (`ref/certificati.py`), compared with `verify/` by `scripts/confronta_cert.py` on the test
 corpus, random graphs and real positions (`docs/CERTIFICATE_SPEC.md` 8 and 9.4). The Python checker was not run on the final
@@ -688,14 +688,14 @@ closures.
 ### 7.3 What is not claimed
 
 - **Not a strong solution.** Nothing is claimed about positions that do not appear in the certificates.
-- **Not that Kingsrow's database is correct.** Only coherence of the "does not lose" labels is used; at 9 and 10
+- **Not a claim that Kingsrow's database is correct.** Only coherence of the "does not lose" labels is used; at 9 and 10
   pieces even that is assumed, not verified.
 - **Not a statement under premises other than those printed.** If P1 failed for some 9/10-piece leaf used by a
-  certificate, that certificate would prove nothing until that leaf is supported otherwise.
-- **The federal draw rules are not part of the model.** `docs/DESIGN.md` 1 defines the game "with no move limits,
-  with infinite games considered draws" and says: "This is a definition, not a claim that the federal rules on
+  certificate, that certificate would prove nothing until that leaf is otherwise supported.
+- **The federation draw rules are not part of the model.** `docs/DESIGN.md` 1 defines the game "with no move limits,
+  with infinite games considered draws" and says: "This is a definition, not a claim that the federation rules on
   repetition and move counting are irrelevant." It then argues that a draw proved in this model also holds under the
-  complete federal rules, because two non-losing strategies remain non-losing if one only adds conditions that end the
+  complete federation rules, because two non-losing strategies remain non-losing if one only adds conditions that end the
   game as a draw. `docs/REGOLE.md` 6.2 lists those conditions (agreement, third repetition of a position, the count of
   40 king moves per player); each of them ends the game as a draw. This argument is in the design document; no
   software checks it.

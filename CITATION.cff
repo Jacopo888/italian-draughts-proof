@@ -5,17 +5,17 @@ type: software
 authors:
   - family-names: "D'Abundo"
     given-names: "Jacopo"
-version: "v1"
-date-released: "2026-11-23"
+version: "1.0.0"
+date-released: "2026-12-13"
 license: MIT
 repository-code: "https://github.com/Jacopo888/italian-draughts-proof"
 abstract: >-
-  Two certificate closures, accepted by the project's checker and again by an independently written second checker,
-  show that in Italian draughts (federation rules of movement and capture, no move limit, endless games drawn) both
-  White and Black have strategies that never lose from the initial position, so the initial position is a draw.
-  The proofs stop at positions with at most 10 pieces whose values are read from Ed Gilbert's Kingsrow Italian
-  endgame database. The result assumes that the database's "does not lose" labels are coherent, which was verified
-  by a complete scan for 2 to 8 pieces and is assumed, not verified, for 9 and 10 pieces.
+  Two certificate closures, accepted by the project's checker and by an independently written second checker,
+  show that in Italian draughts (federation rules for movement and capture, no move limit, endless games drawn) both
+  White and Black have strategies from the initial position that never lose, so that position is a draw.
+  The proofs stop at positions with at most 10 pieces, whose values are read from Ed Gilbert's Kingsrow Italian
+  endgame database. The result relies on the coherence of the database's "does not lose" labels, a property verified
+  by a complete scan for 2 to 8 pieces and assumed, not verified, for 9 and 10 pieces.
 keywords:
   - Italian draughts
   - weak solution

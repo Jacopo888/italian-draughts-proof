@@ -1,0 +1,34 @@
+{
+  "title": "Italian draughts is a draw: a machine-checkable weak solution",
+  "upload_type": "software",
+  "description": "<p>A machine-checkable weak solution of Italian draughts (federation rules for movement and capture, no move limit, endless games drawn): from the initial position, both White and Black have strategies that never lose, so that position is a draw.</p><p>The result rests on two certificate closures (6,011 files, 403,942,108,712 bytes), accepted by the project's checker and by an independently written second checker. The proofs stop at positions with at most 10 pieces, whose values are read from Ed Gilbert's Kingsrow Italian endgame database. <strong>Premise:</strong> the result relies on the database's \"does not lose\" labels being coherent; this property was verified by a complete scan for 2 to 8 pieces and is assumed, not verified, for 9 and 10 pieces.</p><p>This record contains the source code (checkers, database reader, solver, proof manager), the rules, the technical note, the verification guide, the audit reports and the manifest of the certificates. It contains neither the certificates, which are hosted on the Internet Archive (each file is named by its own content digest), nor the endgame database, which must be downloaded from its author. The certificates have not yet been verified by anyone outside the project.</p><p><strong>Use of AI:</strong> the project was carried out with AI coding assistants under the author's direction. The code was written by AI agents, the note was drafted with AI assistance, and the documentation explains how the work was organised. The result is packaged so that it can be checked without trusting how the code was written.</p>",
+  "creators": [
+    {
+      "name": "D'Abundo, Jacopo"
+    }
+  ],
+  "access_right": "open",
+  "license": "MIT",
+  "language": "eng",
+  "keywords": [
+    "Italian draughts",
+    "checkers",
+    "solved games",
+    "weak solution",
+    "proof certificates",
+    "endgame databases",
+    "proof-number search"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://archive.org/details/italian-draughts-proof-certificates",
+      "relation": "isSupplementedBy",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "http://www.edgilbert.org/ItalianCheckers/KingsRowItalian.htm",
+      "relation": "requires",
+      "resource_type": "dataset"
+    }
+  ]
+}

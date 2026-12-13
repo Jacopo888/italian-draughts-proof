@@ -8,7 +8,7 @@ This document is enough on its own to write:
 - the fixed-point **reference oracle** in `ref/` (Python 3, standard library only);
 - the certificate **producers** (solver, manager, tools), which are not trusted.
 
-Only `docs/DESIGN.md` prevails over this document. Where DESIGN leaves room, the choices made here are listed in section 9 with their reason.
+Only `docs/DESIGN.md` takes precedence over this document. Where DESIGN leaves choices open, the decisions made here are listed in section 9 with their reasons.
 
 The document contains no code. The forms "must", "must not", "may" are binding.
 
@@ -20,7 +20,7 @@ The document contains no code. The forms "must", "must not", "may" are binding.
 - For a goal G_X (X ∈ {W, B}) one writes **Y** for the opponent of X.
 - `succ(q)` is the set of legal successors of q. In draughts it is given by the trusted generator `verify/` (a move is identified by the position it produces, REGOLE 5.5), so it is a set without repetitions.
 - "Without moves" means `succ(q) = ∅`. The side to move without moves **loses** (DESIGN 2.1, REGOLE 6.1).
-- Values of a position from the point of view of the side to move: **V** (wins), **P** (draw), **S** (loss).
+- Values of a position from the point of view of the side to move: **V** (win), **P** (draw), **S** (loss).
 - The states of a claim G_X on a node are those of DESIGN 2.2: **NON_PERDE** ("does not lose"), **PERDE** ("loses"), **IGNOTO** ("unknown"). IGNOTO has no certificate.
 - Binary integers: unsigned, **big-endian**. Digests: **SHA-256**.
 
@@ -58,7 +58,7 @@ The oracle answers a single question per node:
 
 `foglia(q) → NON_FOGLIA | FOGLIA(v, certificata)` with `v ∈ {V, P, S}` from the point of view of `tratto(q)` and `certificata ∈ {sì, no}`.
 
-- `NON_FOGLIA` ("not a leaf"): q is not a valid leaf (outside the domain, not stored, unknown value). The value that might be decodable is not a result (DESIGN 2.5).
+- `NON_FOGLIA` ("not a leaf"): q is not a valid leaf (outside the domain, not stored, unknown value). Even if a value can be decoded, it is not a result (DESIGN 2.5).
 - `certificata = sì` ("certified = yes") means: if `v` says that the side to move wins or loses, that label is covered by a certification with ranks of the database itself (3.4). For Kingsrow W/L/D it is always `no`.
 - The oracle has an **identity** (type and digest) that the certificate must declare (5.3, 5.5).
 
@@ -106,16 +106,16 @@ Every record has one of three **kinds**:
 | Kind | Allowed on | Content |
 |---|---|---|
 | `scelta` | choice nodes only | a **witness** w (the chosen move, as the key of the resulting position) |
-| `tutte` | only nodes that are not choice nodes | none: the checker generates **all** the moves by itself |
+| `tutte` | non-choice nodes only | none: the checker generates **all** moves itself |
 | `foglia` | any node | none: the checker queries the oracle |
 
 (`scelta` = "choice", `tutte` = "all", `foglia` = "leaf".)
 
 In PERDE every record also has an integer **rank** ≥ 0 (32 bits in binary). In NON_PERDE the rank does not exist (text) or is 0 (binary).
 
-The kind is redundant with respect to the side to move, on purpose: a record written for the wrong colour is recognised immediately (error `E_TIPO_NODO`).
+The kind is intentionally redundant with the side to move: a record written for the wrong colour is recognised immediately (error `E_TIPO_NODO`).
 
-Successor lists supplied by the producer **do not exist** in the format: the checker always regenerates `succ(q)`, also in choice nodes to check that the witness is legal (DESIGN 2.2).
+Successor lists supplied by the producer **do not exist** in the format: the checker always regenerates `succ(q)`, even at choice nodes, to check that the witness is legal (DESIGN 2.2).
 
 ### 2.2 NON_PERDE certificate for G_X
 
@@ -141,18 +141,18 @@ The checker verifies, for **every** record q ∈ N(C), with `r(q)` the rank:
   2. if `succ(q) = ∅`: the rule applies. If `tratto(q) = X` the record is accepted; if `tratto(q) = Y` it is an error (`E_AVVERSARIO_SENZA_MOSSE`);
   3. otherwise the oracle answers `FOGLIA(v, certificata)`, `perde_X(q)` holds and `certificata = sì`.
 
-The rank of a `foglia` and of a node without moves is free. Exits have no rank: an exit counts as a node already proved lost for X (rank −∞), and this is legitimate only because the references between PERDE certificates are acyclic (4.4).
+The rank of a `foglia` or of a node without moves is unconstrained. Exits have no rank: an exit counts as a node already proved lost for X (rank −∞), and this is legitimate only because the references between PERDE certificates are acyclic (4.4).
 
 ### 2.4 Why the conditions suffice
 
-**NON_PERDE.** Suppose, for now, that C has no exits. Let S = N(C). Strategy of X: in a `scelta` node it plays the witness; in a `foglia` it follows the non-losing strategy guaranteed by the coherence premise of the database (3.4). As long as the game stays in S:
+**NON_PERDE.** Suppose, for now, that C has no exits, and let S = N(C). X's strategy is as follows: at a `scelta` node, X plays the witness; at a `foglia`, X follows the non-losing strategy guaranteed by the coherence premise of the database (3.4). As long as the game stays in S:
 
 - if it is X's turn, the record is `scelta` (because `tutte` on a node of X is rejected) or `foglia`; in both cases X has at least one move (`succ ≠ ∅` is checked) and the chosen move stays in S or follows the database strategy;
-- if it is Y's turn, each of its moves leads into S; if Y has no moves, Y loses.
+- if it is Y's turn, every move of Y leads into S; if Y has no moves, Y loses.
 
-Therefore X is never to move without moves. A finished game does not end with the defeat of X; an infinite one is a draw. S may contain cycles. ∎
+Therefore X is never to move without moves. X never loses a finished game, and an infinite game is a draw. S may contain cycles. ∎
 
-**PERDE.** By strong induction on the rank one proves: from every q ∈ N(C) the opponent Y forces X to defeat in a finite number of moves. If q is `foglia`, it holds by the premise on the database ranks, or by the rule if X is to move without moves. If q is `scelta`, Y plays w, which has smaller rank (inductive hypothesis) or is an exit already proved. If q is `tutte`, X is without moves and loses, or each of its moves leads to a smaller rank or to an exit. The rank decreases strictly along every game played according to the strategy, so no game remains infinite: the counterexample of the review (two positions that refer to each other) admits no valid ranks. ∎
+**PERDE.** By strong induction on the rank, we prove that from every q ∈ N(C) the opponent Y forces a loss for X in a finite number of moves. If q is `foglia`, the claim holds by the premise on the database ranks, or by the rule if X is to move without moves. If q is `scelta`, Y plays w, which has a smaller rank (inductive hypothesis) or is an exit already proved. If q is `tutte`, either X is without moves and loses, or every move of X leads to a smaller rank or to an exit. The rank decreases strictly along every game played according to the strategy, so no game can be infinite: the counterexample of the review (two positions that refer to each other) admits no valid ranks. ∎
 
 Both proofs hold for **every** node of N(C), not only for the root. A valid certificate therefore certifies all its nodes, and each one can be cited as a lemma (4.5).
 
@@ -165,9 +165,9 @@ Both proofs hold for **every** node of N(C), not only for the root. A valid cert
 | X without moves in PERDE | `tutte` (or `foglia`) accepted: it is the terminal of the winning strategy. `scelta` is rejected with `E_TIPO_NODO` |
 | Y without moves in PERDE | always rejected (`E_AVVERSARIO_SENZA_MOSSE` if the kind is `scelta` or `foglia`; `E_TIPO_NODO` if `tutte`) |
 | Node with "the obligations of both" | Impossible by construction: the obligation depends only on side to move, type and goal, never on the record. A record of the wrong kind gives `E_TIPO_NODO`; two records for the same node give `E_DUPLICATO`. The same node in two different certificates (even of different goals) is legitimate: each record is checked in its own certificate |
-| Root | must have a record (`E_RADICE_ASSENTE`); cannot be an exit. Must coincide with the requested one (`E_RADICE_ERRATA`). May be a `foglia` |
+| Root | must have a record (`E_RADICE_ASSENTE`) and cannot be an exit; must match the requested root (`E_RADICE_ERRATA`); may be a `foglia` |
 | Duplicate nodes | `E_DUPLICATO`: two records with the same key, a record and an exit with the same key, two exits with the same key |
-| Nodes in the certificate but not reachable from the root | allowed and **checked like the others**: an unreachable but wrong record makes the certificate invalid. The checker does not compute reachability (it is not needed for correctness); a separate tool may count them |
+| Nodes in the certificate but not reachable from the root | allowed and **checked like all other records**: an unreachable invalid record makes the certificate invalid. The checker does not compute reachability (it is not needed for correctness); a separate tool may count them |
 | Witness that is not a legal successor | `E_TESTIMONE_ILLEGALE`, even if the witness is in the certificate |
 | Legal but uncovered witness | `E_TESTIMONE_FUORI` |
 | Uncovered successor of a `tutte` | `E_RISPOSTA_MANCANTE` (in NON_PERDE it is the "omitted opponent reply"; in PERDE the uncovered move of X) |
@@ -186,7 +186,7 @@ Both proofs hold for **every** node of N(C), not only for the root. A valid cert
 
 ### 3.1 Division of tasks
 
-DESIGN 2.4 wants a raw reader **without move generation**. The validity domain however requires knowing whether someone has a capture. So the domain predicate is divided into two parts (9, D5):
+DESIGN 2.4 requires a raw reader **without move generation**. The validity domain, however, requires knowing whether either side has a capture. So the domain predicate is divided into two parts (9, D5):
 
 - the **structural part** (captures, pieces present) is computed by the checker with `verify/`;
 - the **storage part** (material covered, stored side to move, known value) is answered by the raw reader, which receives only positions that have already passed the structural part.
@@ -208,11 +208,11 @@ The reader contains no move generation, does not know the goals and does not int
 
 ### 3.3 Predicate `foglia(q)` in the draughts instance
 
-The checker computes, in order, stopping at the first step that fails (the reason serves the message of `E_FOGLIA_FUORI_DOMINIO`):
+The checker tests these conditions in order, stopping at the first step that fails (which provides the reason in the `E_FOGLIA_FUORI_DOMINIO` message):
 
 1. `succ(q) ≠ ∅` (otherwise the rule of 1.1 applies and the oracle is not consulted);
 2. the side to move has no captures: `dv::complete_capture_sequences(q)` is empty;
-3. the other player would have no captures if it were its turn: `dv::complete_capture_sequences(q')` is empty, where q' is q with the side to move inverted (q' is a valid position: validity does not depend on the side to move);
+3. the other player would have no captures if it were to move: `dv::complete_capture_sequences(q')` is empty, where q' is q with the side to move flipped (q' is a valid position: validity does not depend on the side to move);
 4. each player has at least one piece;
 5. `copre(material of q, side to move of q)`;
 6. `v = valore(q)` is not `SCONOSCIUTO`.
@@ -227,7 +227,7 @@ The checker **never calls** `valore` on a position that has not passed steps 1�
 
 The checker cannot verify the labels of the database. Every result that uses at least one leaf consulted in the database is valid **under explicit premises**, printed in the output (7.3):
 
-- `PREMESSA COERENZA <type> <digest> obiettivo <X>` ("coherence premise"): for every NON_PERDE leaf. It is discharged with the coherence scan of DESIGN 2.5 completed with a positive outcome on that database and for that goal.
+- `PREMESSA COERENZA <type> <digest> obiettivo <X>` ("coherence premise"): for every NON_PERDE leaf. It is discharged by completing the coherence scan of DESIGN 2.5 with a passing outcome on that database for that goal.
 - `PREMESSA RANGHI <type> <digest>` ("ranks premise"): for every PERDE leaf. It is discharged with a certification with ranks of the loss labels of that database. For Kingsrow W/L/D it does not exist: in practice no PERDE certificate can use Kingsrow leaves (9, D6).
 
 A leaf accepted by the "without moves" rule generates no premises.
@@ -242,7 +242,7 @@ For phase 2 the reader is a text table (format in 5.4). It must provide:
 - the identity `finta` with digest = SHA-256 of the normalised file (5.1);
 - coverage by maximum number of pieces per side (line `copertura n`): `copre` is true if both sides have at most n pieces, for both sides to move;
 - for every listed position a value `V`/`P`/`S`/`?` (`?` = `SCONOSCIUTO`) and a `cert` indicator; positions covered but not listed count as `SCONOSCIUTO`;
-- the possibility of containing **on purpose** entries for positions outside the domain or with false values: they serve to prove that the checker does not accept them (outside the domain) and that the result remains subordinate to the premise (false values);
+- the ability to include **deliberate** entries for positions outside the domain or with false values, to test that the checker rejects out-of-domain positions and keeps the result conditional on the premise for false values;
 - no move generation.
 
 ---
@@ -258,7 +258,7 @@ A certificate C may refer to other certificates, produced by separate jobs. Ever
 
 An **exit** is a pair (node s, reference R): it asserts that `s ∈ N(R)`. The checker verifies it by looking for s in the records of the referenced certificate (`E_USCITA_NON_COPERTA` if it is missing). s may be **any** node of the referenced certificate, not only its root.
 
-A reference used by no exit is allowed (warning). An exit used by no record is allowed (warning), but it is checked anyway.
+A reference not used by any exit is allowed (with a warning). An exit not used by any record is also allowed (with a warning), but is still checked.
 
 ### 4.2 Compatibility between types
 
@@ -267,7 +267,7 @@ A reference used by no exit is allowed (warning). An exit used by no record is a
 | NON_PERDE for G_X | NON_PERDE for G_X; PERDE for G_Y (if Y loses, X wins, so X does not lose) |
 | PERDE for G_X | only PERDE for G_X |
 
-All the certificates of the closure of the main one (4.3) must have the same instance and the same rules digest; those that declare a database must declare the same one, that is the one loaded by the checker. Every other combination is `E_RIF_INCOMPATIBILE` (or `E_REGOLE` / `E_DATABASE`). The other files of the package folder, not reachable from the main one, are not checked: they serve only to resolve the references (9.4 N10).
+All certificates in the closure of the main certificate (4.3) must have the same instance and the same rules digest; those that declare a database must declare the same database, namely the one loaded by the checker. Every other combination is `E_RIF_INCOMPATIBILE` (or `E_REGOLE` / `E_DATABASE`). The other files of the package folder, not reachable from the main one, are not checked: they serve only to resolve the references (9.4 N10).
 
 ### 4.3 Joint validity
 
@@ -285,15 +285,15 @@ Let **K** be the **closure** of the main certificate: the set of certificates re
 
 ### 4.4 Cycles between certificates
 
-- **NON_PERDE.** References may form cycles (A refers to B and B to A). It is not a mutual attestation: the checker never accepts an exit because the referenced certificate "says" that the node is NON_PERDE, but only after having checked **all** the records of **all** the certificates of the closure, each one with all its exits. What is verified is the closure of the union (review point 10, DESIGN 4.6). A cycle between certificates that leaves a losing exit uncovered fails with a local error (`E_RISPOSTA_MANCANTE`, `E_TESTIMONE_FUORI` or `E_USCITA_NON_COPERTA`) in the certificate in which the coverage is missing: that is why no separate code is needed. Tests G03-7 and G07.
+- **NON_PERDE.** References may form cycles (A refers to B and B to A). It is not a mutual attestation: the checker never accepts an exit because the referenced certificate "says" that the node is NON_PERDE, but only after checking **all** records of **all** certificates in the closure, each with all its exits. What is verified is the closure of the union (review point 10, DESIGN 4.6). A cycle between certificates that leaves a losing exit uncovered fails with a local error (`E_RISPOSTA_MANCANTE`, `E_TESTIMONE_FUORI` or `E_USCITA_NON_COPERTA`) in the certificate in which the coverage is missing: that is why no separate code is needed. Tests G03-7 and G07.
 - **PERDE.** A cycle of references between PERDE certificates is always rejected (`E_CICLO_PERDE`), even if every certificate passes its own local checks: ranks of different certificates are not comparable, and a cycle may hide an infinite game, that is a draw (test G04-6). A PERDE certificate that refers to itself is also a cycle.
 - A reference from NON_PERDE to PERDE creates no relevant cycles, because a PERDE cannot refer to a NON_PERDE.
 
 ### 4.5 Lemmas
 
-A **lemma** is an **unconditional and already verified** result: a triple (type, goal, node) together with the digest of a certificate C such that the node is in N(C) and the closure of C has been verified jointly valid. Unconditional means: no dependence on a worker's stack nor on external assumptions (DESIGN 2.3); the only dependencies allowed are the declared premises of 3.4, which the lemma inherits and which appear in the output of whoever cites it.
+A **lemma** is an **unconditional and already verified** result: a triple (type, goal, node) together with the digest of a certificate C such that the node is in N(C) and the closure of C has been verified jointly valid. Unconditional means: no dependence on a worker's stack nor on external assumptions (DESIGN 2.3); the only dependencies allowed are the declared premises of 3.4, which the lemma inherits and which appear in the output whenever it is cited.
 
-- A lemma is cited **only** with an exit towards its certificate. There is no syntax for citing a result without the certificate.
+- A lemma is cited **only** via an exit pointing to its certificate. There is no syntax for citing a result without the certificate.
 - In the complete verification (4.6) the certificate of the lemma is rechecked in full: a digest does not replace a certificate (DESIGN 4.7).
 - Conditional results (DESIGN 2.3) have no representation in format version 1: either they become unconditional, and then they have a certificate, or they do not leave the worker.
 
@@ -307,11 +307,11 @@ A **lemma** is an **unconditional and already verified** result: a triple (type,
 
 (`VALIDO` = "valid", `VALIDO_INCREMENTALE` = "valid, incremental", `NON_CONCLUSO` = "not concluded", `APERTO` = "open".)
 
-The mode with open obligations serves the manager to check a closed candidate set in the upper part of the graph while some jobs are still running.
+The open-obligations mode lets the manager check a closed candidate set in the upper part of the graph while some jobs are still running.
 
 ### 4.7 Use by the manager
 
-The manager closes a piece of its graph (even cyclic, DESIGN 4.6) by writing a **composition certificate**: the nodes of the upper part are records (`scelta`/`tutte`), the positions assigned to the jobs are exits towards the certificates of the jobs. The joint verification checks the union and all the exits. Nothing in the format distinguishes a composition certificate from another one.
+The manager closes a piece of its graph (even cyclic, DESIGN 4.6) by writing a **composition certificate**: the nodes of the upper part are records (`scelta`/`tutte`), the positions assigned to the jobs are exits pointing to the job certificates. Joint verification checks the union and all exits. Nothing in the format distinguishes a composition certificate from any other.
 
 ---
 
@@ -324,7 +324,7 @@ The manager closes a piece of its graph (even cyclic, DESIGN 4.6) by writing a *
   - binary: the final field of the file (5.5.6), that is SHA-256 of all the bytes that precede it;
   - text: SHA-256 of the bytes of the file after replacing CR LF with LF.
 - **Digest of a fake table**: as for text.
-- **Digest of the real database**: SHA-256 of the manifest, that is of the text formed by one line `<file name> <sha256 of the file in lowercase hexadecimal>` for each file, in byte order of name, terminated by LF. The reader computes it at opening by reading all the files.
+- **Digest of the real database**: SHA-256 of the manifest, that is of the text formed by one line `<file name> <sha256 of the file in lowercase hexadecimal>` for each file, in byte order of name, terminated by LF. The reader computes it when opening the database by reading all the files.
 - Hexadecimal: always 64 lowercase digits.
 
 ### 5.2 Text: abstract graph
@@ -369,15 +369,15 @@ fine
 - `<node>`: in the abstract instance an id of 5.2; in the draughts instance a FEN in **canonical form** (MOVE_GENERATOR_CLI 1). A non-canonical or invalid FEN, or an id not declared in the graph, gives `E_NODO_NON_VALIDO`.
 - `database grafo` only for the abstract instance; `kingsrow2` and `finta` only for the draughts instance.
 - `rango <k>`: k in unsigned decimal digits without leading zeros (except `0`), at most 4294967295. Mandatory in PERDE, forbidden in NON_PERDE (`E_RECORD_MALFORMATO`).
-- `nome:<label>` resolves the reference with the certificate of the package that has that `nome`. It is allowed only between text files, for hand-written tests. `sha256:` is always allowed, also towards binary files.
+- `nome:<label>` resolves the reference with the certificate of the package that has that `nome`. It is allowed only between text files, for hand-written tests. `sha256:` is always allowed, including for binary files.
 - Spaces, comments and end of line as in 5.2. In a comment any byte is allowed; outside comments only spaces, tabs and printable ASCII characters (a CR not followed by LF is not an end of line). A line with a disallowed byte gives `E_FORMATO` when it is reached in the order of the file (9.4 N18).
 - First line: `CERTIFICATO <v>`. If `<v>` is made of decimal digits only and is different from `1` (also `01`) the file is of an unknown version: `E_VERSIONE`, whatever follows. Every other first line different from `CERTIFICATO 1` is `E_FORMATO` (9.4 N2).
 - `<label>` (line `nome`, references `nome:`) follows the grammar of `<id>` of 5.2 (9.4 N13).
-- An unknown keyword, or a wrong header or `rif` line, is `E_FORMATO`. A body line (`uscita`, `scelta`, `tutte`, `foglia`) with fields wrong in number or form (missing witness, extra field, invalid rank, rank missing in PERDE or present in NON_PERDE, `uscita` index that does not correspond to a `rif` line) is `E_RECORD_MALFORMATO`, reported on the node as written, or `-` if the node is missing (9.4 N4).
+- An unknown keyword, or a wrong header or `rif` line, is `E_FORMATO`. A body line (`uscita`, `scelta`, `tutte`, `foglia`) with the wrong number or form of fields (missing witness, extra field, invalid rank, rank missing in PERDE or present in NON_PERDE, `uscita` index that does not correspond to a `rif` line) is `E_RECORD_MALFORMATO`, reported on the node as written, or `-` if the node is missing (9.4 N4).
 - Two `rif` lines with the same written target (`nome:x` twice, or the same digest) give `E_DUPLICATO` (referring certificate, node `-`). The same certificate cited once by name and once by digest gives two distinct references, allowed (9.4 N15).
 - A file of the package is found by name if its first line begins with `CERTIFICATO` and the second is exactly `nome <label>`; the rest of the header is read when the reference is resolved (9.4 N8, N14).
 - The text has no checksums and no order of records: the order of the file is the order of the checks.
-- The text serves for tests, hand-written graphs and diagnosis. The text ↔ binary conversion is an untrusted tool: the checker accepts both formats and checks what it reads.
+- The text format is used for tests, hand-written graphs and diagnosis. The text ↔ binary conversion is an untrusted tool: the checker accepts both formats and checks what it reads.
 
 ### 5.4 Text: fake table
 
@@ -486,7 +486,7 @@ A non-zero reserved field, an unknown kind, a non-zero witness outside `scelta` 
 
 #### 5.5.5 Canonical form
 
-Given the content (type, goal, root, identity, set of references, of exits and of records), the file is unique: fixed orderings, reserved fields at 0, fixed Bk. Two correct producers that certify the same set of nodes produce files that differ only in the witnesses and in the ranks; they are compared record by record with a merge of the two sorted files.
+Given the content (type, goal, root, identity, and the sets of references, exits and records), the file is unique: fixed orderings, reserved fields at 0, fixed Bk. Two correct producers that certify the same set of nodes produce files that differ only in the witnesses and in the ranks; they are compared record by record with a merge of the two sorted files.
 
 #### 5.5.6 Trailer (40 bytes)
 
@@ -500,8 +500,8 @@ Given the content (type, goal, root, identity, set of references, of exits and o
 The checker must not load a binary certificate into memory. Procedure:
 
 1. **Integrity pass**, sequential, for every file of the closure: checks header, digest of every block, strict order of the records across the blocks, trailer. Meanwhile it builds, for the exits and nodes sections, the **block index**: the first key of every block (13 bytes per 65536 records). For 10^10 nodes the index occupies about 2 MB.
-2. **Checking pass**, sequential over the records. Every membership query ("s ∈ N(C)?", "rank of s?", "s ∈ E(C)?", also in another file) is a binary search in the block index followed by a binary search inside a block. The blocks read go through a cache of fixed capacity (option `--memoria`); every block, when it enters the cache, is rechecked against its digest. The searches are close to each other because the successors of positions close in the order tend to be close too, but correctness does not require it.
-3. **External-merge alternative** (option `--fusione`), when random accesses are too slow: the checking pass writes every membership query as a tuple (searched key, index of the record that poses it, subindex of the check, maximum rank allowed) to temporary files; sorts them by key with an external sort in limited memory; merges them with the sorted sections of the files concerned; collects the violations and reports the one with minimal (record index, subindex). The result, including the first error, must be identical to that of mode 2.
+2. **Checking pass**, sequential over the records. Every membership query ("s ∈ N(C)?", "rank of s?", "s ∈ E(C)?", also in another file) is a binary search in the block index followed by a binary search inside a block. The blocks read go through a cache of fixed capacity (option `--memoria`); every block, when it enters the cache, is rechecked against its digest. Queries tend to have good locality because the successors of nearby positions in key order tend to lie nearby as well, though correctness does not depend on this.
+3. **External-merge alternative** (option `--fusione`), when random accesses are too slow: the checking pass writes every membership query as a tuple (searched key, index of the querying record, subindex of the check, maximum rank allowed) to temporary files; sorts them by key with an external sort in limited memory; merges them with the sorted sections of the files concerned; collects the violations and reports the one with minimal (record index, subindex). The result, including the first error, must be identical to that of mode 2.
 
 If a certificate does not fit in memory the checker uses one of these two modes; it must never fail for lack of memory without saying so (`E_INTERNO`, never `VALIDO`). Text files are loaded whole: they are small by definition.
 
@@ -552,7 +552,7 @@ The ranks so obtained satisfy 2.3: a node of X that entered at stage k has all i
 
 For every Z: V \ F(V \ Z) = H(Z) (De Morgan's laws on the two lines of F). By the Knaster–Tarski theorem, νF is the union of the Z with Z ⊆ F(Z) and μH the intersection of the Z with H(Z) ⊆ Z; and Z ⊆ F(Z) if and only if H(V \ Z) ⊆ V \ Z. Therefore **νF = V \ μH**: every node of a finite graph, in which the only terminals are the nodes without moves, is **exactly one** of NON_PERDE and PERDE for G_X.
 
-Game meaning: in NP_X X always has a move that stays in NP_X and Y cannot leave it, so X is never to move without moves (2.4); from a node of PE_X with rank k, Y forces X to be to move without moves in at most k moves. The two things together are impossible, as the partition confirms. The value of the game: W wins if q ∈ PE_B; B wins if q ∈ PE_W; draw if q ∈ NP_W ∩ NP_B.
+Game meaning: in NP_X X always has a move that stays in NP_X and Y cannot leave it, so X is never to move without moves (2.4); from a node of PE_X with rank k, Y forces X to be to move without moves in at most k moves. The two cannot hold simultaneously, as the partition confirms. The value of the game: W wins if q ∈ PE_B; B wins if q ∈ PE_W; draw if q ∈ NP_W ∩ NP_B.
 
 ### 6.5 With the database: certifiable sets
 
@@ -566,7 +566,7 @@ To compare the oracle with the checker when the graph has `db` lines, the oracle
 Properties, which the differential tests use:
 
 - if a single certificate without exits passes the checker, all its nodes are in NPc_X (resp. PEc_X): the set of its nodes is a post-fixed point of F_c (resp. is contained in μH_c by induction on the rank). Conversely, for every node of NPc_X (resp. PEc_X) the certificate built as in 6.2 (6.3, with the leaves at stage 0) passes. Therefore a certificate exists for q if and only if q ∈ NPc_X (resp. PEc_X);
-- if the labels are true, NPc_X = NP_X and PEc_X = PE_X: in a fully expanded graph the database adds nothing, it serves only to avoid expanding;
+- if the labels are true, NPc_X = NP_X and PEc_X = PE_X: in a fully expanded graph the database adds nothing; it only avoids expansion;
 - duality does **not** hold in general for the certifiable sets. A node in NPc_X ∩ PEc_X proves that the database is **incoherent** (test G10): the oracle reports it.
 
 ### 6.6 Output of the oracle
@@ -583,7 +583,7 @@ The checker reports the **first** violation in the following order. The order is
 
 First of all, in the abstract instance, the graph is read (`E_GRAFO_MALFORMATO`, exit 2).
 
-Usage errors (9.4 N7) do not give a verdict line: message on standard error, exit code 2. They are: wrong options, unreadable files, malformed fake table, requested root that is not a node (undeclared id; invalid FEN, 9.4 N16), `--db` together with `--grafo`, main certificate of an instance different from that of the verification.
+Usage errors (9.4 N7) do not print a verdict line; instead they write a message to standard error and exit with code 2. They are: wrong options, unreadable files, a malformed fake table, a requested root that is not a node (undeclared id; invalid FEN, 9.4 N16), `--db` together with `--grafo`, and a main certificate whose instance differs from that of the verification.
 
 **Phase 0 — request and main certificate.** Reading of the header of the main certificate, in order (9.4 N2): magic or first line (`E_FORMATO`), version (`E_VERSIONE`), other header fields (`E_FORMATO`), header digest (`E_CHECKSUM`, binary only); instance different from that of the verification: usage error (9.4 N7); comparison with the request: `E_TIPO_ERRATO`, `E_OBIETTIVO_ERRATO`, `E_RADICE_ERRATA` (declared root as written against the canonical form of the request, 9.4 N16); then `E_REGOLE`, `E_DATABASE`.
 
@@ -618,7 +618,7 @@ Usage errors (9.4 N7) do not give a verdict line: message on standard error, exi
 | `E_FOGLIA_SENZA_DATABASE` | `foglia` record in a certificate with `database nessuno` | the record |
 | `E_TIPO_NODO` | kind incompatible with side to move, type and goal (obligation of the wrong player, swapped colour) | the record |
 | `E_X_SENZA_MOSSE` | NON_PERDE: X to move without moves | the record |
-| `E_AVVERSARIO_SENZA_MOSSE` | PERDE: Y to move without moves (there Y loses, it does not win) | the record |
+| `E_AVVERSARIO_SENZA_MOSSE` | PERDE: Y to move without moves (in that case Y loses rather than winning) | the record |
 | `E_TESTIMONE_ILLEGALE` | witness not a legal successor according to the trusted generator | the record |
 | `E_TESTIMONE_FUORI` | legal but uncovered witness | the record |
 | `E_RISPOSTA_MANCANTE` | a successor of a `tutte` is not covered | the record (the successor in the detail) |
@@ -735,7 +735,7 @@ scelta a a
 fine
 ```
 
-**G01-5** — expected `NON_VALIDO E_AVVERSARIO_SENZA_MOSSE g01c5 a` (for G_B the opponent is W, which here has no moves: W loses, it does not win).
+**G01-5** — expected `NON_VALIDO E_AVVERSARIO_SENZA_MOSSE g01c5 a` (for G_B the opponent is W, which here has no moves: W loses rather than winning).
 ```
 CERTIFICATO 1
 nome g01c5
@@ -1532,7 +1532,7 @@ fine
 
 #### G08 — win that requires ranks
 
-White wins everywhere; Black can go back (cycle r–a) but cannot save itself.
+White wins from every node; Black can cycle back (r–a) but cannot escape defeat.
 
 ```
 GRAFO 1
@@ -2652,7 +2652,7 @@ fine
 
 #### R3 — `W:WK14:B13`: White win with quiet moves
 
-Line: 14-18 (the king places itself in front of the man); Black has only 13-17; 18-21 blocks the man on 17, which cannot capture the king and has no empty squares: Black has no moves.
+Line: 14-18 (the king steps in front of the man); Black has only 13-17; 18-21 blocks the man on 17, which cannot capture the king and has no empty squares: Black has no moves.
 
 Successors: `W:WK14:B13` → `B:WK10:B13`, `B:WK11:B13`, `B:WK18:B13`, `B:WK19:B13`. `B:WK18:B13` → `W:WK18:B17` (only one). `W:WK18:B17` → `B:WK13:B17`, `B:WK14:B17`, `B:WK21:B17`, `B:WK22:B17`. `B:WK21:B17` → none. Value: White wins. G_W `NP`, G_B `PE`.
 
@@ -2740,7 +2740,7 @@ fine
 
 #### R4 — `B:WK14:B10`: position outside the domain, then leaf
 
-Black has no captures (the man does not capture the king), but White, if it were its turn, would capture with 14x5: the position is outside the domain even though T1 contains a value. Only successor: 10-13 → `W:WK14:B13`, which is in the domain (no capture for anyone, one piece per side) and is position R3. Value: White wins. G_W `NP`, G_B `PE`.
+Black has no captures (a man cannot capture a king), but White, if it were to move, would capture with 14x5: the position is outside the domain even though T1 contains a value. Only successor: 10-13 → `W:WK14:B13`, which is in the domain (no capture for anyone, one piece per side) and is position R3. Value: White wins. G_W `NP`, G_B `PE`.
 
 **R4-1** (with `--db finta T1`) — expected `VALIDO`, `PREMESSA COERENZA finta @T1@ obiettivo W`.
 ```
@@ -2930,13 +2930,13 @@ Points 2 and 3, and the comparison between the two independent checkers (`verify
 |---|---|---|
 | D1 | A valid certificate certifies **all** its nodes, not only the root; unreachable records are checked too | It allows any node to be cited as a lemma and makes the check independent of reachability |
 | D2 | Explicit kind in the record (`scelta`/`tutte`/`foglia`), redundant with respect to the side to move | A swapped colour is detected on the first record instead of as an indirect error |
-| D3 | "Without moves" always prevails over the database; the database is not consulted for a node without moves | A wrong label on a terminal can never save X nor condemn it |
+| D3 | "Without moves" always prevails over the database; the database is not consulted for a node without moves | A wrong label on a terminal can neither save X nor condemn X |
 | D4 | The witness is the complete key of the resulting position (13 bytes), not an index into the list of moves | A disagreement between generators becomes an explicit error (`E_TESTIMONE_ILLEGALE`) instead of a different move chosen silently |
 | D5 | Divided domain predicate: captures and pieces present computed by the checker with `verify/`; material, stored side to move and value from the raw reader | DESIGN 2.4 forbids move generation in `egdb_raw/`, but the domain requires the captures |
 | D6 | PERDE leaves require `certificata = sì`; Kingsrow always answers `no` | DESIGN 2.2 and review point 1: an uncertified loss label is only a hint |
 | D7 | Cyclic NON_PERDE references allowed (the union is verified); cyclic PERDE references forbidden | The closure of the union is a greatest fixed point and tolerates cycles; ranks of different certificates are not compared |
 | D8 | A NON_PERDE for G_X may cite a PERDE for G_Y | A proved win of X is also a non-loss, and won results are reused without rewriting them |
-| D9 | The producer's generator field is informative; the checker always uses its own generator and prints its own build digest | The producer uses `core/`, which is not trusted: its identity serves diagnosis, not validity |
+| D9 | The producer's generator field is informative; the checker always uses its own generator and prints its own build digest | The producer uses `core/`, which is not trusted: its identity is for diagnosis, not validity |
 | D10 | The rules digest is on `REGOLE.md` with CR LF → LF and is embedded in the checker | Same digest on Windows and WSL; a change of the rules invalidates the old certificates, as it must |
 | D11 | SHA-256 for all digests (blocks, files, content, rules, database) | A single algorithm in the trusted base, with public test vectors |
 | D12 | Big-endian integers; fixed-length records; blocks of 65536 records with digest | Byte order coincides with numeric order; direct access to the blocks; limited memory |
@@ -2949,8 +2949,8 @@ Points 2 and 3, and the comparison between the two independent checkers (`verify
 
 ### 9.2 Inconsistencies or points of DESIGN.md to be corrected
 
-1. **DESIGN 2.4 point 3 and table 4.2** attribute to `egdb_raw/` "the definition of the domain" and at the same time forbid move generation. The domain of 2.5 requires knowing whether someone has a capture, that is move generation. This specification moves the structural part of the predicate into the checker (D5); DESIGN must be aligned.
-2. **DESIGN 2.2, PERDE certificate**: "database leaves whose loss label has been certified with ranks". With only the Kingsrow W/L/D database this certification does not exist, so PERDE certificates cannot stop at the database: they must expand down to positions without moves, or cite other PERDE certificates. In the draw scenario it is not needed; if the value were a win the cost of PERDE certificates near the endgames would be much higher than that of NON_PERDE ones.
+1. **DESIGN 2.4 point 3 and table 4.2** attribute to `egdb_raw/` "the definition of the domain" and at the same time forbid move generation. The domain of 2.5 requires knowing whether either side has a capture, which requires move generation. This specification moves the structural part of the predicate into the checker (D5); DESIGN must be aligned.
+2. **DESIGN 2.2, PERDE certificate**: "database leaves whose loss label has been certified with ranks". With only the Kingsrow W/L/D database this certification does not exist, so PERDE certificates cannot stop at the database: they must expand down to positions without moves, or cite other PERDE certificates. In the draw scenario this is not needed; if the game value were a win, PERDE certificates near the endgame would be much more costly than NON_PERDE certificates.
 3. **DESIGN phase 4**: "both outcomes (NON_PERDE and PERDE) certified" on sets V and A. For the same reason, on set A (database limited to k−m pieces) the PERDE certificates will not use leaves: this must be kept in mind in the quotas of solved cases.
 4. **DESIGN 4.7**, "complete nodes": interpreted here as "all the nodes of the set, each with its record", without the successor lists, which the checker regenerates (DESIGN 2.2 requires it). Successor lists in the file would be useless and dangerous.
 5. **DESIGN 2.2, NON_PERDE**, first case: a valid leaf with X to move without moves would be accepted literally. The precedence of the rule (D3) closes the case; DESIGN can cite it.
@@ -2962,27 +2962,27 @@ Points 2 and 3, and the comparison between the two independent checkers (`verify
 |---|---|---|
 | Q1 | Freeze `REGOLE.md` before phase 4? Every change, even editorial, changes the digest and invalidates all the certificates produced | Freeze; editorial corrections go in a separate file |
 | Q2 | Format of the coherence scan report that discharges `PREMESSA COERENZA`, and whether the checker should read it directly | Define it in phase 3; the checker reads it with `--premesse` and turns the discharged premises into `SCARICATA` ("discharged") lines |
-| Q3 | How to certify the loss labels of a database (`PREMESSA RANGHI`) if the value turned out to be a win: Kingsrow MTC with a scan of the ranks, or own `retro/` database with ranks | Decide only if needed; until then `sconfitta_certificata` is always false for the real databases |
+| Q3 | How to certify the loss labels of a database (`PREMESSA RANGHI`) if the value turned out to be a win: Kingsrow MTC with a scan of the ranks, or our own `retro/` database with ranks | Decide only if needed; until then `sconfitta_certificata` is always false for the real databases |
 | Q4 | Computing the digest of all the database files (over 100 GB) at every run of the checker is costly | Mandatory in the complete verification; in the incremental one a manifest already verified by the same build is allowed |
 | Q5 | Must the checker reject certificates produced with a generator whose identity differs from an expected list? | No (D9); at most a warning |
 | Q6 | Is a binary format also needed for the abstract instance (large synthetic graphs to measure the checker)? | Not in version 1 |
 | Q7 | Compact the witness into a 1-byte index in version 2, after the measurements of certificate size (DESIGN 8, point 3) | Decide after the measurements of phase 5 |
-| Q8 | Where the ledger of the incremental mode resides and who may write it | Only the checker, in a folder of the manager, with the build digest in every line |
+| Q8 | Where the incremental-mode ledger resides and who may write to it | Only the checker, in a folder of the manager, with the build digest in every line |
 | Q9 | Can a reference point to a certificate with a different database (for example a lemma proved without database or with the fake table)? | Version 1: no, a single database per run; certificates without database are always compatible |
 
 ### 9.4 Points left open by the text, decided after the comparison of the two checkers
 
-The two checkers (`verify/`, `ref/`) were written independently from this document and compared case by case (`scripts/confronta_cert.py`). Where the text was silent or could be read in two ways, the reading chosen is the one that follows; both checkers apply it and the comparison checks it. Decisions N1–N10 are the coordinator's; N11–N23 were taken during the comparison and the coordinator may revise them.
+The two checkers (`verify/`, `ref/`) were written independently from this document and compared case by case (`scripts/confronta_cert.py`). Where the text was silent or ambiguous, the chosen reading is listed below; both checkers apply it and the comparison tests it. Decisions N1–N10 are the coordinator's; N11–N23 were taken during the comparison and the coordinator may revise them.
 
 | # | Decision | Reason |
 |---|---|---|
 | N1 | Table of 2.5 and order of 7.1: 7.1 prevails. `tutte` on a node of X without moves in NON_PERDE gives `E_TIPO_NODO` (the kind is checked before the successors) | The order of the checks is normative (D14); case G01-3 |
 | N2 | Header, text and binary: magic or first line → version (`E_VERSIONE`) → other fields (`E_FORMATO`) → header digest (`E_CHECKSUM`). A file of unknown version gives `E_VERSIONE` even if the rest has another form. Text: `CERTIFICATO <v>` with `<v>` of digits only and different from `1` (also `01`, also if followed by other symbols) is `E_VERSIONE`; the certificate is reported with the digest, because the `nome` has not yet been read | 5.8: a future version may change all the rest, and the checker must say "version" and not "format" |
 | N3 | Binary: the digest of a block is checked before interpreting its records | 8.4 point 1: an altered byte in a block must give `E_CHECKSUM`, never a field error |
-| N4 | Text: unknown keyword → `E_FORMATO`; body keyword (`uscita`, `scelta`, `tutte`, `foglia`) with fields wrong in number or form (missing witness, extra field, invalid rank, `uscita` index without a `rif` line) → `E_RECORD_MALFORMATO`. Wrong header lines and wrong `rif` lines remain `E_FORMATO` | `E_RECORD_MALFORMATO` is "record with disallowed fields" (7.2). For the `rif` lines the choice is ours: their indices (1, 2, 3, …) are structure of the file like the header, and both authors treated them this way |
+| N4 | Text: unknown keyword → `E_FORMATO`; body keyword (`uscita`, `scelta`, `tutte`, `foglia`) with the wrong number or form of fields (missing witness, extra field, invalid rank, `uscita` index without a `rif` line) → `E_RECORD_MALFORMATO`. Wrong header lines and wrong `rif` lines remain `E_FORMATO` | `E_RECORD_MALFORMATO` is "record with disallowed fields" (7.2). For the `rif` lines the choice is ours: their indices (1, 2, 3, …) are part of the file structure like the header, and both authors treated them this way |
 | N5 | The node of an `E_FORMATO` line is always `-` (the line number goes in the detail). An invalid binary key is reported as `-` with the key in hexadecimal in the detail | 7.3 allows as node only an id, a canonical FEN or `-` |
 | N6 | Two files of the package with the same `nome` and different content: `E_DUPLICATO <name> -`, detected when a `nome:` reference to that name is resolved. The same content under two paths is a single file | 7.1 gave no place to this check; an ambiguous name does no harm as long as nobody uses it |
-| N7 | Usage errors (code 2, message on standard error, no verdict line): main certificate of an instance different from that of the verification, malformed fake table, invalid requested root, `--db` with `--grafo`, wrong options or files. A malformed graph remains `NON_VALIDO E_GRAFO_MALFORMATO - -` with code 2. A certificate that declares a database impossible for its instance (`database grafo` in draughts, `finta` or `kingsrow2` in the abstract one) is `E_FORMATO` | They are errors of the invocation or of the test input, not of the certificate |
+| N7 | Usage errors (code 2, message on standard error, no verdict line): main certificate of an instance different from that of the verification, malformed fake table, invalid requested root, `--db` with `--grafo`, wrong options or files. A malformed graph remains `NON_VALIDO E_GRAFO_MALFORMATO - -` with code 2. A certificate that declares a database incompatible with its instance (`database grafo` in draughts, `finta` or `kingsrow2` in the abstract instance) is `E_FORMATO` | They are errors of the invocation or of the test input, not of the certificate |
 | N8 | The header of a referenced certificate is read when the reference is resolved (it is needed for `E_RIF_INCOMPATIBILE`); an error in it is attributed to the referenced certificate. The complete reading happens when the referenced certificate is visited | It is the first moment the header is needed; attributing the error to the citing certificate would be misleading |
 | N9 | Binary: references not sorted by digest → `E_ORDINE`; repeated → `E_DUPLICATO` | As for exits and nodes (5.5.4) |
 | N10 | The requirement of 4.2 (same instance, rules, database) applies to the closure of the main certificate, not to the unrelated files of the folder | 4.3 defines validity on the closure; a package may contain jobs of other requests |
@@ -2990,12 +2990,12 @@ The two checkers (`verify/`, `ref/`) were written independently from this docume
 | N12 | For text reading errors (`E_DUPLICATO`, `E_RECORD_MALFORMATO`, `E_NODO_NON_VALIDO`) and for `E_RADICE_ERRATA` the node is printed as written in the file, even if it is not a valid node | The corpus requires it (R5-5 prints `W:W30:BK27,K26`, not canonical); the symbols of the text are printable ASCII without spaces, so the line stays readable |
 | N13 | `<label>` (line `nome`, target `nome:`) has the grammar of `<id>` of 5.2 | 5.3 did not give it; the `nome` appears in the output in place of the certificate and must be a simple symbol |
 | N14 | The `nome` of a file of the package is its second line, if it is exactly `nome <label>` and the first begins with `CERTIFICATO`; the rest of the header is not needed to find it | This way a referenced certificate with a broken header is found and its error is reported on it (N8), instead of a misleading `E_RIF_MANCANTE` |
-| N15 | Two `rif` lines with the same written target: `E_DUPLICATO` (citing certificate, node `-`). The same certificate cited once by name and once by digest: two distinct references, allowed | The key of a reference is its target (7.2); recognising that two different targets indicate the same file would require resolving them during reading, and the case has nothing incorrect |
+| N15 | Two `rif` lines with the same written target: `E_DUPLICATO` (citing certificate, node `-`). The same certificate cited once by name and once by digest: two distinct references, allowed | The key of a reference is its target (7.2); recognising that two different targets indicate the same file would require resolving them during reading, and there is nothing wrong with that case |
 | N16 | Requested root: in the draughts instance any FEN accepted by `MOVE_GENERATOR_CLI.md`, brought into canonical form; in the abstract instance a declared id; otherwise usage error. `E_RADICE_ERRATA` compares the declared root as written (text) or its key (binary) with the canonical request: a non-canonical declared root gives `E_RADICE_ERRATA` in phase 0, not `E_NODO_NON_VALIDO` | The command line follows the common interface (tolerant FEN); the certificate instead must be canonical (5.3), and phase 0 comes before the complete reading |
 | N17 | Warning lines: `AVVISO riferimento-non-usato <certificate> <target as written>` and `AVVISO uscita-non-usata <certificate> <node>`, per certificate in visit order, first the references (by index) then the exits (in the order of the file or of the keys). An exit is used if it is the witness of a `scelta` or a successor of a `tutte` of the same certificate | 4.1 asks for the two warnings without giving their form; the target as written identifies the reference even when the indices change (the binary reorders them) |
 | N18 | Text: in a comment any byte is allowed; outside comments only space, tab and printable ASCII; a CR not followed by LF is not an end of line and is a disallowed byte. The error (`E_FORMATO`) is reported when the line is reached in the order of the file | 5.2 ignores "the text from `#` to end of line"; reporting the error in the order of the file preserves D14 |
 | N19 | Fake table: `copertura <n>` with at most 9 digits, without leading zeros | Common practical limit; the table is a test input |
 | N20 | Abstract instance: the `grafo` database is always loaded, even without `db` lines | The graph is the database (5.2); without `db` lines every node answers `NON_FOGLIA`, which already gives the rejection with the right code |
-| N21 | The identity of a binary file too short to have the trailer (fewer than 40 bytes) is the SHA-256 of its bytes | It serves only to resolve `sha256:` references; such a file is never valid |
-| N22 | The `<certificate>` of a `NON_VALIDO` line is the `nome` if it has already been read, otherwise the content digest (for example with `E_VERSIONE`, N2) | 7.3 says "the `nome` (text)"; before having read it the checker does not know it |
-| N23 | `rif` line: the index is written exactly `1`, `2`, … (without leading zeros); the `uscita` index is a decimal integer without leading zeros between 1 and the number of references; the rank is at most 4294967295 (5.3). The text has no other limits of depth or size | The text serves for tests and hand-written graphs (5.3) |
+| N21 | The identity of a binary file too short to have the trailer (fewer than 40 bytes) is the SHA-256 of its bytes | This is used only to resolve `sha256:` references; such a file is never valid |
+| N22 | The `<certificate>` of a `NON_VALIDO` line is the `nome` if it has already been read, otherwise the content digest (for example with `E_VERSIONE`, N2) | 7.3 says "the `nome` (text)"; before reading it, the checker does not know it |
+| N23 | `rif` line: the index is written exactly `1`, `2`, … (without leading zeros); the `uscita` index is a decimal integer without leading zeros between 1 and the number of references; the rank is at most 4294967295 (5.3). The text has no other limits of depth or size | The text format is intended for tests and hand-written graphs (5.3) |

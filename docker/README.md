@@ -9,9 +9,9 @@ pinned Ubuntu 24.04 base image (dated tag and digest in the Dockerfile), with `t
 | `egdb_tool` | the database tool (rungs 0, 5) | `egdb_raw/` |
 | `sc5` | the independent second checker of audit 5 (rung 2) | `tools/audit/5/sc5.cpp`, `egdb_raw/` |
 
-**The image contains no endgame database and no certificate.** You download them yourself (the database only from its
-author, Ed Gilbert: `docs/verification/VERIFICATION_GUIDE.md` 3.3) and mount them as volumes. `.dockerignore` keeps
-everything except the sources above, the kit's scripts and lists out of the build context, so a database or
+**The image contains neither the endgame database nor any certificates.** You download them yourself (the database only
+from its author, Ed Gilbert: `docs/verification/VERIFICATION_GUIDE.md` 3.3) and mount them as volumes. `.dockerignore`
+excludes everything from the build context except the sources above and the kit's scripts and lists, so a database or
 certificate folder placed inside the clone can never end up in the image.
 
 ## Build
@@ -22,9 +22,10 @@ From the root of a clone:
 docker build -t italian-draughts-proof -f docker/Dockerfile .
 ```
 
-A few minutes. The SHA-256 of the executables is printed by `docker run --rm italian-draughts-proof sums`; it differs
-from the project's (`docs/GUIDE.md`) because the compiler and libraries differ, which does not matter: what is
-checked is the source (`git rev-parse HEAD:verify HEAD:egdb_raw HEAD:docs/REGOLE.md`) and the program's behaviour.
+The build takes a few minutes. To print the SHA-256 digests of the executables, run
+`docker run --rm italian-draughts-proof sums`. They differ from the project's (`docs/GUIDE.md`) because the compiler
+and libraries differ; this does not matter, because what is checked is the source
+(`git rev-parse HEAD:verify HEAD:egdb_raw HEAD:docs/REGOLE.md`) and the program's behaviour.
 
 ## Volumes
 
@@ -35,7 +36,7 @@ checked is the source (`git rev-parse HEAD:verify HEAD:egdb_raw HEAD:docs/REGOLE
 | `/data/db` | the database folder: the 192 files of the Kingsrow Italian WLD database, 2–10 pieces (about 127 GB) |
 | `/data/db28` | optional: a folder with only the 90 files of 2–8 pieces, for the 4 example cases that need them |
 | `/data/quick` | a folder of downloaded certificate files, for `quick` |
-| `/work` | the current folder of the commands: `run_verifier.sh` and `run_second_checker.sh` write their logs here; mount a folder (read-write) to keep them |
+| `/work` | the working directory for the commands: `run_verifier.sh` and `run_second_checker.sh` write their logs here; mount a folder (read-write) to keep them |
 
 ## Commands
 
@@ -63,8 +64,8 @@ The commands call the kit's scripts unchanged (`tools/verification/check_integri
 
 - **Memory.** `verify` needs up to about 36 GiB (peaks in the project's runs: White 32.2 GB, Black 35.6 GiB = 38.3 GB). On Docker
   Desktop (Windows, macOS) the containers run in a virtual machine whose memory is capped (Settings, Resources; on
-  Windows with the WSL 2 backend, `memory=` in `%UserProfile%\.wslconfig`); raise it before `verify`. `sc5` uses
-  all cores and maps the certificate and database files in memory: on cluster nodes with plenty of RAM its peak was
+  Windows with the WSL 2 backend, `memory=` in `%UserProfile%\.wslconfig`); raise the limit before running `verify`.
+  `sc5` uses all cores and maps the certificate and database files into memory: on cluster nodes with plenty of RAM its peak was
   about 152 GiB (White) and 279 GiB (Black), mostly file pages that the system can reclaim. It was not tested on a
   machine with little memory; with less RAM expect it to be slower, or lower `THREADS`.
 - **Disk.** Nothing is copied: the certificates and the database are read in place through the volumes. On Windows,
@@ -77,6 +78,6 @@ The commands call the kit's scripts unchanged (`tools/verification/check_integri
 ## Status
 
 The image is built and its `selftest` and `example` commands are run by GitHub Actions
-(`.github/workflows/docker.yml`) whenever something the image is built from changes on `main` or in a pull request. The full-closure commands (`integrity all`, `verify`, `second`) run the same scripts as
+(`.github/workflows/docker.yml`) whenever any file the image depends on changes on `main` or in a pull request. The full-closure commands (`integrity all`, `verify`, `second`) run the same scripts as
 the native kit, but have not been run inside the container on the real data: they need the 404 GB of certificates
 and the database.
