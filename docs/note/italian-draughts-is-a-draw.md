@@ -196,13 +196,16 @@ Marinuzzi, <https://www.damaitaliana.it/en/proof-lab>) is a public project on pr
 as accessed on 23 November 2026, reports certified results on reduced boards and states that the standard initial
 position is not yet solved.
 
-## 9. Use of AI coding assistants
+## 9. How the code was written
 
-The project was carried out with AI coding assistants under the author's direction. The design document sets out how the work was
-organised: the code was written by AI agents (Opus 5.5); independent implementations were written by agents that did
-not see each other's code; the trusted code was to be reviewed by a second agent; the decisions recorded as the
-owner's or the user's are the author's (`docs/DESIGN.md` 3.3, 4.2, 6). This note was also drafted with AI assistance. For this reason, the result is packaged for independent checking: the claim should not rest on trust in
-how the code was written, only on checks that others can repeat.
+The author directed the project and took the decisions that the design document records as the owner's or the user's. The
+code was written by AI coding assistants (Opus 5.5) under that direction, and this note was drafted with their help. The
+independent implementations were assigned to separate agents that did not see one another's code, and the trusted code
+was to be reviewed by a second agent (`docs/DESIGN.md` 3.3, 4.2, 6). The second checker was written from the
+specification; its author looked at one file of the first, to see how it calls the database reader
+(`docs/audit/AUDIT_5_SECOND_CHECKER.md` 3.1). The claim does not ask
+for trust in any of this: the certificates can be checked with the published checkers, or with a new one written from
+the format specification.
 
 ## 10. Acknowledgements
 

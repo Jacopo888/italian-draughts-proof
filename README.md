@@ -64,7 +64,9 @@ The checkers are small and separate from the code that searched for the proofs:
   accepted both closures record by record (about 4 h for White and 9 h for Black, up to about 36 GiB of memory).
 - **`sc5`** ([`tools/audit/5/sc5.cpp`](tools/audit/5/sc5.cpp)): a second checker written independently during an
   adversarial audit, sharing only the database reader with `dama_verify`. It also accepted both closures, with no
-  disagreement (minutes on 28 cores).
+  disagreement (minutes on 28 cores). Section 9 of the
+  [technical note](docs/note/italian-draughts-is-a-draw.md#9-how-the-code-was-written) says how the code was written and
+  how the two checkers were kept independent.
 
 The trusted base is `verify/`, `egdb_raw/` and `docs/REGOLE.md`; their git object ids are recorded in the guides
 (`b48d83d2…`, `def6d7e2…`, `ba06e20c…`) and can be checked in this repository with
@@ -192,13 +194,6 @@ The full test suite (Linux or WSL, with CMake, Ninja, g++ and Python 3) can be r
 This repository is a cleaned snapshot of a private development repository, without its history:
 [`PUBLIC_SNAPSHOT.md`](PUBLIC_SNAPSHOT.md) says what was changed and how to check that the trusted base is
 byte-identical.
-
-## Use of AI coding assistants
-
-The project was carried out with AI coding assistants under the author's direction. The code was written by AI agents,
-and the independent implementations were built by agents that did not see one another's code
-([`docs/DESIGN.md`](docs/DESIGN.md) 3.3, 4.2, 6). For this reason, the result is packaged so that it can be checked
-without trusting how the code was written.
 
 ## License and citation
 
