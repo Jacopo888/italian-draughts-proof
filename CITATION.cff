@@ -8,6 +8,7 @@ authors:
 version: "1.0.0"
 date-released: "2026-12-13"
 license: MIT
+doi: 10.5281/zenodo.25159885
 repository-code: "https://github.com/Jacopo888/italian-draughts-proof"
 abstract: >-
   Two certificate closures, accepted by the project's checker and by an independently written second checker,

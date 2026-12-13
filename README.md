@@ -1,5 +1,7 @@
 # Italian draughts is a draw: a machine-checkable weak solution
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25159885-blue)](https://doi.org/10.5281/zenodo.25159885)
+
 Italian draughts is a draw under perfect play. From the initial position, both White and Black have a strategy that
 never loses, so the game is weakly solved. Each half of this claim is proved by a machine-checkable certificate, and
 both certificates are accepted by a checker separate from the solver, subject to one stated premise about Ed Gilbert's
@@ -204,4 +206,5 @@ The project's own code and documents are licensed under MIT (see [`LICENSE`](LIC
 hosted outside this repository and listed in [`certificates/`](certificates/) are under Creative Commons Attribution
 4.0 International (CC BY 4.0; see [`LICENSE-DATA.md`](LICENSE-DATA.md)). For third-party material, see
 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). To cite this work, use [`CITATION.cff`](CITATION.cff) (or
-GitHub's "Cite this repository" button). Author: Jacopo D'Abundo.
+GitHub's "Cite this repository" button) and the DOI [10.5281/zenodo.25159885](https://doi.org/10.5281/zenodo.25159885),
+which always leads to the latest archived version; version 1.0.0 is [10.5281/zenodo.25159886](https://doi.org/10.5281/zenodo.25159886). Author: Jacopo D'Abundo.
