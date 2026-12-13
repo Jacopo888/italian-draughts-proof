@@ -64,7 +64,7 @@ def main():
     res = {}
     for r in rows:
         res[(r["job"], r["variant"])] = r
-    lines = ["# Evaluation set of laboratory 1 (docs/LABORATORIO_1_STIME_INIZIALI.md), built by",
+    lines = ["# Evaluation set of laboratory 1 (docs/worklog/LAB_1_INITIAL_ESTIMATES.md), built by",
              "# tests/lab1_scegli.py from dama_solver campiona-gioco (commands in cluster_jobs/lab1_01_diagnosi.sh)",
              "# and the 4 GiB near-database and ablation lines of benchmark_realistico_3.txt, both goals.",
              "# parte=T: tuning half; parte=V: held-out half (never used to choose a device).",

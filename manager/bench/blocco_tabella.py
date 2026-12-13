@@ -1,4 +1,4 @@
-"""One row per run of a gestore6 job folder (docs/BLOCCO_DEL_GESTORE.md).
+"""One row per run of a gestore6 job folder (docs/worklog/MANAGER_STALL.md).
 
     python3 -I -B blocco_tabella.py JOBDIR [JOBDIR ...]
 

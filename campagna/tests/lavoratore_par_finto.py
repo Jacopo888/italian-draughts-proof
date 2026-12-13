@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A fake `dama_solver_par risolvi` for the parallel-stage tests (docs/CAMPAGNA.md 21): same command
+"""A fake `dama_solver_par risolvi` for the parallel-stage tests (docs/CAMPAIGN.md 21): same command
 line and same output files.  Behaviour per exit and attempt from the JSON file named by $DAMA_PAR_FINTO
 ({"<exit>": ["chiude" | "ignoto" | "archivio" | "perde" | "corrotto" | "tempo", ...]}, default "chiude"):
 
@@ -10,7 +10,7 @@ line and same output files.  Behaviour per exit and attempt from the JSON file n
   PERDE_INDIZIO / IGNOTO after sleeping --max-secondi.
 - lento: sleeps $DAMA_PAR_LENTO seconds (default 3), then as chiude.
 A key "*" gives the behaviour of every exit not named.  With $DAMA_PAR_PADRE set, every log line also
-names the parent process (`p<pid>`: guide or helper, docs/CAMPAGNA.md 26).
+names the parent process (`p<pid>`: guide or helper, docs/CAMPAIGN.md 26).
 Every job writes u/parallel.tsv (a few hundred lines, as the real worker's samples) before esito.txt.
 After esito.txt the process lingers $DAMA_PAR_CODA seconds (the guide must not wait for the exit).
 Every start, esito and exit goes to $DAMA_PAR_FINTO.log with a timestamp.
@@ -55,7 +55,7 @@ def main():
     note = lambda ev: log and (log.write("%s %s%s %.3f\n" % (radice, ev, padre, time.time())), log.flush())
     note("avvio %s %s" % (val("--threads"), val("--max-secondi")))
     if ctl:
-        # docs/CAMPAGNA.md 31: the environment the guide gave this worker (lever, Kingsrow split) and the list it named
+        # docs/CAMPAIGN.md 31: the environment the guide gave this worker (lever, Kingsrow split) and the list it named
         amb = {k: v for k, v in os.environ.items() if k.startswith("DAMA_GARA_") or k in ("DAMA_SATURA_RIMPIAZZO", "DAMA_TT_BUCKET_GATE")}
         el = amb.get("DAMA_GARA_ELENCO")
         lista = [r.strip() for r in open(el) if r.strip() and not r.startswith("#")] if el else None
@@ -72,7 +72,7 @@ def main():
     modo = seq[k] if k < len(seq) else (seq[-1] if seq else "chiude")
     os.makedirs(uscita, exist_ok=True)
     if os.environ.get("DAMA_GARA_TRACCIA"):
-        # docs/CAMPAGNA.md 42: the root trace's file, where the real worker would write it
+        # docs/CAMPAIGN.md 42: the root trace's file, where the real worker would write it
         with open(os.environ["DAMA_GARA_TRACCIA"], "w") as f:
             f.write("# trace of the fake worker, step %s\n" % os.environ.get("DAMA_GARA_PASSO"))
     if modo == "lento":

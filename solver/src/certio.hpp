@@ -1,4 +1,4 @@
-// certio.hpp - certificates of CERTIFICATI 5.3 (text) and 5.5 (binary):
+// certio.hpp - certificates of CERTIFICATE_SPEC 5.3 (text) and 5.5 (binary):
 // data, writers and the solver's own readers (used by the self-check, 6.8).
 #pragma once
 
@@ -47,7 +47,7 @@ struct Certificate {
 std::string write_text(const Certificate& c, const Instance& inst);
 std::string write_binary(const Certificate& c);  // dama only; canonical form (5.5.5)
 #ifdef SOLVER_PARALLEL
-// The same bytes with `threads` threads (docs/TRATTO_SERIALE_INTERNO.md): records sorted in
+// The same bytes with `threads` threads (docs/worklog/SERIAL_TAIL.md): records sorted in
 // parallel (skipped when already in key order), blocks encoded and hashed in parallel, the
 // file hash computed in order while the blocks are being produced.
 // progress(data, n, total): the first n bytes of the file of `total` bytes at data are final (the 40
@@ -59,7 +59,7 @@ std::string write_binary(const Certificate& c, unsigned threads, const Progress&
 bool read_text(const std::string& bytes, const Instance& inst, Certificate& c, std::string& err);
 bool read_binary(const std::string& bytes, Certificate& c, std::string& err);
 #ifdef SOLVER_PARALLEL
-// read_binary in two parts, for the parallel self-check (docs/TRATTO_SERIALE_INTERNO.md):
+// read_binary in two parts, for the parallel self-check (docs/worklog/SERIAL_TAIL.md):
 // every check of read_binary in the same order but the last one (file hash), with block
 // hashes and records handled by `threads` threads; and the last check alone, which the
 // caller runs on its own thread meanwhile. read_binary(b) == read_binary_body(b) && file_hash_ok(b),

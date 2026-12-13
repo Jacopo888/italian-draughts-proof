@@ -1,4 +1,4 @@
-"""Packs of finished job folders (docs/GESTORE_PER_IL_PILOTA.md, disk).
+"""Packs of finished job folders (docs/worklog/MANAGER_FOR_THE_PILOT.md, disk).
 
 After its ESITO line is written and its certificates are copied where the
 manager needs them, a job folder lavori/<id>/ (about ten small files plus the

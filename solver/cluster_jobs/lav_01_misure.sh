@@ -1,4 +1,4 @@
-# Worker per job (docs/LAVORATORE_PER_LAVORO.md), job 1, label lavoratore, SOL_FULLDB=1:
+# Worker per job (docs/worklog/WORKER_PER_JOB_COST.md), job 1, label lavoratore, SOL_FULLDB=1:
 # environment (THP), page-fault costs, the worker before (HEAD c2236c1, table
 # 4096 MiB) and the table sweep (budget classes 10^4..10^8) with the
 # recommended search options, through `dama_solver servizio` as the manager runs it.

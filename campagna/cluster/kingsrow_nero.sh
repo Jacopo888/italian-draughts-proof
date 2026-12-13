@@ -1,4 +1,4 @@
-# kingsrow_nero.sh -- docs/CAMPAGNA.md 31: Kingsrow for the Black campaign's hard exits, prepared once per PBS job.
+# kingsrow_nero.sh -- docs/CAMPAIGN.md 31: Kingsrow for the Black campaign's hard exits, prepared once per PBS job.
 # Sourced by campagna_nero.sh and aiutante_nero.sh (and the path test) on the node, after SRC, SCRATCH, OUT, NCPUS.
 # The same steps as tools/gara/kr_job.sh (opus/gara-satura): check the engine's hashes, compile the host inside the
 # image, make the Wine prefix, `valida` (conventions); then a wrapper K/punteggi.sh that campagna.py calls as

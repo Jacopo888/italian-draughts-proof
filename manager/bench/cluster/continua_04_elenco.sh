@@ -1,4 +1,4 @@
-# docs/CONTINUAZIONE_DEI_LAVORI.md, job 4 (label continua): CTest `continuazione` again with
+# docs/worklog/JOB_CONTINUATION.md, job 4 (label continua): CTest `continuazione` again with
 # the list of real jobs fixed (manager/bench/candidati.txt, "<id> <FEN> ..." lines) on the
 # 2-10 database, and with the 2-8 database; the solver of the working copy over the tree of
 # continua_base.tar.  SOL_FULLDB=1.

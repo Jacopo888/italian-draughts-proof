@@ -1,4 +1,4 @@
-"""Shares of the split from a root trace's 'shares' rows (docs/GARA_MOSSE_X.md).
+"""Shares of the split from a root trace's 'shares' rows (docs/worklog/X_MOVE_RACE.md).
 
 python3 tools/gara/quote.py <trace> [...]
 Per trace: team rate, then over the rows where lines exist: idle helpers (median, mean), and per line its tasks

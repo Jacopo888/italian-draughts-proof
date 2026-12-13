@@ -9,6 +9,9 @@ on:
       - 'verify/**'
       - 'egdb_raw/**'
       - 'docs/REGOLE.md'
+      - 'docs/italian/**'
+      - 'corpus/certificati/**'
+      - 'scripts/check_corpus.sh'
       - 'tools/verification/**'
       - 'tools/audit/5/sc5.cpp'
       - 'tools/audit/3/results/db_2_10.SHA256SUMS'
@@ -43,6 +46,13 @@ jobs:
           test "$(git rev-parse HEAD:docs/REGOLE.md)" = ba06e20c200eb13dcd54722623e57485e879c6c6
           test "$(git rev-parse HEAD:ref)"           = c3dcf6864810c6cf25cf35b8d74938858db7a8c9
           echo "verify/ egdb_raw/ docs/REGOLE.md ref/: ids as recorded"
+
+      - name: The Italian texts in docs/italian/ are the originals (rules digest, test corpus)
+        run: |
+          set -eu
+          cmp docs/REGOLE.md docs/italian/REGOLE.md
+          echo "8bfb2ad7694d4a3da4609365c09ba0e59f81e6d33446441995b07724da88d73f  docs/italian/REGOLE.md" | sha256sum -c -
+          sh scripts/check_corpus.sh
 
       - name: Install Ninja
         run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ninja-build

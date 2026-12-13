@@ -1,4 +1,4 @@
-"""CONFIG of a state folder (RISOLUTORE 11.1): immutable after creation.
+"""CONFIG of a state folder (SOLVER 11.1): immutable after creation.
 
 Text, one `key value` per line, ending with `impronta <SHA-256 of the
 preceding bytes>`.  Paths may contain spaces, so a path is always the rest of
@@ -11,12 +11,12 @@ import hashlib
 CAMPI = ["istanza", "radice", "obiettivo", "modo", "regole", "grafo", "database", "ablazione",
          "verificatore", "risolutore", "profondita", "budget", "tentativi", "processi", "max_nodi",
          "max_interruzioni", "secondi_lavoro", "opzioni_lavoratore"]
-# Version 2 (docs/GESTORE_PER_IL_PILOTA.md): the job-selection policy and its parameters.
+# Version 2 (docs/worklog/MANAGER_FOR_THE_PILOT.md): the job-selection policy and its parameters.
 CAMPI_2 = ["politica", "sequenza", "finestra", "crescita", "budget_max", "lemmi", "speculazione"]
-# Version 3 (docs/CONTINUAZIONE_DEI_LAVORI.md): chains of attempts that may continue one
+# Version 3 (docs/worklog/JOB_CONTINUATION.md): chains of attempts that may continue one
 # another (policy pn only).  Written only with `continuazione si`.
 CAMPI_3 = ["continuazione", "catena"]
-# Version 4 (docs/PUNTA_MOTORE.md): written only when one of these is not at its default; a
+# Version 4 (docs/worklog/ENGINE_DIAGNOSIS.md): written only when one of these is not at its default; a
 # version 4 file carries every field of the versions before, whatever the policy.
 #   perdite     certifica: a root that the hints say is lost is worked on in mode `certo` until
 #               a PERDE certificate closes it (the behaviour of versions 1-3);
@@ -33,7 +33,7 @@ CAMPI_3 = ["continuazione", "catena"]
 #               attempt left at least two open children (work that can run in parallel);
 #               otherwise it gets a longer attempt, without limit (policy pn).
 CAMPI_4 = ["perdite", "resoconto", "eredita", "dividi"]
-# Version 5 (docs/LIBRO_COME_GUIDA.md): written only with a hint file (`crea --libro`), copied
+# Version 5 (docs/worklog/BOOK_AS_GUIDE.md): written only with a hint file (`crea --libro`), copied
 # into the state folder as libro.txt and named by content:
 #   libro <sha256> passo <T> fattore <F> livelli <K> lavoratore <si|no> seme <S> semplifica <D>
 # A version 5 file carries every field of the versions before.
@@ -42,7 +42,7 @@ LIBRO_CAMPI = ("passo", "fattore", "livelli", "lavoratore", "seme", "semplifica"
 
 
 class Libro:
-    """The libro line of CONFIG version 5 (docs/LIBRO_COME_GUIDA.md)."""
+    """The libro line of CONFIG version 5 (docs/worklog/BOOK_AS_GUIDE.md)."""
     __slots__ = ("sha",) + LIBRO_CAMPI
 
     def __init__(self, sha, passo=30, fattore=4, livelli=3, lavoratore="si", seme=0, semplifica=0):
@@ -69,7 +69,7 @@ class Libro:
                 and 0 <= l.seme <= 64 and 0 <= l.semplifica <= 10000):
             raise ErroreConfig("CONFIG: parametri libro fuori intervallo")
         return l
-# Version 6 (docs/CATENA_UNICA.md): written only with `catena_unica si`; it carries every
+# Version 6 (docs/worklog/SINGLE_CHAIN.md): written only with `catena_unica si`; it carries every
 # field of the versions before, the libro line of version 5 being `libro -` without a book.
 #   catena_unica  si: with catena 0 and a worker whose table grows in place
 #               (--tabella-crescente in opzioni_lavoratore), the attempts of a node form ONE
@@ -79,7 +79,7 @@ class Libro:
 #               suspendable (the split is decided on that full report).  no: versions 1-5.
 CAMPI_6 = ["catena_unica"]
 CAMPI_7 = ["ferma_anticipi"]
-# Version 8 (docs/BLOCCO_DEL_GESTORE.md): written only when one of these is not at its default; a
+# Version 8 (docs/worklog/MANAGER_STALL.md): written only when one of these is not at its default; a
 # version 8 file carries every field of the versions before (`libro -`, `catena_unica no`,
 # `ferma_anticipi no` when off).
 #   consumo     decisione: sequenza fissa consumes the results in decision order (versions 1-7);
@@ -130,7 +130,7 @@ class Config:
         self.max_interruzioni = 3
         self.secondi_lavoro = 0
         self.opzioni_lavoratore = []
-        # version 2: policy.  "onde" = the minimal manager (RISOLUTORE 11.3, waves);
+        # version 2: policy.  "onde" = the minimal manager (SOLVER 11.3, waves);
         # "pn" = proof-number selection with continuous scheduling.
         self.politica = "onde"
         self.sequenza = "fissa"        # fissa: results consumed in launch order (deterministic); libera: on arrival
@@ -139,24 +139,24 @@ class Config:
         self.budget_max = 0            # largest job budget; beyond it the node is split (pn)
         self.lemmi = "no"              # pn: children certificates of earlier attempts as lemmas
         self.speculazione = "no"       # pn: split a node whose job is in flight when nothing else is free
-        # version 3: continuation (docs/CONTINUAZIONE_DEI_LAVORI.md).  "si": the attempts of a node
+        # version 3: continuation (docs/worklog/JOB_CONTINUATION.md).  "si": the attempts of a node
         # form chains; every job of a chain has the same lemmas and the same table budget
         # (--espansioni-tabella), so a job is the continuation of the previous one: run from the
         # start or continued from its paused session, it gives the same files.
         self.continuazione = "no"
         self.catena = 0                # table budget of a chain: catena x its first budget, at most budget_max (0: budget_max)
-        # version 4 (docs/PUNTA_MOTORE.md)
+        # version 4 (docs/worklog/ENGINE_DIAGNOSIS.md)
         self.perdite = "certifica"
         self.resoconto = "completo"
         self.eredita = "no"
         self.dividi = "sempre"
         # version 5: a Libro (the hint file libro.txt and its parameters) or None
         self.libro = None
-        # version 6 (docs/CATENA_UNICA.md)
+        # version 6 (docs/worklog/SINGLE_CHAIN.md)
         self.catena_unica = "no"
         # Physical cancellation only; never cancel a decided job in the fixed sequence.
         self.ferma_anticipi = "no"
-        # version 8 (docs/BLOCCO_DEL_GESTORE.md)
+        # version 8 (docs/worklog/MANAGER_STALL.md)
         self.consumo = "decisione"
         self.linea = "allunga"
         # Version 9: X move allocation and optional content-addressed score file.

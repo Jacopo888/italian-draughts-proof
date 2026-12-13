@@ -1,4 +1,4 @@
-// extract.cpp - certificate extraction (RISOLUTORE 6.4-6.6), missing pieces,
+// extract.cpp - certificate extraction (SOLVER 6.4-6.6), missing pieces,
 // per-child data (2.6), indizio report.
 #include "search.hpp"
 
@@ -42,7 +42,7 @@ private:
     std::unique_ptr<Stripe[]> stripes_{new Stripe[kStripes]};
 };
 
-// NON_PERDE extraction (6.4) with the job's threads (docs/TRATTO_SERIALE_INTERNO.md): the
+// NON_PERDE extraction (6.4) with the job's threads (docs/worklog/SERIAL_TAIL.md): the
 // breadth-first visit of extract_np one level at a time, every node of a level handled by
 // whichever thread takes it, with the same decision as extract_np (classification first,
 // then the archive record). Each reachable node is handled once, so the records are those of
@@ -584,7 +584,7 @@ std::string Session::child_data(const Key& r) {
     return o.str();
 }
 
-// figli.txt of a light report (docs/PUNTA_MOTORE.md): the lines of child_data, computed at
+// figli.txt of a light report (docs/worklog/ENGINE_DIAGNOSIS.md): the lines of child_data, computed at
 // a budget stop from the state as it is. Nothing is classified, read from the database,
 // counted or written: the search goes on (or is started again with a larger budget) exactly
 // as if this had not run. A node on the current path gets the numbers of its activation

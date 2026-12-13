@@ -1,4 +1,4 @@
-// simple_solver.hpp - the trivial solver of RISOLUTORE 10.5, for differential
+// simple_solver.hpp - the trivial solver of SOLVER 10.5, for differential
 // tests. It shares NO code with MID, the table, the archive or PEND: it uses
 // only the Instance interface (successors, classify, side).
 #pragma once

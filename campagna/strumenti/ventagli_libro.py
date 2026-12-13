@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""docs/CAMPAGNA.md 16.5: how big is a fan?  For a deterministic sample of X nodes of a skeleton
+"""docs/CAMPAIGN.md 16.5: how big is a fan?  For a deterministic sample of X nodes of a skeleton
 with at least two admissible book moves, rebuild the skeleton with the second move forced (all other
 X moves kept, as the threshold fallback does) and count the exits below the node before and after.
 Book data only (laptop, numpy); nothing is solved.  Output: one JSON line per node.

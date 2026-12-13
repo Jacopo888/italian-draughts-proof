@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SOLO COMANDO FUTURO, NON ESEGUITO (docs/CAMPAGNA.md 21.4, 22): the White campaign on ONE node, one PBS job
+# FUTURE COMMAND ONLY, NOT RUN (when written) (docs/CAMPAIGN.md 21.4, 22): the White campaign on ONE node, one PBS job
 # at a time, restartable.  NOT authorized: run only after the user's go.
 #
 #   SOL_FULLDB=1 SOL_HOST=<node of the campaign> scripts/cluster/sol_lungo.sh campagna2 28 1800 200 \
@@ -10,7 +10,7 @@
 # (_libro_carico/campagna/W: CONFIG, skeleton, empty ledger); every later job resumes it.
 # One round = stage 1 + stage 2 (parallel, then the manager) + the threshold planner (the book copy in
 # _libro_carico/libro, numpy is on the nodes); rounds until nothing changes; then the single certificate.
-# docs/CAMPAGNA.md 28 (CONFIG ordine_ripiego soglie): the planner changes no move; each round runs the exits due
+# docs/CAMPAIGN.md 28 (CONFIG ordine_ripiego soglie): the planner changes no move; each round runs the exits due
 # at their next threshold (15, then 30, then 60 minutes); exits open beyond the last threshold are listed
 # (aperte.txt, aperte.tsv) and the job ends without composing.
 set -euo pipefail
@@ -26,7 +26,7 @@ MINUTI_LAVORO=${MINUTI_LAVORO:-1800}
 FINE=$((T0 + (MINUTI_LAVORO - 20) * 60))
 S="$ARCHIVIO/W"
 L="$SRC/_libro_carico/libro"
-[ -d "$S" ] || cp -r "$SRC/_libro_carico/campagna/W" "$S"     # cp -r: lo scratch non conserva i permessi (cp -a fallisce)
+[ -d "$S" ] || cp -r "$SRC/_libro_carico/campagna/W" "$S"     # cp -r: the scratch disk does not keep permissions (cp -a fails)
 mkdir -p "$ARCHIVIO/indice-db" "$BUILD/bin"
 {
   cmake -S "$SRC/verify" -B "$SCRATCH/b-verify" -G Ninja -DCMAKE_BUILD_TYPE=Release
@@ -45,8 +45,8 @@ R="python3 -I -B $SRC/campagna/scheletro_libro.py --cache $L/grafo_compatto.npz 
 ESE=(--risolutore "$B/dama_solver" --verificatore "$B/dama_verify" --gestore "$G" --egdb-tool "$B/egdb_tool"
      --db "$DAMA_EGDB_FULL" --risolutore-par "$B/dama_solver_par" --core-totali "$NCPUS"
      --indice-db "$ARCHIVIO/indice-db/indice.img" --parcheggio "$ARCHIVIO/parcheggio" --specchio "$OUT"
-     --core-lavoro "$NCPUS" --socket 0)          # docs/CAMPAGNA.md 29: the guide owns socket 0
-# docs/CAMPAGNA.md 26: once a helper job has been started on this state (campagna/cluster/aiutante_bianco.sh
+     --core-lavoro "$NCPUS" --socket 0)          # docs/CAMPAIGN.md 29: the guide owns socket 0
+# docs/CAMPAIGN.md 26: once a helper job has been started on this state (campagna/cluster/aiutante_bianco.sh
 # creates $S/aiuto), the guide shares the threshold jobs with it; without $S/aiuto nothing changes
 if [ "${CON_AIUTO:-0}" = 1 ] || [ -d "$S/aiuto" ]; then ESE+=(--con-aiuto); echo "con aiutante"; fi
 # Watcher (read only): every 5 minutes the state's summary, launch log, stop and refusal files and the
@@ -61,7 +61,7 @@ if [ "${CON_AIUTO:-0}" = 1 ] || [ -d "$S/aiuto" ]; then ESE+=(--con-aiuto); echo
 ) &
 SORV=$!
 trap 'kill $SORV 2>/dev/null || true' EXIT
-# docs/CAMPAGNA.md 25: certificates recorded as refused while the checker gave no verdict (killed by a
+# docs/CAMPAIGN.md 25: certificates recorded as refused while the checker gave no verdict (killed by a
 # qdel before the correction) are checked again in full; a real refusal stays (idempotent)
 "${C[@]}" riverifica "$S" --verificatore "$B/dama_verify" --db "$DAMA_EGDB_FULL" || true
 giro=0
@@ -71,7 +71,7 @@ while [ "$(date +%s)" -lt "$FINE" ]; do
   rc=0
   timeout $((FINE - $(date +%s))) "${C[@]}" esegui "$S" --fase 12 --processi 24 "${ESE[@]}" || rc=$?
   if [ "$rc" -eq 5 ] || [ -f "$S/ARRESTO.txt" ]; then
-    # automatic stop (docs/CAMPAGNA.md 21.6): nothing else runs; the state stays as it is, readable
+    # automatic stop (docs/CAMPAIGN.md 21.6): nothing else runs; the state stays as it is, readable
     echo "ARRESTO AUTOMATICO: $(cat "$S/ARRESTO.txt" 2>/dev/null)"
     cp "$S/ARRESTO.txt" "$OUT/" 2>/dev/null || true
     "${C[@]}" stato "$S" --uscite --soglie > "$OUT/stato.txt" || true
@@ -87,7 +87,7 @@ done
 "${C[@]}" stato "$S" --aperte > "$OUT/aperte.txt" || true
 [ -f "$S/aperte.tsv" ] && cp "$S/aperte.tsv" "$OUT/"
 if grep -q "OLTRE SOGLIA" "$OUT/aperte.txt"; then
-  # docs/CAMPAGNA.md 28: no automatic move change; the coordinator decides (cambia-mossa or a CONFIG change)
+  # docs/CAMPAIGN.md 28: no automatic move change; the coordinator decides (cambia-mossa or a CONFIG change)
   echo "USCITE APERTE OLTRE L'ULTIMA SOGLIA: $(grep -c "OLTRE SOGLIA" "$OUT/aperte.txt") (elenco in aperte.txt); nessuna composizione"
   grep "OLTRE SOGLIA" "$OUT/aperte.txt"
   exit 0

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests of the minimal manager (RISOLUTORE 11.5). WSL / Linux only.
+# Tests of the minimal manager (SOLVER 11.5). WSL / Linux only.
 #
 #   manager/tests/run_all.sh [test ...]      (default: all)
 #

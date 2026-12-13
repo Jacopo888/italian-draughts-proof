@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 project(progetto_db LANGUAGES CXX)
-# Probes for docs/PROGETTO_VERIFICA_DB_9_10.md: a dense, in-memory prototype of
+# Probes for docs/DESIGN_DB_9_10_VERIFICATION.md: a dense, in-memory prototype of
 # "extended table + local closure check" and a sampler of 9/10-piece slices.
 # Measurement tool, NOT part of the trusted base. It links the unmodified
 # sources of verify/ and egdb_raw/ (as tools/foglie_db does).

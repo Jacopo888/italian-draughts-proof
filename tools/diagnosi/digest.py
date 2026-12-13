@@ -1,4 +1,4 @@
-"""Small digest of one attempt's parallel.tsv (docs/DIAGNOSI_ULTIMA_USCITA.md), streamed from stdin.
+"""Small digest of one attempt's parallel.tsv (docs/worklog/LAST_EXIT_DIAGNOSIS.md), streamed from stdin.
 
 zstd -dc <u>/parallel.tsv.zst | python3 -I -B digest.py <u>/figli.txt <lista> [<livello2-n2 file>] > digest.json
 

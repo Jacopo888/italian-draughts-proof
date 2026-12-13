@@ -1,4 +1,4 @@
-"""Measured memory of the whole job, for `esegui --memoria-gb` (docs/REVISIONE_GESTORE.md).
+"""Measured memory of the whole job, for `esegui --memoria-gb` (docs/worklog/MANAGER_REVIEW.md).
 
 The manager's admission model (Gestore.memoria_lavoro, sessions' Pss_Anon) is an estimate,
 not an upper bound: it does not count the manager itself, the fork server, checks beyond
@@ -97,7 +97,7 @@ class Misura:
 
 
 # ---------------------------------------------------------------- the process tree
-# docs/CATENA_UNICA.md: where the job has no memory cgroup of its own (the cluster: every job
+# docs/worklog/SINGLE_CHAIN.md: where the job has no memory cgroup of its own (the cluster: every job
 # sits in /system.slice/pbs.service), what the admission model does not count is measured on
 # the manager's own process tree: the manager, the fork server, reporters, checks, the
 # classifier.  Proportional anonymous memory (Pss_Anon + Pss_Shmem of smaps_rollup; RssAnon +

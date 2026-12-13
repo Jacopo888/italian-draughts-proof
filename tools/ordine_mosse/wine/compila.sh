@@ -1,21 +1,21 @@
 #!/bin/bash
-# compila.sh -- dentro il contenitore: compila l'ospite e le DLL finte per la sua verifica.
+# compila.sh -- inside the container: builds the host and the fake DLLs for its check.
 #
-#   compila.sh <cartella sorgenti wine/> <cartella di uscita>
+#   compila.sh <source folder wine/> <output folder>
 #
-# Uscita:
-#   kr_ospite.exe                       l'ospite vero (impronte del motore vero compilate dentro)
-#   kr_ospite_prova.exe                 lo stesso sorgente con le impronte delle DLL finte
-#   prova/app/egdb64.dll, prova/app/engines/kr_italian64.dll     DLL finte (wine/prova/*.c)
-#   impronte.txt                        SHA-256 di tutto cio' che e' stato prodotto
-# Criterio di uscita: codice 0 e i quattro file presenti.
+# Output:
+#   kr_ospite.exe                       the real host (digests of the real engine compiled in)
+#   kr_ospite_prova.exe                 the same source with the digests of the fake DLLs
+#   prova/app/egdb64.dll, prova/app/engines/kr_italian64.dll     fake DLLs (wine/prova/*.c)
+#   impronte.txt                        SHA-256 of everything produced
+# Exit criterion: code 0 and the four files present.
 set -eu
 [ $# -eq 2 ] || { sed -n 2,4p "$0" >&2; exit 2; }
 S=$1
 O=$2
 CC=$(command -v x86_64-w64-mingw32-gcc || command -v x86_64-w64-mingw32-gcc-win32)
 mkdir -p "$O/prova/app/engines"
-echo "compilatore: $("$CC" --version | head -1)"
+echo "compiler: $("$CC" --version | head -1)"
 OPZ="-O2 -Wall -Wextra -Werror -mconsole -static"
 # shellcheck disable=SC2086
 "$CC" $OPZ -o "$O/kr_ospite.exe" "$S/kr_ospite.c"

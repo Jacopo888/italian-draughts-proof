@@ -1,4 +1,4 @@
-// egdb_apertura -- what opening the database costs, and where (docs/APERTURA_DATABASE.md).
+// egdb_apertura -- what opening the database costs, and where (docs/worklog/DATABASE_OPENING.md).
 // A measurement tool, not part of either library.
 //
 //   egdb_apertura passi <dir> [max_pezzi]       the steps of an eager open, one by one
@@ -20,7 +20,7 @@
 // its end (/proc/self/smaps_rollup; "private" also counts file pages that only
 // this process has mapped, "anonymous" is memory that belongs to it alone).
 // Compiled with -DAPRI_BASE against the libraries before
-// docs/APERTURA_DATABASE.md (no lazy mode, no index image).
+// docs/worklog/DATABASE_OPENING.md (no lazy mode, no index image).
 #include "egdb/egdb.hpp"
 #include "egdb_raw/format.hpp"
 

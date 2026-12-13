@@ -1,5 +1,5 @@
 // sha256_veloce.hpp - parallel worker only: SHA-256 (FIPS 180-4) for the certificate writer and
-// the self-check of the tail after the team (docs/TRATTO_SERIALE_INTERNO.md), where one pass over
+// the self-check of the tail after the team (docs/worklog/SERIAL_TAIL.md), where one pass over
 // the whole file is the longest serial step. Same function as egdb_raw::format::Sha256 (checked
 // on random inputs by tools/sera/prova_certio.cpp): rounds fully unrolled, words read straight
 // from the input, BMI2 rotations when the processor has them (chosen at run time).

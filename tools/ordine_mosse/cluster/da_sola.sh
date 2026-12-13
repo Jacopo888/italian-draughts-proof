@@ -1,4 +1,4 @@
-# docs/ORDINE_DELLE_MOSSE.md 8.8, the "cost alone" of every move of X at the 74 nodes (label ordine,
+# docs/worklog/MOVE_ORDERING.md 8.8, the "cost alone" of every move of X at the 74 nodes (label ordine,
 # SOL_FULLDB=1, SOL_HOST=cpu04, 28 cores, sol_lungo.sh).  One solver job per target (mode indizi,
 # recommended worker options, database 2-10); only expansion counts are measured (no repetition,
 # no empty node needed; certificates are not checked).

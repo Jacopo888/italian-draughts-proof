@@ -15,7 +15,7 @@ for line in sys.stdin:
             sys.stderr.write("item twice: %s\n" % t[1])
         items[t[1]] = f
 print("# item = normalised slice bm bk wm wk _ colour stored; positions = valid positions of that slice with that side to move")
-print("# (each also checked in the other orientation, see AUDIT_3_database.md Follow-up); digest = sum of mix(index*8+value)")
+print("# (each also checked in the other orientation, see AUDIT_3_DATABASE.md Follow-up); digest = sum of mix(index*8+value)")
 print("item\tpieces\tpositions\tslice_size\tcount\tvalue_mismatches\tmapping_mismatches\tW\tL\tD\tother\tdigest\tseconds")
 tot = collections.Counter()
 per_n = collections.defaultdict(collections.Counter)

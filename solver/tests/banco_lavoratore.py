@@ -1,4 +1,4 @@
-"""Bench of the worker in the campaign regime (docs/LAVORATORE_PER_LAVORO.md).
+"""Bench of the worker in the campaign regime (docs/worklog/WORKER_PER_JOB_COST.md).
 
 Runs many solver jobs through `dama_solver servizio` (the fork server the
 manager uses: database opened once, one forked child per job) with at most

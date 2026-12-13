@@ -1,4 +1,4 @@
-"""Durable writes (RISOLUTORE 11.1, DESIGN 4.6).
+"""Durable writes (SOLVER 11.1, DESIGN 4.6).
 
 Every file of the state folder is written as a temporary file, fsynced,
 renamed, and the directory is fsynced: the rename alone is not enough.
@@ -114,7 +114,7 @@ def sha256_file(percorso):
 
 
 def impronta_certificato(percorso):
-    """Content hash of a certificate (CERTIFICATI 5.1).
+    """Content hash of a certificate (CERTIFICATE_SPEC 5.1).
 
     Text: SHA-256 of the bytes with CR LF replaced by LF.  Binary (magic other
     than "CERTIFICATO"): the final 32-byte field, accepted only if it equals the

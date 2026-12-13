@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# docs/CAMPAGNA.md 30: up to 6 more INDEPENDENT attempts of 15 minutes or 8 G expansions, each from zero, 26 cores on a
+# docs/CAMPAIGN.md 30: up to 6 more INDEPENDENT attempts of 15 minutes or 8 G expansions, each from zero, 26 cores on a
 # socket, table 96 GiB, for the exits open beyond 60 minutes (authorized by the user; no move change).
 # APPLICA=1 (LIVE state, only after the dry run and the user's yes).  Guide and helper stopped.
 #   SOL_FULLDB=1 SOL_HOST=cpu03 scripts/cluster/sol_job.sh configura 2 15 8 campagna/cluster/riprove_bianco_vero.sh campagna

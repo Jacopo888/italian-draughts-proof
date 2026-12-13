@@ -1,4 +1,4 @@
-"""Forced root move (DAMA_GARA_RADICE) and root trace (DAMA_GARA_TRACCIA) on small graphs (docs/GARA_MOSSE_X.md).
+"""Forced root move (DAMA_GARA_RADICE) and root trace (DAMA_GARA_TRACCIA) on small graphs (docs/worklog/X_MOVE_RACE.md).
 
 python3 -IB tools/gara/test_gara.py <dama_solver_par> <dama_verify>
 """
@@ -101,7 +101,7 @@ def main():
 
 
 def watch(solver, verify, tmp, chain):
-    """docs/GARA_MOSSE_X.md §5c: DAMA_GARA_KR=1 (one listed move, the whole team under it, no line) and the trace's
+    """docs/worklog/X_MOVE_RACE.md §5c: DAMA_GARA_KR=1 (one listed move, the whole team under it, no line) and the trace's
     watch rows. root -> m | o; m: two single moves to n0 (B, the opponent, three replies r1..r3); each r_i (W) has a
     long win s_i1 and a short loss s_i2. o: a long loss. List "m": closes on m. List "o m": o is refuted, the root
     opens to every move (still no line) and closes on m; the watch is rebuilt for the new move."""

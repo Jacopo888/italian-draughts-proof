@@ -1,4 +1,4 @@
-// serb_spezza -- untrusted measurement tool (docs/VERIFICA_E_AVVIO.md).
+// serb_spezza -- untrusted measurement tool (docs/worklog/VERIFICATION_AND_STARTUP.md).
 //
 // Splits a closed binary certificate C (no references, no exits) into
 //   - a glue certificate G: same type, goal and root as C; its records are the
@@ -9,7 +9,7 @@
 //     closed in itself. Records reachable from two pieces are written in both.
 // Proof edges: `scelta` -> its witness; `tutte` -> every successor (generated
 // with the verifier's own generator); `foglia` -> none.
-// G's exits point to the piece that holds the boundary node (CERTIFICATI 4.1:
+// G's exits point to the piece that holds the boundary node (CERTIFICATE_SPEC 4.1:
 // any node of the referred certificate, not only its root).
 //
 // Nothing here is trusted: every file written is checked by the unmodified

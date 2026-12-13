@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# docs/CAMPAGNA.md 19: three fallback rules (S-libro, S-assaggio, V) on the same nodes. ONE bounded
+# docs/CAMPAIGN.md 19: three fallback rules (S-libro, S-assaggio, V) on the same nodes. ONE bounded
 # measurement job, NOT the campaign. Material: _libro_carico/regole (cases) and _libro_carico/libro
 # (book copy for the reconstructor, numpy is on the nodes), both git-ignored.
 # SOL_FULLDB=1 SOL_HOST=<empty node> scripts/cluster/sol_lungo.sh regole 28 1800 190 campagna/cluster/regole_misura.sh solver manager core egdb egdb_raw verify ref corpus scripts docs tools campagna _libro_carico
@@ -26,7 +26,7 @@ trap 'rm -rf -- "$K"' EXIT
 } > "$OUT/build.log" 2>&1
 cp "$SCRATCH/b-verify/dama_verify" "$SCRATCH/b-egdb/egdb_tool" "$SCRATCH/b-solver/dama_solver" "$BUILD/bin/"
 sha256sum "$BUILD/bin/"* "$C" "$SRC"/_libro_carico/regole/*/inizio.txt "$L"/* > "$OUT/binari_ingressi.sha256"
-# Declared before the run (docs/CAMPAGNA.md 19.2): threshold 30 min, per rule and case 50 000
+# Declared before the run (docs/CAMPAIGN.md 19.2): threshold 30 min, per rule and case 50 000
 # core-seconds and 60 wall minutes, shared base up to 45 minutes.
 python3 -I -B "$SRC/campagna/cluster/regole_misura.py" --casi "$C" --lavoro "$K" --out "$OUT" \
   --bin "$BUILD/bin" --db "$DAMA_EGDB_FULL" --libro "$L" --soglia 30 --budget 50000 --minuti 60 \

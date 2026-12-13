@@ -1,9 +1,9 @@
-"""Dump the figli.txt of every decided job of a state folder (docs/BLOCCO_DEL_GESTORE.md).
+"""Dump the figli.txt of every decided job of a state folder (docs/worklog/MANAGER_STALL.md).
 
     python3 -I -B blocco_figli.py STATE OUT.txt.gz
 
 One block per job in decision order: `== <id> <node> <mode> <budget> <attempt> <outcome>`,
-then the job's figli.txt (RISOLUTORE 2.6), read from the job folder or its pack.  Read only;
+then the job's figli.txt (SOLVER 2.6), read from the job folder or its pack.  Read only;
 the output is small and lets the logical state be rebuilt offline (blocco_diagnosi.py).
 """
 

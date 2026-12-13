@@ -1,11 +1,11 @@
-// Confronto tra il lettore fidato egdb_raw e il sorgente di Gilbert (egdb_8x8,
-// commit 263c5700). Non contiene codice di Gilbert: usa egdb_raw cosi' com'e'.
-// Vedi docs/CONFRONTO_SORGENTI_GILBERT.md.
+// Comparison between the trusted reader egdb_raw and Gilbert's source (egdb_8x8,
+// commit 263c5700). Contains no code by Gilbert: it uses egdb_raw as it is.
+// See docs/SOURCE_COMPARISON_GILBERT.md.
 //
-//   confronto_gilbert indici                 casi calcolati a mano seguendo
-//                                            position_to_index_slice di Gilbert
-//   confronto_gilbert vettori <tsv> <dir>    i vettori di egdb_example.c sul database
-//   confronto_gilbert colori <dir>           colori memorizzati di ogni fetta (coverage)
+//   confronto_gilbert indici                 cases computed by hand following
+//                                            Gilbert's position_to_index_slice
+//   confronto_gilbert vettori <tsv> <dir>    the vectors of egdb_example.c on the database
+//   confronto_gilbert colori <dir>           stored colours of every slice (coverage)
 #include "egdb_raw/egdb_raw.hpp"
 #include "egdb_raw/format.hpp"
 
@@ -30,8 +30,8 @@ std::uint32_t squares(std::initializer_list<int> ss) {
     return m;
 }
 
-// Valore come lo restituirebbe il dblookup di Gilbert (egdb.h): NotStored ->
-// EGDB_UNKNOWN (0) perche' l'altro colore c'e'; NotCovered -> EGDB_SUBDB_UNAVAILABLE (-2).
+// Value as Gilbert's dblookup would return it (egdb.h): NotStored ->
+// EGDB_UNKNOWN (0) because the other colour is there; NotCovered -> EGDB_SUBDB_UNAVAILABLE (-2).
 int as_egdb(Result r) {
     switch (r) {
         case Result::Win: return 1;
@@ -48,7 +48,7 @@ struct Hand {
     const char* name;
     std::uint32_t black, white, kings;
     Color to_move;
-    // atteso, calcolato a mano dal sorgente di Gilbert
+    // expected, computed by hand from Gilbert's source
     bool reversed;
     Material slice;
     Color slice_color;
@@ -108,7 +108,7 @@ int cmd_vettori(const std::string& tsv, const std::string& dir) {
                 db->manifest().sha256_hex.c_str());
     std::ifstream in(tsv);
     std::string line;
-    std::map<int, std::pair<int, int>> by_n;  // pezzi -> (provati, uguali)
+    std::map<int, std::pair<int, int>> by_n;  // pieces -> (tested, equal)
     int tested = 0, equal = 0;
     while (std::getline(in, line)) {
         if (line.empty() || line[0] == '#') continue;
@@ -141,13 +141,13 @@ int cmd_vettori(const std::string& tsv, const std::string& dir) {
     for (const auto& [n, c] : by_n) std::printf("pezzi %d: %d provati, %d uguali\n", n, c.first, c.second);
     std::printf("vettori: %d provati, %d uguali, %d diversi\n", tested, equal, tested - equal);
 
-    // Punto 4c: il lettore da solo NON esclude le posizioni con presa dell'altro
-    // giocatore. B:WK14:B10 (DESIGN 2.5): nessuna presa per il Nero al tratto, ma la
-    // dama bianca in 14 prenderebbe la pedina in 10 se toccasse al Bianco.
+    // Point 4c: the reader alone does NOT exclude the positions with a capture by the other
+    // player. B:WK14:B10 (DESIGN 2.5): no capture for Black to move, but the
+    // white king on 14 would capture the man on 10 if it were White's turn.
     Position q{squares({10}), squares({14}), squares({14}), Color::Black};
     const Result rq = db->lookup(q);
     std::printf("B:WK14:B10 (presa per l'altro giocatore): lookup grezzo = %s (privo di significato; il "
-                "controllore la rifiuta come foglia, CERTIFICATI 3.3 passo 3)\n", result_name(rq));
+                "controllore la rifiuta come foglia, CERTIFICATE_SPEC 3.3 passo 3)\n", result_name(rq));
     return tested == equal ? 0 : 1;
 }
 
@@ -156,9 +156,9 @@ int cmd_colori(const std::string& dir) {
     for (int n = 2; n <= db->max_pieces_loaded(); ++n) {
         for (const Material& m : normalized_slices(n)) {
             const Coverage b = db->coverage(m, Color::Black), w = db->coverage(m, Color::White);
-            // coverage() normalizza: per una fetta simmetrica il Bianco al tratto va nella
-            // tabella del Nero. Qui interessa la presenza delle righe BASE del colore:
-            // si riporta coverage(m, c) per la fetta gia' normalizzata.
+            // coverage() normalises: for a symmetric slice White to move goes into
+            // Black's table. What matters here is the presence of the BASE lines of the colour:
+            // coverage(m, c) is reported for the already normalised slice.
             std::printf("%s %d%d%d%d b=%d w=%d\n", slice_file_prefix(m).c_str(), m.bm, m.bk, m.wm, m.wk,
                         b == Coverage::Stored ? 1 : 0, w == Coverage::Stored ? 1 : 0);
         }

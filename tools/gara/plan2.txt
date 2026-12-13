@@ -1,4 +1,4 @@
-# Step 2 (docs/GARA_MOSSE_X.md §3): conditional split on (DAMA_GARA_DIVISA=1, defaults) against off, 12 G cap,
+# Step 2 (docs/worklog/X_MOVE_RACE.md §3): conditional split on (DAMA_GARA_DIVISA=1, defaults) against off, 12 G cap,
 # 48 GiB table and archive, 28 cores per team; then the checks where the worker already closes.
 # Runs are interleaved by repetition.
 s178_off 178 - 5 cap=12000000000

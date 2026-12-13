@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""docs/CAMPAGNA.md 21.6: from a state's lanci.log, how many parallel worker processes were alive at
+"""docs/CAMPAIGN.md 21.6: from a state's lanci.log, how many parallel worker processes were alive at
 the same time (start = `parallelo avvio … pid P t T`, end = `parallelo uscito pid P t T`), the lanes and
 the Cpus_allowed_list read back from each process.
 

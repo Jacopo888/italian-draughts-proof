@@ -1,10 +1,10 @@
-"""Set V2: real positions small enough for the ref oracle (RISOLUTORE 10.2).
+"""Set V2: real positions small enough for the ref oracle (SOLVER 10.2).
 
 Truth: ref/oracolo.py on an explicit graph built with the ref rules:
   - every valid position with one piece per side (both sides to move): the
     closed set of positions with at most one piece per side, built once;
   - a seeded sample of 3-piece and 4-piece positions (and the R1-R5 positions of
-    CERTIFICATI 8.3), each on its own reachable graph (ref/generatore.py), kept
+    CERTIFICATE_SPEC 8.3), each on its own reachable graph (ref/generatore.py), kept
     when the graph has at most DAMA_SOLVER_MAX_GRAFO (default 20000) positions.
 Runs: `database nessuno`, then a fake table with the true values of all the
 positions with one piece per side (labels certified). Both goals, both modes.

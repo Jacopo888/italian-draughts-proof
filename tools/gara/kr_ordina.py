@@ -1,4 +1,4 @@
-"""Kingsrow lists at 1 s for the out-of-sample exits (docs/GARA_MOSSE_X.md section 7).
+"""Kingsrow lists at 1 s for the out-of-sample exits (docs/worklog/X_MOVE_RACE.md section 7).
 
 python3 kr_ordina.py <kr_punteggi.tsv> <fuori_figli.txt> <outdir>
 Writes <outdir>/kr_ordine_<name>_1s.txt: the root's children by Kingsrow's 1 s score for the side to move at the

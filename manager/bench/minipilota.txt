@@ -1,4 +1,4 @@
-# Mini-pilot, base set (docs/PROFILO_CATENA.md, section 1): positions of candidati.txt
+# Mini-pilot, base set (docs/worklog/CHAIN_PROFILE.md, section 1): positions of candidati.txt
 # (genera_posizioni.py --partite 80 --seme 1), 12-13 pieces, goals "X does not lose".
 # A single job solves each of them with 0.4-2 million expansions (job 36599, esplora.py):
 # with these B0 the manager must retry and split.

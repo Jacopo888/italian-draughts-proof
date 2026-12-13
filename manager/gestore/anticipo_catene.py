@@ -27,7 +27,7 @@ class AnticipoCatene:
         if not g.continua_nella_catena(last) or g.inutile(id_):
             return None
         if g.catena_unica() and last.budget >= g.cfg.budget_max:
-            return None   # docs/CATENA_UNICA.md: from the cap on, split or not is decided on the full report
+            return None   # docs/worklog/SINGLE_CHAIN.md: from the cap on, split or not is decided on the full report
         folder = g.p("lavori", id_)
         try:
             from .continuo import leggi_figli
@@ -45,7 +45,7 @@ class AnticipoCatene:
         if last.budget < g.cfg.budget_max:
             budget = min(budget, g.cfg.budget_max)
         if g.catena_unica() and budget >= g.cfg.budget_max:
-            # docs/CATENA_UNICA.md 2.6: the attempt at the cap reports in full and stays paused
+            # docs/worklog/SINGLE_CHAIN.md 2.6: the attempt at the cap reports in full and stays paused
             # with a table of up to the cap until the logical machine decides split or longer;
             # run ahead, 23 such sessions held 124 GiB at full frontier (job 36847)
             return None

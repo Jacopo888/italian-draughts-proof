@@ -1,5 +1,5 @@
 """Leaves of a proof by number of pieces, and references of certificates
-(text and binary, CERTIFICATI 5.3 and 5.5).
+(text and binary, CERTIFICATE_SPEC 5.3 and 5.5).
 
 DESIGN 8 quater: the proof stops at database leaves with at most 10 pieces;
 the labels at 9 and 10 pieces are trusted, not verified.  The manager counts
@@ -106,7 +106,7 @@ def _bits(x):
 
 
 def chiave(fen):
-    """The 13-byte key of CERTIFICATI 5.5.2 of a FEN (the same key as a binary record),
+    """The 13-byte key of CERTIFICATE_SPEC 5.5.2 of a FEN (the same key as a binary record),
     or the id itself for an abstract node."""
     parti = fen.split(":")
     if len(parti) != 3:

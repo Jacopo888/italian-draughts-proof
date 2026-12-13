@@ -1,5 +1,5 @@
 """A/B benchmark of two solver builds on the same machine, back to back
-(docs/OTTIMIZZAZIONE_RISOLUTORE.md). For every repetition and every job of the
+(docs/worklog/SOLVER_OPTIMISATION.md). For every repetition and every job of the
 list, runs the two executables one after the other (alternating which one goes
 first), measures the CPU time of each process (user + sys, from wait4) and reads
 statistiche.txt. Prints, per job, the medians and the ratio base/nuovo, then the

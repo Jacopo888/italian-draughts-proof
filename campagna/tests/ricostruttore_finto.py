@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A synthetic "book" for the fallback tests (docs/CAMPAGNA.md 4): the same DP as
+"""A synthetic "book" for the fallback tests (docs/CAMPAIGN.md 4): the same DP as
 scheletro_libro.py (cost of an X node = min over its candidate moves, of an opponent node = sum
 over all its successors, of an exit = its model cost, INF if forbidden, 0 if already proved), over
 a small hand-made candidate file instead of Kingsrow's book.
@@ -7,7 +7,7 @@ a small hand-made candidate file instead of Kingsrow's book.
     ricostruttore_finto.py <candidati> --vietate F --dimostrate F --uscita S
     ricostruttore_finto.py <candidati> --mosse NODE --uscita F         the candidate moves of NODE, in order
     ricostruttore_finto.py <candidati> --scelte F --forzate F [--vietate F] [--dimostrate F] --uscita S
-        threshold fallback (docs/CAMPAGNA.md 16): forced moves first, then the remembered choices,
+        threshold fallback (docs/CAMPAIGN.md 16): forced moves first, then the remembered choices,
         the DP only at X nodes never seen
 
 Candidate file:

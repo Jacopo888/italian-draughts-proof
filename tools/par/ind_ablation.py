@@ -1,4 +1,4 @@
-"""Investigation of the parallel time floor (docs/INDAGINE_PAVIMENTO_PARALLELA.md).
+"""Investigation of the parallel time floor (docs/worklog/PARALLEL_TIME_FLOOR.md).
 
 Replays Astra's frozen L20 job (tools/par/_privati/job.json) with pilot.trial, so every
 closing run is checked by the unmodified verifier, for several binaries / DAMA_IND_EXP

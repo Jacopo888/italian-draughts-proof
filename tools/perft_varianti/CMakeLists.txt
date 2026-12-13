@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.20)
 project(perft_varianti LANGUAGES CXX)
 
-# NOT TRUSTED. Diagnostic tool (docs/CONFRONTO_PERFT_GILBERT.md): perft under
+# NOT TRUSTED. Diagnostic tool (docs/PERFT_COMPARISON_GILBERT.md): perft under
 # rule variants and counting conventions. It compiles the trusted verify/
 # generator only to cross-check its own variant generator against it.
 

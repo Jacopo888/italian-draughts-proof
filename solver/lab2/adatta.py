@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Laboratory 2 (docs/LABORATORIO_2_STIME_IMPARATE.md): fitting the learned initial estimates.
+"""Laboratory 2 (docs/worklog/LAB_2_LEARNED_ESTIMATES.md): fitting the learned initial estimates.
 
     adatta.py PACK [PACK ...] --modello OUT.txt [--termini base|ricchi] [--alfa A] [--lambda L]
               [--valuta] [--tau 3/8,1/2,...]
@@ -50,7 +50,7 @@ TERMINI = {
                ("tab", "xbloc", 0, 6), ("tab", "ybloc", 0, 6), ("tab", "xcentro", 0, 6), ("tab", "ycentro", 0, 6)],
     # no feature of the material balance or of the evaluation class: these predict whether a
     # node is proved, and fitted on the cost of the proved nodes only they undo the penalty
-    # that laboratory 1 gives to the lost-looking positions (docs/LABORATORIO_2 7.1)
+    # that laboratory 1 gives to the lost-looking positions (docs/LAB_2_LEARNED_ESTIMATES 7.1)
     "costo": [("lin", "pezzi_q", 0, 0), ("lin", "sopra_db", 0, 0), ("tab", "mob", 1, 24), ("tab", "mob_altro", 0, 24),
               ("tab", "presa", 0, 1), ("tab", "presa_altro", 0, 1), ("lin", "xadv", 0, 0), ("lin", "yadv", 0, 0),
               ("tab", "xnear", 0, 4), ("tab", "ynear", 0, 4), ("tab", "xback", 0, 4), ("tab", "yback", 0, 4),
@@ -143,7 +143,7 @@ def logcosti(f):
 def adatta(N, jobs, termini, alfa, solo_fold=None):
     """Coefficients per (orn, output) on the closed nodes of the training folds. (The second
     iteration tried the open nodes as censored data, by EM: much worse on validation, removed;
-    docs/LABORATORIO_2_STIME_IMPARATE.md, S5.)"""
+    docs/worklog/LAB_2_LEARNED_ESTIMATES.md, S5.)"""
     fold = np.array([jb["fold"] for jb in jobs])[N["job"]]
     tr = fold != 0 if solo_fold is None else np.ones(len(fold), bool)
     f, w, e = N["f"], N["w"], N["e"]

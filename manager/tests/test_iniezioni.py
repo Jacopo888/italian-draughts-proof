@@ -1,4 +1,4 @@
-"""Misbehaving workers (RISOLUTORE 11.5 second point; M1).
+"""Misbehaving workers (SOLVER 11.5 second point; M1).
 
 The worker is tests/lavoratore_iniettato.py around the real dama_solver; the
 damage hits only the jobs of one node N, a child of the root.  The root (Black

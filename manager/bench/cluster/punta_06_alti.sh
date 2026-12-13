@@ -1,4 +1,4 @@
-# docs/PUNTA_MOTORE.md, job 6 (SOL_FULLDB=1, 28 cores, a node with no other job of ours): how far
+# docs/worklog/ENGINE_DIAGNOSIS.md, job 6 (SOL_FULLDB=1, 28 cores, a node with no other job of ours): how far
 # does the manager reach with the recommended configuration?  Long runs on the upper rungs of
 # the ladder (manager/bench/minipilota_scala_lunga.txt: 20-24 pieces, targets that one job of
 # 10^8 expansions does not solve, 20-40 minutes each).  The final configuration (see

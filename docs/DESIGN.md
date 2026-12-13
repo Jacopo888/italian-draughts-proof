@@ -1,471 +1,473 @@
-# Risoluzione debole della dama italiana — documento di progetto
+# Weak solution of Italian draughts — design document
 
-Stato: bozza 2, dopo la prima revisione esterna (Astra, `docs/revisione_astra_1.md`). L'esito della revisione è nella sezione 9.
-Data: 2026-11-12.
+Status: draft 2, after the first external review (Astra, `docs/worklog/EXTERNAL_REVIEW_1.md`). The outcome of the review is in section 9.
+Date: 2026-11-12.
 
-Questo documento è la fonte di verità per chi scrive codice nel progetto. Non contiene stime di durata: ogni fase si chiude quando sono soddisfatti i suoi criteri di uscita, non a una data.
-
----
-
-## 1. Obiettivo
-
-Dimostrare il valore teorico della posizione iniziale della dama italiana a gioco perfetto (soluzione debole), producendo:
-
-1. una **dimostrazione conservata su disco e verificabile da un programma indipendente** da quello che l'ha trovata, su una macchina che non ha lo stato interno della ricerca;
-2. il software per trovarla, verificarla e riprodurla;
-3. un rapporto con i numeri misurati.
-
-Il gioco studiato è: **dama italiana con le mosse del regolamento FID, senza limiti di mosse, con le partite infinite considerate patte.** È una definizione, non un'affermazione che le regole federali su ripetizione e conteggio delle mosse siano irrilevanti.
-
-Congettura di lavoro: il valore è **patta**. Una patta dimostrata in questo modello vale anche con le regole federali complete, perché due strategie di non sconfitta restano tali se si aggiungono solo condizioni che interrompono la partita con una patta. Una vittoria richiederebbe un argomento in più.
-
-Il progetto deve funzionare anche se il valore fosse una vittoria; quel ramo è previsto nei tipi e nei formati, ma progettato in dettaglio solo se serve.
-
-### Fuori dall'obiettivo
-
-- Soluzione forte (valore di ogni posizione).
-- Un programma che gioca contro esseri umani, interfacce grafiche.
-- Costruire database di finali oltre i 10 pezzi (leva opzionale, valutata solo sulla carta).
-- Dimostrare di aver trovato "l'algoritmo più veloce possibile": il laboratorio identifica la migliore configurazione tra alternative dichiarate, sulle distribuzioni misurate.
+This document is the source of truth for whoever writes code in the project. It contains no duration estimates: each phase closes when its exit criteria are met, not at a date.
 
 ---
 
-## 2. Definizioni formali
+## 1. Goal
 
-### 2.1 Gioco
+Prove the theoretical value of the initial position of Italian draughts under perfect play (weak solution), producing:
 
-- Posizione = (maschera di **tutti** i pezzi bianchi, maschera di tutti i pezzi neri, maschera delle dame, giocatore al tratto). Niente contatori, niente storia.
-- Chi è al tratto e non ha mosse legali **perde**.
-- Una partita infinita è **patta**.
-- Il valore di una posizione non dipende dalla storia. La ripetizione compare nella ricerca solo come tecnica di prova (2.3).
+1. a **proof stored on disk and verifiable by a program independent** of the one that found it, on a machine that does not have the internal state of the search;
+2. the software to find it, verify it and reproduce it;
+3. a report with the measured numbers.
 
-**La norma è il regolamento FID**, trascritto in `docs/REGOLE.md` con citazione degli articoli ed esempi risolti. Kingsrow non è arbitro delle regole. Sintesi di lavoro, subordinata a `REGOLE.md`:
+The game studied is: **Italian draughts with the moves of the FID regulations, with no move limits, with infinite games considered draws.** This is a definition, not a claim that the federal rules on repetition and move counting are irrelevant.
 
-- Damiera 8×8 con la casella in basso a destra scura (speculare rispetto alla dama inglese), caselle scure numerate 1–32. Il Bianco occupa le caselle 21–32 e muove per primo.
-- Pedina: un passo in diagonale in avanti; cattura solo in avanti; **non può catturare una dama**.
-- Dama: un passo in diagonale in ogni direzione; cattura in ogni direzione, pedine e dame.
-- Una pedina che raggiunge l'ultima traversa diventa dama e la mossa termina, anche durante una cattura.
-- La cattura è obbligatoria e va proseguita finché possibile. Un pezzo non può essere saltato due volte; si può ripassare da una casella vuota già attraversata.
-- Priorità, come confronto ordinato tra sequenze complete di cattura: (1) numero di pezzi catturati; (2) tipo del pezzo **che cattura** (la dama prevale sulla pedina); (3) numero di dame catturate; (4) sequenza dei tipi catturati, confrontata in ordine (dama prima di pedina). Tutte le sequenze ancora equivalenti restano legali.
-- Dopo aver applicato le priorità, due sequenze che producono la stessa posizione finale sono la stessa mossa.
+Working conjecture: the value is a **draw**. A draw proved in this model also holds with the complete federal rules, because two non-losing strategies remain such if one only adds conditions that interrupt the game with a draw. A win would require an extra argument.
 
-`REGOLE.md` (regolamento tecnico FID 2025, sezione 1.1) fissa il punto (4) come confronto lessicografico della sequenza dei tipi catturati: prima la posizione della prima dama, poi della seconda, e così via. Alcune implementazioni in circolazione confrontano solo la prima dama; come decida Kingsrow non è documentato. L'esempio E8 di `REGOLE.md` distingue i due casi.
+The project must work even if the value were a win; that branch is provided for in the types and formats, but designed in detail only if needed.
 
-L'interfaccia comune dei generatori di mosse è in `docs/INTERFACCIA_CLI.md`.
+### Out of scope
 
-### 2.2 Cosa si dimostra
+- Strong solution (value of every position).
+- A program that plays against humans, graphical interfaces.
+- Building endgame databases beyond 10 pieces (optional lever, evaluated only on paper).
+- Proving to have found "the fastest possible algorithm": the laboratory identifies the best configuration among declared alternatives, on the measured distributions.
 
-Per ogni giocatore X, **G_X = "esiste una strategia di X che, contro ogni gioco avversario, evita la sconfitta"**.
+---
 
-- La posizione iniziale è patta se e solo se valgono G_Bianco e G_Nero.
-- Se G_X è falso alla radice, l'avversario di X vince.
+## 2. Formal definitions
 
-Ogni affermazione su una posizione ha uno di tre stati, distinti nei tipi del codice e nei file:
+### 2.1 Game
 
-| Stato | Significato | Certificato |
+- Position = (mask of **all** white pieces, mask of all black pieces, mask of kings, side to move). No counters, no history.
+- The side to move with no legal moves **loses**.
+- An infinite game is a **draw**.
+- The value of a position does not depend on the history. Repetition appears in the search only as a proof technique (2.3).
+
+**The norm is the FID regulations**, transcribed in `docs/REGOLE.md` with citation of the articles and solved examples. Kingsrow is not the arbiter of the rules. Working summary, subordinate to `REGOLE.md`:
+
+- 8×8 board with the bottom-right square dark (mirror image of English draughts), dark squares numbered 1–32. White occupies squares 21–32 and moves first.
+- Man: one diagonal step forward; captures only forward; **cannot capture a king**.
+- King: one diagonal step in any direction; captures in any direction, men and kings.
+- A man that reaches the last rank becomes a king and the move ends, even during a capture.
+- Capture is compulsory and must be continued as long as possible. A piece cannot be jumped twice; one may pass again over an empty square already crossed.
+- Priorities, as an ordered comparison between complete capture sequences: (1) number of pieces captured; (2) type of the **capturing** piece (the king prevails over the man); (3) number of kings captured; (4) sequence of the captured types, compared in order (king before man). All sequences still equivalent remain legal.
+- After applying the priorities, two sequences that produce the same final position are the same move.
+
+`REGOLE.md` (FID technical regulations 2025, section 1.1) fixes point (4) as a lexicographic comparison of the sequence of captured types: first the position of the first king, then of the second, and so on. Some implementations in circulation compare only the first king; how Kingsrow decides is not documented. Example E8 of `REGOLE.md` distinguishes the two cases.
+
+The common interface of the move generators is in `docs/MOVE_GENERATOR_CLI.md`.
+
+### 2.2 What is proved
+
+For each player X, **G_X = "there exists a strategy of X that, against any play of the opponent, avoids defeat"**.
+
+- The initial position is a draw if and only if G_White and G_Black hold.
+- If G_X is false at the root, the opponent of X wins.
+
+Every claim about a position has one of three states, distinguished in the code types and in the files:
+
+| State | Meaning | Certificate |
 |---|---|---|
-| NON_PERDE | G_X vale | insieme chiuso (sotto) |
-| PERDE | G_X non vale, l'avversario vince | grafo con ranghi (sotto) |
-| IGNOTO | nessuna delle due cose è certificata | — |
+| NON_PERDE | G_X holds | closed set (below) |
+| PERDE | G_X does not hold, the opponent wins | graph with ranks (below) |
+| IGNOTO | neither of the two is certified | — |
 
-**Certificato di NON_PERDE** per p: un insieme S con p ∈ S tale che per ogni q ∈ S vale una di queste:
+(`NON_PERDE` = "does not lose", `PERDE` = "loses", `IGNOTO` = "unknown".)
 
-- q è una **foglia valida del database** (2.5) e il database dice che X non perde;
-- tocca a X e X ha almeno una mossa legale che porta in S;
-- tocca all'avversario e **tutte** le sue mosse legali portano in S (se non ne ha, la condizione è soddisfatta).
+**Certificate of NON_PERDE** for p: a set S with p ∈ S such that for every q ∈ S one of these holds:
 
-X, scegliendo sempre un successore dentro S, non arriva mai in una posizione in cui è al tratto senza mosse. Una partita finita non termina con la sua sconfitta; una infinita è patta. S può contenere cicli. Il controllo è locale e non dipende dal percorso. Il verificatore **rigenera da sé le mosse dell'avversario**: non si fida della lista fornita dal produttore.
+- q is a **valid leaf of the database** (2.5) and the database says that X does not lose;
+- it is X's turn and X has at least one legal move leading into S;
+- it is the opponent's turn and **all** of its legal moves lead into S (if it has none, the condition is satisfied).
 
-**Certificato di PERDE** per p: un grafo con un rango intero per posizione, strettamente decrescente lungo gli archi della strategia vincente dell'avversario, che termina in posizioni in cui X è al tratto senza mosse, oppure in foglie del database la cui etichetta di sconfitta sia stata a sua volta certificata con ranghi. Per il database di Kingsrow nessuna etichetta di sconfitta è oggi certificata, quindi un certificato di PERDE va espanso fino a posizioni senza mosse.
+X, always choosing a successor inside S, never reaches a position in which it is to move without moves. A finished game does not end with its defeat; an infinite one is a draw. S may contain cycles. The check is local and does not depend on the path. The verifier **regenerates the opponent's moves by itself**: it does not trust the list supplied by the producer.
 
-Una posizione in cui chi è al tratto non ha mosse si giudica sempre con la regola, mai con il database.
+**Certificate of PERDE** for p: a graph with an integer rank per position, strictly decreasing along the edges of the opponent's winning strategy, which ends in positions in which X is to move without moves, or in database leaves whose loss label has in turn been certified with ranks. For the Kingsrow database no loss label is certified today, so a PERDE certificate must be expanded down to positions without moves.
 
-La specifica completa dei certificati (condizioni, composizione, formati, errori, raccolta di prova) è `docs/CERTIFICATI.md`.
+A position in which the side to move has no moves is always judged by the rule, never by the database.
 
-### 2.3 Conseguenze per la ricerca
+The complete specification of the certificates (conditions, composition, formats, errors, test suite) is `docs/CERTIFICATE_SPEC.md`.
 
-La ricerca per G_X è booleana AND/OR (nodi OR dove tocca a X) e produce risultati di tre specie:
+### 2.3 Consequences for the search
 
-- **PERDE da prova finita su basi valide** (assenza di mosse, o altri PERDE dello stesso tipo): indipendente dal percorso, riusabile ovunque.
-- **PERDE che poggia su un'etichetta di sconfitta del database non certificata, o su un limite di ricerca**: è un *indizio*. Guida la ricerca, non entra in nessun certificato. Nello scenario di patta nessun certificato finale ne ha bisogno; un indizio sbagliato può solo far perdere lavoro o completezza.
-- **NON_PERDE condizionale**: ogni risultato che dipende, direttamente o attraverso altri risultati, dall'ipotesi che un antenato sul percorso corrente sia NON_PERDE. La dipendenza **si propaga** verso l'alto attraverso i nodi AND e OR insieme all'insieme delle ipotesi. Un risultato diventa incondizionato solo quando tutte le sue ipotesi sono chiuse, cioè quando il sottografo candidato soddisfa le condizioni di 2.2. Solo i risultati incondizionati entrano nella tabella condivisa come dimostrati e possono passare tra lavori; le ipotesi sulla pila di un lavoratore non escono mai da quel lavoratore.
+The search for G_X is boolean AND/OR (OR nodes where it is X's turn) and produces results of three kinds:
 
-Il risolutore di base include da subito un meccanismo di progresso sui cicli (TCA). L'estensione delle garanzie teoriche di completezza a memoria limitata, sostituzioni in tabella e parallelismo non è data per scontata: si controlla con test.
+- **PERDE from a finite proof on valid bases** (absence of moves, or other PERDE of the same type): independent of the path, reusable anywhere.
+- **PERDE that rests on an uncertified loss label of the database, or on a search limit**: it is a *hint*. It guides the search, it enters no certificate. In the draw scenario no final certificate needs it; a wrong hint can only cause loss of work or of completeness.
+- **Conditional NON_PERDE**: every result that depends, directly or through other results, on the assumption that an ancestor on the current path is NON_PERDE. The dependency **propagates** upwards through the AND and OR nodes together with the set of assumptions. A result becomes unconditional only when all its assumptions are closed, that is when the candidate subgraph satisfies the conditions of 2.2. Only unconditional results enter the shared table as proved and can pass between jobs; the assumptions on a worker's stack never leave that worker.
 
-### 2.4 Base fidata
+The base solver includes from the start a progress mechanism on cycles (TCA). The extension of the theoretical guarantees of completeness to limited memory, table replacements and parallelism is not taken for granted: it is checked with tests.
 
-La ricerca **non è fidata**: può essere lenta o incompleta per un errore, ma non può rendere falsa la dimostrazione, perché un risultato è accettato solo se il suo certificato passa il verificatore.
+### 2.4 Trusted base
 
-Confine esplicito della base fidata:
+The search **is not trusted**: it can be slow or incomplete because of an error, but it cannot make the proof false, because a result is accepted only if its certificate passes the verifier.
+
+Explicit boundary of the trusted base:
 
 1. `docs/REGOLE.md`;
-2. il **generatore di mosse indipendente** (`verify/`), usato per *ogni* controllo semantico: certificati, risoluzione delle posizioni escluse dal database, scansione di coerenza del database;
-3. il **lettore grezzo del database**: da posizione a valore memorizzato, più copertura del materiale e colore al tratto memorizzato. Non contiene generazione di mosse. La parte del dominio che richiede le mosse (nessuna cattura per nessuno dei due colori) la valuta il controllore con il generatore indipendente;
-4. il **controllore** di chiusura e di ranghi;
-5. enumerazione delle posizioni, conversione degli indici, interpretazione del tratto, trasformazioni di colore, lettura dei file: tutto ciò che il verificatore usa. File incompleti, indici fuori limite e posizioni malformate vengono rifiutati.
+2. the **independent move generator** (`verify/`), used for *every* semantic check: certificates, resolution of the positions excluded from the database, coherence scan of the database;
+3. the **raw database reader**: from position to stored value, plus coverage of the material and stored colour to move. It contains no move generation. The part of the domain that requires the moves (no capture for either colour) is evaluated by the checker with the independent generator;
+4. the closure and rank **checker**;
+5. enumeration of the positions, conversion of the indices, interpretation of the side to move, colour transformations, reading of the files: everything the verifier uses. Incomplete files, out-of-range indices and malformed positions are rejected.
 
-Fuori dalla base fidata: ricerca, gestore, costruzione dei certificati, euristiche, tutto `core/`.
+Outside the trusted base: search, manager, construction of the certificates, heuristics, all of `core/`.
 
-Le somme di controllo proteggono dagli errori hardware, non da un errore logico condiviso: per questo le regole hanno tre implementazioni indipendenti (4.2).
+Checksums protect against hardware errors, not against a shared logical error: that is why the rules have three independent implementations (4.2).
 
-### 2.5 Cosa serve dal database
+### 2.5 What is needed from the database
 
-**Dominio.** Il database non contiene valori significativi per tutte le posizioni fino a 10 pezzi. Sono escluse almeno: le posizioni in cui chi muove ha una cattura, e quelle in cui l'altro giocatore avrebbe una cattura se toccasse a lui. Nel secondo caso chi muove può avere solo mosse tranquille (esempio: dama bianca in 14, pedina nera in 10, tratto al Nero), quindi **una ricerca delle sole catture non basta**. Un valore decodificabile fuori dal dominio non è un risultato.
+**Domain.** The database does not contain meaningful values for all positions up to 10 pieces. Excluded are at least: the positions in which the side to move has a capture, and those in which the other player would have a capture if it were its turn. In the second case the side to move may have only quiet moves (example: white king on 14, black man on 10, Black to move), so **a capture-only search is not enough**. A value decodable outside the domain is not a result.
 
-Definizioni da fissare nella fase 3 leggendo documentazione e sorgenti della libreria:
+Definitions to be fixed in phase 3 by reading the documentation and sources of the library:
 
-- il predicato "foglia valida": posizione nel dominio, con valore letto significativo;
-- la semantica di "sconosciuto", "non disponibile" ed eventuali risultati parziali;
-- le posizioni fuori dominio **non sono foglie**: nei certificati si espandono con tutte le mosse legali fino a foglie valide, come qualsiasi altra posizione.
+- the predicate "valid leaf": position in the domain, with a meaningful value read;
+- the semantics of "unknown", "not available" and any partial results;
+- positions outside the domain **are not leaves**: in the certificates they are expanded with all legal moves down to valid leaves, like any other position.
 
-**Coerenza.** Per la patta i terminali usano solo "X non perde". Basta quindi che, per ciascun X, l'insieme delle posizioni etichettate "X non perde" sia chiuso nel senso di 2.2 **anche attraverso le posizioni escluse**. La scansione di coerenza controlla questo, con il generatore di mosse indipendente e con **lo stesso identico predicato di foglia valida usato dal controllore dei certificati** (altrimenti l'argomento non regge): per ogni foglia valida, i successori sono foglie valide con etichetta compatibile oppure posizioni escluse che si espandono (con gestione dei cicli tra posizioni escluse come piccolo calcolo di punto fisso) fino a foglie compatibili.
+**Coherence.** For the draw the terminals use only "X does not lose". It is therefore enough that, for each X, the set of positions labelled "X does not lose" is closed in the sense of 2.2 **also through the excluded positions**. The coherence scan checks this, with the independent move generator and with **the very same valid-leaf predicate used by the certificate checker** (otherwise the argument does not hold): for every valid leaf, the successors are valid leaves with a compatible label or excluded positions that are expanded (with handling of cycles among excluded positions as a small fixed-point computation) down to compatible leaves.
 
-Due conseguenze:
+Two consequences:
 
-- Non serve che le vittorie etichettate siano vittorie vere. La coerenza locale non lo garantirebbe (due posizioni che si rimandano l'una all'altra possono essere etichettate vinta/persa in modo coerente pur essendo patte).
-- Se la scansione passa per intero con le nostre regole, il risultato non dipende da quali regole abbia usato Kingsrow per costruire i dati.
+- It is not necessary that the labelled wins be true wins. Local coherence would not guarantee it (two positions that refer to each other can be labelled won/lost coherently while being draws).
+- If the scan passes in full with our rules, the result does not depend on which rules Kingsrow used to build the data.
 
-Se il valore del gioco risultasse una vittoria servirebbero etichette di sconfitta certificate con ranghi. Il database MTC di Kingsrow (2–10 pezzi) è una risorsa da studiare in quel caso, non una certificazione pronta.
+If the value of the game turned out to be a win, loss labels certified with ranks would be needed. The Kingsrow MTC database (2–10 pieces) is a resource to study in that case, not a ready certification.
 
 ---
 
-## 3. Vincoli
+## 3. Constraints
 
-### 3.1 Calcolo (cluster di calcolo, `<login-node>`)
+### 3.1 Computing (a computing cluster, `<login-node>`)
 
-| Risorsa | Valore |
+| Resource | Value |
 |---|---|
-| Nodi CPU | 5 (cpu01–05), ciascuno 2 × Xeon Gold 6238R = 56 core fisici, 112 thread, 503 GiB |
-| Coda `cpu` | massimo 28 thread per job, 48 ore, 4 job in esecuzione per utente |
-| Capacità nostra | 112 thread, l'equivalente di un nodo |
-| Gestore | OpenPBS. Prenota ma non confina: non assegna CPU distinte ai job e non limita la memoria |
-| Strumenti presenti | gcc/g++ 13.3, clang 18, cmake 3.28, ninja, Python 3.12, git, numactl, Open MPI 4.1. Rust assente |
-| Disco | `/home` 10 GB (già oltre quota: **non scriverci**); `/work` 50 GB; scratch locale di ogni nodo, 8,7 TB, visibile dagli altri via rete; `/beegfs` 14 TB |
+| CPU nodes | 5 (cpu01–05), each 2 × Xeon Gold 6238R = 56 physical cores, 112 threads, 503 GiB |
+| `cpu` queue | at most 28 threads per job, 48 hours, 4 running jobs per user |
+| Our capacity | 112 threads, the equivalent of one node |
+| Scheduler | OpenPBS. It reserves but does not confine: it does not assign distinct CPUs to jobs and does not limit memory |
+| Tools present | gcc/g++ 13.3, clang 18, cmake 3.28, ninja, Python 3.12, git, numactl, Open MPI 4.1. Rust absent |
+| Disk | `/home` 10 GB (already over quota: **do not write there**); `/work` 50 GB; local scratch of each node, 8.7 TB, visible from the others over the network; `/beegfs` 14 TB |
 
-Non noto, da accertare: politica di cancellazione di scratch e `/beegfs`; se i nodi possono aprire connessioni tra loro; dimensione del database italiano a 10 pezzi (quello inglese era stimato 150 GB dall'autore).
+Not known, to be ascertained: deletion policy of scratch and `/beegfs`; whether the nodes can open connections among themselves; size of the Italian 10-piece database (the English one was estimated at 150 GB by the author).
 
-### 3.2 Regole di comportamento sul cluster
+### 3.2 Rules of conduct on the cluster
 
-- Solo coda `cpu`. La coda `gpu` e i job dell'utente che vi girano (un lavoro estraneo dello stesso utente) non si toccano.
-- Ogni job dichiara thread e memoria reali; il budget di thread comprende ricerca, verifica e servizio.
-- **Nessun subagente ha accesso al cluster.** Ogni comando passa dal coordinatore.
-- Nessun processo persistente sul nodo di accesso.
+- Only the `cpu` queue. The `gpu` queue and the user's jobs running there (an unrelated job of the same user) are not to be touched.
+- Every job declares real threads and memory; the thread budget includes search, verification and service.
+- **No subagent has access to the cluster.** Every command goes through the coordinator.
+- No persistent process on the login node.
 
-Autorizzazione del committente (2026-11-13): il cluster si può usare **solo per il lavoro di ottimizzazione** (compilazione, dati necessari alle misure, prove di velocità e di confronto tra varianti). La campagna vera richiede un via libera separato, dopo l'ottimizzazione.
+Authorisation from the client (2026-11-13): the cluster may be used **only for the optimisation work** (compilation, data needed for the measurements, speed tests and comparisons between variants). The real campaign requires a separate go-ahead, after the optimisation.
 
-Principio per l'ottimizzazione: è l'investimento principale del progetto. Non ci si ferma agli algoritmi standard: per ogni collo di bottiglia misurato si cerca la soluzione migliore, scendendo se serve a codice di basso livello (istruzioni specifiche del processore, disposizione della memoria, formati dei dati su misura). Ogni variante veloce resta fuori dalla base fidata e si confronta con la versione semplice sugli stessi casi.
+Principle for the optimisation: it is the main investment of the project. One does not stop at the standard algorithms: for every measured bottleneck the best solution is sought, going down if needed to low-level code (processor-specific instructions, memory layout, custom data formats). Every fast variant stays outside the trusted base and is compared with the simple version on the same cases.
 
-Stato sul cluster: sorgenti in `/work/<user>/dama/src`, compilati con g++ 13.3 senza avvisi; test che non richiedono il database tutti superati.
+State on the cluster: sources in `/work/<user>/dama/src`, compiled with g++ 13.3 without warnings; tests that do not require the database all passed.
 
-### 3.3 Sviluppo
+### 3.3 Development
 
-- Il codice è scritto da subagenti Opus 5.5; il coordinatore non scrive codice.
-- Ambiente locale: WSL Ubuntu (g++ 15, cmake, ninja, Python 3; 8 thread, 7 GB di RAM). Tutto ciò che richiede il database a 10 pezzi gira sul cluster.
-- Il codice compila con g++ 13.3 (cluster) e g++ 15 (locale).
+- The code is written by Opus 5.5 subagents; the coordinator does not write code.
+- Local environment: WSL Ubuntu (g++ 15, cmake, ninja, Python 3; 8 threads, 7 GB of RAM). Everything that requires the 10-piece database runs on the cluster.
+- The code compiles with g++ 13.3 (cluster) and g++ 15 (local).
 
 ---
 
-## 4. Architettura
+## 4. Architecture
 
-### 4.1 Linguaggi e dipendenze
+### 4.1 Languages and dependencies
 
-- **C++20**, CMake + Ninja, nessuna dipendenza esterna. Test come eseguibili lanciati da CTest.
-- **Python 3, sola libreria standard**, per l'implementazione di riferimento, gli oracoli su grafi piccoli e gli strumenti.
+- **C++20**, CMake + Ninja, no external dependencies. Tests as executables launched by CTest.
+- **Python 3, standard library only**, for the reference implementation, the oracles on small graphs and the tools.
 
-### 4.2 Moduli
+### 4.2 Modules
 
-| Modulo | Compito | Fidato |
+| Module | Task | Trusted |
 |---|---|---|
-| `core/` | Posizione a bitboard, generatore di mosse veloce, perft | no |
-| `ref/` (Python) | Regole dalla sola specifica, lente e ovvie; risolutore elementare a punto fisso per grafi piccoli | no (terza opinione) |
-| `verify/` | Generatore di mosse indipendente; controllore dei certificati; risoluzione delle posizioni escluse; scansione di coerenza del database | **sì** |
-| `egdb_raw/` | Lettore grezzo del database e predicato di dominio. Nessuna generazione di mosse | **sì** |
-| `egdb/` | Accesso veloce per la ricerca (cache, risoluzione euristica delle posizioni escluse) | no |
-| `retro/` | Analisi retrograda propria per pochi pezzi | no (oracolo indipendente) |
-| `solver/` | Lavoratore: ricerca per G_X con budget; archivio dei testimoni | no |
-| `manager/` | Grafo di prova persistente, distribuzione dei lavori, ripartenza | no |
-| `lab/` | Banco di prova e confronto tra varianti | no |
-| `ops/` | Script PBS, salvataggi, monitoraggio | no |
+| `core/` | Bitboard position, fast move generator, perft | no |
+| `ref/` (Python) | Rules from the specification alone, slow and obvious; elementary fixed-point solver for small graphs | no (third opinion) |
+| `verify/` | Independent move generator; certificate checker; resolution of excluded positions; database coherence scan | **yes** |
+| `egdb_raw/` | Raw database reader and domain predicate. No move generation | **yes** |
+| `egdb/` | Fast access for the search (cache, heuristic resolution of excluded positions) | no |
+| `retro/` | Own retrograde analysis for few pieces | no (independent oracle) |
+| `solver/` | Worker: search for G_X with budget; witness archive | no |
+| `manager/` | Persistent proof graph, distribution of jobs, restart | no |
+| `lab/` | Test bench and comparison between variants | no |
+| `ops/` | PBS scripts, backups, monitoring | no |
 
-`core/`, `ref/` e `verify/` sono scritti da agenti diversi, ciascuno a partire dalla sola `REGOLE.md`, senza vedere il codice degli altri. `verify/` e `egdb_raw/` non collegano nulla di `core/`, `egdb/`, `solver/`.
+`core/`, `ref/` and `verify/` are written by different agents, each starting from `REGOLE.md` alone, without seeing the others' code. `verify/` and `egdb_raw/` link nothing from `core/`, `egdb/`, `solver/`.
 
-### 4.3 Rappresentazione e simmetria
+### 4.3 Representation and symmetry
 
-- La tabella di trasposizione memorizza la posizione intera (96 bit + tratto), non un hash troncato.
-- Scambio dei colori con rotazione di 180°, T: vale **G_X(p) = G_X̄(T(p))**, non G_X(p) = G_X(T(p)). Si canonizza quindi la **coppia posizione–obiettivo**. Test obbligatori: T commuta con generazione delle mosse, promozione e lettura del database.
-- La simmetria non deduce un obiettivo dall'altro alla radice, perché cambia anche chi è al tratto.
-- Il verificatore, nella prima versione, lavora su posizioni non canoniche.
+- The transposition table stores the whole position (96 bits + side to move), not a truncated hash.
+- Colour swap with 180° rotation, T: **G_X(p) = G_X̄(T(p))** holds, not G_X(p) = G_X(T(p)). One therefore canonicalises the **position–goal pair**. Mandatory tests: T commutes with move generation, promotion and database reading.
+- Symmetry does not deduce one goal from the other at the root, because the side to move changes too.
+- The verifier, in the first version, works on non-canonical positions.
 
-### 4.4 Database dei finali
+### 4.4 Endgame database
 
-Fonte: database V/P/S a 10 pezzi di Kingsrow Italian (Ed Gilbert) con la libreria `egdb_library` pubblicata dall'autore.
+Source: 10-piece W/L/D database of Kingsrow Italian (Ed Gilbert) with the `egdb_library` library published by the author.
 
-Fatti accertati il 2026-11-12 leggendo il pacchetto `egdb_library.zip` dell'autore (in `third_party/egdb_library/`, 99 KB: `egdb.h`, `Readme.pdf`, un programma d'esempio, due librerie di importazione):
+Facts ascertained on 2026-11-12 by reading the author's package `egdb_library.zip` (in `third_party/egdb_library/`, 99 KB: `egdb.h`, `Readme.pdf`, an example program, two import libraries):
 
-- **Il pacchetto non contiene i sorgenti del lettore.** Il lettore è una DLL per Windows (`egdb64.dll`) distribuita con Kingsrow. Su Linux non c'è nulla di pronto.
-- Nessuna licenza indicata nel pacchetto.
-- Il database V/P/S italiano a 10 pezzi è la "versione 2" (file `.cpr1`, `.idx1`).
-- **Copertura: al massimo 5 pezzi per parte.** Posizioni come 6 contro 4 non ci sono.
-- Posizioni con una cattura per chi muove, o con una cattura per l'altro se toccasse a lui: il valore restituito è **privo di significato e non segnalato** ("whatever makes the compression work best"). Il chiamante deve escluderle da sé.
-- In alcuni sottoinsiemi a 9 e 10 pezzi è memorizzato **un solo colore al tratto**; per l'altro la libreria restituisce "sconosciuto" e bisogna passare dai successori.
-- Convenzione dei bit per la dama italiana: righe invertite rispetto alla dama inglese (dettagli in `egdb.h`).
-- La libreria ha una funzione che controlla il CRC di ogni file.
+- **The package does not contain the sources of the reader.** The reader is a Windows DLL (`egdb64.dll`) distributed with Kingsrow. On Linux there is nothing ready.
+- No licence stated in the package.
+- The Italian 10-piece W/L/D database is "version 2" (files `.cpr1`, `.idx1`).
+- **Coverage: at most 5 pieces per side.** Positions such as 6 against 4 are not there.
+- Positions with a capture for the side to move, or with a capture for the other side if it were its turn: the value returned is **meaningless and not flagged** ("whatever makes the compression work best"). The caller must exclude them by itself.
+- In some 9- and 10-piece subsets **only one colour to move** is stored; for the other the library returns "unknown" and one must go through the successors.
+- Bit convention for Italian draughts: rows inverted with respect to English draughts (details in `egdb.h`).
+- The library has a function that checks the CRC of every file.
 
-Da risolvere nella fase 3, in quest'ordine:
+To be resolved in phase 3, in this order:
 
-1. Scrivere all'autore: permesso d'uso per la ricerca, sorgenti del lettore 8×8 o descrizione del formato, regola usata per la quarta priorità di cattura, dimensione dei dati.
-2. Estrazione su Linux dei dati, distribuiti come installatore Windows più file `.bin`. Il disco del PC di sviluppo ha circa 15 GB liberi: i dati a 9 e 10 pezzi vanno direttamente sul cluster.
-3. Lettura su Linux. Senza i sorgenti le strade sono: lettore proprio ricavato dal formato (l'autore ha pubblicato i sorgenti del lettore per la dama internazionale 10×10, da studiare come riferimento del formato), convalidato contro la DLL su Windows per i pezzi che stanno sul disco locale; oppure la DLL sotto un livello di compatibilità in un contenitore, solo come confronto. `egdb_raw/` è in ogni caso codice nostro, piccolo e riletto.
-4. Dominio di validità (2.5): quiete rispetto alle catture di entrambi i colori, al massimo 5 pezzi per parte, colore al tratto memorizzato.
-5. Memoria: file mappati condividono le pagine dei file, non cache private, indici e blocchi decompressi. "Una sola copia in memoria con quattro processi" è una proprietà **da misurare**.
+1. Write to the author: permission of use for research, sources of the 8×8 reader or description of the format, rule used for the fourth capture priority, size of the data.
+2. Extraction on Linux of the data, distributed as a Windows installer plus `.bin` files. The disk of the development PC has about 15 GB free: the 9- and 10-piece data go directly to the cluster.
+3. Reading on Linux. Without the sources the routes are: own reader derived from the format (the author has published the sources of the reader for 10×10 international draughts, to be studied as a reference for the format), validated against the DLL on Windows for the pieces that fit on the local disk; or the DLL under a compatibility layer in a container, only as a comparison. `egdb_raw/` is in any case our own code, small and reviewed.
+4. Validity domain (2.5): quiescence with respect to captures of both colours, at most 5 pieces per side, stored colour to move.
+5. Memory: mapped files share the file pages, not private caches, indices and decompressed blocks. "A single copy in memory with four processes" is a property **to be measured**.
 
-Validazione incrociata: `retro/` costruisce da zero, con le regole di `core/`, il database fino a N pezzi e lo confronta posizione per posizione con Kingsrow, comprese le posizioni escluse (che `retro/` calcola). Ogni differenza va spiegata prima di procedere. Questo confronto è una prova di coerenza tra implementazioni, non la garanzia finale: quella è la scansione di 2.5.
+Cross-validation: `retro/` builds from scratch, with the rules of `core/`, the database up to N pieces and compares it position by position with Kingsrow, including the excluded positions (which `retro/` computes). Every difference must be explained before proceeding. This comparison is a coherence test between implementations, not the final guarantee: that is the scan of 2.5.
 
-Riserva se il database non è utilizzabile: estendere `retro/` a un database proprio. Sposta l'intera pianificazione.
+Fallback if the database is not usable: extend `retro/` to an own database. It shifts the entire planning.
 
-### 4.5 Lavoratore (`solver/`)
+### 4.5 Worker (`solver/`)
 
 ```
-risolvi(posizione, obiettivo G_X, budget, lemmi già verificati)
-  → NON_PERDE + certificato | PERDE (+ certificato con ranghi se le basi sono valide, altrimenti indizio) | IGNOTO + dati per i figli esplorati
+risolvi(position, goal G_X, budget, lemmas already verified)
+  → NON_PERDE + certificate | PERDE (+ certificate with ranks if the bases are valid, otherwise a hint) | IGNOTO + data for the explored children
 ```
 
-- Un lavoro è **autosufficiente**: non riceve la storia dalla radice né ipotesi esterne. Può ricevere lemmi (risultati incondizionati già verificati). Lavori con ipotesi esterne sono un'estensione possibile, solo con obblighi che il verificatore globale chiude.
-- **Archivio dei testimoni separato dalla tabella di ricerca.** La tabella è sostituibile; le sottoprove e le componenti cicliche chiuse si registrano man mano in un archivio con politica di eliminazione esplicita. La ricostruzione a fine ricerca non è il meccanismo di base.
-- Costo di scoperta, estrazione e verifica si misurano separatamente.
-- Punto di partenza: df-pn **seriale** con TCA e dipendenze esplicite, controllabile; il parallelismo arriva dopo.
+- A job is **self-sufficient**: it receives neither the history from the root nor external assumptions. It can receive lemmas (unconditional results already verified). Jobs with external assumptions are a possible extension, only with obligations that the global verifier closes.
+- **Witness archive separate from the search table.** The table is replaceable; the subproofs and the closed cyclic components are recorded as they come in an archive with an explicit deletion policy. Reconstruction at the end of the search is not the basic mechanism.
+- Cost of discovery, extraction and verification are measured separately.
+- Starting point: **serial** df-pn with TCA and explicit dependencies, checkable; parallelism comes later.
 
-### 4.6 Gestore (`manager/`)
+### 4.6 Manager (`manager/`)
 
-- Grafo persistente della parte alta, con trasposizioni unite, stato per ciascun obiettivo, e separazione netta tra **stime, ipotesi e risultati verificati**.
-- Un lavoro IGNOTO restituisce dati distinti per i figli che ha esplorato; i figli non esplorati si inizializzano con un'euristica dichiarata.
-- Il grafo del gestore può contenere cicli. La chiusura si ottiene **verificando insiemi candidati chiusi** nel grafo, non solo propagando dalle foglie. Riferimenti circolari tra lavori non valgono come attestazioni reciproche: si controllano l'unione e tutte le uscite.
-- Scelta dei nodi: ricerca a numeri di prova a livello di lavori con pre-aggiornamento (riferimento: MF-VE, Wu et al. 2013).
-- Stato su disco: registro in sola aggiunta con somme di controllo e istantanee. Operazioni ripetibili. Ogni gestore ha un identificatore di generazione; un gestore nuovo esclude i precedenti; la pubblicazione dei risultati è durevole (la rinomina atomica da sola non basta).
-- Funziona con un numero variabile di job, da uno a quattro, sullo stesso nodo o su nodi diversi.
+- Persistent graph of the upper part, with merged transpositions, state for each goal, and clean separation between **estimates, assumptions and verified results**.
+- An IGNOTO job returns distinct data for the children it explored; the unexplored children are initialised with a declared heuristic.
+- The manager's graph may contain cycles. Closure is obtained **by verifying closed candidate sets** in the graph, not only by propagating from the leaves. Circular references between jobs do not count as mutual attestations: the union and all the exits are checked.
+- Choice of nodes: proof-number search at the level of jobs with pre-update (reference: MF-VE, Wu et al. 2013).
+- State on disk: append-only ledger with checksums and snapshots. Repeatable operations. Every manager has a generation identifier; a new manager excludes the previous ones; publication of results is durable (atomic rename alone is not enough).
+- It works with a variable number of jobs, from one to four, on the same node or on different nodes.
 
-Topologia: la prima configurazione da misurare è stesso nodo, processi separati, affinità esplicita su CPU disgiunte, collocazione NUMA e memoria totale misurate. Si confrontano anche più lavori poco paralleli contro pochi lavori molto paralleli a parità di thread, e repliche per nodo NUMA delle parti più usate del database. L'alternativa su nodi diversi resta funzionante dall'inizio.
+Topology: the first configuration to measure is same node, separate processes, explicit affinity on disjoint CPUs, NUMA placement and total memory measured. Also compared are more jobs with little parallelism against few highly parallel jobs at equal threads, and per-NUMA-node replicas of the most used parts of the database. The alternative on different nodes stays working from the start.
 
-### 4.7 Certificati e conservazione
+### 4.7 Certificates and preservation
 
-- Formato versionato, definito nella fase 2: posizione iniziale, obiettivo, identificazione di regole e database (con impronte), nodi completi, mossa testimone nei nodi di X, riferimenti alle sottoprove, ranghi dove servono.
-- **Tutti i certificati da cui dipende la prova finale si conservano**, compressi e deduplicati. Quelli esplorativi non più referenziati si possono eliminare. Un'impronta non sostituisce un certificato.
-- La rigenerazione è un meccanismo di recupero: il certificato rigenerato ripassa per intero dal verificatore, e i riferimenti si aggiornano.
-- Lo scratch è copia operativa. La conservazione autorevole richiede uno spazio con politica e quota accertate.
+- Versioned format, defined in phase 2: initial position, goal, identification of rules and database (with digests), complete nodes, witness move in X's nodes, references to subproofs, ranks where needed.
+- **All the certificates on which the final proof depends are preserved**, compressed and deduplicated. Exploratory ones no longer referenced may be deleted. A digest does not replace a certificate.
+- Regeneration is a recovery mechanism: the regenerated certificate passes through the verifier again in full, and the references are updated.
+- Scratch is a working copy. Authoritative preservation requires a space with an ascertained policy and quota.
 
 ---
 
 ## 5. Roadmap
 
-Ogni fase ha criteri di uscita. "Ogni certificato prodotto passa" non basta mai da solo: i criteri includono quote di casi effettivamente risolti.
+Every phase has exit criteria. "Every certificate produced passes" is never enough on its own: the criteria include quotas of cases actually solved.
 
-### Fase 0 — Fondamenta
+### Phase 0 — Foundations
 
-Repository, compilazione, script unico che compila ed esegue tutti i test in WSL.
-Uscita: lo script passa da zero.
+Repository, compilation, single script that compiles and runs all the tests in WSL.
+Exit: the script passes from scratch.
 
-### Fase 1 — Regole
+### Phase 1 — Rules
 
-- `docs/REGOLE.md` dal regolamento FID, con esempi normativi risolti a mano.
-- Tre generatori indipendenti: `core/` (C++), `ref/` (Python), `verify/` (C++).
-- Uscita: gli esempi normativi passano in tutti e tre; perft identico dalla posizione iniziale e da posizioni costruite per ogni regola; confronto mossa per mossa su posizioni casuali; test della trasformazione T.
+- `docs/REGOLE.md` from the FID regulations, with normative examples solved by hand.
+- Three independent generators: `core/` (C++), `ref/` (Python), `verify/` (C++).
+- Exit: the normative examples pass in all three; identical perft from the initial position and from positions built for each rule; move-by-move comparison on random positions; tests of the transformation T.
 
-### Fase 2 — Semantica della prova
+### Phase 2 — Semantics of the proof
 
-- Formato dei due tipi di certificato; controllore in `verify/`.
-- Oracolo elementare a punto fisso in `ref/` per grafi piccoli.
-- Grafi scritti a mano con cicli e trasposizioni, compresi i due controesempi della revisione (ciclo con uscita perdente; coppia vinta/persa coerente ma patta).
-- Uscita: il controllore accetta i certificati giusti e respinge quelli con errori **semantici**: risposta avversaria omessa, colore scambiato, riferimento inesistente, falsa foglia di database, ciclo con uscita perdente, rango non decrescente.
+- Format of the two types of certificate; checker in `verify/`.
+- Elementary fixed-point oracle in `ref/` for small graphs.
+- Hand-written graphs with cycles and transpositions, including the two counterexamples of the review (cycle with a losing exit; won/lost pair coherent but drawn).
+- Exit: the checker accepts the right certificates and rejects those with **semantic** errors: omitted opponent reply, swapped colour, non-existent reference, false database leaf, cycle with a losing exit, non-decreasing rank.
 
-### Fase 3 — Database
+### Phase 3 — Database
 
-- Punti di 4.4; `egdb_raw/`; `retro/` e confronto con Kingsrow.
-- Scansione di coerenza: prima su pochi pezzi, poi misura di velocità, poi **avvio sull'intero database appena il lettore è stabile**. Nessun risultato finale è accettato prima che sia completa.
-- Prime prove sul cluster: memoria reale, comportamento con più processi.
-- Uscita: accordo totale con `retro/` fino a N pezzi; lettore su Linux con i 10 pezzi; dominio specificato e testato; scansione completa in corso o conclusa.
+- Points of 4.4; `egdb_raw/`; `retro/` and comparison with Kingsrow.
+- Coherence scan: first on few pieces, then speed measurement, then **start on the whole database as soon as the reader is stable**. No final result is accepted before it is complete.
+- First tests on the cluster: real memory, behaviour with several processes.
+- Exit: total agreement with `retro/` up to N pieces; reader on Linux with the 10 pieces; domain specified and tested; complete scan in progress or concluded.
 
-### Fase 4 — Risolutore di base e gestore minimo
+### Phase 4 — Base solver and minimal manager
 
-- df-pn seriale con TCA, dipendenze esplicite, archivio dei testimoni.
-- Gestore minimo, salvataggi, archivio delle prove; ripartenza con risultati duplicati o obsoleti.
-- Insiemi con verità indipendente: posizioni piccole risolte da `retro/` e dall'oracolo a punto fisso; ablazione del database (posizioni a k pezzi con database limitato a k−m).
-- Uscita: entrambi gli esiti (NON_PERDE e PERDE) certificati sugli insiemi; quota prestabilita di casi risolti; nessuna discordanza; un sottoalbero piccolo provato da zero al certificato, verificato su una macchina senza lo stato della ricerca, sopravvivendo a interruzioni forzate.
+- Serial df-pn with TCA, explicit dependencies, witness archive.
+- Minimal manager, backups, proof archive; restart with duplicate or obsolete results.
+- Sets with independent truth: small positions solved by `retro/` and by the fixed-point oracle; database ablation (positions with k pieces with database limited to k−m).
+- Exit: both outcomes (NON_PERDE and PERDE) certified on the sets; preset quota of solved cases; no discrepancy; a small subtree proved from scratch to the certificate, verified on a machine without the search state, surviving forced interruptions.
 
-### Fase 5 — Laboratorio degli algoritmi
+### Phase 5 — Algorithm laboratory
 
-Scopo: trovare, misurando, la configurazione più veloce che resti corretta, e misurare i parametri che determinano il costo dell'intera prova. È la fase in cui si investe di più in sperimentazione. Comprende piccoli cicli di prova sul cluster fin dall'inizio.
+Purpose: find, by measuring, the fastest configuration that remains correct, and measure the parameters that determine the cost of the whole proof. It is the phase in which most is invested in experimentation. It includes small test cycles on the cluster from the start.
 
-**Insiemi di prova**
+**Test sets**
 
-| Nome | Contenuto | Ruolo |
+| Name | Content | Role |
 |---|---|---|
-| V — verità indipendente | Posizioni piccole con valore da `retro/` e dall'oracolo | correttezza |
-| A — ablazione | Posizioni a k pezzi con database limitato a k−m | correttezza e difficoltà regolabile |
-| B — frontiera | Posizioni reali da 11 a 16 pezzi con database completo | costo di chiusura vicino ai finali |
-| C — obblighi reali | Obblighi di prova veri dalla radice, anche lontani dai 10 pezzi e con risposte avversarie sfavorevoli alla guida | validità delle scelte per la prova intera |
-| H — tenuto da parte | Campione come B e C, mai usato per scegliere varianti | giudizio finale |
+| V — independent truth | Small positions with value from `retro/` and from the oracle | correctness |
+| A — ablation | Positions with k pieces with database limited to k−m | correctness and adjustable difficulty |
+| B — frontier | Real positions from 11 to 16 pieces with complete database | closure cost near the endgames |
+| C — real obligations | True proof obligations from the root, also far from 10 pieces and with opponent replies unfavourable to the guide | validity of the choices for the whole proof |
+| H — held out | Sample like B and C, never used to choose variants | final judgement |
 
-Stratificazione: obiettivo, tipo di risultato, catture e minacce, mobilità, dame, cicli, trasposizioni, costo osservato. I campioni si separano per apertura e per famiglie di trasposizioni e simmetrie, per evitare contaminazione tra insiemi. L'accordo tra varianti non è verità: lo è un certificato verificato.
+Stratification: goal, type of result, captures and threats, mobility, kings, cycles, transpositions, observed cost. The samples are separated by opening and by families of transpositions and symmetries, to avoid contamination between sets. Agreement between variants is not truth: a verified certificate is.
 
-**Misure**
+**Measurements**
 
-- Principale: tempo fino al certificato **verificato**, comprese estrazione e letture reali dei dati, a parità di hardware e di memoria.
-- Curve "posizioni risolte entro il budget" e consumo totale di risorse. Le posizioni non risolte restano nel conto; eventuali penalità per i fuori tempo sono dichiarate come tali.
-- Secondarie: nodi, nodi al secondo per core, letture del database, memoria, accelerazione a 1/7/14/28/56/112 thread, lavoro scartato, dimensione dei certificati.
-- Cache fredde e calde distinte; esperimenti paralleli ripetuti; incertezza stimata per famiglie di posizioni, non per posizioni singole.
+- Main: time to the **verified** certificate, including extraction and real data reads, at equal hardware and memory.
+- Curves "positions solved within the budget" and total resource consumption. Unsolved positions stay in the count; any penalties for timeouts are declared as such.
+- Secondary: nodes, nodes per second per core, database reads, memory, speedup at 1/7/14/28/56/112 threads, discarded work, certificate size.
+- Cold and warm caches distinguished; parallel experiments repeated; uncertainty estimated by families of positions, not by single positions.
 
-**Ipotesi e candidati** (ognuno misurato, oppure scartato con motivazione scritta)
+**Hypotheses and candidates** (each one measured, or discarded with a written justification)
 
-| Ipotesi | Candidati |
+| Hypothesis | Candidates |
 |---|---|
-| Migliore ordinamento | inizializzazione euristica dei numeri (df-pn+); brevi ricerche ausiliarie; valutazione a mano contro piccola rete su CPU; libro di Kingsrow come suggerimento non fidato; Expected Work Search (probabilità di successo e costo atteso) come concorrente del df-pn; focused df-pn con ampliamento progressivo |
-| Meno riesplorazione | 1+ε; politica di sostituzione della tabella; riuso di sottoprove tra lavori; riuso di prove simili per simulazione; PN²; DeepPN |
-| Migliore gestione dei cicli | schema GHI completo (Kishimoto–Müller); chiusura esplicita di componenti cicliche; SNDA e conteggi pesati |
-| Minore costo delle letture | cache e decompressione del database; ricodifica in memoria delle parti più usate; costo delle posizioni escluse al confine; generatore di mosse; disposizione della tabella; pagine grandi; prefetch |
-| Migliore distribuzione del lavoro | numeri di prova virtuali (Kaneko); SPDFPN; livello dei lavori con MF-VE; schema di Čížek 2025; granularità adattiva dei lavori; due livelli di parallelismo; NUMA; 56 contro 112 thread |
-| Alternative di famiglia | alfa-beta esatto per alcune classi di lavori; ibrido come in Chinook; due obiettivi insieme contro due ricerche separate; MCTS con rete del costo di prova |
+| Better ordering | heuristic initialisation of the numbers (df-pn+); short auxiliary searches; hand-written evaluation against a small network on CPU; Kingsrow book as untrusted suggestion; Expected Work Search (probability of success and expected cost) as a competitor of df-pn; focused df-pn with progressive widening |
+| Less re-exploration | 1+ε; table replacement policy; reuse of subproofs between jobs; reuse of similar proofs by simulation; PN²; DeepPN |
+| Better cycle handling | complete GHI scheme (Kishimoto–Müller); explicit closure of cyclic components; SNDA and weighted counts |
+| Lower cost of reads | database cache and decompression; in-memory re-encoding of the most used parts; cost of excluded positions at the boundary; move generator; table layout; huge pages; prefetch |
+| Better work distribution | virtual proof numbers (Kaneko); SPDFPN; job level with MF-VE; Čížek 2025 scheme; adaptive job granularity; two levels of parallelism; NUMA; 56 against 112 threads |
+| Family alternatives | exact alpha-beta for some classes of jobs; hybrid as in Chinook; two goals together against two separate searches; MCTS with a proof-cost network |
 
-Priorità iniziali (dalla revisione): ordinamento economico con 1+ε; riuso delle sottoprove e politica della tabella; granularità dei lavori con NUMA e cache; EWS. Una rete appresa ha un bersaglio coerente con la sua ipotesi: valore V/P/S, distanza dal database e costo di certificazione sono quantità diverse, e i costi osservati sono censurati.
+Initial priorities (from the review): cheap ordering with 1+ε; reuse of subproofs and table policy; job granularity with NUMA and cache; EWS. A learned network has a target consistent with its hypothesis: W/L/D value, distance from the database and certification cost are different quantities, and the observed costs are censored.
 
-Scartati in partenza: tagli euristici usati come fatti dimostrati; calcolo esatto dei numeri di prova minimi su grafi generali come nucleo; riduzioni specifiche di altri giochi; un grande sistema con addestramento continuo su GPU.
+Discarded from the outset: heuristic cuts used as proved facts; exact computation of minimal proof numbers on general graphs as the core; reductions specific to other games; a large system with continuous training on GPU.
 
-**Protocollo**
+**Protocol**
 
-- Ogni esperimento: ipotesi scritta prima, configurazione riproducibile, risultati in `lab/risultati/`.
-- Si provano anche le interazioni tra modifiche, non solo le modifiche singole.
-- Una modifica entra nel riferimento se migliora la misura principale oltre il rumore senza rompere test di correttezza.
-- Tutti i certificati prodotti passano dal verificatore.
-- Chiusura: lista esaurita, oppure guadagni delle ultime modifiche sotto una soglia fissata all'inizio; poi verifica conclusiva su C e H.
+- Every experiment: hypothesis written beforehand, reproducible configuration, results in `lab/risultati/`.
+- Interactions between changes are also tested, not only single changes.
+- A change enters the reference if it improves the main measurement beyond the noise without breaking correctness tests.
+- All certificates produced pass through the verifier.
+- Closure: list exhausted, or gains of the latest changes below a threshold fixed at the start; then a concluding check on C and H.
 
-Uscita: rapporto del laboratorio; configurazione congelata; valori misurati di velocità, efficienza parallela e costo di chiusura in funzione della distanza dal database.
+Exit: laboratory report; frozen configuration; measured values of speed, parallel efficiency and closure cost as a function of the distance from the database.
 
-### Fase 6 — Gestore completo e operazioni
+### Phase 6 — Complete manager and operations
 
-- Gestore completo, provato con guasti iniettati (lavori persi, risultati duplicati, file troncati, due gestori contemporanei).
-- Script PBS: risorse dichiarate, arresto ordinato prima del limite, rilancio controllato con file di arresto e tetto ai rilanci.
-- Disposizione dei dati e conservazione autorevole dei certificati.
-- Uscita: prova completa di un sottoalbero sul cluster con interruzioni reali.
+- Complete manager, tested with injected faults (lost jobs, duplicate results, truncated files, two simultaneous managers).
+- PBS scripts: declared resources, orderly stop before the limit, controlled relaunch with stop file and cap on relaunches.
+- Data layout and authoritative preservation of the certificates.
+- Exit: complete proof of a subtree on the cluster with real interruptions.
 
-### Fase 7 — Pilota e decisione
+### Phase 7 — Pilot and decision
 
-Misure sul cluster con la configurazione congelata. Uscita: rapporto con proiezione del costo e decisione esplicita tra procedere, cercare più potenza, tornare al laboratorio, fermarsi.
+Measurements on the cluster with the frozen configuration. Exit: report with projection of the cost and explicit decision between proceeding, seeking more power, returning to the laboratory, stopping.
 
-### Fase 8 — Campagna
+### Phase 8 — Campaign
 
-Prova di G_Bianco e G_Nero dalla posizione iniziale. Monitoraggio: parti chiuse contro aperte, ritmo di chiusura, lavoro scartato. Nessuna "percentuale di completamento" derivata dai numeri di prova.
+Proof of G_White and G_Black from the initial position. Monitoring: closed parts against open ones, closure rate, discarded work. No "completion percentage" derived from the proof numbers.
 
-### Fase 9 — Verifica finale e pubblicazione
+### Phase 9 — Final verification and publication
 
-Ricontrollo completo su una macchina diversa, senza lo stato della ricerca; pacchetto di riproducibilità; rapporto; citazione del cluster come richiesto da chi lo gestisce.
-
----
-
-## 6. Come si lavora con gli agenti
-
-- Ogni compito ha una scheda: scopo, file che può toccare, test di accettazione, cose vietate (cluster, download, cancellazioni fuori dalla propria cartella).
-- I test di accettazione sono oracoli esterni all'autore.
-- Il codice della base fidata è riletto da un secondo agente che riceve specifica e codice, non la spiegazione dell'autore.
-- Le implementazioni indipendenti sono scritte da agenti che non vedono il codice l'una dell'altra.
-- Revisione esterna (Astra) su codice e risultati: solo quando la chiede il committente. Il coordinatore la propone alle chiusure di fase, non la avvia da sé.
-- Controllo di versione con git locale.
+Complete recheck on a different machine, without the search state; reproducibility package; report; citation of the cluster as requested by those who run it.
 
 ---
 
-## 7. Rischi principali
+## 6. How we work with the agents
 
-| Rischio | Effetto | Contromisura |
+- Every task has a sheet: purpose, files it may touch, acceptance tests, forbidden things (cluster, downloads, deletions outside its own folder).
+- The acceptance tests are oracles external to the author.
+- The code of the trusted base is reviewed by a second agent that receives specification and code, not the author's explanation.
+- Independent implementations are written by agents that do not see each other's code.
+- External review (Astra) of code and results: only when the client asks for it. The coordinator proposes it at phase closures, does not start it on its own.
+- Version control with local git.
+
+---
+
+## 7. Main risks
+
+| Risk | Effect | Countermeasure |
 |---|---|---|
-| Regole sbagliate | Prova di un altro gioco | Norma FID con esempi; tre implementazioni; scansione del database con le nostre regole |
-| Database non leggibile su Linux o non utilizzabile | Blocco | Lettore proprio; contatto con l'autore; in ultima istanza database proprio |
-| Posizioni escluse dal database trattate male | Certificati falsi o scansione inutile | Dominio esplicito; posizioni escluse mai foglie; test dedicati |
-| Errore nella ricerca | Lavoro sprecato | Certificati e verificatore |
-| Errore nella base fidata | Dimostrazione falsa | Base piccola, confine esplicito, implementazioni indipendenti, revisione |
-| Errori hardware | Dati corrotti | Somme di controllo; ricontrollo finale su macchina diversa |
-| Certificati troppo grandi per il disco | Prova non conservabile | Misura precoce della dimensione; deduplicazione; spazio autorevole da accertare |
-| Costo totale troppo alto | Progetto non concluso | Laboratorio e pilota prima della campagna; decisione esplicita |
-| Pochi rami difficili dominano | Proiezioni sbagliate | Insiemi C e H; dati censurati; ritmo di chiusura |
-| Scratch cancellato | Perdita di dati | Scratch solo come copia operativa |
+| Wrong rules | Proof of another game | FID norm with examples; three implementations; database scan with our rules |
+| Database not readable on Linux or not usable | Blockage | Own reader; contact with the author; as a last resort own database |
+| Positions excluded from the database handled badly | False certificates or useless scan | Explicit domain; excluded positions never leaves; dedicated tests |
+| Error in the search | Wasted work | Certificates and verifier |
+| Error in the trusted base | False proof | Small base, explicit boundary, independent implementations, review |
+| Hardware errors | Corrupted data | Checksums; final recheck on a different machine |
+| Certificates too large for the disk | Proof not preservable | Early measurement of the size; deduplication; authoritative space to be ascertained |
+| Total cost too high | Project not concluded | Laboratory and pilot before the campaign; explicit decision |
+| A few difficult branches dominate | Wrong projections | Sets C and H; censored data; closure rate |
+| Scratch deleted | Data loss | Scratch only as a working copy |
 
 ---
 
-## 8. Punti ancora aperti
+## 8. Points still open
 
-1. Quarta priorità di cattura con più dame: `REGOLE.md` adotta il confronto lessicografico. Resta da scoprire quale regola ha usato Kingsrow per costruire il database; lo decide la scansione di 2.5, e un'eventuale domanda alla FID o all'autore.
-2. Dominio esatto del database di Kingsrow e comportamento della libreria fuori dominio.
-3. Dimensione dei certificati finali rispetto al disco disponibile.
-4. Spazio di conservazione autorevole.
-5. Da verificare sulle fonti prima di implementarli: il risultato di completezza di df-pn con TCA (Franz et al., IJCAI 2022) ed Expected Work Search (Randall et al., IJCAI 2024), entrambi segnalati dalla revisione e non ancora letti dal coordinatore.
-
----
-
-## 8 bis. Decisioni prese dopo la specifica dei certificati
-
-1. `REGOLE.md` si congela alla chiusura della fase 3, quando il confronto con il database ha chiarito la quarta priorità di cattura. Da lì in poi i certificati ne portano l'impronta; ogni modifica successiva è una nuova versione delle regole.
-2. Il formato del rapporto della scansione di coerenza si definisce nella fase 3. Nella versione 1 il controllore stampa le premesse su cui poggia il risultato e non legge il rapporto.
-3. Come certificare le sconfitte del database (necessario solo se il gioco risultasse vinto) resta rinviato.
-4. Le impronte dei file del database si ricalcolano solo nella verifica completa; nei controlli ordinari basta il manifesto registrato.
-5. L'identità del generatore di mosse del produttore è solo informativa.
-6. Niente formato binario per i grafi astratti; la compressione del testimone si valuta dopo aver misurato la dimensione dei certificati; il registro per la modalità incrementale si definisce con il gestore; certificati dello stesso insieme dichiarano lo stesso database.
-7. La modalità di controllo a ordinamento esterno, per certificati più grandi della memoria, è specificata ma si implementa quando le dimensioni misurate la rendono necessaria.
+1. Fourth capture priority with several kings: `REGOLE.md` adopts the lexicographic comparison. It remains to be discovered which rule Kingsrow used to build the database; the scan of 2.5 decides it, and a possible question to the FID or to the author.
+2. Exact domain of the Kingsrow database and behaviour of the library outside the domain.
+3. Size of the final certificates relative to the available disk.
+4. Authoritative preservation space.
+5. To be checked on the sources before implementing them: the completeness result of df-pn with TCA (Franz et al., IJCAI 2022) and Expected Work Search (Randall et al., IJCAI 2024), both flagged by the review and not yet read by the coordinator.
 
 ---
 
-## 8 ter. Decisioni prese dopo la specifica del risolutore (`docs/RISOLUTORE.md`)
+## 8 bis. Decisions taken after the certificate specification
 
-1. Il progresso sui cicli è garantito dalla guardia di stallo con chiusura esplicita del grafo esplorato; TCA serve all'efficienza. Il risultato di completezza attribuito dalla revisione a Franz et al. 2022 resta non verificato e non è usato.
-2. Modalità predefinita dei lavori: `indizi`. `PERDE_INDIZIO` guida soltanto e non entra in nessun certificato. La modalità `certo` serve all'insieme di ablazione.
-3. Soglie minime dei casi risolti nella fase 4: 100% sull'insieme V; almeno 95% e 80% per strato sull'insieme A con m = 1 e m = 2; almeno 1000 certificati NON_PERDE e 300 PERDE.
-4. I certificati di ablazione dichiarano l'identità del database completo: espandere una foglia valida è sempre lecito, quindi il controllore con il database completo li accetta.
-5. Il criterio di uscita della fase 4 non richiede premesse di coerenza già scaricate: i certificati con foglie oltre il punto raggiunto dalla scansione portano la premessa dichiarata.
-6. Certificati condizionati alla radice del lavoro: estensione successiva, non nella base.
-7. Se l'archivio dei testimoni supera il budget di memoria, il lavoro termina con IGNOTO; una politica di eliminazione si valuta nel laboratorio.
-8. Soglia tra formato testo e binario dei certificati: 10^6 record. Una cartella di stato del gestore per ciascun obiettivo.
-9. `egdb/` (accesso veloce non fidato) usa le posizioni escluse solo per inizializzare i numeri di prova: non le tratta mai come foglie.
+1. `REGOLE.md` is frozen at the closure of phase 3, when the comparison with the database has clarified the fourth capture priority. From then on the certificates carry its digest; every later change is a new version of the rules.
+2. The format of the coherence scan report is defined in phase 3. In version 1 the checker prints the premises on which the result rests and does not read the report.
+3. How to certify the database losses (needed only if the game turned out to be won) remains postponed.
+4. The digests of the database files are recomputed only in the complete verification; in ordinary checks the recorded manifest is enough.
+5. The identity of the producer's move generator is only informative.
+6. No binary format for abstract graphs; compression of the witness is evaluated after measuring the size of the certificates; the ledger for incremental mode is defined with the manager; certificates of the same set declare the same database.
+7. The external-sort checking mode, for certificates larger than memory, is specified but is implemented when the measured sizes make it necessary.
 
 ---
 
-## 8 quater. Decisioni sulla verifica del database (14 novembre 2026)
+## 8 ter. Decisions taken after the solver specification (`docs/SOLVER.md`)
 
-Fatti misurati (dettagli in `docs/SCANSIONE_VELOCE.md` e `docs/RISULTATI_SCANSIONE.md`):
-
-- Fino a 8 pezzi la scansione di coerenza completa è fattibile in ore (500.000–1.000.000 di posizioni al secondo per thread).
-- A 9 e 10 pezzi no: nelle fette con pedine e dame le zone di posizioni escluse (prese possibili) formano grafi di espansione da milioni di nodi; la velocità scende a circa 11.000 posizioni al secondo per thread, cioè mesi di cluster per i 10 pezzi, con unità che superano i limiti.
-- Non risulta alcuna verifica indipendente pubblicata del database italiano di Gilbert.
-
-Decisioni dell'utente:
-
-1. **2–8 pezzi: scansione completa**, sul database completo, modalità senza simmetria. Scarica la premessa di coerenza fino a 8 pezzi.
-2. **9–10 pezzi: si verifica solo ciò che la dimostrazione usa.** Le etichette di Kingsrow a 9 e 10 pezzi restano indizi: una foglia della dimostrazione con 9 o 10 pezzi va sostenuta da un certificato che prosegue dentro la zona a 9–10 pezzi (guidato dalle etichette, senza ricerca) fino a posizioni con al più 8 pezzi, dove la coerenza è scaricata. Quanto è grande questo insieme si misura nella prova pilota (fase 7).
-3. **Riserva**: se l'insieme di cui al punto 2 risulta troppo grande, il risultato si enuncia con la premessa esplicita «le etichette di Kingsrow a 9 e 10 pezzi sono coerenti», non scaricata, e la coerenza è verificata fino a 8 pezzi. La premessa resta dichiarata nei certificati e potrà essere scaricata in seguito.
-4. La scansione completa a 9–10 pezzi con un procedimento diverso (risolvere una sola volta le zone escluse di ogni finestra, nell'ordine delle configurazioni delle pedine) e l'uso nella prova del solo database a 8 pezzi non sono perseguiti ora.
-
-**Aggiornamento dello stesso giorno (decisione dell'utente, che sostituisce i punti 2 e 3 quanto all'ordine dei lavori):** durante la ricerca della soluzione **ci si fida del database a 9 e 10 pezzi**. La dimostrazione si ferma alle foglie con al più 10 pezzi e porta la premessa esplicita «le etichette di Kingsrow a 9 e 10 pezzi sono coerenti», non scaricata; la coerenza è verificata fino a 8 pezzi. La verifica delle foglie a 9–10 pezzi effettivamente usate (punto 2) si valuta **dopo** aver trovato la soluzione, e solo allora si scrive lo strumento che la realizza.
-
-Conseguenze per il progetto: lo strumento che prolunga i certificati dentro la zona a 9–10 pezzi **non è in programma prima della soluzione**; i certificati continuano a dichiarare la premessa di coerenza con l'identità del database completo, così che resti chiaro che cosa è assunto; il gestore tiene il conto delle foglie a 9–10 pezzi usate dalla dimostrazione (costa nulla e serve per decidere dopo); `riepilogo` della scansione va usato con `--pezzi 8`; il risultato finale si enuncia come «patta, con la coerenza del database verificata fino a 8 pezzi e assunta a 9 e 10», finché la verifica successiva non toglie la premessa.
+1. Progress on cycles is guaranteed by the stall guard with explicit closure of the explored graph; TCA serves efficiency. The completeness result attributed by the review to Franz et al. 2022 remains unverified and is not used.
+2. Default mode of the jobs: `indizi`. `PERDE_INDIZIO` ("loses, as a hint") only guides and enters no certificate. The `certo` mode serves the ablation set.
+3. Minimum thresholds of solved cases in phase 4: 100% on set V; at least 95% and 80% per stratum on set A with m = 1 and m = 2; at least 1000 NON_PERDE and 300 PERDE certificates.
+4. Ablation certificates declare the identity of the complete database: expanding a valid leaf is always allowed, so the checker with the complete database accepts them.
+5. The exit criterion of phase 4 does not require coherence premises already discharged: certificates with leaves beyond the point reached by the scan carry the declared premise.
+6. Certificates conditional on the root of the job: later extension, not in the base.
+7. If the witness archive exceeds the memory budget, the job ends with IGNOTO; a deletion policy is evaluated in the laboratory.
+8. Threshold between text and binary format of the certificates: 10^6 records. One manager state folder for each goal.
+9. `egdb/` (untrusted fast access) uses the excluded positions only to initialise the proof numbers: it never treats them as leaves.
 
 ---
 
-## 9. Esito della revisione 1 (Astra)
+## 8 quater. Decisions on the verification of the database (14 November 2026)
 
-Tutti i sedici punti sono stati accolti. In sintesi:
+Measured facts (details in `docs/COHERENCE_SCAN_FAST.md` and `docs/COHERENCE_SCAN_RESULTS.md`):
 
-| # | Rilievo | Modifica |
+- Up to 8 pieces the complete coherence scan is feasible in hours (500,000–1,000,000 positions per second per thread).
+- At 9 and 10 pieces it is not: in the slices with men and kings the zones of excluded positions (captures possible) form expansion graphs of millions of nodes; the speed drops to about 11,000 positions per second per thread, that is months of cluster for the 10 pieces, with units that exceed the limits.
+- No published independent verification of Gilbert's Italian database is known.
+
+Decisions of the user:
+
+1. **2–8 pieces: complete scan**, on the complete database, mode without symmetry. It discharges the coherence premise up to 8 pieces.
+2. **9–10 pieces: only what the proof uses is verified.** The Kingsrow labels at 9 and 10 pieces remain hints: a leaf of the proof with 9 or 10 pieces must be supported by a certificate that continues inside the 9–10 piece zone (guided by the labels, without search) down to positions with at most 8 pieces, where coherence is discharged. How large this set is is measured in the pilot test (phase 7).
+3. **Fallback**: if the set referred to in point 2 turns out to be too large, the result is stated with the explicit premise «the Kingsrow labels at 9 and 10 pieces are coherent», not discharged, and coherence is verified up to 8 pieces. The premise stays declared in the certificates and can be discharged later.
+4. The complete scan at 9–10 pieces with a different procedure (resolving the excluded zones of each window only once, in the order of the man configurations) and the use in the proof of the 8-piece database alone are not pursued now.
+
+**Update of the same day (decision of the user, which replaces points 2 and 3 as to the order of the work):** during the search for the solution **the 9- and 10-piece database is trusted**. The proof stops at leaves with at most 10 pieces and carries the explicit premise «the Kingsrow labels at 9 and 10 pieces are coherent», not discharged; coherence is verified up to 8 pieces. The verification of the 9–10 piece leaves actually used (point 2) is evaluated **after** having found the solution, and only then is the tool that carries it out written.
+
+Consequences for the project: the tool that extends the certificates inside the 9–10 piece zone **is not scheduled before the solution**; the certificates continue to declare the coherence premise with the identity of the complete database, so that it remains clear what is assumed; the manager keeps count of the 9–10 piece leaves used by the proof (it costs nothing and serves to decide later); the scan's `riepilogo` must be used with `--pezzi 8`; the final result is stated as «draw, with the coherence of the database verified up to 8 pieces and assumed at 9 and 10», until the later verification removes the premise.
+
+---
+
+## 9. Outcome of review 1 (Astra)
+
+All sixteen points were accepted. In summary:
+
+| # | Finding | Change |
 |---|---|---|
-| 1 | Il ramo FALSO non aveva garanzie; etichette di sconfitta del database non certificate | Tre stati; certificato con ranghi per PERDE; PERDE non certificato solo come indizio (2.2, 2.3) |
-| 2 | Le posizioni escluse non si risolvono con le sole catture | Dominio esplicito; posizioni escluse mai foglie; scansione attraverso le escluse (2.5) |
-| 3 | La condizionalità deve propagarsi | Dipendenze esplicite propagate; solo risultati incondizionati condivisi (2.3) |
-| 4 | Priorità di cattura ambigue; Kingsrow non è arbitro | Norma FID; priorità come confronto ordinato (2.1) |
-| 5 | Lo scambio dei colori trasforma anche l'obiettivo | Canonizzazione della coppia posizione–obiettivo (4.3) |
-| 6 | Variante senza contatori da dichiarare | Definizione del gioco e trasferimento della patta (1) |
-| 7 | Indipendenza del verificatore aggirabile dall'adattatore | `egdb_raw/` senza mosse; ogni controllo semantico con `verify/` (2.4, 4.2) |
-| 8 | Impronte non sono certificati | Conservazione di tutti i certificati finali (4.7) |
-| 9 | Estrazione a fine ricerca fragile | Archivio dei testimoni separato (4.5) |
-| 10 | Contratto gestore–lavoratori insufficiente per un grafo | Dati per figlio; verifica di insiemi chiusi nel grafo (4.6) |
-| 11 | Cicli da non rinviare al laboratorio | TCA nel risolutore di base (2.3, fase 4) |
-| 12 | Topologia: condivisioni non garantite | Proprietà da misurare; affinità esplicita; job variabili (4.4, 4.6) |
-| 13 | Insiemi di prova senza verità indipendente né campione finale | Insiemi V e H; stratificazione (fase 5) |
-| 14 | Misure dei non risolti e criterio di accettazione | Curve entro budget; parità di memoria; interazioni (fase 5) |
-| 15 | Candidati mancanti | EWS, focused df-pn, riuso di prove, DeepPN; laboratorio per ipotesi (fase 5) |
-| 16 | Ordine delle fasi | Semantica della prova prima del risolutore; verificatore con le regole; scansione del database anticipata; gestore minimo prima del laboratorio (5) |
+| 1 | The FALSE branch had no guarantees; database loss labels not certified | Three states; certificate with ranks for PERDE; uncertified PERDE only as a hint (2.2, 2.3) |
+| 2 | Excluded positions are not resolved with captures alone | Explicit domain; excluded positions never leaves; scan through the excluded ones (2.5) |
+| 3 | Conditionality must propagate | Explicit propagated dependencies; only unconditional results shared (2.3) |
+| 4 | Ambiguous capture priorities; Kingsrow is not the arbiter | FID norm; priorities as an ordered comparison (2.1) |
+| 5 | The colour swap also transforms the goal | Canonicalisation of the position–goal pair (4.3) |
+| 6 | Counter-free variant to be declared | Definition of the game and transfer of the draw (1) |
+| 7 | Independence of the verifier circumventable through the adapter | `egdb_raw/` without moves; every semantic check with `verify/` (2.4, 4.2) |
+| 8 | Digests are not certificates | Preservation of all final certificates (4.7) |
+| 9 | Extraction at the end of the search fragile | Separate witness archive (4.5) |
+| 10 | Manager–workers contract insufficient for a graph | Per-child data; verification of closed sets in the graph (4.6) |
+| 11 | Cycles not to be postponed to the laboratory | TCA in the base solver (2.3, phase 4) |
+| 12 | Topology: sharing not guaranteed | Properties to be measured; explicit affinity; variable jobs (4.4, 4.6) |
+| 13 | Test sets without independent truth or final sample | Sets V and H; stratification (phase 5) |
+| 14 | Measurements of the unsolved and acceptance criterion | Curves within budget; equal memory; interactions (phase 5) |
+| 15 | Missing candidates | EWS, focused df-pn, reuse of proofs, DeepPN; laboratory by hypothesis (phase 5) |
+| 16 | Order of the phases | Semantics of the proof before the solver; verifier with the rules; database scan brought forward; minimal manager before the laboratory (5) |
 
-Una precisazione del coordinatore sul punto 4: l'accordo con Kingsrow sui valori non decide le regole, ma la scansione completa di 2.5 fatta con le nostre regole rende la prova indipendente dalle regole usate da Kingsrow.
+A clarification by the coordinator on point 4: agreement with Kingsrow on the values does not decide the rules, but the complete scan of 2.5 done with our rules makes the proof independent of the rules used by Kingsrow.

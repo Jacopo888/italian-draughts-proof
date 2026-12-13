@@ -1,4 +1,4 @@
-# Step 2, third arm (docs/GARA_MOSSE_X.md §4): the split with the lines taken in Kingsrow's order (DAMA_GARA_ELENCO),
+# Step 2, third arm (docs/worklog/X_MOVE_RACE.md §4): the split with the lines taken in Kingsrow's order (DAMA_GARA_ELENCO),
 # same settings as plan2 (12 G cap, 48 GiB, 28 cores).
 s178_kr 178 - 5 cap=12000000000 env=DAMA_GARA_DIVISA=1 env=DAMA_GARA_ELENCO=$SRC/tools/gara/kr_ordine_178.txt
 s134_kr 134 - 5 cap=12000000000 env=DAMA_GARA_DIVISA=1 env=DAMA_GARA_ELENCO=$SRC/tools/gara/kr_ordine_134.txt

@@ -1,4 +1,4 @@
-# docs/PUNTA_MOTORE.md, job 8 (label punta, SOL_FULLDB=1, 28 cores, idle node): the grain of the
+# docs/worklog/ENGINE_DIAGNOSIS.md, job 8 (label punta, SOL_FULLDB=1, 28 cores, idle node): the grain of the
 # division and the guide by pieces inside the manager, on the hard rungs of 14-18 pieces
 # (manager/bench/minipilota_scala_dure.txt, eight minutes each).
 #   nuovo    --resoconto leggero --perdite indizio, largest budget of a job 32 B0;

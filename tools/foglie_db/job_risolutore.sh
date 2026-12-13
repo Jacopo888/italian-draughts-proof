@@ -1,5 +1,5 @@
 # The project's serial solver on the 200 + 200 leaves sampled in job 37713, with the 2-8 piece database only
-# (docs/FOGLIE_9_10.md 5). On cpu03:
+# (docs/LEAVES_9_10.md 5). On cpu03:
 #   SOL_FULLDB=1 SOL_HOST=cpu03 scripts/cluster/sol_lungo.sh foglie-w 28 360 190 tools/foglie_db/job_risolutore.sh solver core egdb egdb_raw verify docs tools
 #
 # Per leaf: dama_solver risolvi --obiettivo W (the goal of the NON_PERDE W certificate holding the leaf record) in

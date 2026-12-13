@@ -1,4 +1,4 @@
-# Large targets of docs/GESTORE_PER_IL_PILOTA.md with the recommended search options
+# Large targets of docs/worklog/MANAGER_FOR_THE_PILOT.md with the recommended search options
 # (`raccomandata`): l1-l3 of minipilota_grandi.txt and two larger ones (job 36599: no
 # single job of 10^7 expansions solves them, with either initialisation).
 # name  FEN  goal  initialisation  B0  R  D  minutes

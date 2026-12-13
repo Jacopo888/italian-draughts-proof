@@ -1,4 +1,4 @@
-// Book hints as untrusted guidance (docs/LIBRO_COME_GUIDA.md; libro_guida.hpp).
+// Book hints as untrusted guidance (docs/worklog/BOOK_AS_GUIDE.md; libro_guida.hpp).
 #include "libro_guida.hpp"
 
 #include "search.hpp"  // read_bounded_regular_file

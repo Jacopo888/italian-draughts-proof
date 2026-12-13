@@ -1,4 +1,4 @@
-"""docs/CAMPAGNA.md 35: the Black campaign on two nodes (four PBS jobs: a guide and a helper per node).
+"""docs/CAMPAIGN.md 35: the Black campaign on two nodes (four PBS jobs: a guide and a helper per node).
 
 - `dividi`: two shard states from one initial state, disjoint halves of the skeleton's exits (`bersagli.txt`), dealt
   alternately after sorting by piece count (the only cost proxy known before stage 1) and then by SHA-256 of the FEN

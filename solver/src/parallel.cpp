@@ -50,7 +50,7 @@ ParallelTeam::ParallelTeam(Session& main) : main_(main), local_cfg_(main.cfg) {
         workers_.back()->available = i != 0;
     }
     ends_ = std::make_unique<std::array<std::atomic<u64>, 2 * EndKinds>[]>(workers_.size());
-    // Measurement options of docs/GARA_MOSSE_X.md, on the leader's own session only.
+    // Measurement options of docs/worklog/X_MOVE_RACE.md, on the leader's own session only.
     Session& lead = *workers_.front()->search;
     if (const char* v = std::getenv("DAMA_GARA_RADICE"); v && *v) {
         if (workers_.size() < 2) throw InternalError("DAMA_GARA_RADICE needs a team (--threads >= 2)");
@@ -435,7 +435,7 @@ void ParallelTeam::line_numbers(unsigned line, const Key& move, u64 pn, u64 dn) 
     line_views_[line] = LineView{move, pn, dn, true};
 }
 
-// Trace only (docs/GARA_MOSSE_X.md §5c): what the team holds for position k, read under its shard's lock (then the
+// Trace only (docs/worklog/X_MOVE_RACE.md §5c): what the team holds for position k, read under its shard's lock (then the
 // bucket's, the order of split_review). 'P' proved for X (archive NON_PERDE, or a table copy / terminal good for X),
 // 'R' refuted for certain (archive PERDE, or a copy / terminal lost for X), 'I' hint, 'A' open (pn, dn of the entry),
 // '-' not in the table.
@@ -1129,7 +1129,7 @@ void ParallelTeam::donate() {
     const unsigned line = donor.task.line;
     DonationCount* count = split_.on && line < max_lines ? &donation_[line] : nullptr;
     if (count) ++count->calls;
-    // Soft shares (docs/GARA_MOSSE_X.md §5): a line at its share gives no more workers unless more helpers are
+    // Soft shares (docs/worklog/X_MOVE_RACE.md §5): a line at its share gives no more workers unless more helpers are
     // free than the other started lines that have work to give (their last scan found an open reply) still miss.
     // Decided before the fork scan, which runs under the scheduler mutex (refusals were costly: job 37565).
     auto at_share = [&] {
@@ -1319,7 +1319,7 @@ int ParallelTeam::execute(Worker& w, Task task) {
     w.max_generation = std::max(w.max_generation, w.task.generation);
     const u64 exp0 = w.stats.espansioni;
     int end = EndOther;
-    struct Count {  // how the task ended, with its expansions (docs/GARA_MOSSE_X.md)
+    struct Count {  // how the task ended, with its expansions (docs/worklog/X_MOVE_RACE.md)
         std::array<std::atomic<u64>, 2 * EndKinds>& slot; const Stats& st; u64 exp0; int& end;
         ~Count() {
             slot[end].fetch_add(1, std::memory_order_relaxed);
@@ -1783,7 +1783,7 @@ void ParallelTeam::huge_table() {
 #endif
 }
 
-// Mask of the root move kept by the measurement option DAMA_GARA_RADICE (docs/GARA_MOSSE_X.md).
+// Mask of the root move kept by the measurement option DAMA_GARA_RADICE (docs/worklog/X_MOVE_RACE.md).
 // The children of a position are generated in a fixed order, so the mask built at the root's first
 // expansion holds for all its later iterations. The certificate stays valid: X needs one move.
 const std::uint8_t* Session::root_filter(const Key& n, const std::vector<Key>& F, bool orn) {

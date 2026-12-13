@@ -1,5 +1,5 @@
 # Opening the database, job 5 (label apri): the final tree, every test again
-# (docs/APERTURA_DATABASE.md, section 4). Run with SOL_FULLDB=1.
+# (docs/worklog/DATABASE_OPENING.md, section 4). Run with SOL_FULLDB=1.
 set -euo pipefail
 export HOME="$SCRATCH/home"; mkdir -p "$HOME"
 export CMAKE_BUILD_PARALLEL_LEVEL="$NCPUS"

@@ -3,7 +3,7 @@
 **Jacopo D'Abundo** · MSc student · jacopodabundo@gmail.com\
 23 November 2026
 
-> **Abstract.** **Version v1 — independent verification in progress.** We give two certificates, accepted by a small
+> **Abstract.** **Version v1 — not yet independently verified by third parties.** We give two certificates, accepted by a small
 > checker, which state that in Italian draughts White has a strategy that never loses from the initial position and
 > Black has one too; the initial position is therefore a draw (a weak solution). The certificates stop at positions
 > with at most 10 pieces, whose values are read from Ed Gilbert's Kingsrow Italian endgame database. The result rests
@@ -13,24 +13,24 @@
 
 ## 1. The claim
 
-**The game.** The rules are those transcribed in `docs/REGOLE.md` (in Italian) from the Italian draughts federation's
+**The game.** The rules are those transcribed in `docs/REGOLE.md` (in Italian; English translation `docs/RULES.md`) from the Italian draughts federation's
 *Regolamento Tecnico 2025*, chapter 1.1, with the articles cited and 16 worked examples; the SHA-256 of the file
 (line endings LF) is `8bfb2ad7…d88d73f` and is written into every certificate. In short: 8×8 board, 32 dark squares,
 White moves first; men move and capture forward only and cannot capture a king; kings move one square in any
 direction; capture is compulsory and must be completed; a man promoted during a capture stops; among the possible
 captures a priority order applies (number of pieces, capturing with a king, number of kings captured, order of the
 kings captured). For capture sequences that take two or more kings, `REGOLE.md` compares the kings taken in order:
-the position of the first king, then of the second, and so on (`docs/en/REGOLE.md` 5.3, 9.1). This is the reading
+the position of the first king, then of the second, and so on (`docs/RULES.md` 5.3, 9.1). This is the reading
 supported by the plural wording of the federation's 2025 text and by the 1931 *Enciclopedia Italiana* entry, which
 treats the two-king case explicitly; on the example that distinguishes it from a "first king only" reading (E8 of
 `REGOLE.md`), Ed Gilbert's perft program for Italian draughts gives the single move of this reading
-(`docs/en/RISULTATI_SCANSIONE.md`, 13 November 2026). A position is the placement of the pieces and the side to move: there is no move counter and no
-history. The side to move with no legal move loses; **a game that never ends is a draw** (`docs/en/DESIGN.md` 2.1).
+(`docs/COHERENCE_SCAN_RESULTS.md`, 13 November 2026). A position is the placement of the pieces and the side to move: there is no move counter and no
+history. The side to move with no legal move loses; **a game that never ends is a draw** (`docs/DESIGN.md` 2.1).
 
 The federation's own draw rules (threefold repetition, the count of 40 king moves each, agreement) are not part of
 this model. They can only end a game as a draw, never as a loss, so a strategy that never loses in the model never
-loses under the complete federation rules either, and the draw carries over (`docs/en/DESIGN.md` 1; argued in both
-directions in `docs/audit/AUDIT_1_regole.md` 4). No software checks this argument.
+loses under the complete federation rules either, and the draw carries over (`docs/DESIGN.md` 1; argued in both
+directions in `docs/audit/AUDIT_1_RULES.md` 4). No software checks this argument.
 
 **Weak solution.** A game is weakly solved when the value of its initial position is known and strategies achieving
 it are given; nothing is claimed about other positions (that would be a strong solution).
@@ -51,7 +51,7 @@ among such positions (and the positions with a pending capture expanded on the w
 require the labels to be the true values. The premise was **verified for 2 to 8 pieces** by a complete scan of the
 database and is **declared, not verified, for 9 and 10 pieces**. The result is therefore: *a draw, with the coherence
 of the database verified up to 8 pieces and assumed at 9 and 10 pieces*, under the correctness of the trusted base
-listed in section 2 (`docs/en/DESIGN.md` 8 quater; `docs/verification/VERIFICATION_GUIDE.md` 1.4).
+listed in section 2 (`docs/DESIGN.md` 8 quater; `docs/verification/VERIFICATION_GUIDE.md` 1.4).
 
 ## 2. How the proof is built
 
@@ -76,7 +76,7 @@ only if it is a record of the referenced file, and every record of every file re
 all records is one closed set. Since references are by content digest, the digest of the principal fixes the whole
 closure byte for byte. Each closure is a text principal (the upper part of the proof: 540 choice and 530 all records
 for White, 1,228 and 1,199 for Black) with one exit per job, and 2,097 (White) or 3,912 (Black) binary job
-certificates that reference nothing (`VERIFICATION_GUIDE.md` 2.6; `docs/audit/AUDIT_5_secondo_controllo.md`).
+certificates that reference nothing (`VERIFICATION_GUIDE.md` 2.6; `docs/audit/AUDIT_5_SECOND_CHECKER.md`).
 
 **The checker and the trusted base.** The checker `dama_verify cert` is single-threaded C++ in `verify/`; the database
 reader is `egdb_raw/`, which contains no move generation. The result rests on: `docs/REGOLE.md`; the checker's move
@@ -84,7 +84,7 @@ generator and certificate checker (`verify/`); the database reader (`egdb_raw/`)
 2–8 piece premise; the 9–10 piece premise; and the compilers, operating system and hardware that ran them. The solver,
 the campaign tools and every producer of certificates are outside it: an error there can make the search fail, not a
 certificate pass. The code on the path of the two verdicts is about 3,700 lines of `verify/` and 2,200 lines of
-`egdb_raw/` plus 1,550 lines of generated tables (`VERIFICATION_GUIDE.md` 3.1; `docs/audit/AUDIT_4_catena.md`).
+`egdb_raw/` plus 1,550 lines of generated tables (`VERIFICATION_GUIDE.md` 3.1; `docs/audit/AUDIT_4_CHAIN.md`).
 
 ## 3. The numbers
 
@@ -111,8 +111,8 @@ certificate pass. The code on the path of the two verdicts is about 3,700 lines 
 
 The database identity is the digest of a manifest of the 192 file names, sizes and expected CRC-32 values, not of
 their bytes; the bytes are fixed by `SHA256SUMS.database`, against which a verifier checks their copy
-(`docs/en/GUIDE.md` 4.3). Sources: `VERIFICATION_GUIDE.md` 2.9 and 3.4, `docs/FOGLIE_9_10.md` 3 and 7.1,
-`docs/en/GUIDE.md` 3, `docs/en/CAMPAGNA.md` 43. The 9–10 piece leaves are about 38 % of all database leaf records
+(`docs/GUIDE.md` 4.3). Sources: `VERIFICATION_GUIDE.md` 2.9 and 3.4, `docs/LEAVES_9_10.md` 3 and 7.1,
+`docs/GUIDE.md` 3, `docs/CAMPAIGN.md` 43. The 9–10 piece leaves are about 38 % of all database leaf records
 (audit 5).
 
 ## 4. How it was computed
@@ -121,15 +121,15 @@ The upper part of each proof (the *skeleton*) was chosen with the help of the Ki
 chooses moves and never enters the proof; its open ends, the *exits* (2,097 for White, 3,912 for Black), were each
 given to a job of the project's solver, a depth-first proof-number (df-pn) search with a transposition table and a
 progress guarantee on cycles, run as single-threaded jobs and, for hard exits, as one parallel job per exit
-(`docs/en/RISOLUTORE.md` 1, 4.3; `docs/en/CAMPAGNA.md` 2, 20.3, 43). Each job's certificate was checked on
+(`docs/SOLVER.md` 1, 4.3; `docs/CAMPAIGN.md` 2, 20.3, 43). Each job's certificate was checked on
 collection, and at the end the skeleton and the job certificates were composed into one principal and checked once
 more as a whole. The computation ran on compute nodes of a shared computing cluster with 503 GiB of memory per node, used
-with at most 28 threads per job (`docs/en/DESIGN.md` 3.1). The documents do not give a total CPU time.
+with at most 28 threads per job (`docs/DESIGN.md` 3.1). The documents do not give a total CPU time.
 
 ## 5. What has been checked, and by whom
 
 - **The project's checker** returned `VALIDO` (exit code 0) on each closure: once for Black, twice for White on the
-  same machine and binary (`docs/en/GUIDE.md` 4.6; audit 4, B1).
+  same machine and binary (`docs/GUIDE.md` 4.6; audit 4, B1).
 - **An independent second checker**, `tools/audit/5/sc5.cpp`, was written for audit 5 from the format and rules
   documents without reading the project's checker or move generators. It has its own SHA-256, move generator, FEN
   and file parsers, record conditions and closure traversal; it shares the database reader `egdb_raw/`, the rules
@@ -137,24 +137,23 @@ with at most 28 threads per job (`docs/en/DESIGN.md` 3.1). The documents do not 
   counts of section 3 (`VERDICT NO_DISAGREEMENT`; White 186.1 s, Black 406.1 s on 28 threads).
 - **The 2–8 piece coherence scan** (`dama_verify scansione`) covered 304 material slices, 644,786,292,322 positions,
   for both goals: 0 violations, 0 discrepancies (`misure/2026-11-14_scansione_2_8_completa/riepilogo.txt`;
-  `docs/en/RISULTATI_SCANSIONE.md`); 41,704 s of per-slice wall time on 28 threads. Its fast engine has its own
+  `docs/COHERENCE_SCAN_RESULTS.md`); 41,704 s of per-slice wall time on 28 threads. Its fast engine has its own
   database read path, equal to the checker's on all 322,393,146,161 stored positions (audit 3 follow-up), and its own
   bit-mask capture and simple-move tests, equal to the checker's generator on every position up to 5 pieces and 50
-  million random ones (`docs/en/SCANSIONE_VELOCE.md` 11; audit 3, B2).
+  million random ones (`docs/COHERENCE_SCAN_FAST.md` 11; audit 3, B2).
 - **Five internal adversarial audits** (`docs/audit/`, 23 November 2026) covered the rules and move generators, the
   checker, the database and its reader, the chain from artefacts to the claim, and a second check. None found
   anything that invalidates a certificate or the claim. Audit 1 compared `REGOLE.md` with the federation text article
-  by article and four move generators on about 1.88 billion positions (0 disagreements); audit 2 made about 38,000
+  by article, and three move generators on about 1.88 billion positions (0 disagreements); audit 2 made about 38,000
   attacks on the checker (0 wrong acceptances) and rebuilt the checker binary bit for bit; audit 3 found the database
-  copies used byte-identical and solved every position with at most 4 pieces by its own retrograde analysis (9,690,148
-  positions, all equal to the database). The audits were carried out within the project; they are not external
+  copies used byte-identical and equal, up to 4 pieces, to its own retrograde solution (9,690,148 positions). The audits were carried out within the project; they are not external
   review.
 
 Points that remain open:
 
 - **The 9–10 piece premise**: not verified. A uniform sample of 400 White 9–10 piece leaves was re-proved by the
   project's solver with the 2–8 database only: 396 certificates `VALIDO`, 4 not closed within 600 s, no result
-  contrary to a label (`docs/FOGLIE_9_10.md` 5). This is evidence, not a proof.
+  contrary to a label (`docs/LEAVES_9_10.md` 5). This is evidence, not a proof.
 - **Database identity and reader**: the certificates' identity binds file names and sizes, not contents; for the
   copies used, CRC, full decoding and identical per-file SHA-256 lists close it (audits 2 and 3). At 9–10 pieces
   the reader is checked only by CRC, full decoding and the author's 377 published test positions (59 with 9 or 10
@@ -202,7 +201,7 @@ position is not yet solved.
 The project was carried out with AI coding assistants under the author's direction. The design document sets out how the work was
 organised: the code was written by AI agents (Opus 5.5); independent implementations were written by agents that did
 not see each other's code; the trusted code was to be reviewed by a second agent; the decisions recorded as the
-owner's or the user's are the author's (`docs/en/DESIGN.md` 3.3, 4.2, 6). This note was also drafted with AI assistance. This is why the result is packaged for independent checking: the claim should not rest on trust in
+owner's or the user's are the author's (`docs/DESIGN.md` 3.3, 4.2, 6). This note was also drafted with AI assistance. This is why the result is packaged for independent checking: the claim should not rest on trust in
 how the code was written, only on checks that others can repeat.
 
 ## 10. Acknowledgements

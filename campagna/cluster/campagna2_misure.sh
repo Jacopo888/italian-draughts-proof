@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One bounded measurement job, NOT the campaign. See CAMPAGNA §12.
+# One bounded measurement job, NOT the campaign. See CAMPAIGN §12.
 # sol_lungo.sh campagna2 28 420 190 ...; only the assigned SOL_HOST.
 set -euo pipefail
 export HOME="$SCRATCH/home" CMAKE_BUILD_PARALLEL_LEVEL="$NCPUS"

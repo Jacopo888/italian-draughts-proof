@@ -1,18 +1,18 @@
 // foglie_db -- database leaves used by a certificate closure, and the study of
-// their support down to <= N pieces (docs/FOGLIE_9_10.md).
+// their support down to <= N pieces (docs/LEAVES_9_10.md).
 //
 // Read-only measurement tool, NOT part of the trusted base. Everything that
 // decides what a record is, what a successor is and what the database says is
 // the unmodified code of verify/ and egdb_raw/, linked as a library:
 //   * certificate readers: cert::open_binary_certificate / make_text_certificate
 //     (read_header + read_body = the complete read and integrity of phase 1
-//     of CERTIFICATI 7.1, then record_at);
+//     of CERTIFICATE_SPEC 7.1, then record_at);
 //   * succ(q) and foglia(q): cert::make_dama_instance (DamaInstance::successors
 //     and ::leaf, the checker's own functions), over cert::open_kingsrow2 or a
 //     fake table;
 //   * classification, expansion of excluded positions (greatest fixed point),
 //     per-leaf check: scan::classify / DirectClassifier, scan::Expander,
-//     scan::check_leaf (docs/SCANSIONE.md 2).
+//     scan::check_leaf (docs/COHERENCE_SCAN.md 2).
 // The only logic written here is: which records to count (a `foglia` record
 // whose node has moves = a database read, exactly the branch of
 // Checker::check_record in cert_check.cpp), the closure of the references
@@ -425,7 +425,7 @@ void process_file(const FileInfo& f, cert::Instance& inst, std::uint64_t cache_b
         }
         inst.successors(q.node, succ);
         const Player side = inst.side(q.node);
-        if (succ.empty()) {  // the rule: no database read (CERTIFICATI 1.1, D3)
+        if (succ.empty()) {  // the rule: no database read (CERTIFICATE_SPEC 1.1, D3)
             ++st.rule_leaf[side == x ? 0 : 1];
             ++st.rule_leaf_pieces[n];
             if (n == 9 || n == 10) put(q.node, kRule, 0);
@@ -784,13 +784,13 @@ int cmd_conta(const std::vector<std::string>& a) {
 }
 
 // ------------------------------------------------------------------ sostegno
-// The support walk of one used leaf q (docs/FOGLIE_9_10.md 4): the closure
+// The support walk of one used leaf q (docs/LEAVES_9_10.md 4): the closure
 // that a NON_PERDE certificate for G_X rooted at q needs when it continues
 // inside the zone of more than `soglia` pieces, guided by the labels:
 //   * a node u with more than `soglia` pieces, or a non-leaf node (excluded
-//     position, CERTIFICATI 3.3) with at most `soglia` pieces, is expanded:
+//     position, CERTIFICATE_SPEC 3.3) with at most `soglia` pieces, is expanded:
 //     X to move keeps ONE successor s with ok_X(s), Y to move needs ok_X(s) for
-//     every s (ok_X as in SCANSIONE 1.4: no moves with Y to move; a valid leaf
+//     every s (ok_X as in COHERENCE_SCAN 1.4: no moves with Y to move; a valid leaf
 //     labelled "X does not lose"; an excluded position with NL_X, from
 //     scan::Expander);
 //   * a valid leaf with at most `soglia` pieces, or a node without moves with
@@ -809,7 +809,7 @@ struct Support {
     std::uint64_t low_excl = 0;                     // excluded nodes with <= soglia pieces, expanded
     std::uint64_t term_leaf = 0, term_nomoves = 0;  // distinct terminals: valid leaves <= soglia / Y without moves
     std::uint64_t high_leaf_used = 0;               // high valid leaves that are themselves used leaves
-    std::uint64_t mismatches = 0;                   // diagnostic of SCANSIONE 3 at the high leaves
+    std::uint64_t mismatches = 0;                   // diagnostic of COHERENCE_SCAN 3 at the high leaves
     std::uint64_t depth = 0;                        // BFS depth of the walk
     std::uint64_t high9 = 0, high10 = 0;            // expanded nodes above soglia with 9 / 10 pieces
     std::uint64_t high_kings = 0;                   // ... of which with at least one king

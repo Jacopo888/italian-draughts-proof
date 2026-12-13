@@ -1,4 +1,4 @@
-# docs/GESTORE_PER_IL_PILOTA.md, job 1 (label gestore2): builds solver, checker and
+# docs/worklog/MANAGER_FOR_THE_PILOT.md, job 1 (label gestore2): builds solver, checker and
 # egdb_tool of commit HEAD (head_gestore2.tar, made with the git archive command of
 # the document: other agents are editing solver/, egdb*/ in the working copy) in the
 # production build; then the mini-pilot base set with the recommended search options

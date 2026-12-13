@@ -1,4 +1,4 @@
-"""Timing trace of the manager (docs/PROFILO_CATENA.md): measurement only.
+"""Timing trace of the manager (docs/worklog/CHAIN_PROFILE.md): measurement only.
 
 `esegui --traccia FILE` appends one tab-separated line per event:
 

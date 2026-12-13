@@ -1,5 +1,5 @@
 #!/bin/bash
-# Tail after the parallel team (docs/TRATTO_SERIALE_INTERNO.md): build each solver version
+# Tail after the parallel team (docs/worklog/SERIAL_TAIL.md): build each solver version
 # (tools/sera/_privati/v_<name>.tar = git archive of solver/; names ending in _prof get
 # -DSOLVER_PAR_PROFILE=ON), optionally check the legacy binary and the fixtures, then run the plan.
 # Plan placeholders: @B build dir, @D persistent node-local directory for archive dumps.

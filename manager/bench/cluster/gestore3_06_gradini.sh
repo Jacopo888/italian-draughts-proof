@@ -1,7 +1,7 @@
-# Part 2 measurements of docs/REVISIONE_GESTORE.md, hard rungs (label gestore4, cpu05, 28 CPU,
+# Part 2 measurements of docs/worklog/MANAGER_REVIEW.md, hard rungs (label gestore4, cpu05, 28 CPU,
 # 190 GB): the recommended configuration (O: catena 4, sessions in decided order) against the
 # candidate Z (--anticipa si --gestione-sessioni costo, chosen from job 36736), in ABBA order, on the targets of
-# PUNTA_MOTORE 6.1/6.3 that close in a few minutes (P16_0W, P16_1B, P18_4W; 8 minutes at most),
+# ENGINE_DIAGNOSIS 6.1/6.3 that close in a few minutes (P16_0W, P16_1B, P18_4W; 8 minutes at most),
 # --memoria-gb 160.  Idle slots are split by cause (gestore3_analizza.py).
 set -euo pipefail
 export HOME="$SCRATCH/home"

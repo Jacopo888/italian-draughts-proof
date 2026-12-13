@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shape of a manager run (docs/LIBRO_COME_GUIDA.md, part 4): one JSON line per state folder.
+"""Shape of a manager run (docs/worklog/BOOK_AS_GUIDE.md, part 4): one JSON line per state folder.
 
     analizza_corsa.py <state folder> [...]
 
@@ -80,7 +80,7 @@ def analizza(stato):
         out["certificati_nella_chiusura"] = len(chi)
         out["in_prova"] = len(dentro)
         out["fuori_prova"] = len(st.ordine_lavori) - len(dentro)
-        # chains (docs/CONTINUAZIONE_DEI_LAVORI.md): a job that a later one continues has no
+        # chains (docs/worklog/JOB_CONTINUATION.md): a job that a later one continues has no
         # certificate of its own, and the files of a continued job are those of the job run from
         # the start (cumulative expansions): a chain is in the proof if one of its jobs is, and
         # it costs the expansions of its largest job

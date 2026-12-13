@@ -1,6 +1,6 @@
 // par_util.hpp - parallel worker only: the few helpers used by the tail after the team
 // (extraction, certificate writing and self-check with the job's threads,
-// docs/TRATTO_SERIALE_INTERNO.md).
+// docs/worklog/SERIAL_TAIL.md).
 #pragma once
 #ifdef SOLVER_PARALLEL
 #include <algorithm>

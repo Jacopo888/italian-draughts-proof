@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reliability of the book scores (docs/LIBRO_COME_GUIDA.md, part 2): reads the result of
+"""Reliability of the book scores (docs/worklog/BOOK_AS_GUIDE.md, part 2): reads the result of
 solver/lab2/banco.py on the list of `libro.py campione` and the book graph, prints the tables.
 
     analizza_affidabilita.py --risultati affidabilita.json --lista affidabilita.txt --grafo grafo.tsv

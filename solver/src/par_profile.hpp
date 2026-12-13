@@ -1,6 +1,6 @@
 // Measurement build of the parallel worker (-DSOLVER_PAR_PROFILE=ON): every thread's
 // wall time is charged to exactly one category at a time (rdtsc). Off by default; the
-// macros then expand to nothing. See docs/INDAGINE_PAVIMENTO_PARALLELA.md.
+// macros then expand to nothing. See docs/worklog/PARALLEL_TIME_FLOOR.md.
 #pragma once
 #include <cstdint>
 

@@ -1,5 +1,5 @@
 // The shared index image of egdb::Database (Options::index_image,
-// docs/APERTURA_DATABASE.md): what read_index_files() builds from the .idx1
+// docs/worklog/DATABASE_OPENING.md): what read_index_files() builds from the .idx1
 // files -- the subslice table, the slices' first subslices, the block starts,
 // catalogs/permutations and buckets -- written once to a file and mapped
 // read-only by every later open, so that no process parses the .idx1 files

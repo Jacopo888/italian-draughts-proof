@@ -1,6 +1,6 @@
-# docs/PUNTA_MOTORE.md, job 1 (label punta, SOL_FULLDB=1, 28 cores): the starting point.
+# docs/worklog/ENGINE_DIAGNOSIS.md, job 1 (label punta, SOL_FULLDB=1, 28 cores): the starting point.
 #  1. builds the checker, egdb_tool and the solver of the working copy as it was before this
-#     pass (Release, like the comparisons of docs/REVISIONE_LAVORATORE.md) -> $BUILD/bin/punta-base;
+#     pass (Release, like the comparisons of docs/worklog/WORKER_REVIEW.md) -> $BUILD/bin/punta-base;
 #  2. the mini-pilot target l2 as ONE job from its root, mode indizi, both goals: what does the
 #     worker itself say about the root?
 #  3. a ladder of balanced positions from 12 to 24 pieces (campiona-gioco, 6 per rung, both

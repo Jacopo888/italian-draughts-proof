@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The "cost alone" measure on a cluster node (docs/ORDINE_DELLE_MOSSE.md, section 8.8).
+"""The "cost alone" measure on a cluster node (docs/worklog/MOVE_ORDERING.md, section 8.8).
 
     python3 -I -B tools/ordine_mosse/da_sola.py --lista L --solver S --db DIR --budget B --stadio A
             --paralleli P --registro OUT/registro.jsonl --precedenti 'GLOB' --tmp T [--solo-aperti]

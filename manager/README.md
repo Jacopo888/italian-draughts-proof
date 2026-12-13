@@ -1,4 +1,4 @@
-# manager/ — proof manager (`docs/RISOLUTORE.md` section 11; `docs/GESTORE_PER_IL_PILOTA.md`)
+# manager/ — proof manager (`docs/SOLVER.md` section 11; `docs/worklog/MANAGER_FOR_THE_PILOT.md`)
 
 Splits a goal "X does not lose from position p" (G_X, `docs/DESIGN.md` 2.2) into
 jobs for the worker `dama_solver risolvi`, collects and checks their
@@ -14,9 +14,9 @@ cluster): `fcntl.flock`, `fsync`, `prctl(PR_SET_PDEATHSIG)`.
 Two policies share the state folder, the invariants, the workers, the checker
 and the composition (`crea --politica`):
 
-- `onde` (default): the minimal manager of RISOLUTORE 11.3 — waves, attempts
+- `onde` (default): the minimal manager of SOLVER 11.3 — waves, attempts
   B0·2^(t−1), split by depth after R attempts.
-- `pn`: the manager for the pilot (`docs/GESTORE_PER_IL_PILOTA.md`,
+- `pn`: the manager for the pilot (`docs/worklog/MANAGER_FOR_THE_PILOT.md`,
   `gestore/continuo.py`, `gestore/politica.py`) — proof/disproof numbers over
   the upper graph from the workers' own numbers (`figli.txt`), most-proving
   node with flags for the jobs in flight, budgets grown on the chosen node up to
@@ -48,7 +48,7 @@ $G esegui <state> [--processi P]    # run or resume; exit 0 root solved, 4 IGNOT
        [--esecutore processo|servizio] [--verifica parallela|seriale] [--figli grafo|tutti] [--traccia FILE]
        [--pacchi si|no] [--istantanea N] [--controllo-completo] [--compatta si|no] [--memoria-gb G]
        [--sessioni N] [--tetto FILE]  # pn, sequenza fissa: workers and memory read from FILE while
-                                    # running (docs/RISERVA_DI_CORE.md); FILE.domanda is the reply
+                                    # running (docs/worklog/CORE_RESERVE.md); FILE.domanda is the reply
 $G stato  <state> [--foglie]        # progress, read-only, also while a manager runs
 $G compatta <state>                 # solved folder pruned to the closure of the root certificate
 $G esporta <state> <dest> [--pacchi]  # copy of the durable part (log, snapshots, certificates)
@@ -64,13 +64,13 @@ next one as lemmas (the lemma file's hash is part of the job id, C6);
 may differ) and cancels jobs whose node became useless; `--speculazione si`
 splits a node whose job is in flight when nothing else is free (off).
 
-Continuation (`docs/CONTINUAZIONE_DEI_LAVORI.md`, CONFIG version 3, pn only):
+Continuation (`docs/worklog/JOB_CONTINUATION.md`, CONFIG version 3, pn only):
 `crea --continuazione si [--catena H]` makes the attempts of a node *chains*: the
 first job of a chain gets a table budget Bt = H·b (b its budget; H = 0, the
 default, means Bt = `budget-max`; at most `budget-max`), passed to the worker as
 `--espansioni-tabella Bt`; the next attempt, while its budget fits in Bt, is the
 same job with a larger budget (same lemmas, same Bt) and its LAVORO line names
-the job it continues (fields 7 and 8: `<Bt> <prec|->`; Bt is part of the id).
+the job it continues (fields 7 and 8: `<Bt> <previous|->`; Bt is part of the id).
 `esegui --esecutore servizio --sessioni N` then runs such jobs as `sessione`
 requests: a job that ends at its budget stays paused, and the next job of its
 chain continues it instead of starting again. A continued job gives the files of
@@ -80,7 +80,7 @@ restart) only means running the job from the start. At most N sessions are kept;
 those no job will continue are abandoned at once, and with `--memoria-gb` the
 paused sessions count with their measured memory and the least promising (rank
 of their node in the selection order) are abandoned to make room.
-Physical execution only (docs/REVISIONE_GESTORE.md, same decided jobs, measured):
+Physical execution only (docs/worklog/MANAGER_REVIEW.md, same decided jobs, measured):
 `--gestione-sessioni costo` starts decided continuations of live sessions first and
 abandons first the sessions with the least work to redo per resident byte;
 `--anticipa si` with policy pn, sequenza fissa and sessions runs a paused attempt on
@@ -90,17 +90,17 @@ if the memory of its final budget is free.  Recommended together.
 With the worker's growing table (`--tabella-crescente N` in `--opzioni-lavoratore`) the
 admission model follows the table's doubling instead of the chain's table budget, and what
 the model does not count (manager, fork server, checks) is measured on the manager's
-process tree and added (docs/CATENA_UNICA.md).  `crea --catena-unica si` (CONFIG version 6)
+process tree and added (docs/worklog/SINGLE_CHAIN.md).  `crea --catena-unica si` (CONFIG version 6)
 keeps one chain per node beyond `--budget-max`: provided and tested, measured worse at full
-frontier, not recommended (docs/CATENA_UNICA.md 2.7).
+frontier, not recommended (docs/worklog/SINGLE_CHAIN.md 2.7).
 
-Experimental, off by default (`docs/LAVORO_SPRECATO.md`): `crea --ferma-anticipi si`
+Experimental, off by default (`docs/worklog/WASTED_WORK.md`): `crea --ferma-anticipi si`
 (CONFIG 7, pn with continuation) stops a run-ahead job not yet decided when its node
 is no longer reachable through the undecided proof graph. It also drops an unreachable
 paused session unless a decided continuation needs it. A decided job keeps running:
 its result remains part of the fixed logical sequence. This changes only physical work.
 
-CONFIG version 8 (`docs/BLOCCO_DEL_GESTORE.md`), each off by default, written only when on:
+CONFIG version 8 (`docs/worklog/MANAGER_STALL.md`), each off by default, written only when on:
 `crea --consumo stima` (pn, sequenza fissa) consumes results in the order of an estimated
 finishing time fixed at decision (finish of the job consumed last + the expansions the job
 adds), still a function of the log: same jobs and root certificate whatever P, timing and
@@ -114,13 +114,13 @@ cap is extended); `diag_foglia` per leaf with `DAMA_GESTORE_DIAGNOSI=1`.
 `bench/blocco_diagnosi.py DIR` reads a minipilota folder and prints the head of the sequence,
 its node's history and the slots in use.
 
-CONFIG version 9 (`docs/ALTERNATIVE_DI_X.md`), off by default and not recommended (measured
+CONFIG version 9 (`docs/worklog/ALTERNATIVES_OF_X.md`), off by default and not recommended (measured
 without effect, job 37073): `crea --alternative-x priorita|fronte` (pn, sequenza fissa) orders
 X's moves by pn·sqrt(pn/dn) and, with `fronte`, splits a promising cold move early;
 `--oracolo-x FILE` adds a frozen score file (copied into the state, its hash in CONFIG);
 `--alternative-x kingsrow` (needs `--oracolo-x`) puts the scores first, in bands of half a man.
 
-`esegui --tetto FILE` (pn, sequenza fissa; `docs/RISERVA_DI_CORE.md`): the number of workers
+`esegui --tetto FILE` (pn, sequenza fissa; `docs/worklog/CORE_RESERVE.md`): the number of workers
 and the memory limit are read from FILE (`TETTO 1` / `processi P` / `memoria_gb G`) while the
 manager runs and apply to new admissions only; `FILE.domanda` (`DOMANDA 1`) is the manager's
 acknowledgement and its demand. Physical only: same jobs and root certificate as without it.
@@ -130,7 +130,7 @@ Physical accounting (`bench/lavoro_sprecato.py STATE TRACE`, before compaction):
 The hook records completed deltas and reads counters from stopped workers before killing
 them. It only writes diagnostics; missing observations make the accounting incomplete.
 The report attributes execution segments to the final proof, superseded attempts,
-splits, covered nodes, alternatives and discarded run-ahead (docs/LAVORO_SPRECATO.md).
+splits, covered nodes, alternatives and discarded run-ahead (docs/worklog/WASTED_WORK.md).
 
 Disk and restart (`esegui` options, none changes jobs, facts or the root
 certificate): `--pacchi si` (default with pn) packs a collected job folder into
@@ -143,11 +143,11 @@ segment and removes what the second newest snapshot covers; at start M2
 re-hashes only certificates whose size or mtime differ from the snapshot's
 signature, size, mtime and ctime (`--controllo-completo`: all). `--memoria-gb G` starts a job only if
 the estimated memory of the jobs and checks in flight stays under G (the model
-M(B) of docs/LAVORATORE_PER_LAVORO.md section 6, from the worker options
+M(B) of docs/worklog/WORKER_PER_JOB_COST.md section 6, from the worker options
 `--mib-tabella[-max]`, `--mib-archivio`; with a per-job memory cgroup, the larger
 of the model and the measured non-reclaimable memory, `gestore/memoria.py`): it
 changes when jobs start, never which ones.  The model is an estimate, not a bound
-(docs/REVISIONE_GESTORE.md lists what it does not count).
+(docs/worklog/MANAGER_REVIEW.md lists what it does not count).
 `rapporto.txt` and `stato` give `foglie_9_10 <n9> <n10> totale <n> per_pezzi
 ...`: the `foglia` records of the closure of the root certificate by number of
 pieces (DESIGN 8 quater, `gestore/foglie.py`).
@@ -185,7 +185,7 @@ job; the options the manager sets itself are refused. A time budget there
 (`--max-secondi`) makes results depend on the machine: do not use it when
 reproducibility matters. `--egdb-tool` (`egdb_raw/tool`) is needed only by
 `crea`, to record the identity of the Kingsrow database (manifest hash,
-CERTIFICATI 5.1) in CONFIG.
+CERTIFICATE_SPEC 5.1) in CONFIG.
 
 At the end `rapporto.txt` says `esito NON_PERDE|PERDE|IGNOTO`, the final
 certificate (`certificati/<sha>.txt|.bin`), counters, and for IGNOTO one line per
@@ -195,10 +195,10 @@ estimates). To check the result without the search state, copy `certificati/`
 anywhere and run
 
 ```sh
-dama_verify cert --richiesta <tipo> <X> <root> [--grafo g | --db ...] --pacchetto certificati/ certificati/<sha>.txt
+dama_verify cert --richiesta <type> <X> <root> [--grafo g | --db ...] --pacchetto certificati/ certificati/<sha>.txt
 ```
 
-### Options of docs/PUNTA_MOTORE.md (CONFIG version 4)
+### Options of docs/worklog/ENGINE_DIAGNOSIS.md (CONFIG version 4)
 
 ```
 dama_gestore crea ... --perdite certifica|indizio      (default certifica)
@@ -217,7 +217,7 @@ dama_gestore crea ... --resoconto completo|leggero     (default completo; legger
   the chain's table budget) get `--resoconto leggero` (they report only their numbers,
   with no fork, no final closure, no children certificates), the last job of the chain
   gets `--resoconto finale` (full report). A function of the LAVORO line and of CONFIG:
-  the log, the ids and the guarantees of docs/CONTINUAZIONE_DEI_LAVORI.md do not change.
+  the log, the ids and the guarantees of docs/worklog/JOB_CONTINUATION.md do not change.
   Compared with CONFIG `--resoconto completo`, decisions can differ: final closure and
   intermediate children certificates are omitted. The identity guarantee is between
   continuation and a fresh job with the same reporting options, including after eviction.
@@ -236,13 +236,13 @@ dama_gestore crea ... --resoconto completo|leggero     (default completo; legger
   not made longer (the node is split).
 - CONFIG version 4 is written only when one of these options is not at its default,
   and then carries every field of the earlier versions.
-- Recommended after that pass (docs/PUNTA_MOTORE.md, section 7): `crea --politica pn
+- Recommended after that pass (docs/worklog/ENGINE_DIAGNOSIS.md, section 7): `crea --politica pn
   --finestra 168 --continuazione si --catena 4 --resoconto leggero --perdite indizio
   --dividi utile --budget-max <256 B0>`, worker options `--mib-tabella-max 4096
   --lab-pezzi 3/2 --lab-pezzi-dn 3/2`; `--eredita` and `--speculazione` off.
 - Test `tests/test_punta.py` (in the default list of `run_all.sh`).
 
-## State folder (RISOLUTORE 11.1)
+## State folder (SOLVER 11.1)
 
 ```
 <state>/
@@ -271,7 +271,7 @@ libera: a job cancelled because its node became useless), `POTATURA <sha>` (a
 certificate removed on purpose: no longer cited for M2, no longer a fact),
 `ALLARME lemmi_mancanti <id> <sha>`.
 
-Log lines: `<seq> <g> <tipo> <campi> <crc32>`, fsync after each group:
+Log lines: `<seq> <g> <type> <fields> <crc32>`, fsync after each group:
 
 | Type | Fields |
 |---|---|
@@ -285,7 +285,7 @@ Log lines: `<seq> <g> <tipo> <campi> <crc32>`, fsync after each group:
 | `AVVIO` | `<g> <pid>`: first line of every generation (C15) |
 | `ALLARME` | `<code> <fields>`: `lavoro_interrotto <id> <signal> <n>`, `esito_non_valido <id> <why>`, `certificato_non_valido <sha> <code> <node>`, `certificato_alterato <sha> ...`, `certificato_ripristinato <sha>`, `certificato_con_riferimento_escluso <sha> ...`, `certificato_figlio_mancante_o_alterato <id> <sha>`, `conflitto <node> ...` |
 
-## Algorithm (RISOLUTORE 11.3) in short
+## Algorithm (SOLVER 11.3) in short
 
 1. Start (11.4): lock, generation, CONFIG (executables re-hashed), replay, `.tmp`
    removed, certificate hashes checked (M2), collection of jobs with ESITO
@@ -335,7 +335,7 @@ whatever the parallelism, the order in which jobs end, and the interruptions.
 | 11.4 restart | `Gestore.avvia`, beginning of `Gestore.esegui` |
 
 Other modules: `istanza.py` (abstract graph parser; draughts successors from
-`dama_verify batch` sorted by 13-byte key, RISOLUTORE 3.11; classification from
+`dama_verify batch` sorted by 13-byte key, SOLVER 3.11; classification from
 `dama_solver classifica`, terminals of 3.1), `config.py`, `prove.py` (crash
 points for the tests, inactive unless `DAMA_GESTORE_UCCIDI` is set).
 
@@ -373,7 +373,7 @@ survives a killed manager; an orphan could only write into its own
 
 ## Choices where section 11 was silent
 
-They are written, in Italian, in RISOLUTORE 11, "Chiarimenti dopo
+They are written, in Italian, in SOLVER 11, "Chiarimenti dopo
 l'implementazione del gestore minimo" (C1–C15). In short: Python; facts only for
 certificate roots (job and children certificates); several facts per node kept,
 the smallest hash used; the `ONDA` group; job folders built in `.tmp` and moved
@@ -385,7 +385,7 @@ by a fact needs no composition; G rebuilt from NODO lines.
 
 ## Results of the pn policy (2026-11-14, cluster)
 
-docs/GESTORE_PER_IL_PILOTA.md §9 and §11: jobs 36617 (build, base set), 36619
+docs/worklog/MANAGER_FOR_THE_PILOT.md §9 and §11: jobs 36617 (build, base set), 36619
 (large targets), 36621 (window and order), 36629 (the whole suite in six modes,
 all OK; restart benchmark). Every root certificate VALID in a folder holding
 only its closure.
@@ -416,7 +416,7 @@ Facts of the logical state (pn): verified certificates that are the main
 certificate of a consumed job, a child certificate of a consumed job for a node
 of G, or the root's composition. M5 looks at every verified fact of the log.
 
-## Known limits of the minimal manager (inputs for phase 6; see docs/GESTORE_PER_IL_PILOTA.md for the pn policy)
+## Known limits of the minimal manager (inputs for phase 6; see docs/worklog/MANAGER_FOR_THE_PILOT.md for the pn policy)
 
 - **Splitting by depth is a poor substitute for budget.** When B0·2^(R−1) is far
   below what one job needs, the upper graph grows instead: on `B:W19:BK17`
@@ -430,7 +430,7 @@ of G, or the root's composition. M5 looks at every verified fact of the log.
   root could already be closed are waited for (the price of determinism).
 - Every `dama_verify` call opens the Kingsrow database: about 4 s of CPU and
   0.4 GiB with the 2-10 piece database, almost all the cost of a check
-  (docs/PROFILO_CATENA.md). The checker has no batch mode; the checks now run in
+  (docs/worklog/CHAIN_PROFILE.md). The checker has no batch mode; the checks now run in
   the pool and only for certificates whose node is in G.
 - The whole `certificati/` folder is the package of the final check (the
   checker hashes every file in it).
@@ -465,10 +465,10 @@ keeps the scratch folders.
 | `test_interruzioni.py` | 11.5 first point: reference run, determinism (P = 2 vs P = 1), up to 100 random SIGKILLs of the manager (fewer if the run ends first), up to 100 runs with armed crash points (torn log line, certificate `.tmp`, folder without ESITO, between VERIFICA and FATTO, after a launch, composition before its check), random SIGKILL of workers; same outcome and same root certificate as the reference, valid elsewhere, no orphan worker |
 | `test_iniezioni.py` | corrupted certificate, flipped outcome, truncated certificate, truncated `esito.txt`, partial files, exit code 3, worker always killed: alarms, node blocked, no fact, no automatic retry |
 | `test_continuo.py` | policy pn only: numbers, flags and hints on a hand-made upper graph (back edges count as (1, INF)); sequenza fissa gives the same jobs and root certificate with P = 1, 2, 3 (two windows) and with `--memoria-gb`; `--speculazione si` ends as the oracle with the same jobs for P = 1 and 3; sequenza libera ends as the oracle, also under random manager kills; packs (kill half-way through a record, no folder left, M2 restore from a pack); snapshots and compaction (same result, older snapshot + log = newer snapshot, damaged snapshot skipped, all damaged with a compacted log: exit 6, kills at the snapshot/compaction points); final pruning (`--compatta si`, `dama_gestore compatta`, kill between POTATURA and the removals: certificati/ = closure of the root, restart without alarms, root certificate VALID with only what it cites); lemmas (lemma files written, certificates citing them VALID, same outcome without lemmas); leaves by pieces (text = binary); export (live without packs: same outcome; killed manager, with packs: same root certificate) |
-| `test_continuazione.py` | continuation (docs/CONTINUAZIONE_DEI_LAVORI.md; sets policy and executor itself): abstract graphs and a real position whose nodes need several attempts, `--continuazione si`; against the run with one process per job (no session): the same decided jobs and root certificate with sessions on (and really continued), `--sessioni 0`, `--sessioni 1`, `--memoria-gb` tiny, random abandons, sessions dying while paused or answering out of protocol, one worker; random SIGKILLs of the manager and of the server's children (jobs and paused sessions), no process left; every LAVORO with a predecessor is its predecessor with a larger budget; `--continuazione no` and `--catena 2` give the oracle's outcome. The suites also run with `DAMA_GESTORE_CREA="--politica pn --finestra 4 --continuazione si" DAMA_GESTORE_ESEGUI="--esecutore servizio --sessioni 20"` |
+| `test_continuazione.py` | continuation (docs/worklog/JOB_CONTINUATION.md; sets policy and executor itself): abstract graphs and a real position whose nodes need several attempts, `--continuazione si`; against the run with one process per job (no session): the same decided jobs and root certificate with sessions on (and really continued), `--sessioni 0`, `--sessioni 1`, `--memoria-gb` tiny, random abandons, sessions dying while paused or answering out of protocol, one worker; random SIGKILLs of the manager and of the server's children (jobs and paused sessions), no process left; every LAVORO with a predecessor is its predecessor with a larger budget; `--continuazione no` and `--catena 2` give the oracle's outcome. The suites also run with `DAMA_GESTORE_CREA="--politica pn --finestra 4 --continuazione si" DAMA_GESTORE_ESEGUI="--esecutore servizio --sessioni 20"` |
 | `test_invarianti.py` | duplicated lines (M3), earlier-generation result (M4), altered certificates with and without a copy (M2), corrupted log (exit 6), opposite facts (M5, exit 6), second manager and LOCK removed by hand (M6): a real-position variant paused after launch until the replacement acquires a new generation; five further deterministic variants where the first manager is paused (`DAMA_GESTORE_PAUSA`) at a chosen point — certificate `.tmp` written but not renamed, between VERIFICA and FATTO, after the generation check of a log group and before its write, after a worker launch, job folder in place before ESITO — while the second runs to the end, then released: it must stop with code 5, and a third run replays the log (dropping the excluded lines) to the same result with no temporary file left; a stress variant repeating the timing-based scenario `DAMA_GESTORE_M6_N` times (default 30) |
 
-## Measurements of the whole chain (`bench/`, docs/PROFILO_CATENA.md)
+## Measurements of the whole chain (`bench/`, docs/worklog/CHAIN_PROFILE.md)
 
 | File | What |
 |---|---|
@@ -478,7 +478,7 @@ keeps the scratch folders.
 | `bench/analizza.py` | breakdown of one run: job phases, start-up outside the job, checks, manager phases, idle slots, unused and repeated work, disk, memory |
 | `bench/confronta_servizio.py` | `dama_solver servizio` against `risolvi`: same files on a list of jobs, and the cost of each |
 | `bench/cluster/catena_0*.sh` | the cluster jobs of the profile (`scripts/cluster/sol_job.sh catena ...`, with `SOL_FULLDB=1`) |
-| `bench/minipilota_pilota*.txt` | the targets of docs/GESTORE_PER_IL_PILOTA.md with the recommended search options (`raccomandata`) |
+| `bench/minipilota_pilota*.txt` | the targets of docs/worklog/MANAGER_FOR_THE_PILOT.md with the recommended search options (`raccomandata`) |
 | `bench/confronto.py` | onde against pn: time, expansions and the share in unsolved jobs, idle slots, disk (peak and after pruning), root certificate, isolated check, 9/10-piece leaves |
 | `bench/riavvio.py` | restart time on a large synthetic log: full replay vs snapshot |
-| `bench/cluster/gestore2_0*.sh` | the cluster jobs of docs/GESTORE_PER_IL_PILOTA.md (`sol_job.sh gestore2 ...`) |
+| `bench/cluster/gestore2_0*.sh` | the cluster jobs of docs/worklog/MANAGER_FOR_THE_PILOT.md (`sol_job.sh gestore2 ...`) |

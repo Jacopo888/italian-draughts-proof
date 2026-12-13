@@ -1,4 +1,4 @@
-// prova_certio.cpp - checks of the parallel tail (docs/TRATTO_SERIALE_INTERNO.md), parallel build:
+// prova_certio.cpp - checks of the parallel tail (docs/worklog/SERIAL_TAIL.md), parallel build:
 // par::sort against std::sort; the parallel binary writer against the serial one (same bytes);
 // read_binary_body + binary_file_hash_ok against read_binary (same answer, same message, same
 // certificate) on valid and damaged files. Exit status 0 when everything agrees.

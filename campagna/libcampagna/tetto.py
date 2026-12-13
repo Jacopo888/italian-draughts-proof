@@ -1,4 +1,4 @@
-"""The physical cap of one manager run, for the shared core pool (docs/CAMPAGNA.md 17.1, 18.3).
+"""The physical cap of one manager run, for the shared core pool (docs/CAMPAIGN.md 17.1, 18.3).
 
 NOT used by the real manager yet: reading the cap while running is a manager change (another
 engineer's area).  This is the campaign side, ready to plug in:

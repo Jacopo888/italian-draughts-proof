@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A fake Kingsrow scorer for the tests of docs/CAMPAGNA.md 31, with the interface of campagna/strumenti/kr_punteggi.py:
+"""A fake Kingsrow scorer for the tests of docs/CAMPAIGN.md 31, with the interface of campagna/strumenti/kr_punteggi.py:
 
     kingsrow_finto.py <positions file> <seconds> <scores tsv> [<engines>]
 
@@ -27,7 +27,7 @@ def main():
         return 3
     if modo == "lento":
         time.sleep(30)
-    if modo == "adagio":                       # docs/CAMPAGNA.md 33: slow enough to see two rounds overlap
+    if modo == "adagio":                       # docs/CAMPAIGN.md 33: slow enough to see two rounds overlap
         time.sleep(float(os.environ.get("DAMA_KR_ADAGIO", "3")))
     fens = [x for x in open(pos).read().split() if x]
     with open(out, "w") as f:

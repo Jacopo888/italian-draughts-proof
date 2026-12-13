@@ -391,7 +391,7 @@ void test_initial_arithmetic() {
     // interval. A wrapped 64-bit product sometimes falls below MAXF instead.
     for (int depth = 100000; depth < 1000000; depth += 7919)
         CHECK(s.iniz(k, depth, 1).second == MAXF);
-    // docs/PUNTA_MOTORE.md (--lab-pezzi): pn times (a/b)^(pieces above the threshold), rounded
+    // docs/worklog/ENGINE_DIAGNOSIS.md (--lab-pezzi): pn times (a/b)^(pieces above the threshold), rounded
     // up at each step, never above MAXF, dn untouched; off for a position within the threshold.
     Config base = test_config(W, true);
     base.lab.mobilita = 1;
@@ -456,7 +456,7 @@ void test_quiet_equivalence() {
             const auto paired = inst->iniz_mobilita_valore(k, goal, 2);
             CHECK(paired.first == unsigned(dama::count_successors(p)));
             CHECK(paired.second == expected);
-            // docs/PUNTA_MOTORE.md (--lab-pezzi): the quiescence that also reports the pieces
+            // docs/worklog/ENGINE_DIAGNOSIS.md (--lab-pezzi): the quiescence that also reports the pieces
             // left gives the same mobility and value; the pieces are those of the position
             // when it is quiet, never more, and never fewer than two when captures follow.
             int pieces = -1;
@@ -505,7 +505,7 @@ void test_archive_limit() {
     CHECK(s.arch.empty() && s.pend.empty() && s.tt.locked_count() == 0 && st.pendenti_max == 0);
 }
 
-// RISOLUTORE 4.6, case 1 and its step 6, run in-process on the abstract graph.
+// SOLVER 4.6, case 1 and its step 6, run in-process on the abstract graph.
 void test_counterexample() {
     const std::string g = "GRAFO 1\nnodo a B -> b t\nnodo b W -> a\nnodo t W ->\nfine\n";
     auto inst = make_graph_instance(g);

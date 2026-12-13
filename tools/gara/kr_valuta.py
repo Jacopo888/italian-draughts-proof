@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""docs/GARA_MOSSE_X.md (copied from tools/fatti, opus/fatti-aperte): Kingsrow's score of a list of positions at several time budgets, through the
+"""docs/worklog/X_MOVE_RACE.md (copied from tools/fatti, opus/fatti-aperte): Kingsrow's score of a list of positions at several time budgets, through the
 existing driver (tools/ordine_mosse/kingsrow_guida.py, host under Wine, unmodified engine).  It reuses the
 driver's own pieces (validated conventions, settings, one child per engine, log of every call); the only
 difference from `kingsrow_guida.py posizioni` is the budget, which there is fixed at 1 s.

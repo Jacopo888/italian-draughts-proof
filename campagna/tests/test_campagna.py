@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""docs/CAMPAGNA.md 7.1: laptop tests of the campaign driver, no database.
+"""docs/CAMPAIGN.md 7.1: laptop tests of the campaign driver, no database.
 
-Hand-made skeletons on abstract graphs (CERTIFICATI 5.2) with the REAL worker, the REAL manager
+Hand-made skeletons on abstract graphs (CERTIFICATE_SPEC 5.2) with the REAL worker, the REAL manager
 and the REAL unmodified checker; fakes only where a failure must be forced (a manager that never
 closes, a slow worker to be killed half-way).
 

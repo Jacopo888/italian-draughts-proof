@@ -6,7 +6,7 @@ from collections import Counter
 
 def analizza(percorso):
     decisi, lanci, anticipati, eventi = {}, {}, set(), Counter()
-    testa_attese = []          # (testa, da quando è testa non lanciata)
+    testa_attese = []          # (head, since when it has been an unlaunched head)
     testa, da = None, None
     tetti = []
     with gzip.open(percorso, "rt") as f:

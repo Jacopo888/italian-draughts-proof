@@ -1,10 +1,10 @@
-# Articoli scaricati: restano su disco, non nel repository (dimensione e diritti)
+# Downloaded papers: kept on disk, not in the repository (size and rights)
 papers/
 
-# Materiale di terzi senza licenza esplicita
+# Third-party material without an explicit licence
 third_party/
 
-# Prodotti di compilazione e cache
+# Build products and caches
 build/
 __pycache__/
 *.pyc
@@ -14,31 +14,31 @@ __pycache__/
 *.dll
 *.sif
 
-# Dati grandi
+# Large data
 *.cpr
 *.cpr1
 *.idx
 *.idx1
 *.bin
-# ...tranne i certificati minuscoli dell'esempio del kit di verifica
+# ...except the tiny certificates of the verification kit's example
 !tools/verification/example/**/*.bin
 
-# Risultati riportati dal cluster dagli agenti di ottimizzazione
+# Results brought back from the cluster by the optimisation agents
 _cluster/
 
-# Dati derivati dal libro di Kingsrow (docs/LIBRO_COME_GUIDA.md): mai nel repository
+# Data derived from the Kingsrow book (docs/worklog/BOOK_AS_GUIDE.md): never in the repository
 _libro/
 _libro_carico/
 tools/libro/_carico_uscite/
 
-# Liste private dei bersagli derivate dal libro, copiate dal wrapper solo per le misure
+# Private lists of targets derived from the book, copied by the wrapper only for the measurements
 manager/bench/_privati/
 
-# Dati derivati dai sorgenti di Gilbert per il confronto (tools/confronto_gilbert): mai nel repository
+# Data derived from Gilbert's sources for the comparison (tools/confronto_gilbert): never in the repository
 tools/confronto_gilbert/_dati/
 
-# Bersagli della misura "da sola" (docs/ORDINE_DELLE_MOSSE.md 8.8): posizioni derivate dal libro
+# Targets of the "da sola" measurement (docs/worklog/MOVE_ORDERING.md 8.8): positions derived from the book
 tools/ordine_mosse/_carico_da_sola/
 
-# Campione parallelo (docs/CAMPIONE_PARALLELO.md): code e parametri derivati dal libro
+# Parallel sample (docs/worklog/PARALLEL_SAMPLE.md): queues and parameters derived from the book
 tools/camp/_carico/

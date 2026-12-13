@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""docs/USCITE_DAL_LIBRO.md: tables of the single-job measurement on the exits of the book's
+"""docs/worklog/BOOK_EXITS.md: tables of the single-job measurement on the exits of the book's
 proof skeleton (A = opponent reply outside the book, B = X without a book move) and on the
 in-book controls (C), per goal x piece-count stratum.
 

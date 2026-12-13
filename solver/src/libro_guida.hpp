@@ -1,4 +1,4 @@
-// Book hints as untrusted guidance (docs/LIBRO_COME_GUIDA.md). Off by default.
+// Book hints as untrusted guidance (docs/worklog/BOOK_AS_GUIDE.md). Off by default.
 //
 // A hint file (written by tools/libro/libro.py suggerimenti from the Kingsrow opening book)
 // gives, for some positions, Kingsrow's score v (positive good for Black, a man = 100).
@@ -38,7 +38,7 @@ struct LibroGuida {
     std::pair<u64, u64> applica(const Key& k, int goal, u64 p, u64 q) const;
 };
 
-// Reads "SUGGERIMENTI 1" files (format in docs/LIBRO_COME_GUIDA.md). Throws UsageError.
+// Reads "SUGGERIMENTI 1" files (format in docs/worklog/BOOK_AS_GUIDE.md). Throws UsageError.
 std::shared_ptr<const LibroGuida> load_libro_guida(const std::string& path, const Instance& inst);
 
 }  // namespace solver

@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# docs/CAMPAGNA.md 32.4: memory of stage 1 with 26 single jobs at once and a limit of 2e8 expansions (the audit's
+# docs/CAMPAIGN.md 32.4: memory of stage 1 with 26 single jobs at once and a limit of 2e8 expansions (the audit's
 # proposal, docs/RAGGI_X_CAMPAGNA.md 2.4: 9-17 GB per job at 2e8, never measured as a sum).  ONE short job, NOT the
 # campaign: 52 Black exits with 24 pieces (two waves of 26), state _libro_carico/campagna/misurafase1 (git-ignored;
 # CONFIG budget1 2e8, processi1 24 since 37574), the campaign's own `esegui --fase 1` and serial worker, the unmodified verifier.
 # Every 5 s: the sum of the RSS of the workers, their number, the job's cgroup memory and the node's free memory.
 # The guide is stopped if the workers' RSS sum passes LIMITE_GB (default 420: the phase-A size, 440 GB, under
-# sol_grande.sh, docs/CAMPAGNA.md 36).  Run it to the end: the last rows give the wall time.
+# sol_grande.sh, docs/CAMPAIGN.md 36).  Run it to the end: the last rows give the wall time.
 #   SOL_FULLDB=1 SOL_HOST=<node> scripts/cluster/sol_grande.sh misurafase1 28 60 440 campagna/cluster/misura_fase1_nero.sh \
 #       solver core egdb egdb_raw verify ref manager scripts tools docs campagna _libro_carico
 set -uo pipefail
@@ -23,7 +23,7 @@ mkdir -p "$HOME" "$SCRATCH/bin"
 B="$SCRATCH/bin"
 cp "$SCRATCH/b-verify/dama_verify" "$SCRATCH/b-egdb/egdb_tool" "$SCRATCH/b-solver/dama_solver" "$B/"
 sha256sum "$B"/* > "$OUT/binari.sha256"
-# docs/CAMPAGNA.md 34 (two-node design): can a compute node read the other nodes' local disks?
+# docs/CAMPAIGN.md 34 (two-node design): can a compute node read the other nodes' local disks?
 { for n in 1 2 3 4 5; do printf 'cpu0%s ' "$n"; timeout 20 ls -d "/scratch_cpu0$n/${DAMA_CLUSTER_USER:?cluster account name, see PUBLIC_SNAPSHOT.md}" 2>&1 | head -1; done
   timeout 20 df -h /scratch_cpu0* 2>&1; } > "$OUT/dischi_altri_nodi.txt"
 S="$SCRATCH/stato"

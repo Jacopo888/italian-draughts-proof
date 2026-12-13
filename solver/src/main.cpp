@@ -1,4 +1,4 @@
-// dama_solver - baseline solver of docs/RISOLUTORE.md (command line, 2.8).
+// dama_solver - baseline solver of docs/SOLVER.md (command line, 2.8).
 //
 //   dama_solver risolvi --obiettivo <W|B> (--fen <FEN> | --grafo <file> --radice <id>) [options] --uscita <dir>
 //   dama_solver lotto   (--fen-file <file> | --grafo <file>) ... --uscita <dir>    (many jobs, one session each)
@@ -150,7 +150,7 @@ Config make_config(const Args& a) {
         if (!c.tabella_crescente) throw UsageError("--tabella-crescente: almeno 1 espansione");
     }
     if (a.has("--espansioni-tabella")) {
-        // docs/CONTINUAZIONE_DEI_LAVORI.md: the table (with --mib-tabella-max) and its
+        // docs/worklog/JOB_CONTINUATION.md: the table (with --mib-tabella-max) and its
         // huge pages follow this budget instead of --max-espansioni
         c.espansioni_tabella = to_u64(a.get("--espansioni-tabella"), "--espansioni-tabella");
         if (c.espansioni_tabella == 0) throw UsageError("--espansioni-tabella: almeno 1");
@@ -194,7 +194,7 @@ Config make_config(const Args& a) {
         if (v != "costante" && v != "mobilita") throw UsageError("--iniz costante|mobilita");
         c.iniz_mobilita = v == "mobilita";
     }
-    // laboratory 1 (docs/LABORATORIO_1_STIME_INIZIALI.md), all off by default
+    // laboratory 1 (docs/worklog/LAB_1_INITIAL_ESTIMATES.md), all off by default
     if (a.has("--lab-mobilita")) {
         const auto v = a.get("--lab-mobilita");
         if (v == "no") c.lab.mobilita = 0;
@@ -224,7 +224,7 @@ Config make_config(const Args& a) {
         c.lab.rimescolo_fattore = to_u64(a.get("--lab-rimescolo-fattore"), "--lab-rimescolo-fattore");
         if (c.lab.rimescolo_fattore == 0 || c.lab.rimescolo_fattore > 1000000) throw UsageError("--lab-rimescolo-fattore 1..10^6");
     }
-    if (a.has("--lab-pezzi")) {  // docs/PUNTA_MOTORE.md: a/b, the factor of pn per piece above the threshold
+    if (a.has("--lab-pezzi")) {  // docs/worklog/ENGINE_DIAGNOSIS.md: a/b, the factor of pn per piece above the threshold
         const std::string e = a.get("--lab-pezzi");
         const auto sl = e.find('/');
         if (sl == std::string::npos) throw UsageError("--lab-pezzi a/b");
@@ -234,7 +234,7 @@ Config make_config(const Args& a) {
             throw UsageError("--lab-pezzi a/b con 1 <= b <= a <= 10^6");
         if (c.lab.pezzi_a == c.lab.pezzi_b) c.lab.pezzi_a = 0;  // factor 1: off
     }
-    if (a.has("--lab-pezzi-dn")) {  // the same factor for dn (docs/PUNTA_MOTORE.md)
+    if (a.has("--lab-pezzi-dn")) {  // the same factor for dn (docs/worklog/ENGINE_DIAGNOSIS.md)
         const std::string e = a.get("--lab-pezzi-dn");
         const auto sl = e.find('/');
         if (sl == std::string::npos) throw UsageError("--lab-pezzi-dn a/b");
@@ -256,7 +256,7 @@ Config make_config(const Args& a) {
         if (v != "ordine" && v != "progresso") throw UsageError("--lab-parita ordine|progresso");
         c.lab.parita_progresso = v == "progresso";
     }
-    if (a.has("--lab2-modello")) {  // laboratory 2 (docs/LABORATORIO_2_STIME_IMPARATE.md), off by default
+    if (a.has("--lab2-modello")) {  // laboratory 2 (docs/worklog/LAB_2_LEARNED_ESTIMATES.md), off by default
         c.lab2.modello = load_lab2_model(a.get("--lab2-modello"));
         if (c.lab.mobilita != 1 || c.lab.valutazione != 2)
             throw UsageError("--lab2-modello richiede --lab-mobilita entrambi --lab-valutazione quiete");
@@ -279,9 +279,9 @@ Config make_config(const Args& a) {
     if (a.has("--espansioni-forzate")) c.espansioni_forzate = to_u64(a.get("--espansioni-forzate"), "--espansioni-forzate");
     if (a.has("--chiusura-finale")) c.chiusura_finale = yes_no(a.get("--chiusura-finale"), "--chiusura-finale");
     c.certificati_figli = a.has("--certificati-figli");
-    if (a.has("--archivio-leggi")) c.archivio_leggi = a.get("--archivio-leggi");    // docs/PUNTA_MOTORE.md (experiment)
+    if (a.has("--archivio-leggi")) c.archivio_leggi = a.get("--archivio-leggi");    // docs/worklog/ENGINE_DIAGNOSIS.md (experiment)
     if (a.has("--archivio-scrivi")) c.archivio_scrivi = a.get("--archivio-scrivi");
-    if (a.has("--resoconto")) {  // docs/PUNTA_MOTORE.md
+    if (a.has("--resoconto")) {  // docs/worklog/ENGINE_DIAGNOSIS.md
         const auto v = a.get("--resoconto");
         if (v == "completo") c.resoconto = 0;
         else if (v == "leggero") c.resoconto = 1;
@@ -334,7 +334,7 @@ Config make_config(const Args& a) {
     return c;
 }
 
-// docs/LIBRO_COME_GUIDA.md: --libro-suggerimenti <file> [--libro-passo T] [--libro-fattore F]
+// docs/worklog/BOOK_AS_GUIDE.md: --libro-suggerimenti <file> [--libro-passo T] [--libro-fattore F]
 // [--libro-livelli K] (off by default). Needs the instance (the file holds FENs). A server keeps
 // the files it has read (same path, size and modification time: same content).
 void attach_libro(Config& c, const Args& a, const Instance& inst) {
@@ -380,7 +380,7 @@ std::unique_ptr<Instance> make_instance(const Args& a) {
         d.raw_reader = reader == "raw";
     }
     if (a.has("--batch-db")) d.batch = yes_no(a.get("--batch-db"), "--batch-db");
-    if (a.has("--indice-db")) d.index_image = a.get("--indice-db");  // docs/APERTURA_DATABASE.md
+    if (a.has("--indice-db")) d.index_image = a.get("--indice-db");  // docs/worklog/DATABASE_OPENING.md
     if (a.has("--db")) {
         std::string v = a.get("--db");
         auto nl = v.find('\n');
@@ -828,7 +828,7 @@ int cmd_campiona_gioco(int argc, char** argv) {
 }
 
 // servizio: fork server for the proof manager (manager/gestore/esecutore.py,
-// docs/PROFILO_CATENA.md). The instance and its database are opened once; every
+// docs/worklog/CHAIN_PROFILE.md). The instance and its database are opened once; every
 // request runs in a child forked from the server right after the opening, so a
 // job starts from the same state as a fresh `risolvi` process and nothing passes
 // from one job to the next, while the opening (seconds with the 2-10 piece
@@ -840,12 +840,12 @@ int cmd_campiona_gioco(int argc, char** argv) {
 // stdout: "pronto <pid>" once, then per request "avviato <tag> <pid>" and
 //   "fine <tag> <exit code, or -signal> <user s> <sys s> <peak RSS KiB> <wall s, from the fork>
 //   <minor faults> <major faults> <seconds of the fork() call in the server>" (fields after
-//   the wall time added for docs/LAVORATORE_PER_LAVORO.md; readers use the first seven).
+//   the wall time added for docs/worklog/WORKER_PER_JOB_COST.md; readers use the first seven).
 // EOF on stdin: waits for the running children, then exits 0. A child gets
 // SIGKILL when the server dies (PR_SET_PDEATHSIG), as the server does when the
 // manager dies.
 //
-// Sessions (docs/CONTINUAZIONE_DEI_LAVORI.md):
+// Sessions (docs/worklog/JOB_CONTINUATION.md):
 //   sessione <tag> <stdout file> <stderr file> <risolvi options...>
 //     as `lavoro`, but when the search budget (--max-espansioni) is exhausted the
 //     child does not end: it forks a process that ends the attempt exactly as a
@@ -1059,7 +1059,7 @@ public:
 
     bool pause(Session& s) override {
         if (reporter_) return false;  // the process that ends the attempt: INTERRUZIONE as always
-        // docs/PUNTA_MOTORE.md, --resoconto finale: the last job of a chain. Nobody will
+        // docs/worklog/ENGINE_DIAGNOSIS.md, --resoconto finale: the last job of a chain. Nobody will
         // continue it: the session itself ends the attempt as a `lavoro` (no fork).
         if (job_.cfg.resoconto == 2) return false;
         if (job_.cfg.resoconto == 1) std::cout << "IGNOTO budget_espansioni\n";  // the line a job ending here prints
@@ -1300,7 +1300,7 @@ void on_sigchld(int) {
 // (in practice the index of the database, ~0.75 GB with the 2-10 piece one) are
 // moved to transparent huge pages before the first fork: fork() then copies one
 // entry per 2 MiB instead of one per 4 KiB page, and every child's exit tears
-// down as many (docs/LAVORATORE_PER_LAVORO.md). Contents and addresses do not
+// down as many (docs/worklog/WORKER_PER_JOB_COST.md). Contents and addresses do not
 // change (MADV_COLLAPSE copies in place): only the page size. Regions with less
 // than 90% resident (thread stacks, untouched reserves) are left alone, so no
 // memory is added. DAMA_SOLVER_SERVIZIO_PAGINE_GRANDI=0 disables it.
@@ -1364,7 +1364,7 @@ int cmd_servizio(int argc, char** argv) {
                   << col.seconds << " s\n";
     // The SHA-256 of the executable (configurazione.txt, `generatore` of every
     // certificate) is computed once here and inherited by every child, instead
-    // of being recomputed by each job (docs/LAVORATORE_PER_LAVORO.md): the file
+    // of being recomputed by each job (docs/worklog/WORKER_PER_JOB_COST.md): the file
     // is the same for the whole life of the server.
     (void)executable_hash();
     const pid_t me = getpid();
@@ -1374,7 +1374,7 @@ int cmd_servizio(int argc, char** argv) {
         std::chrono::steady_clock::time_point t0;
         double fork_s = 0;  // time of the fork() call in the server
         int slot = -1;      // table of the pool lent to the job
-        // sessions (docs/CONTINUAZIONE_DEI_LAVORI.md)
+        // sessions (docs/worklog/JOB_CONTINUATION.md)
         int ctl = -1;            // server end of the control socket (-1: `lavoro`)
         bool paused = false;     // waiting for `continua` or `abbandona`
         bool refused = false;    // refused a continuation (reported): nothing more at its end
@@ -1383,7 +1383,7 @@ int cmd_servizio(int argc, char** argv) {
         std::string out;         // queued continuation: never block the whole server on send
         std::size_t sent = 0;
     };
-    // Pool of tables reused from one job to the next (docs/LAVORATORE_PER_LAVORO.md):
+    // Pool of tables reused from one job to the next (docs/worklog/WORKER_PER_JOB_COST.md):
     // one shared anonymous mapping per job running at the same time, created
     // when first needed; a job whose table fits uses a free one (TT::init,
     // TTStorage: a new generation instead of zeroing; a larger table is made
@@ -1429,7 +1429,7 @@ int cmd_servizio(int argc, char** argv) {
     auto since = [](std::chrono::steady_clock::time_point t) {
         return std::chrono::duration<double>(std::chrono::steady_clock::now() - t).count();
     };
-    // A line from a session's control socket (docs/CONTINUAZIONE_DEI_LAVORI.md).
+    // A line from a session's control socket (docs/worklog/JOB_CONTINUATION.md).
     auto from_session = [&](pid_t pid, Running& r, const std::string& line) {
         std::istringstream ls(line);
         std::string w;

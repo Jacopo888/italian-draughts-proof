@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Driver of the Kingsrow Italian engine for docs/ORDINE_DELLE_MOSSE.md ("Kingsrow come oracolo").
+"""Driver of the Kingsrow Italian engine for docs/worklog/MOVE_ORDERING.md ("Kingsrow as an oracle").
 
     python -I -B tools/ordine_mosse/kingsrow_guida.py --eseguo-kingsrow sonda
     python -I -B tools/ordine_mosse/kingsrow_guida.py --eseguo-kingsrow valida
@@ -13,7 +13,7 @@ Two engine backends (--motore):
           cluster: `apptainer exec ... kr_avvia.sh ... kr_ospite.exe Z:\\kr\\app`), and talks to it
           over the line protocol of kingsrow_ospite.py.  --app is then the host-side (Linux) path of
           the same files, used for the hash check and the file listings; --db is the path the
-          engine sees (Windows syntax, e.g. Z:\\kr\\db).  See docs/KINGSROW_SUL_CLUSTER.md.
+          engine sees (Windows syntax, e.g. Z:\\kr\\db).  See docs/worklog/KINGSROW_ON_THE_CLUSTER.md.
 
 EXECUTES A THIRD-PARTY BINARY.  Only for the experiment authorised by the project owner, run by
 the session that received the authorisation.  The engine's answers are hints: nothing in the proof
@@ -1095,7 +1095,7 @@ def cmd_velocita(a):
         riassunto.append(riga)
         print("| %d | %d | %s | %s | %s | %s | %s |" % (n, len(recs), med, riga["kns_totali"], riga["profondita_mediana"],
                                                        "-" if parete is None else "%.0f" % parete, _f(riga["rapporto_pc"])))
-    print("riferimento del PC: 2108 kN/s a un motore (docs/ORDINE_DELLE_MOSSE.md, 8.1); impostazioni %s" % imp)
+    print("riferimento del PC: 2108 kN/s a un motore (docs/worklog/MOVE_ORDERING.md, 8.1); impostazioni %s" % imp)
     with open(os.path.join(a.cartella, "velocita%s.json" % _suffisso(a)), "w") as f:
         json.dump({"livelli": riassunto, "imposta": imp, "tempo": a.tempo_velocita}, f, indent=1)
     return 0

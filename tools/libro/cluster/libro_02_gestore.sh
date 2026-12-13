@@ -1,5 +1,5 @@
-# docs/LIBRO_COME_GUIDA.md, part 4 (label libro, SOL_FULLDB=1, SOL_HOST=cpu04, 28 cores): the
-# manager with the recommended configuration (docs/REVISIONE_GESTORE.md), with and without the
+# docs/worklog/BOOK_AS_GUIDE.md, part 4 (label libro, SOL_FULLDB=1, SOL_HOST=cpu04, 28 cores): the
+# manager with the recommended configuration (docs/worklog/MANAGER_REVIEW.md), with and without the
 # book hints, on targets of 20-24 pieces on book lines (_libro_carico/bersagli.txt; the hint file
 # _libro_carico/suggerimenti.txt.gz is the book below those targets: book-derived, not committed).
 #   base   the recommended configuration;

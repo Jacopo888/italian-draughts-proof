@@ -3,7 +3,7 @@ set -euo pipefail
 export HOME="$SCRATCH/home"
 mkdir -p "$HOME" "$BUILD/bin"
 # For reproduction after the review, archive the original commit first (see
-# REVISIONE_LAVORATORE.md). In job 36657 the working tree itself was original.
+# WORKER_REVIEW.md). In job 36657 the working tree itself was original.
 H="$SRC"
 if [ -f solver/cluster_jobs/lav2_base.tar ]; then
   H="$SCRATCH/original"

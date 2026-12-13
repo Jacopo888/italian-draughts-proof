@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""docs/CAMPAGNA.md 15.3: the targeted completion of measurement 37034. NOT the campaign.
+"""docs/CAMPAIGN.md 15.3: the targeted completion of measurement 37034. NOT the campaign.
 
 What 37034 did not give: the packing comparison with the CORRECT worker options (37034 ran the
 manager without the laboratory options: nothing closed), the one-target-per-job variant, the
@@ -38,7 +38,7 @@ def main():
     p.add_argument("--minuti-sorelle", type=float, default=3.0,
                    help="manager minutes per sibling exit in the composition test (37070: 3 were not enough)")
     p.add_argument("--solo-composizione", action="store_true",
-                   help="only the composition test: close the chosen target, then compose (docs/CAMPAGNA.md 15.4)")
+                   help="only the composition test: close the chosen target, then compose (docs/CAMPAIGN.md 15.4)")
     p.add_argument("--fine", type=float, required=True, help="epoch seconds: no step may end after this")
     a = p.parse_args()
     work, out = pathlib.Path(a.lavoro), pathlib.Path(a.out)

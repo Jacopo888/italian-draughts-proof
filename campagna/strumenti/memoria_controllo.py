@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""docs/CAMPAGNA.md 19.4: where the memory of the final check goes.  Runs the UNMODIFIED checker on
+"""docs/CAMPAIGN.md 19.4: where the memory of the final check goes.  Runs the UNMODIFIED checker on
 principals of different sizes of one closure folder and samples /proc/<pid>/smaps_rollup:
 Anonymous (the checker's own heap: certificates kept open, indices, cache) versus file-backed pages
 (database and certificate files mapped or cached: shared, reclaimable, but counted in RSS).

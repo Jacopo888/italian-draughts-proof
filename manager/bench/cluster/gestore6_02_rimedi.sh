@@ -1,5 +1,5 @@
 #!/bin/bash
-# docs/BLOCCO_DEL_GESTORE.md, part 2: the three stalled targets with the two remedies together
+# docs/worklog/MANAGER_STALL.md, part 2: the three stalled targets with the two remedies together
 # (crea --consumo stima --linea dividi), recommended configuration otherwise (F off), 100 minutes
 # each as in the pilot; L20_4_B first as a quick check of a closing target. Accounting on.
 source manager/bench/cluster/gestore6_comune.sh

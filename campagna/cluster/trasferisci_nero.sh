@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# docs/CAMPAGNA.md 35: copy of one node's Black state (pool and ledger) to the other node's disk, for the final import.
+# docs/CAMPAIGN.md 35: copy of one node's Black state (pool and ledger) to the other node's disk, for the final import.
 # Runs ON THE LOGIN NODE (the only machine that mounts every node's disk as /scratch_cpuNN; compute nodes do not, and
 # /work is not for certificates).  Guide and helper of the SOURCE state must be finished (no sol-campagnab-* /
 # sol-aiutanteb-* job of that node in qstat): the script refuses if the source ledger changes while it copies.

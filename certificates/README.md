@@ -45,4 +45,5 @@ and the principal's own digest is written in the documents and scripts. So, give
 only the sizes and record counts, which each file confirms itself.
 
 To check downloaded files against this manifest: `python3 tools/verification/quick_check.py <folder>` (any subset,
-minutes) or `tools/verification/check_integrity.sh white black` (the whole closures).
+minutes). For the whole closures, `check_integrity.sh white black` (`docs/verification/README.md`) does not need the manifest: it
+checks every file against its own name and the list of files against the principal.

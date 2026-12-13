@@ -1,4 +1,4 @@
-"""Restart cost on a large log (docs/GESTORE_PER_IL_PILOTA.md, restart).
+"""Restart cost on a large log (docs/worklog/MANAGER_FOR_THE_PILOT.md, restart).
 
 Builds a synthetic state folder of a given size without running any worker --
 an abstract upper graph (tree), J jobs with their LAVORO / ESITO / VERIFICA /

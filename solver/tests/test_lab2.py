@@ -1,4 +1,4 @@
-"""Laboratory 2: learned initial estimates (docs/LABORATORIO_2_STIME_IMPARATE.md).
+"""Laboratory 2: learned initial estimates (docs/worklog/LAB_2_LEARNED_ESTIMATES.md).
 
   L1  model files: the model of solver/lab2/ is accepted; malformed files, a wrong feature
       count and a model without the options of laboratory 1 it rests on are refused;
@@ -14,7 +14,7 @@
       refused (`configurazione_diversa`) by one that differs only in the model file's
       content (same path), in --lab2-tau, in --lab-pezzi or in --lab-pezzi-dn
       (configurazione.txt declares them: `lab2_modello <sha256> tau a/b`, `lab_pezzi`).
-  L6  hostile model files (docs/TABELLA_CHE_CRESCE.md, review of the table pass): 128
+  L6  hostile model files (docs/worklog/GROWING_TABLE.md, review of the table pass): 128
       duplicate terms of 2^24 sum beyond int32 and must saturate the factor (the dump shows
       32767), a FIFO is refused without blocking, a file over 4 MiB and more than 4096 terms
       are refused. (Folded in from the reviewer's tab_lab2_repro.py.)

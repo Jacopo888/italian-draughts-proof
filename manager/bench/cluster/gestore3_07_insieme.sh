@@ -1,4 +1,4 @@
-# docs/CATENA_UNICA.md: the recommended configuration of docs/REVISIONE_GESTORE.md (B: catena 4,
+# docs/worklog/SINGLE_CHAIN.md: the recommended configuration of docs/worklog/MANAGER_REVIEW.md (B: catena 4,
 # --anticipa si --gestione-sessioni costo, --memoria-gb 160) against the same with the worker's
 # growing table and a single chain (C: --catena 0, --tabella-crescente 500000), label gestore4,
 # cpu05, 28 CPU, 190 GB.  INSIEME_GRUPPO selects the targets:

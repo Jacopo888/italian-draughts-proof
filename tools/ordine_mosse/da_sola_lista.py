@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The targets of the "cost alone" measure (docs/ORDINE_DELLE_MOSSE.md, section 8.8).
+"""The targets of the "cost alone" measure (docs/worklog/MOVE_ORDERING.md, section 8.8).
 
     python -I -B tools/ordine_mosse/da_sola_lista.py [--stima]
 

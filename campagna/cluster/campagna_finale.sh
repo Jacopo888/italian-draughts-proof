@@ -1,13 +1,13 @@
-# docs/CAMPAGNA.md 5 and 6: the final check (NOT RUN).  ONE job on the archive node (the node whose
+# docs/CAMPAIGN.md 5 and 6: the final check (NOT RUN).  ONE job on the archive node (the node whose
 # persistent scratch holds every shard's pool: those produced elsewhere copied there first, see
-# docs/CAMPAGNA.md 8), sol_lungo.sh, label campagna-fine, 28 cores (1 used), up to 1800 minutes.
+# docs/CAMPAIGN.md 8), sol_lungo.sh, label campagna-fine, 28 cores (1 used), up to 1800 minutes.
 #   1. the main state (ledger + skeleton, small: _libro_carico/campagna/<goal>) is copied to the
 #      persistent scratch the first time;
 #   2. every shard state on this node is merged into it with `unisci --pozzo` (hard links: no space);
 #   3. `componi`: the skeleton certificate, the folder with ONLY its closure, the unmodified checker.
 set -uo pipefail
 FULL=${DAMA_EGDB_FULL:?manca DAMA_EGDB_FULL}
-KD=${CAMPAGNA_DIR:?manca CAMPAGNA_DIR (docs/CAMPAGNA.md 8)}
+KD=${CAMPAGNA_DIR:?manca CAMPAGNA_DIR (docs/CAMPAIGN.md 8)}
 OB=${OBIETTIVO:-W}
 X="$BUILD/bin"; V="$X/campagna-verify"
 [ -x "$V" ] || { echo "manca $V: prima un lavoro campagna_fase.sh con la stessa etichetta"; exit 2; }

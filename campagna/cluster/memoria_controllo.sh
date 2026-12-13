@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# docs/CAMPAGNA.md 19.4: memory and time of the final check by principal size, on the closure of 37075
+# docs/CAMPAIGN.md 19.4: memory and time of the final check by principal size, on the closure of 37075
 # kept on cpu02 (/scratch_local/<user>/dama/campagna/composizione/C028-37075/finale). Read only.
 # SOL_FULLDB=1 SOL_HOST=cpu02 scripts/cluster/sol_job.sh memoria 4 60 60 campagna/cluster/memoria_controllo.sh verify egdb_raw core docs campagna
 set -euo pipefail

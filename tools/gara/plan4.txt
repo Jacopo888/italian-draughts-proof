@@ -1,4 +1,4 @@
-# Kingsrow decides from the start (docs/GARA_MOSSE_X.md §5): DAMA_GARA_KR=N, the leader on Kingsrow's first move,
+# Kingsrow decides from the start (docs/worklog/X_MOVE_RACE.md §5): DAMA_GARA_KR=N, the leader on Kingsrow's first move,
 # a line on each of the next N-1 (tools/gara/kr_ordine_<exit>.txt), team shared in N parts, lines never cancelled.
 # Same settings as plan2 (12 G cap, 48 GiB table and archive, 28 cores per team). Interleaved by repetition.
 k134_K2 134 - 4 cap=12000000000 env=DAMA_GARA_DIVISA=1 env=DAMA_GARA_KR=2 env=DAMA_GARA_RIESAME=1000000 env=DAMA_GARA_ELENCO=$SRC/tools/gara/kr_ordine_134.txt

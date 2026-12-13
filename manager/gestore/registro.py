@@ -1,4 +1,4 @@
-"""Append-only log with CRCs (RISOLUTORE 11.1) and generations (M6).
+"""Append-only log with CRCs (SOLVER 11.1) and generations (M6).
 
 Line: "<seq> <g> <tipo> <campi> <crc32>" where crc32 is the CRC-32 of the line
 up to (not including) the space before it, 8 lowercase hex digits.  One file
@@ -7,7 +7,7 @@ per generation: registro/registro.<g>.log.  seq is global and consecutive.
 Groups: a group of lines is written with one write() and one fsync.  A group
 that must be all-or-nothing (a wave: NODO and LAVORO lines) starts with
 "ONDA <k> <n>", n = number of lines that follow in the group; a torn group at
-the end of a file is discarded on replay (clarification C3 of RISOLUTORE 11).
+the end of a file is discarded on replay (clarification C3 of SOLVER 11).
 
 Replay: in every file, a final line without LF or with a wrong CRC is the tail
 of an interruption and is discarded (with the incomplete ONDA group it belongs
@@ -22,7 +22,7 @@ the next generation's file; replay drops them (they come from a manager that
 had already lost the folder, and the newer one never saw them).  The limit of
 a file is the smallest first sequence number of all the later files.
 
-Segments (docs/GESTORE_PER_IL_PILOTA.md): a generation may continue its log in
+Segments (docs/worklog/MANAGER_FOR_THE_PILOT.md): a generation may continue its log in
 registro.<g>.<k>.log (k = 1, 2, ...) after a snapshot (istantanea.py); files
 are ordered by (g, k).  Lines covered by a snapshot may be removed with the
 files that hold only them (compaction): replay then starts after the

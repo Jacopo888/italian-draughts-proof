@@ -1,4 +1,4 @@
-// flatmap.hpp - open-addressing hash map keyed by Key (docs/OTTIMIZZAZIONE_RISOLUTORE.md).
+// flatmap.hpp - open-addressing hash map keyed by Key (docs/worklog/SOLVER_OPTIMISATION.md).
 // Replaces std::unordered_map in the hot paths of the search (archive, path,
 // PEND index, closure graph): no allocation per element, one control byte per
 // slot (0 = empty, 0x80 | 7 bits of the hash otherwise) so that a lookup that
@@ -37,7 +37,7 @@ public:
     ~FlatMap() { release(); }
 #ifdef SOLVER_PARALLEL
     void free_memory() { release(); }  // parallel archive merge: drop a shard once copied
-    // Parallel archive merge (docs/TRATTO_SERIALE_INTERNO.md): several threads at once insert
+    // Parallel archive merge (docs/worklog/SERIAL_TAIL.md): several threads at once insert
     // keys that are absent from the map and pairwise distinct (each thread its own shards).
     // A slot is claimed by a compare-and-swap of its control byte; nothing is looked up or
     // erased meanwhile. Without erasures no probe run ever gets a hole, so the result is a

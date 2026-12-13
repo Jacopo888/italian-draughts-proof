@@ -1,4 +1,4 @@
-"""Paired Release rates, verified closures, and lock time for BLOCCO_TABELLA.md."""
+"""Paired Release rates, verified closures, and lock time for TABLE_LOCK.md."""
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import json

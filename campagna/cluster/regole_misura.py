@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""docs/CAMPAGNA.md 19: fair comparison of three fallback rules on the SAME nodes.  NOT the campaign.
+"""docs/CAMPAIGN.md 19: fair comparison of three fallback rules on the SAME nodes.  NOT the campaign.
 
     S-libro     threshold rule of the owner, other moves of P in book-score order
     S-assaggio  the same, other moves ordered by stage 1 on their fans (fewest beyond 10^8 first)

@@ -1,5 +1,5 @@
 // egdb -- fast, UNTRUSTED reader of the Kingsrow Italian WLD endgame database
-// (version 2, files .cpr1 / .idx1). See egdb/README.md and docs/EGDB_VELOCE.md.
+// (version 2, files .cpr1 / .idx1). See egdb/README.md and docs/worklog/FAST_EGDB_READER.md.
 //
 // TRUST BOUNDARY
 //   * This module is outside the trusted base (DESIGN.md 2.4). It is meant for
@@ -105,7 +105,7 @@ struct Options {
     bool accelerator_checkpoint_huge_copy = false;
     // Data cache lines prefetched by the direct batch pipeline (1 or 2).
     int direct_prefetch_lines = 1;
-    // Shared index image (docs/APERTURA_DATABASE.md). If this file exists and
+    // Shared index image (docs/worklog/DATABASE_OPENING.md). If this file exists and
     // was made from the same files (egdb_raw manifest, stat identity of every
     // file, same max_pieces and table layout), open() checks its checksum,
     // maps it read-only and reads no .idx1; the block tables are shared by every

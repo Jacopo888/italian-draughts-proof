@@ -4,8 +4,9 @@ This repository is a snapshot of a private development repository, taken at its 
 `769e98efcfbe948eed89164f1e7777246040b8a7` (2026-12-11T13:42:10+01:00). It is published without the development history. The snapshot was produced mechanically by a script from the files tracked in that
 commit: untracked and ignored files were never part of it.
 
-The documents are mostly in Italian; English translations of most of them are in `docs/en/`.
-Start from `README.md` (Italian: `LEGGIMI.md`), the technical note
+The private repository is mostly in Italian. This snapshot first had the Italian documents with English translations
+beside them; on 13 December 2026 the English texts became the only ones (last section of this file).
+Start from `README.md`, the index `docs/README.md`, the technical note
 `docs/note/italian-draughts-is-a-draw.pdf` and the verification kit `docs/verification/README.md`.
 
 ## What was changed
@@ -83,7 +84,7 @@ To check, in a clone of this repository:
 git rev-parse HEAD:docs/REGOLE.md HEAD:verify HEAD:egdb_raw HEAD:core HEAD:ref
 ```
 
-(`docs/GUIDA.md` 4.1 and `docs/en/GUIDE.md` record the ids of `verify/`, `egdb_raw/` and
+(`docs/GUIDE.md` 4.1 and `docs/verification/VERIFICATION_GUIDE.md` record the ids of `verify/`, `egdb_raw/` and
 `docs/REGOLE.md`.) All files are committed with mode 100644 and LF line endings
 (`.gitattributes`: `* text=auto eol=lf`).
 
@@ -99,24 +100,24 @@ git rev-parse HEAD:docs/REGOLE.md HEAD:verify HEAD:egdb_raw HEAD:core HEAD:ref
   `solver/cluster_jobs/`): the "before" source baselines of benchmark runs, with which a later version was compared.
   Nine were made with `git archive` from commits of the private history (the commit id is in their tar header), three
   are tar snapshots of intermediate working states. They are listed below. The documents and benchmark scripts that
-  mention them (for example `docs/APERTURA_DATABASE.md`, `docs/REVISIONE_GESTORE.md`, the job scripts that unpack
+  mention them (for example `docs/worklog/DATABASE_OPENING.md`, `docs/worklog/MANAGER_REVIEW.md`, the job scripts that unpack
   them) refer to files that are not in this snapshot, so those benchmark runs cannot be repeated from it as written.
   The one tracked archive that is kept is `tools/audit/3/egdb_raw_0cc0683.tar.gz`, the old database reader that
   audit 3 compares with the current one.
 - Files of the private commit left out of this snapshot:
 
-- `egdb/cluster_jobs/apri2_correzioni.tar.gz`: frozen "before" source baseline of a benchmark run, not published (owner's decision): frozen state "corrected, before the optimisations" read by egdb/cluster_jobs/apri2_02/03; docs/REVISIONE_APERTURA_DATABASE.md
-- `egdb/cluster_jobs/apri2_prima_shmem.tar.gz`: frozen "before" source baseline of a benchmark run, not published (owner's decision): frozen state before the shared-memory change, read by egdb/cluster_jobs/apri2_05_condivisa.sh; docs/REVISIONE_APERTURA_DATABASE.md
-- `egdb/cluster_jobs/apri_base.tar.gz`: frozen "before" source baseline of a benchmark run, not published (owner's decision): frozen "before" sources (git archive of c2236c1) read by egdb/cluster_jobs/apri_01_base.sh and apri_03_misure.sh; docs/APERTURA_DATABASE.md
-- `egdb/cluster_jobs/baseline.tar.gz`: frozen "before" source baseline of a benchmark run, not published (owner's decision): original egdb/ sources, baseline of egdb/cluster_jobs/01_baseline.sh; docs/OTTIMIZZAZIONE_EGDB.md
-- `egdb/cluster_jobs/baseline2.tar.gz`: frozen "before" source baseline of a benchmark run, not published (owner's decision): egdb/ baseline of the second optimisation round (23_resume.sh, 25_final.sh); docs/OTTIMIZZAZIONE_EGDB_2.md
-- `manager/bench/cluster/gestore3_base.tar`: frozen "before" source baseline of a benchmark run, not published (owner's decision): git archive 6d2003d manager: manager before the review (gestore3_02/04); docs/REVISIONE_GESTORE.md
-- `manager/bench/cluster/gestore3_corretto.tar`: frozen "before" source baseline of a benchmark run, not published (owner's decision): intermediate manager used by job 36731 (gestore3_03_sessioni.sh); docs/REVISIONE_GESTORE.md
-- `manager/bench/cluster/gestore3_insieme_base.tar`: frozen "before" source baseline of a benchmark run, not published (owner's decision): frozen manager of the "insieme" measurements (gestore3_04, 09-12); docs/CATENA_UNICA.md
-- `manager/bench/cluster/gestore5_base.tar`: frozen "before" source baseline of a benchmark run, not published (owner's decision): frozen manager baseline of gestore5_02_contabilita.sh; docs/LAVORO_SPRECATO.md
-- `manager/bench/cluster/gestore5_worker_base.tar`: frozen "before" source baseline of a benchmark run, not published (owner's decision): frozen solver baseline of gestore5_02/04; docs/LAVORO_SPRECATO.md
-- `manager/bench/cluster/gestore6_base.tar`: frozen "before" source baseline of a benchmark run, not published (owner's decision): frozen manager V0 of gestore6_03_scala.sh / gestore6_comune.sh; docs/BLOCCO_DEL_GESTORE.md
-- `solver/cluster_jobs/costo_base.tar`: frozen "before" source baseline of a benchmark run, not published (owner's decision): frozen sources at the start of the cost study (costo_00/01/02/07); docs/COSTO_PER_ESPANSIONE.md
+- `egdb/cluster_jobs/apri2_correzioni.tar.gz`: frozen "before" source baseline of a benchmark run, not published (owner's decision): frozen state "corrected, before the optimisations" read by egdb/cluster_jobs/apri2_02/03; docs/worklog/DATABASE_OPENING_REVIEW.md
+- `egdb/cluster_jobs/apri2_prima_shmem.tar.gz`: frozen "before" source baseline of a benchmark run, not published (owner's decision): frozen state before the shared-memory change, read by egdb/cluster_jobs/apri2_05_condivisa.sh; docs/worklog/DATABASE_OPENING_REVIEW.md
+- `egdb/cluster_jobs/apri_base.tar.gz`: frozen "before" source baseline of a benchmark run, not published (owner's decision): frozen "before" sources (git archive of c2236c1) read by egdb/cluster_jobs/apri_01_base.sh and apri_03_misure.sh; docs/worklog/DATABASE_OPENING.md
+- `egdb/cluster_jobs/baseline.tar.gz`: frozen "before" source baseline of a benchmark run, not published (owner's decision): original egdb/ sources, baseline of egdb/cluster_jobs/01_baseline.sh; docs/worklog/EGDB_OPTIMISATION.md
+- `egdb/cluster_jobs/baseline2.tar.gz`: frozen "before" source baseline of a benchmark run, not published (owner's decision): egdb/ baseline of the second optimisation round (23_resume.sh, 25_final.sh); docs/worklog/EGDB_OPTIMISATION_2.md
+- `manager/bench/cluster/gestore3_base.tar`: frozen "before" source baseline of a benchmark run, not published (owner's decision): git archive 6d2003d manager: manager before the review (gestore3_02/04); docs/worklog/MANAGER_REVIEW.md
+- `manager/bench/cluster/gestore3_corretto.tar`: frozen "before" source baseline of a benchmark run, not published (owner's decision): intermediate manager used by job 36731 (gestore3_03_sessioni.sh); docs/worklog/MANAGER_REVIEW.md
+- `manager/bench/cluster/gestore3_insieme_base.tar`: frozen "before" source baseline of a benchmark run, not published (owner's decision): frozen manager of the "insieme" measurements (gestore3_04, 09-12); docs/worklog/SINGLE_CHAIN.md
+- `manager/bench/cluster/gestore5_base.tar`: frozen "before" source baseline of a benchmark run, not published (owner's decision): frozen manager baseline of gestore5_02_contabilita.sh; docs/worklog/WASTED_WORK.md
+- `manager/bench/cluster/gestore5_worker_base.tar`: frozen "before" source baseline of a benchmark run, not published (owner's decision): frozen solver baseline of gestore5_02/04; docs/worklog/WASTED_WORK.md
+- `manager/bench/cluster/gestore6_base.tar`: frozen "before" source baseline of a benchmark run, not published (owner's decision): frozen manager V0 of gestore6_03_scala.sh / gestore6_comune.sh; docs/worklog/MANAGER_STALL.md
+- `solver/cluster_jobs/costo_base.tar`: frozen "before" source baseline of a benchmark run, not published (owner's decision): frozen sources at the start of the cost study (costo_00/01/02/07); docs/worklog/COST_PER_EXPANSION.md
 - `tools/pubblica/fai_pubblico.py`: the tool that makes this snapshot: its rule files list the private strings it removes
 - `tools/pubblica/modelli/LICENSE`: the tool that makes this snapshot: its rule files list the private strings it removes
 - `tools/pubblica/modelli/PUBLIC_SNAPSHOT.md`: the tool that makes this snapshot: its rule files list the private strings it removes
@@ -143,7 +144,7 @@ The repository's first commit is the generator's output with these changes, made
 - **Left out** (folders of the private commit judged internal for a public repository): `reports/` (three internal
   reports, in Italian), `research_notes/` (literature notes, in Italian) and `docs/drive/` (the description of the
   owner's private data folder). Two documents still mention a path under `research_notes/`
-  (`docs/GESTORE_PER_IL_PILOTA.md` and its translation); that file is not in this repository.
+  (one is `docs/worklog/MANAGER_FOR_THE_PILOT.md`); that file is not in this repository.
 - **Rewritten:** `README.md` (new landing page), `LEGGIMI.md` (the rows of the removed folders and the data location),
   `THIRD_PARTY_NOTICES.md` (one sentence that named the removed folders), `docs/verification/README.md` (the
   placeholder for the digest of the source archive), this file (this section). The previous
@@ -154,8 +155,19 @@ The repository's first commit is the generator's output with these changes, made
   `docs/QUICK_VERIFICATION.md`, `docs/DATA_HOSTING.md`.
 - **Changed on 13 December 2026:** the address of the certificates filled in (README, `LEGGIMI.md`, `certificates/README.md`,
   `docs/QUICK_VERIFICATION.md`, `docs/DATA_HOSTING.md`, `docs/verification/README.md`, the note and its PDF); two unfilled
-  placeholders in `docs/PROGETTO_VERIFICA_DB_9_10.md` replaced by a statement of what was not recorded; relative links in
-  `docs/en/OTTIMIZZAZIONE_CORE*.md` and the text encoding of `docs/CAMPIONE_PARALLELO.md` fixed.
+  placeholders in `docs/DESIGN_DB_9_10_VERIFICATION.md` replaced by a statement of what was not recorded; relative links in
+  the translations of `OTTIMIZZAZIONE_CORE*.md` and the text encoding of `docs/worklog/PARALLEL_SAMPLE.md` fixed.
+- **English only, 13 December 2026 (second change of that day):** the Italian documents and `LEGGIMI.md` removed and their
+  English translations put in their place, with English file names (`docs/README.md` lists old and new names) and the
+  working notes in `docs/worklog/`; the remaining Italian in the code blocks of the documents, in the comments of the
+  untrusted programs and scripts and in the messages of the wrappers in `scripts/cluster/` and `tools/ordine_mosse/wine/cluster/`
+  translated (the messages printed by the other untrusted programs and job scripts are still in Italian). `docs/REGOLE.md` and
+  `docs/CERTIFICATI.md` stay in Italian because programs depend on their text; both are in `docs/italian/`,
+  unchanged (a copy of the first stays in `docs/`, where the checker reads it), and `scripts/check_corpus.sh` was added
+  to repeat the check that reads the second. The README has a plain-language
+  introduction, and the status line says "not yet independently verified by third parties". The folders `verify/`,
+  `egdb_raw/`, `core/` and `ref/` were not touched; they quote documents by their earlier names. The substitutions of
+  comments were checked by the test suite, but the search programs here are no longer byte-identical to those that ran.
 
 Nothing in `verify/`, `egdb_raw/`, `docs/REGOLE.md`, `core/` or `ref/` was changed: their ids are those in the table
 above, and the CI checks the ids of `verify/`, `egdb_raw/`, `docs/REGOLE.md` and `ref/` on every run.

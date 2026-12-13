@@ -1,4 +1,4 @@
-"""Root-only against second-level table of a plan13 job (docs/GARA_MOSSE_X.md §7).
+"""Root-only against second-level table of a plan13 job (docs/worklog/X_MOVE_RACE.md §7).
 
 python3 tools/gara/tabella_l2.py <job out dir>
 Per exit and arm (R = K2 root only, L2 = K2 + second level): closed/runs, closed within 900 s, median solver s of

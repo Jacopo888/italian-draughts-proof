@@ -11,25 +11,25 @@ Line: `<seq> <TIPO> <fields...> <crc32 hex of the text before it>`.
         stopped by its budget), APERTA (stage 2: budget over, still moving), FERMA (stage 2: not
         moving, or the manager has nothing left to try), ERRORE
     CERTIFICATO <sha> <bytes> <where>           a closure member stored in a pool
-    VIETATA <exit> <reason>                     the exit is given up (fallback, docs/CAMPAGNA.md 4)
+    VIETATA <exit> <reason>                     the exit is given up (fallback, docs/CAMPAIGN.md 4)
     COMPOSIZIONE <sha> <root> <skeleton sha> <VALIDO|NON_VALIDO|-> <bytes of the closure>
 
-Threshold fallback (docs/CAMPAGNA.md 16, CONFIG ripiego = soglia):
+Threshold fallback (docs/CAMPAIGN.md 16, CONFIG ripiego = soglia):
     MOSSE <node> <n> <m1;m2;...>                the ordered moves of a fallback node, written once
                                                 (`=`: a node where nothing can change, only the threshold)
     PROVA <node> <round> <index> <minutes>      from here move m[index] is tried at threshold minutes
     FINE_PROVA <node> <round> <index> <RIUSCITA|FALLITA|ESAURITO|ANNULLATA> <exit|->
-                                                ANNULLATA (docs/CAMPAGNA.md 28): the record is void, as if never
+                                                ANNULLATA (docs/CAMPAIGN.md 28): the record is void, as if never
                                                 opened (its forced move no longer binds any rebuild)
     CORSA2 <exit> <threshold> <cumulative minutes> <advancing 0|1> <APERTA|FERMA>
                                                 end of a manager run limited by a threshold
     PARCHEGGIO <exit> <host:path|-> <bytes>     where the manager state of an open exit waits (- = removed)
 
-Explicit change of CONFIG (docs/CAMPAGNA.md 28, `campagna.py configura`):
+Explicit change of CONFIG (docs/CAMPAIGN.md 28, `campagna.py configura`):
     CONFIG <sha256 of the new CONFIG.json> <sha256 of the previous one>
                                                 the previous file is kept as config_storia/<sha>.json
 
-Second stage with the parallel worker (docs/CAMPAGNA.md 21, CONFIG stadio2 = parallelo):
+Second stage with the parallel worker (docs/CAMPAIGN.md 21, CONFIG stadio2 = parallelo):
     ESITO <exit> P <esito> ...                  fase P: a parallel job; NON_PERDE is only "closed, to be
                                                 verified" until its VERIFICA VALIDO (verified in background)
     PARALLELO <exit> <attempt> <cores> <seconds> <package sha256> <reason|->
@@ -199,7 +199,7 @@ class Stato:
         self.vietate = {}            # exit -> reason
         self.certificati = {}        # sha -> (bytes, where)
         self.composizioni = []       # (sha, root, skeleton sha, verdict, bytes)
-        # threshold fallback (docs/CAMPAGNA.md 16)
+        # threshold fallback (docs/CAMPAIGN.md 16)
         self.n = 0                   # events applied: the position of an event in the ledger
         self.mosse = {}              # node -> [moves] (in order)
         self.prove = {}              # node -> dict(giro, indice, soglia, seq, fine, colpevole)
@@ -286,7 +286,7 @@ class Stato:
         return "non_provata"
 
     def da_verificare(self, u):
-        """Parallel NON_PERDE results whose certificate has no verdict yet (docs/CAMPAGNA.md 21):
+        """Parallel NON_PERDE results whose certificate has no verdict yet (docs/CAMPAIGN.md 21):
         closed, to be verified in background; never relaunched while waiting."""
         return [e[2] for e in self.esiti.get(u, []) if e[0] == "P" and e[1] == "NON_PERDE"
                 and e[2] not in self.verifiche]

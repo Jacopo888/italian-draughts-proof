@@ -1,4 +1,4 @@
-# docs/CAMPAGNA.md 7.2, second job (label campagna, SOL_FULLDB=1 SOL_HOST=cpu02, 28 cores, 120 min,
+# docs/CAMPAIGN.md 7.2, second job (label campagna, SOL_FULLDB=1 SOL_HOST=cpu02, 28 cores, 120 min,
 # 190 GB, sol_job.sh).  Two things the first job (36964) did not show:
 #   A: the SIGKILL of the driver in the middle of stage 1 (in 36964 a shell bug killed it before
 #      the first launch): 11 exits, kill after 5 proved, restart, ONE certificate checked alone;

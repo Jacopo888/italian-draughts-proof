@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""docs/CAMPAGNA.md 28: peak memory of the MERGED parallel worker (compact team archive) at the sizes
+"""docs/CAMPAIGN.md 28: peak memory of the MERGED parallel worker (compact team archive) at the sizes
 proposed for the 15 / 30 / 60 minute thresholds, on exits of the White campaign that did not close in 15
 minutes.  NOT the campaign: it runs `dama_solver_par risolvi` directly, the same command line as the
 guide, one lane per socket (13 cores), and samples every process (smaps_rollup) and the node.
@@ -73,7 +73,7 @@ def main():
     p.add_argument("--fase", action="append", required=True)
     p.add_argument("--core", type=int, default=13)
     p.add_argument("--socket", type=int, default=None,
-                   help="docs/CAMPAGNA.md 30: lanes of --core cores inside this socket (a 26-core team: one lane)")
+                   help="docs/CAMPAIGN.md 30: lanes of --core cores inside this socket (a 26-core team: one lane)")
     a = p.parse_args()
     out, work = pathlib.Path(a.out), pathlib.Path(a.lavoro)
     work.mkdir(parents=True, exist_ok=True)

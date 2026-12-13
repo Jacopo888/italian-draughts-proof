@@ -1,4 +1,4 @@
-# Realistic benchmark of round 3 (docs/OTTIMIZZAZIONE_RISOLUTORE_3.md). Frozen
+# Realistic benchmark of round 3 (docs/worklog/SOLVER_OPTIMISATION_3.md). Frozen
 # 2026-11-14: for a different set add a new file, do not edit this one.
 # Positions: dama_solver campiona (seeded random games, quiet roots), chosen
 # from the exploration list cluster_jobs/r3_esplorazione.txt (job 36573) plus

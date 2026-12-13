@@ -1,4 +1,4 @@
-# docs/LABORATORIO_2_STIME_IMPARATE.md, job 2 (label lab2, SOL_FULLDB=1, SOL_HOST=cpu04, 28 cores):
+# docs/worklog/LAB_2_LEARNED_ESTIMATES.md, job 2 (label lab2, SOL_FULLDB=1, SOL_HOST=cpu04, 28 cores):
 # the candidate models on the VALIDATION positions (solver/lab2/validazione.txt: seeds 444400 +
 # pieces, never the ladders), 3*10^7 expansions, against the guidance by pieces (p32; its
 # counters are those of job 36727, rerun here as the reference of the same binary).

@@ -1,4 +1,4 @@
-"""Check of the saturation registry (docs/SATURAZIONE_TABELLA.md) on a random game graph, where the answer is known.
+"""Check of the saturation registry (docs/worklog/TABLE_SATURATION.md) on a random game graph, where the answer is known.
 
 usage: prova_piccola.py SOLVER_PAR [--threads N] [--nodes N]
 

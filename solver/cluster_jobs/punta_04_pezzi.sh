@@ -1,4 +1,4 @@
-# docs/PUNTA_MOTORE.md, job 4 (label punta or puntab, SOL_FULLDB=1, 28 cores): search guidance.
+# docs/worklog/ENGINE_DIAGNOSIS.md, job 4 (label punta or puntab, SOL_FULLDB=1, 28 cores): search guidance.
 #     The ladder from 14 to 24 pieces (solver/tests/scala_posizioni.txt), one job each of 10^8
 #     expansions, with the recommended options (`racc`, as job punta_01 but with the solver of
 #     the working copy) and with the proof number scaled by the pieces above the database

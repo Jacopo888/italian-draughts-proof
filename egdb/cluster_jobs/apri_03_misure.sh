@@ -1,5 +1,5 @@
 # Opening the database, job 3 (label apri): numbers before/after on one node
-# (docs/APERTURA_DATABASE.md). Run with SOL_FULLDB=1. Baseline binaries
+# (docs/worklog/DATABASE_OPENING.md). Run with SOL_FULLDB=1. Baseline binaries
 # (base-*) from job 1 in $BUILD/bin; the new code is built here.
 # "freddo" = the .idx1 files (and the index image) dropped from the page cache
 # with posix_fadvise(DONTNEED) just before; "caldo" = right after another open.

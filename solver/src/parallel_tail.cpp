@@ -1,5 +1,5 @@
 // parallel_tail.cpp - parallel worker only: the end of the team and the team archive
-// (docs/TRATTO_SERIALE_INTERNO.md). Kept out of parallel.cpp so that the team's hot code is
+// (docs/worklog/SERIAL_TAIL.md). Kept out of parallel.cpp so that the team's hot code is
 // compiled in a translation unit of the same size as before (inlining limits are per unit).
 #include "par_util.hpp"
 #include "parallel.hpp"

@@ -1,4 +1,4 @@
-// stats.hpp - counters of RISOLUTORE section 9, written in a fixed order.
+// stats.hpp - counters of SOLVER section 9, written in a fixed order.
 #pragma once
 
 #include "common.hpp"
@@ -44,14 +44,14 @@ namespace solver {
     /* 9.3 times (microseconds) */                                                                 \
     X(tempo_ricerca) X(tempo_chiusure) X(tempo_estrazione) X(tempo_scrittura) X(tempo_autoverifica) \
     X(tempo_totale) X(tempo_letture_database_stima)                                                \
-    /* per-job costs of the worker (docs/LAVORATORE_PER_LAVORO.md): children certificates (6.9), */ \
+    /* per-job costs of the worker (docs/worklog/WORKER_PER_JOB_COST.md): children certificates (6.9), */ \
     /* fsync of the job's files, CPU of the job (getrusage, user and system)               */      \
     X(tempo_figli) X(tempo_fsync) X(tempo_cpu_utente) X(tempo_cpu_sistema)                         \
     /* 9.4 memory (bytes) */                                                                       \
     X(memoria_picco_rss) X(tt_byte) X(archivio_byte_picco) X(pendenti_byte_picco)                  \
     X(database_indice_byte)                                                                        \
     /* resident bytes of the table (mincore) and bytes allocated by the archive's map, */          \
-    /* at the end of the search: what the job really used (LAVORATORE_PER_LAVORO)      */          \
+    /* at the end of the search: what the job really used (WORKER_PER_JOB_COST)      */          \
     X(memoria_tabella_residente) X(memoria_archivio_allocata)                                      \
     /* bytes of the table in memory lent by the fork server (reused, not zeroed) */                \
     X(memoria_tabella_condivisa)
@@ -62,7 +62,7 @@ struct Stats {
 #undef SOLVER_DECL
     std::string certificato_impronta = "-";
 
-    // "STATISTICHE-RISOLUTORE 1" ... "impronta <sha>" (RISOLUTORE 9).
+    // "STATISTICHE-RISOLUTORE 1" ... "impronta <sha>" (SOLVER 9).
     std::string text(bool with_times = true) const;
     void component(u64 size);  // archive component histogram
 };

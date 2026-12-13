@@ -1,4 +1,4 @@
-"""docs/BLOCCO_DEL_GESTORE.md.
+"""docs/worklog/MANAGER_STALL.md.
 
 Part 1, the trace lines of the stall diagnosis are measurement only.
 

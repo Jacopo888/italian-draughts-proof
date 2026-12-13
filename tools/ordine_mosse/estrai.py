@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract the proof X-nodes of every closed run (docs/ORDINE_DELLE_MOSSE.md).
+"""Extract the proof X-nodes of every closed run (docs/worklog/MOVE_ORDERING.md).
 
     python -I -B tools/ordine_mosse/estrai.py [--uscita DIR] [--forza] [RADICE ...]
 

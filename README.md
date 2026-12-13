@@ -4,15 +4,37 @@
 and so does Black: the game is **weakly solved**. Each half of the claim is a machine-checkable certificate, and both
 are accepted by an independent checker, with one stated premise on Ed Gilbert's endgame database (below).
 
-Status: **v1 (23 November 2026), independent verification in progress.** Technical note:
-[`docs/note/italian-draughts-is-a-draw.pdf`](docs/note/italian-draughts-is-a-draw.pdf)
-([Markdown source](docs/note/italian-draughts-is-a-draw.md)).
+Status: **v1 (23 November 2026), not yet independently verified by third parties.** Nobody outside the project has
+repeated the checks so far: this repository exists so that you can.
+
+## In plain words
+
+Italian draughts is the national version of checkers played in Italy: 8×8 board, 12 men each, kings that move one
+square at a time, and strict rules on which capture is compulsory. The question is: if both players never make a
+mistake, who wins? The answer is **nobody**: each side can always avoid losing.
+
+This is not a statistic from many games. For each colour a computer built a complete plan: "in this position play this
+move", for every position that the opponent can force. Following the plan, that player never loses. The two plans are
+very large (6,011 files, 404 GB), and a separate small program reads them record by record and checks that no reply of
+the opponent was forgotten and no move is illegal. Where 10 pieces or fewer are left, the plans stop and rely on the endgame tables
+computed by Ed Gilbert. We checked the needed property of those tables up to 8 pieces; for 9 and 10 pieces we assume it.
+
+## Start here
+
+| you want to | time | go to |
+|---|---|---|
+| **understand** the result and its limits | 20 minutes | the technical note: [PDF](docs/note/italian-draughts-is-a-draw.pdf), [Markdown](docs/note/italian-draughts-is-a-draw.md) |
+| **try** the checker on small real proofs, and on broken ones it must reject | minutes, no large download | [Quick path](#quick-path-minutes-no-certificates-no-database) |
+| **verify everything** yourself | hours, about 530 GB of disk, a machine with 40 GB of memory | [Full path](#full-path-hours-about-404-gb-of-certificates-and-127-gb-of-database) |
+| **look for errors** | as long as you like | [what is assumed](#what-is-assumed), the [audits](docs/audit/), the [certificate format](docs/verification/CERTIFICATE_FORMAT.md) to write your own checker |
+| find any other document | | [documentation index](docs/README.md) |
 
 ## The claim, exactly
 
 Rules: those of the Federazione Italiana Dama for movement and capture, as transcribed in
-[`docs/REGOLE.md`](docs/REGOLE.md) (English reading aid: [`docs/en/REGOLE.md`](docs/en/REGOLE.md)); no move limit;
-a game that never ends counts as a draw. From the initial position with White to move:
+[`docs/RULES.md`](docs/RULES.md) (the normative text is the Italian original, [`docs/REGOLE.md`](docs/REGOLE.md)); no move limit;
+a game that never ends counts as a draw. Each proof is a *closure*: a set of certificate files, one of which, the
+*principal*, contains the initial position and refers to all the others. From the initial position with White to move:
 
 - **"White does not lose"** is proved by a closure of 2,098 certificate files (134,805,448,012 bytes,
   4,212,569,887 records), principal `ae19e3200c2dd0ede30ce88f89992bcd6854307f721d271074f3e9ed29629139.txt`;
@@ -21,7 +43,7 @@ a game that never ends counts as a draw. From the initial position with White to
 
 Together they say the initial position is a draw. It is not a strong solution: nothing is claimed about positions
 outside the certificates. Since the federation's extra draw rules can only end a game as a draw, the result also holds
-under the complete federation rules (argued in [`docs/en/DESIGN.md`](docs/en/DESIGN.md) 1, not machine-checked).
+under the complete federation rules (argued in [`docs/DESIGN.md`](docs/DESIGN.md) 1, not machine-checked).
 
 ## What the proof is
 
@@ -99,7 +121,7 @@ database identity, goal, initial position); a principal also fixes the complete 
 does **not** prove: that the closures are valid. That needs the full path. Details:
 [`docs/QUICK_VERIFICATION.md`](docs/QUICK_VERIFICATION.md).
 
-### Full path: hours, about 404 GB of certificates and 118 GB of database
+### Full path: hours, about 404 GB of certificates and 127 GB of database
 
 1. Download the certificates (`white/`, `black/`) from the data location below, and the **WLD** database from Ed
    Gilbert's page (<http://www.edgilbert.org/ItalianCheckers/KingsRowItalian.htm>), extracted into one folder of 192
@@ -116,16 +138,15 @@ docker run --rm $V italian-draughts-proof second black
 ```
 
 Each command ends with `INTEGRITY: PASS` or `RUN: PASS`; the expected output is in the guide. Without Docker, the
-same scripts run natively: [`docs/verification/README.md`](docs/verification/README.md) and
-[`docker/README.md`](docker/README.md). The guide goes further: writing your own checker from
+same scripts run natively on Linux: the commands are in [`docs/verification/README.md`](docs/verification/README.md). The guide goes further: writing your own checker from
 [`CERTIFICATE_FORMAT.md`](docs/verification/CERTIFICATE_FORMAT.md) (rung 3), checking the rules (rung 4) and the
 database premise (rung 5).
 
 ## Where the data is
 
 - **Certificates:** Internet Archive, <https://archive.org/details/italian-draughts-proof-certificates>.
-  **The upload started on 13 December 2026 and is in progress: until it ends, some files are not there yet.** The list of all 6,011 files with their sizes and record counts is
-  in this repository: [`certificates/MANIFEST.tsv`](certificates/MANIFEST.tsv) (see
+  **The upload started on 13 December 2026 and is in progress: until it ends, some files are not there yet.**
+  The list of all 6,011 files with their sizes and record counts is in this repository: [`certificates/MANIFEST.tsv`](certificates/MANIFEST.tsv) (see
   [`certificates/README.md`](certificates/README.md)). Every file name is the file's own content digest, so each
   downloaded file can be checked on its own.
 - **Endgame database:** not redistributed, here or anywhere by this project. Download it from its author, Ed Gilbert,
@@ -136,8 +157,8 @@ database premise (rung 5).
 
 The endgame database, the Kingsrow engine and its opening book are the work of **Ed Gilbert**
 (<http://www.edgilbert.org/ItalianCheckers/KingsRowItalian.htm>); none of their files is in this repository, and
-Kingsrow is neither modified nor redistributed. His database's positions are the leaves of the proofs. The decompression and CRC tables of
-the database format in the reader, and its test vectors, come from his work, published in his `egdb_8x8` library
+Kingsrow is neither modified nor redistributed. The positions of that database are the leaves of the proofs. The decompression and CRC tables of
+the database format in the reader, and its test vectors, come from Gilbert's work, published in the `egdb_8x8` library
 under the Boost Software License 1.0: see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). The capture rules are those of the Federazione Italiana Dama,
 whose rulebook `docs/REGOLE.md` transcribes.
 
@@ -155,12 +176,15 @@ The proof searches, the certificate checks and the 2–8 piece scan were run on 
 | `core/`, `ref/` | a fast bitboard move generator (C++) and a slow reference one (Python), written independently of `verify/` |
 | `egdb/`, `solver/`, `manager/`, `campagna/` | untrusted search side: fast database reader, df-pn solver, proof manager, campaign driver (with its cluster scripts) |
 | `corpus/`, `scripts/`, `misure/`, `tools/` | certificate test corpus, differential tests, recorded measurements (including the 2–8 scan), development tools |
-| `docs/` | design and decisions (Italian, authoritative), `docs/en/` English translations, `docs/audit/`, `docs/verification/`, `docs/note/` |
+| `docs/` | all documents, with an [index](docs/README.md): the note, the verification guide, the design, the audits; `docs/worklog/` holds working notes that are not needed to verify the proof |
 
-Most project documents are in Italian with English translations in `docs/en/`; the note, the verification kit and the
-audits are in English. Keywords in file formats and program output are Italian (`VALIDO` = valid, `NON_PERDE` = does
-not lose, `scelta` = choice, ...); [`VERIFICATION_GUIDE.md`](docs/verification/VERIFICATION_GUIDE.md) section 6 is a
-glossary. An Italian overview is in [`LEGGIMI.md`](LEGGIMI.md). The whole test suite: `bash scripts/test_all.sh`.
+This repository is in English. The project was developed in Italian, and the two original texts whose exact bytes matter
+are in [`docs/italian/`](docs/italian/README.md), with the command to check the rules digest recorded in the
+certificates. Some Italian words also remain in names, in the file format and in the program output (`VALIDO` = valid,
+`NON_PERDE` = does not lose, `scelta` = choice, ...): there is a
+[glossary](docs/verification/VERIFICATION_GUIDE.md#6-glossary-italian--english), and
+[the index](docs/README.md#italian-that-remains-and-why) says what remains and why.
+The whole test suite (Linux or WSL, with CMake, Ninja, g++ and Python 3): `bash scripts/test_all.sh`.
 
 This repository is a cleaned snapshot of a private development repository, without its history:
 [`PUBLIC_SNAPSHOT.md`](PUBLIC_SNAPSHOT.md) says what was changed and how to check that the trusted base is
@@ -170,7 +194,7 @@ byte-identical.
 
 The project was carried out with AI coding assistants under the author's direction: the code was written by AI agents,
 with independent implementations written by agents that did not see each other's code
-([`docs/en/DESIGN.md`](docs/en/DESIGN.md) 3.3, 4.2, 6). The result is therefore packaged so that it can be checked
+([`docs/DESIGN.md`](docs/DESIGN.md) 3.3, 4.2, 6). The result is therefore packaged so that it can be checked
 without trusting how the code was written.
 
 ## License and citation

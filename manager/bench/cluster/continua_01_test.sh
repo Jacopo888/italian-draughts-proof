@@ -1,4 +1,4 @@
-# docs/CONTINUAZIONE_DEI_LAVORI.md, job 1 (label continua): builds the checker, egdb_tool
+# docs/worklog/JOB_CONTINUATION.md, job 1 (label continua): builds the checker, egdb_tool
 # (core, egdb, egdb_raw, verify of commit 9e41bec: continua_base.tar, other agents are
 # editing egdb*/) and the solver of the working copy over them: the production build
 # (cascadelake, lto, pgo) into $BUILD/bin/c3-*, a Release tree for CTest.  Then the whole

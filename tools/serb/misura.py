@@ -1,4 +1,4 @@
-"""Measurements of docs/VERIFICA_E_AVVIO.md: the verifier's time on large certificates, verification
+"""Measurements of docs/worklog/VERIFICATION_AND_STARTUP.md: the verifier's time on large certificates, verification
 in pieces, start and end of the parallel worker. Every verdict quoted comes from the unmodified
 `dama_verify`; the tools of this folder only prepare inputs and take times.
 

@@ -1,4 +1,4 @@
-"""Candidate roots for the mini-pilot (docs/PROFILO_CATENA.md, section 1).
+"""Candidate roots for the mini-pilot (docs/worklog/CHAIN_PROFILE.md, section 1).
 
 Plays seeded games from the initial position with a plausible policy and keeps
 quiet positions with 11-13 pieces and balanced material.

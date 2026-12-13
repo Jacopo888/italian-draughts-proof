@@ -1,5 +1,5 @@
 // job.hpp - one solver job: search, extraction, writing, self-check, output
-// files of RISOLUTORE 2.8 (esito.txt, certificato, figli.txt, statistiche.txt,
+// files of SOLVER 2.8 (esito.txt, certificato, figli.txt, statistiche.txt,
 // configurazione.txt, indizio.txt).
 #pragma once
 
@@ -13,7 +13,7 @@ struct JobOptions {
     bool full_files = true;   // write esito/statistiche/configurazione/figli/indizio
     std::string lemma_package = "-";
     std::string command_line;
-    Suspender* suspender = nullptr;  // servizio, request `sessione` (docs/CONTINUAZIONE_DEI_LAVORI.md)
+    Suspender* suspender = nullptr;  // servizio, request `sessione` (docs/worklog/JOB_CONTINUATION.md)
 };
 
 struct JobResult {

@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Vettori di prova italiani di egdb_example.c (sorgente di Gilbert) -> TSV.
+"""Italian test vectors of egdb_example.c (Gilbert's source) -> TSV.
 
-Uso:  python3 -I estrai_vettori.py <egdb_8x8> <uscita.tsv>
+Usage:  python3 -I estrai_vettori.py <egdb_8x8> <output.tsv>
 
-Legge come DATI (non compila, non esegue):
-  <egdb_8x8>/engine/board.h             -> corrispondenza bit -> casella (schema "Italian")
-  <egdb_8x8>/egdb_example/egdb_example.c -> tabella positions[] sotto #ifdef ITALIAN_RULES
+Reads as DATA (does not compile, does not run):
+  <egdb_8x8>/engine/board.h             -> bit -> square mapping ("Italian" diagram)
+  <egdb_8x8>/egdb_example/egdb_example.c -> table positions[] under #ifdef ITALIAN_RULES
 
-Controlla, per ogni vettore, che la FEN di Gilbert ricostruita con la
-corrispondenza di board.h dia esattamente le sue bitboard (black, white, king),
-che il colore della FEN sia quello del campo color e che npieces sia il numero
-di pezzi. Scrive il TSV:
-  n  fen  pezzi  colore(0=EGDB_BLACK,1=EGDB_WHITE)  valore(1 WIN,2 LOSS,3 DRAW)  black  white  king
+Checks, for every vector, that Gilbert's FEN rebuilt with the
+mapping of board.h gives exactly its bitboards (black, white, king),
+that the colour of the FEN is that of the color field and that npieces is the number
+of pieces. Writes the TSV:
+  n  fen  pieces  colour(0=EGDB_BLACK,1=EGDB_WHITE)  value(1 WIN,2 LOSS,3 DRAW)  black  white  king
 """
 import re
 import sys
@@ -21,7 +21,7 @@ VALUES = {"EGDB_UNKNOWN": 0, "EGDB_WIN": 1, "EGDB_LOSS": 2, "EGDB_DRAW": 3}
 
 
 def bit_to_square_from_board_h(path):
-    """Legge lo schema 'Italian' di board.h: righe '*  b b b b      s s s s'."""
+    """Reads the 'Italian' diagram of board.h: lines '*  b b b b      s s s s'."""
     with open(path, encoding="latin-1") as f:
         lines = f.read().splitlines()
     start = next(i for i, l in enumerate(lines) if l.strip() == "*                Italian")
@@ -39,7 +39,7 @@ def bit_to_square_from_board_h(path):
 
 def parse_fen(fen, sq_to_bit):
     side, *lists = fen.split(":")
-    masks = {"W": [0, 0], "B": [0, 0]}  # [pezzi, dame]
+    masks = {"W": [0, 0], "B": [0, 0]}  # [pieces, kings]
     for lst in lists:
         tag, body = lst[0], lst[1:]
         for tok in body.split(","):
@@ -57,7 +57,7 @@ def main():
     root, out = sys.argv[1], sys.argv[2]
     b2s = bit_to_square_from_board_h(root + "/engine/board.h")
     s2b = {s: b for b, s in b2s.items()}
-    # Formula di egdb_raw.hpp (square_to_bit): deve coincidere con lo schema di board.h.
+    # Formula of egdb_raw.hpp (square_to_bit): must match the diagram of board.h.
     formula = {s: 4 * ((s - 1) // 4) + (3 - (s - 1) % 4) for s in range(1, 33)}
     if formula != s2b:
         raise SystemExit("board.h e square_to_bit di egdb_raw NON coincidono")
@@ -66,7 +66,7 @@ def main():
     with open(root + "/egdb_example/egdb_example.c", encoding="latin-1") as f:
         lines = f.read().splitlines()
     ifdefs = [i for i, l in enumerate(lines) if l.strip() == "#ifdef ITALIAN_RULES"]
-    begin = ifdefs[-1]  # il primo #ifdef sceglie DB_PATH; l'ultimo apre la tabella italiana
+    begin = ifdefs[-1]  # the first #ifdef chooses DB_PATH; the last one opens the Italian table
     end = next(i for i in range(begin, len(lines)) if lines[i].strip() == "#endif")
     rx = re.compile(r'^\s*"([^"]+)",\s*(\d+),\s*(EGDB_\w+),\s*(EGDB_\w+),\s*'
                     r'\{\s*(0x[0-9a-fA-F]+),\s*(0x[0-9a-fA-F]+),\s*(0x[0-9a-fA-F]+)\s*\},\s*$')

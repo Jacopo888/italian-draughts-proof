@@ -1,7 +1,7 @@
 #!/bin/bash
-# Slow-exit measurement for intra-job parallel search (docs/FASCICOLO_RICERCA_PARALLELA.md, section 7).
+# Slow-exit measurement for intra-job parallel search (docs/worklog/PARALLEL_SEARCH_BRIEF.md, section 7).
 #
-# Runs today's manager (docs/CATENA_UNICA.md section 5 + `crea --consumo stima --linea dividi`,
+# Runs today's manager (docs/worklog/SINGLE_CHAIN.md section 5 + `crea --consumo stima --linea dividi`,
 # DAMA_GESTORE_CONTABILITA=1) on targets x core counts, with a declared time cap per run, and writes
 # $OUT/tabella.md (tools/parallela/riassumi.py): outcome, certificate VALIDO or not, wall seconds,
 # core-seconds, expansions, and the quotas idle / duplicated / discarded / final proof.

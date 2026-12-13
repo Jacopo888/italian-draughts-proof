@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""docs/CAMPAGNA.md 31: the Black campaign's path on the laptop.  A real draughts skeleton with goal B whose root has
+"""docs/CAMPAIGN.md 31: the Black campaign's path on the laptop.  A real draughts skeleton with goal B whose root has
 WHITE (the opponent) to move, the replacement lever on every parallel attempt, Kingsrow's root order from the second
 attempt of an exit (fake Kingsrow, fake parallel worker with the real serial worker inside), the real unmodified
 checker on the exits and on the single certificate.  No database."""
@@ -196,7 +196,7 @@ class Nero(Base):
         self.chiudi_e_verifica()
 
     def test_fermata_durante_kingsrow_e_ripresa(self):
-        """docs/CAMPAGNA.md 32: SIGTERM to the guide's process group while Kingsrow scores (a slow scorer): the scorer's
+        """docs/CAMPAIGN.md 32: SIGTERM to the guide's process group while Kingsrow scores (a slow scorer): the scorer's
         whole group is killed at once, nothing is launched for that attempt, no ARRESTO; the restart (same command)
         computes the list again and the exit closes; VALIDO."""
         import signal
@@ -235,7 +235,7 @@ class Nero(Base):
         self.chiudi_e_verifica()
 
     def test_preparazioni_insieme(self):
-        """docs/CAMPAGNA.md 33: two Kingsrow preparations run at the same time, each on its own lane, while the guide
+        """docs/CAMPAIGN.md 33: two Kingsrow preparations run at the same time, each on its own lane, while the guide
         goes on (a slow scorer, 3 s): both start before either ends; both exits close; VALIDO."""
         u21, u22 = "B:W21:B5,10", "B:W22:B5,10"
         self.prepara({u21: ["tempo", "chiude"], u22: ["tempo", "chiude"]})
@@ -250,7 +250,7 @@ class Nero(Base):
         self.chiudi_e_verifica()
 
     def test_prove_una_volta_per_lavoro(self):
-        """docs/CAMPAGNA.md 32 (audit D3): with the same PBS_JOBID a later round checks only the closures it has not
+        """docs/CAMPAIGN.md 32 (audit D3): with the same PBS_JOBID a later round checks only the closures it has not
         checked yet; a new job checks them all again; the summary keeps one-core and team seconds apart."""
         self.prepara({"*": ["chiude"]})
         env = self.env(PBS_JOBID="111.<login-node>")
@@ -270,7 +270,7 @@ class Nero(Base):
         self.assertRegex(r, r"secondi_un_core [0-9]+ secondi_squadre [0-9]+ core_ore_squadre [0-9.]+")
 
     def test_due_nodi(self):
-        """docs/CAMPAGNA.md 35: dividi into two shard states (disjoint, covering, dealt by pieces then hash), a manual
+        """docs/CAMPAIGN.md 35: dividi into two shard states (disjoint, covering, dealt by pieces then hash), a manual
         rebalancing (cedi / ricevi of a not-started exit), both shards run on their own, the summary line, then unisci
         with --paralleli (every imported closure re-checked) and the single composition VALIDO."""
         from libcampagna import nodi
@@ -312,7 +312,7 @@ class Nero(Base):
         self.chiudi_e_verifica()
 
     def test_profondita_per_taglia(self):
-        """docs/CAMPAGNA.md 38: kr_livelli per attempt size.  "-,1" with kr_tentativo 1: attempt 1 (size 1) plain, attempt
+        """docs/CAMPAIGN.md 38: kr_livelli per attempt size.  "-,1" with kr_tentativo 1: attempt 1 (size 1) plain, attempt
         2 (size 2) root only, and the second-level round never computed.  "1,2": attempt 1 root only (one Kingsrow call,
         the root's children), attempt 2 at depth 2 (one more call: only the level-2 positions; the root list is reused)."""
         u21 = "B:W21:B5,10"
@@ -347,7 +347,7 @@ class Nero(Base):
         esegui("configura", self.st, "--imposta", "kr_livelli=-,1,3", ok=(1,))    # a depth the worker does not have
 
     def test_salta(self):
-        """docs/CAMPAGNA.md 41: kr_salta per size.  Three sizes, depth 2, kr_salta 0,0,1: attempt 2 (size 2) as before
+        """docs/CAMPAIGN.md 41: kr_salta per size.  Three sizes, depth 2, kr_salta 0,0,1: attempt 2 (size 2) as before
         (<id>.lista, <id>.livello2-n2); attempt 3 (size 3) skips Kingsrow's first root move: its list is <id>.lista-s1
         (Kingsrow's 2nd and 3rd moves first, the 1st at the end), its level-2 file <id>.livello2-n2-s1 has its nodes under
         those two moves, prepared in the background; one root round only, the earlier files untouched."""
@@ -406,7 +406,7 @@ class Nero(Base):
         self.assertEqual(config.leggi(self.st)["kr_salta"], "2")
 
     def test_salta_config_vecchia(self):
-        """docs/CAMPAGNA.md 41: a CONFIG written before kr_salta (no key) runs as before; `configura` adds the key."""
+        """docs/CAMPAIGN.md 41: a CONFIG written before kr_salta (no key) runs as before; `configura` adds the key."""
         u21 = "B:W21:B5,10"
         self.prepara({u21: ["tempo", "chiude"]})
         p = os.path.join(self.st, "CONFIG.json")
@@ -425,7 +425,7 @@ class Nero(Base):
         self.chiudi_e_verifica()
 
     def test_traccia(self):
-        """docs/CAMPAGNA.md 42: kr_traccia 0,1 and kr_traccia_passo 5: attempt 1 (plain, size 1) without a trace (an
+        """docs/CAMPAIGN.md 42: kr_traccia 0,1 and kr_traccia_passo 5: attempt 1 (plain, size 1) without a trace (an
         inherited DAMA_GARA_TRACCIA does not reach it); attempt 2 (Kingsrow, size 2) gets DAMA_GARA_TRACCIA inside its own
         folder (u/traccia_gara.tsv, the file is there after the collection) and DAMA_GARA_PASSO 5; lanci.log says so.
         The default CONFIG (test_radice_avversaria_leva_e_kingsrow) sets neither."""
@@ -463,7 +463,7 @@ class Nero(Base):
         self.assertEqual((cfg["kr_traccia"], cfg["kr_traccia_passo"]), ("1", 10.0))
 
     def test_traccia_config_vecchia(self):
-        """docs/CAMPAGNA.md 42: a CONFIG written before kr_traccia (no keys) runs as before (no trace); `configura` adds
+        """docs/CAMPAIGN.md 42: a CONFIG written before kr_traccia (no keys) runs as before (no trace); `configura` adds
         both keys."""
         u21 = "B:W21:B5,10"
         self.prepara({u21: ["tempo", "chiude"]})
@@ -495,7 +495,7 @@ class Nero(Base):
 
 class Gemelli(unittest.TestCase):
     def test_gemelli(self):
-        """docs/CAMPAGNA.md 34: a lane plus its hyperthread twins (cpu04-like numbering: core i of socket s = CPU 2i+s,
+        """docs/CAMPAIGN.md 34: a lane plus its hyperthread twins (cpu04-like numbering: core i of socket s = CPU 2i+s,
         its twin 56 + 2i + s), and twice the threads only when gemelli2p is 1 and the topology is known."""
         from libcampagna import affinita, parallelo
         topo = {}
@@ -555,7 +555,7 @@ class Ambiente(unittest.TestCase):
         self.assertEqual(kingsrow.ambiente(c0, "B:W21:B5,10", 5, 13), ({}, None))
 
     def test_salto(self):
-        """docs/CAMPAGNA.md 41: kr_salta 0,2 at depth 2 on a root of 3 moves.  Size 1: the plain files.  Size 2: the skip
+        """docs/CAMPAIGN.md 41: kr_salta 0,2 at depth 2 on a root of 3 moves.  Size 1: the plain files.  Size 2: the skip
         reduced to 1 (two lines kept), prepared in the background (da_preparare / prepara look for the skip's level-2
         file), no new root round, the size-1 files untouched.  5 lines on 3 moves: no skip at all.  Validation."""
         u = "B:W21:B5,10"
@@ -606,7 +606,7 @@ class Ambiente(unittest.TestCase):
                 config.controlla(dict(cfg, kr_salta=v))
 
     def test_traccia(self):
-        """docs/CAMPAGNA.md 42: kr_traccia per size; the trace only for an attempt that runs with Kingsrow and is given its
+        """docs/CAMPAIGN.md 42: kr_traccia per size; the trace only for an attempt that runs with Kingsrow and is given its
         output folder; the plain worker (first attempt, Kingsrow off at that size, a fallback) never gets it."""
         u = "B:W21:B5,10"
         os.environ["DAMA_KR_FINTO"] = "ok"

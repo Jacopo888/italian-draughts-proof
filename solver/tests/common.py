@@ -1,4 +1,4 @@
-"""Shared helpers of the solver tests (docs/RISOLUTORE.md section 10).
+"""Shared helpers of the solver tests (docs/SOLVER.md section 10).
 
 Every certificate produced by any test goes through `dama_verify cert`; for the
 abstract instance and the fake tables also through the Python checker of ref/

@@ -1,5 +1,5 @@
 #!/bin/bash
-# docs/VERIFICA_E_AVVIO.md, second cluster job: the table written in at the start as 2 MiB pages
+# docs/worklog/VERIFICATION_AND_STARTUP.md, second cluster job: the table written in at the start as 2 MiB pages
 # (tt.cpp, parallel build) against the same binary with DAMA_SOLVER_TT_POPOLA=0, interleaved.
 set -euo pipefail
 : "${DAMA_EGDB_FULL:?full 2-10 DB required}"

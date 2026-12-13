@@ -1,4 +1,4 @@
-"""Tables of docs/GARA_MOSSE_X.md from a job's runs.jsonl and root traces.
+"""Tables of docs/worklog/X_MOVE_RACE.md from a job's runs.jsonl and root traces.
 
 python3 tools/gara/analisi.py <job directory> [--json out.json]
 Per (exit, move): runs, closed (verified), expansions of each run, median charged work (an open run charged its

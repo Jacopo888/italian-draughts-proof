@@ -1,5 +1,5 @@
 GRAFO 1
-# RISOLUTORE 4.6: controesempio della revisione (punto 3), X = W
+# SOLVER 4.6: controesempio della revisione (punto 3), X = W
 nodo a B -> b t
 nodo b W -> a
 nodo t W ->

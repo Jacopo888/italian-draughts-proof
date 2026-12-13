@@ -1,4 +1,4 @@
-"""Measure the corrections one by one (docs/INDAGINE_PAVIMENTO_PARALLELA.md).
+"""Measure the corrections one by one (docs/worklog/PARALLEL_TIME_FLOOR.md).
 
 usage: ind_fix.py OUT SCRATCH VERIFIER DB PLAN
 PLAN lines: label binary cores manifest [extra solver options...]

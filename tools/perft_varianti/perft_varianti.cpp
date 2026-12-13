@@ -1,4 +1,4 @@
-// NOT TRUSTED. Diagnostic tool for docs/CONFRONTO_PERFT_GILBERT.md.
+// NOT TRUSTED. Diagnostic tool for docs/PERFT_COMPARISON_GILBERT.md.
 //
 // Perft of Italian draughts under rule variants and counting conventions,
 // to explain the difference between this project's perft and Ed Gilbert's
@@ -6,7 +6,7 @@
 // this file; it does not modify any generator of core/, verify/ or ref/.
 //
 // Counting conventions (computed together in one traversal):
-//   P  the project's convention (INTERFACCIA_CLI.md 2, REGOLE.md 5.5): the
+//   P  the project's convention (MOVE_GENERATOR_CLI.md 2, REGOLE.md 5.5): the
 //      moves of a position are its DISTINCT RESULTING POSITIONS; perft =
 //      number of paths in that graph.
 //   S  every LEGAL CAPTURE SEQUENCE is a distinct move. Two sequences are the

@@ -28,17 +28,17 @@ copy against it.
 
 | name | meaning |
 |---|---|
-| `$KIT` | the folder of this kit (the one containing this guide) |
-| `$SRC` | the unpacked source snapshot: `tar -xzf $KIT/source/dama-italiana-src.tar.gz` gives a folder with `verify/`, `egdb_raw/`, `docs/`, `tools/`, … |
+| `$KIT` | the folder of the kit. From a clone of the repository, make it with `sh tools/verification/make_kit.sh <kit folder> <white folder> <black folder>`: it only creates links |
+| `$SRC` | the unpacked source snapshot: `tar -xzf $KIT/source/dama-italiana-src.tar.gz` gives a folder with `verify/`, `egdb_raw/`, `docs/`, `tools/`, …; or a clone of the repository |
 | `$BUILD` | an empty build folder of your choice |
 | `$DB` | the folder where you put the 192 database files (rung 0) |
 | `$DB28` | a folder with only the 90 database files of 2 to 8 pieces (used by the small example; 2.10) |
 
 The scripts in `$KIT/tools/` read these as environment variables, print every command they run, and end with a line
 `... PASS` or `... FAIL`. They need a Linux machine with POSIX `sh` and GNU coreutils; no cluster scheduler. File and
-document paths without `$KIT` or `$SRC` refer to the source snapshot (`docs/…`, `verify/…`). Documents under `docs/en/`
-are English translations of Italian originals in `docs/`, which are authoritative; documents under `docs/audit/` and
-this kit are written in English.
+document paths without `$KIT` or `$SRC` refer to the source snapshot (`docs/…`, `verify/…`). All documents are in
+English except `docs/REGOLE.md` and the folder `docs/italian/`, whose exact bytes matter (English: `docs/RULES.md`,
+`docs/CERTIFICATE_SPEC.md`); `docs/README.md` is the index, with the earlier Italian names of the documents.
 
 ---
 
@@ -46,7 +46,7 @@ this kit are written in English.
 
 ### 1.1 The game
 
-- **Rules**: those written in `docs/REGOLE.md` (Italian; reading aid `docs/en/REGOLE.md`), a transcription of the
+- **Rules**: those written in `docs/REGOLE.md` (Italian; reading aid `docs/RULES.md`), a transcription of the
   Italian draughts federation's *Regolamento Tecnico 2025*, chapter 1.1, with citation of the articles and 16 worked
   examples. Its SHA-256 (after replacing CR LF by LF) is
   `8bfb2ad7694d4a3da4609365c09ba0e59f81e6d33446441995b07724da88d73f`; this digest is written into every certificate and
@@ -59,7 +59,7 @@ this kit are written in English.
   order of the kings captured).
 - **Position** = placement of the pieces + side to move. No move counter, no history.
 - **End**: the side to move with no legal move **loses** (having no pieces is a special case).
-- **No move limit; an infinite game is a draw.** (`docs/en/DESIGN.md` 2.1.) This is a definition. The federation's
+- **No move limit; an infinite game is a draw.** (`docs/DESIGN.md` 2.1.) This is a definition. The federation's
   extra draw rules (threefold repetition, the count of 40 king moves each, agreement) are not part of the model; 1.4
   explains why the result still holds under them.
 
@@ -94,12 +94,12 @@ PREMESSA COERENZA kingsrow2 98caf23fc3224f3e815593ab780fd7c07622353634b728fc1555
 expanded on the way to them) forever. It does not require the labels to be the true values.
 
 - **Verified for 2 to 8 pieces** by a complete scan of the database: 304 material slices, 644,786,292,322 positions,
-  0 violations for either goal (`docs/en/RISULTATI_SCANSIONE.md`, last section; summary
+  0 violations for either goal (`docs/COHERENCE_SCAN_RESULTS.md`, last section; summary
   `misure/2026-11-14_scansione_2_8_completa/riepilogo.txt`).
 - **Declared, not verified, for 9 and 10 pieces.** The owner of the project decided not to verify it there: the scan
-  method that worked up to 8 pieces would take months of cluster time at 9–10 pieces (`docs/en/DESIGN.md` 8 quater,
-  `docs/en/SCANSIONE_VELOCE.md` 11.1). The proofs use 148,173,700 (White) and 262,176,358 (Black) distinct database
-  positions with 9 or 10 pieces (`docs/FOGLIE_9_10.md` 3 and 7.1).
+  method that worked up to 8 pieces would take months of cluster time at 9–10 pieces (`docs/DESIGN.md` 8 quater,
+  `docs/COHERENCE_SCAN_FAST.md` 11.1). The proofs use 148,173,700 (White) and 262,176,358 (Black) distinct database
+  positions with 9 or 10 pieces (`docs/LEAVES_9_10.md` 3 and 7.1).
 
 So the result is stated as: **draw, with the coherence of the database verified up to 8 pieces and assumed at 9 and
 10**, and under the correctness of the trusted base (3.1).
@@ -116,8 +116,8 @@ What is **not** claimed:
 
 **The federation's draw rules.** They can only end a game as a draw, never as a loss. A strategy that never reaches
 "to move with no legal move" therefore still never loses when they are added. So the two statements imply that the
-initial position is a draw under the complete federation rules as well (argued in `docs/en/DESIGN.md` 1 and, in both
-directions, in `docs/audit/AUDIT_1_regole.md` 4; no software checks this argument).
+initial position is a draw under the complete federation rules as well (argued in `docs/DESIGN.md` 1 and, in both
+directions, in `docs/audit/AUDIT_1_RULES.md` 4; no software checks this argument).
 
 ---
 
@@ -293,11 +293,11 @@ certificates to the *text* of the rules; what the text means in moves is fixed b
 
 | | White | Black | source |
 |---|---|---|---|
-| files | 2,098 (1 text + 2,097 binary) | 3,913 (1 + 3,912) | ledger lines `COMPOSIZIONE` (`docs/en/GUIDE.md` 2), audit 5, this guide's rung 0 runs |
+| files | 2,098 (1 text + 2,097 binary) | 3,913 (1 + 3,912) | ledger lines `COMPOSIZIONE` (`docs/GUIDE.md` 2), audit 5, this guide's rung 0 runs |
 | bytes | 134,805,448,012 | 269,136,660,700 | same |
-| records | 4,212,569,887 | 8,410,324,036 | audit 5 (sc5), `docs/FOGLIE_9_10.md` |
+| records | 4,212,569,887 | 8,410,324,036 | audit 5 (sc5), `docs/LEAVES_9_10.md` |
 | `scelta` / `tutte` / `foglia` | 1,959,495,172 / 1,538,023,146 / 715,051,569 | 3,883,194,746 / 3,084,081,461 / 1,443,047,829 | same |
-| database leaves with 9–10 pieces: records / distinct positions | 275,422,763 / 148,173,700 | 550,974,553 / 262,176,358 | `docs/FOGLIE_9_10.md` 3 and 7.1 |
+| database leaves with 9–10 pieces: records / distinct positions | 275,422,763 / 148,173,700 | 550,974,553 / 262,176,358 | `docs/LEAVES_9_10.md` 3 and 7.1 |
 | leaves accepted by the "no move" rule | 0 | 0 | same |
 
 ### 2.10 The example folder
@@ -328,7 +328,7 @@ present and refuses partial levels, so the folder must be complete.
 
 ### 3.1 The trusted base
 
-The result rests on (from `docs/en/DESIGN.md` 2.4, as it applies to this result):
+The result rests on (from `docs/DESIGN.md` 2.4, as it applies to this result):
 
 1. `docs/REGOLE.md`: the definition of the game and its fidelity to the federation's rules (rung 4);
 2. the checker's move generator in `verify/` (`board.cpp`, `fen.cpp`, `movegen.cpp`): every successor of every record,
@@ -368,19 +368,19 @@ You can stop at any rung; each says what it proves and what it leaves.
 **What to download.**
 
 1. This kit, with `white/` (2,098 files, 134,805,448,012 bytes) and `black/` (3,913 files, 269,136,660,700 bytes),
-   `source/dama-italiana-src.tar.gz`, `SHA256SUMS.database` and `tools/`. The SHA-256 of the source archive is written
-   in `$KIT/README.md`.
+   `source/dama-italiana-src.tar.gz`, `SHA256SUMS.database` and `tools/`. If you work from a clone of the repository instead, the
+   clone takes the place of the source archive, and `tools/verification/make_kit.sh` builds the kit folder (section 0).
 2. The **endgame database from its author**, Ed Gilbert. What the repository records about its origin:
    - The author's Kingsrow Italian page, `http://www.edgilbert.org/ItalianCheckers/KingsRowItalian.htm` (cited as
      source F7 in `docs/REGOLE.md` 1), links the downloads.
    - The 2–8 piece part was downloaded from the public Mega folder "Kingsrow Italian 2 through 8 pieces WLD db v2",
      `https://mega.nz/#F!XVAm0IbL!MShp2awKhs4bcjtfhw0hzw`, which contained `Kingsrow_Ital_8pc_WLD_Setup.exe` (308,631
      bytes), `Kingsrow_Ital_8pc_WLD_Setup-1.bin` (2,099,691,264 bytes) and `Kingsrow_Ital_8pc_WLD_Setup-2.bin`
-     (1,734,008,670 bytes) (`docs/en/FORMATO_EGDB.md` 0.1). File dates of the extracted files: 26–30 March 2016
+     (1,734,008,670 bytes) (`docs/EGDB_FORMAT.md` 0.1). File dates of the extracted files: 26–30 March 2016
      (same document, 0.2).
    - The 9 and 10 piece parts came from the author's public Mega folders "Kingsrow Italian 9 pieces WLD db v2" (7 files,
      10.08 GiB) and "Kingsrow Italian 10 pieces WLD db part1/part2 v2" (25 + 19 files, 45.50 + 33.72 GiB)
-     (`misure/2026-11-13_db_2_10_verifica/LEGGIMI.md`, in Italian). **Their URLs are not recorded in the repository.**
+     (`misure/2026-11-13_db_2_10_verifica/README.md`). **Their URLs are not recorded in the repository.**
      When this guide was written (23 November 2026) the author's page, revised 19 November 2026, linked "Kingsrow
      Italian 2 through 8 pieces wld db", "Kingsrow Italian 9-piece wld db" and "Kingsrow Italian 10-piece wld db part
      1 of 2" and "part 2 of 2"; the 2–8 link was the Mega folder above. Use the author's page as the entry point.
@@ -388,9 +388,9 @@ You can stop at any rung; each says what it proves and what it leaves.
 
 **From the download to `$DB`.** Each part is a Windows installer (Inno Setup: an `.exe` plus `.bin` parts). The
 project never ran the installers: it extracted them with `innoextract` 1.9, which wrote the database files into a
-subfolder `app/` (`docs/en/FORMATO_EGDB.md` 0.1; `third_party/kingsrow_italian/db_2_8/innoextract.log` lists
+subfolder `app/` (`docs/EGDB_FORMAT.md` 0.1; `third_party/kingsrow_italian/db_2_8/innoextract.log` lists
 `app/db2.cpr1`, …), and put the files of all parts together in one flat folder, `db_2_10`, of 192 files
-(`misure/2026-11-13_db_2_10_verifica/LEGGIMI.md`). No file was renamed or modified. In commands (innoextract finds the
+(`misure/2026-11-13_db_2_10_verifica/README.md`). No file was renamed or modified. In commands (innoextract finds the
 `.bin` parts next to the `.exe`):
 
 ```sh
@@ -447,7 +447,7 @@ PASS  database: no database file outside the list
 PASS  database: all 192 SHA-256 digests equal SHA256SUMS.database
 ```
 
-Resources: a few MB of memory; it reads every byte once (522 GB for `all`), so the time is that of your disks.
+Resources: a few MB of memory; it reads every byte once (about 531 GB for `all`), so the time is that of your disks.
 Measured in this guide's runs (3.9) in jobs of 28 threads on cluster nodes with 56 cores and local disks, `-j 28`: White closure, database
 and example together in 1 min 12 s; Black closure, database and example in 2 min 3 s. (The project's own database folder contains a marker file `.completo`; the script reports it with a `NOTE`.)
 
@@ -473,7 +473,7 @@ sed 's/\r$//' "$SRC/docs/REGOLE.md" | sha256sum      # 8bfb2ad7694d4a3da4609365c
 The verifier is built only from `verify/`, `egdb_raw/` and `docs/REGOLE.md`. In the repository their git object ids
 are `b48d83d2797493b4bff50c01999884dfb4ee4084`, `def6d7e25fb252b0ce84cc90558f6f395c9da9a1` and
 `ba06e20c200eb13dcd54722623e57485e879c6c6`, identical at every commit from `0d8bb7b` (14 November 2026) to the end of
-the campaign (`docs/en/GUIDE.md` 4.1 and 5.2); if your snapshot comes with git history, `git rev-parse
+the campaign (`docs/GUIDE.md` 4.1 and 5.2); if your snapshot comes with git history, `git rev-parse
 HEAD:verify HEAD:egdb_raw HEAD:docs/REGOLE.md` prints them. (For the archive without history this guide gives no
 recipe: it did not exist yet when the guide was written.)
 
@@ -565,15 +565,15 @@ the node's local disk):**
 
 | check | wall time | peak resident memory |
 |---|---|---|
-| White | 16,045 s inside the composition job; a repeat of the check alone took 4 h 04 min (`docs/en/CAMPAGNA.md` 32.3 and 34.5, as summarised in `docs/en/GUIDE.md` 3) | 32.2 GB (same) |
-| Black | 31,740.7 s (8 h 49 min) for the check; 8 h 58 min 33 s for the whole composition job (`docs/en/CAMPAGNA.md` 43) | 37,359,624 kB for the whole job (`/usr/bin/time -v`, i.e. KiB: about 35.6 GiB) |
+| White | 16,045 s inside the composition job; a repeat of the check alone took 4 h 04 min (`docs/CAMPAIGN.md` 32.3 and 34.5, as summarised in `docs/GUIDE.md` 3) | 32.2 GB (same) |
+| Black | 31,740.7 s (8 h 49 min) for the check; 8 h 58 min 33 s for the whole composition job (`docs/CAMPAIGN.md` 43) | 37,359,624 kB for the whole job (`/usr/bin/time -v`, i.e. KiB: about 35.6 GiB) |
 
 The minimum memory that suffices was not measured; the jobs had up to 200 GB available. Disk: the closure plus the
 database (253 GB for White, 387 GB for Black); the checks can run one at a time. **Not re-run here:** these two full
 runs were not repeated for this guide (they were run once for Black and twice for White by the project, and audit 5
 re-checked every record of both with another program, rung 2).
 
-**Expected output** (the project's logs, `verifica_finale.log`, quoted in `docs/en/GUIDE.md` 4.6; the `codice` line
+**Expected output** (the project's logs, `verifica_finale.log`, quoted in `docs/GUIDE.md` 4.6; the `codice` line
 there is the exit code added by the project's driver):
 
 ```
@@ -590,7 +590,7 @@ INFO generatore-produttore bbe861fb5240e683f719b57aa104e22d8797a00cc1e8c810f356f
 ```
 
 and for Black the same with `obiettivo B` and the producer lines `27c698bc…`, `2a40874b…`, `40584232…`, `8dd13d3c…`,
-`91dba20b…`, `cc65f86a…`, `d51f39ce…` (full values in `docs/en/GUIDE.md` 4.6). Your `INFO verificatore` line is the
+`91dba20b…`, `cc65f86a…`, `d51f39ce…` (full values in `docs/GUIDE.md` 4.6). Your `INFO verificatore` line is the
 SHA-256 of your executable.
 
 **Reading the output.**
@@ -616,17 +616,17 @@ hardware. You still trust the code of `verify/` and `egdb_raw/` (rungs 2–4) an
 ### 3.5 Rung 2: the independent second checker (audit 5)
 
 **Purpose.** Check the same closures with a program written by someone else from the documents only. Audit 5 wrote
-`tools/audit/5/sc5.cpp`, one C++ file, from `docs/CERTIFICATI.md`, `docs/REGOLE.md` and `docs/INTERFACCIA_CLI.md`,
+`tools/audit/5/sc5.cpp`, one C++ file, from `docs/CERTIFICATE_SPEC.md`, `docs/REGOLE.md` and `docs/MOVE_GENERATOR_CLI.md`,
 without reading `verify/`, `core/` or `ref/` (except one file, `verify/src/cert_kingsrow2.cpp`, to learn which reader
 calls the checker makes). It has its own SHA-256, move generator (neighbour table from coordinates, depth-first
 capture search, priority key compared lexicographically), canonical FEN reader and writer, text and binary readers,
-local conditions, leaf predicate steps 1–3, and closure traversal with cycle detection.
+local conditions, leaf predicate (steps 1–3 of `CERTIFICATE_FORMAT.md` 8.1), and closure traversal with cycle detection.
 
 | | shared with `dama_verify` | not shared |
 |---|---|---|
 | code | the database reader `egdb_raw/` (the same three calls: `Database::open(dir, 10, OnFirstUse)`, `coverage(...) == Stored`, `lookup`) | SHA-256, move generator, FEN, file parsers, conditions, closure, leaf capture tests |
 | inputs | the rules file, the database files, the certificate files | — |
-| specification | `docs/CERTIFICATI.md`, `docs/REGOLE.md` | — |
+| specification | `docs/CERTIFICATE_SPEC.md`, `docs/REGOLE.md` | — |
 
 So a fault in `verify/` would have to be repeated by an independent implementation to go unnoticed; a fault in
 `egdb_raw/` or in the documents would not be caught (audit 5, 1 and 4). It also differs in behaviour: it is
@@ -689,7 +689,7 @@ documents (and, in this kit, your machine and compiler).
 rules, and in section 7 the complete list of conditions C1–C9 a checker must enforce, with the argument of why they
 prove non-loss. You need: SHA-256, a move generator for the rules of `docs/REGOLE.md` (rung 4), readers for the text
 and binary forms, the closure traversal, and the database leaf predicate. For the database values you can link
-`egdb_raw/` (as audit 5 did) or write a reader from `docs/en/FORMATO_EGDB.md`, which was written to let another person
+`egdb_raw/` (as audit 5 did) or write a reader from `docs/EGDB_FORMAT.md`, which was written to let another person
 do exactly that.
 
 **Test vectors.** `$KIT/example/EXPECTED.txt` lists 17 cases. A correct checker accepts exactly the 6 `VALIDO` cases
@@ -718,7 +718,7 @@ Beyond the example, two stronger tests: run your checker on the real closures (i
 report the counts of 2.9 if you count them); and mutate real files as audit 5 did (`tools/audit/5/binedit.py` rewrites
 a binary certificate with all hashes recomputed: witness made illegal, `scelta`→`tutte`, `tutte`→`foglia`, a witness's
 target deleted, a leaf's side flipped, the root deleted, the goal swapped; each must be rejected). The project's test
-corpus (`verify/tests/cert/`, cases in `docs/en/CERTIFICATI.md` 8) has about 280 more cases, including `PERDE`.
+corpus (`verify/tests/cert/`, cases in `docs/CERTIFICATE_SPEC.md` 8) has about 280 more cases, including `PERDE`.
 
 **Pitfalls.**
 
@@ -737,7 +737,7 @@ corpus (`verify/tests/cert/`, cases in `docs/en/CERTIFICATI.md` 8) has about 280
   `sha256sum` of the file.
 - *Counts*: record counts exceed 2^32 in total (8.4 billion for Black), section counts are 64-bit fields, and the byte
   size of the Black closure exceeds 2^38: use 64-bit integers throughout.
-- *Memory*: the largest binary file is several GB (4.7 GB for one Black job certificate, `docs/en/CAMPAGNA.md` 43);
+- *Memory*: the largest binary file is several GB (4.7 GB for one Black job certificate, `docs/CAMPAIGN.md` 43);
   do not load files whole. The format allows binary search in sorted 65,536-record blocks with a small index of first
   keys (`CERTIFICATE_FORMAT.md` 5.1); `sc5` maps the files with `mmap`.
 - *Cycles*: do not try to compute reachability or to find a terminating order; the conditions are local.
@@ -746,7 +746,7 @@ corpus (`verify/tests/cert/`, cases in `docs/en/CERTIFICATI.md` 8) has about 280
 
 **Purpose.** Check that the game whose value is proved is Italian draughts, and that a move generator plays it.
 
-**The rules document.** `docs/REGOLE.md` (Italian, normative; `docs/en/REGOLE.md` is a reading aid) transcribes the
+**The rules document.** `docs/REGOLE.md` (Italian, normative; `docs/RULES.md` is a reading aid) transcribes the
 federation's *Regolamento Tecnico 2025*, chapter 1.1, quoting the capture articles verbatim, and gives 16 solved
 examples E1–E16. Audit 1 compared it article by article with the official text and found it identical, except the
 interpretation point below (audit 1, 3.1). The PDF at the URL cited by `REGOLE.md` has since been replaced by a
@@ -778,9 +778,9 @@ positions of E1–E16. They were produced by the project's three generators, wri
 (`core/`, `verify/`, `ref/`), which agree. Audit 1 wrote a fourth generator from `REGOLE.md` alone and reproduced them
 to depth 13 (1,655,211,086), and compared all generators on about 1.88 billion positions with 0 disagreements (audit
 1, 3.3–3.4). Commands: `$BUILD/verify/dama_verify perft <fen> <depth>`, `$BUILD/sc5/sc5 perft <fen> <depth>`,
-`python3 $SRC/ref/dama_ref.py perft <fen> <depth>` (`docs/en/INTERFACCIA_CLI.md` 2). Counted by capture *sequences*
+`python3 $SRC/ref/dama_ref.py perft <fen> <depth>` (`docs/MOVE_GENERATOR_CLI.md` 2). Counted by capture *sequences*
 instead of positions, depths 12 and 13 give 367,917,147 and 1,655,269,811, the numbers attributed in the repository
-to Ed Gilbert's perft program; the difference is king loops travelled in two directions (E13) (`docs/en/CONFRONTO_PERFT_GILBERT.md`).
+to Ed Gilbert's perft program; the difference is king loops travelled in two directions (E13) (`docs/PERFT_COMPARISON_GILBERT.md`).
 Audit 1 notes that the source of those "Gilbert" numbers is not recorded (C1).
 
 **The one interpretation point: R4 with several kings (audit 1, finding B1).** Article 1.1.6.9 says that, with equal
@@ -791,7 +791,7 @@ or only the position of the *first* king. Example E8: sequence A captures king, 
 The first reading allows only A; the second allows both. The project's arguments for its reading: the plural in the
 2025 text, and the 1931 *Enciclopedia Italiana* entry, which treats this very case ("on the side where the 2 kings are
 ahead"). Some implementations and English-language sources use the other reading. The project also states that Ed
-Gilbert's perft program gives 1 move in E8 (`docs/en/RISULTATI_SCANSIONE.md`, "R4"), i.e. that Kingsrow uses the same
+Gilbert's perft program gives 1 move in E8 (`docs/COHERENCE_SCAN_RESULTS.md`, "R4"), i.e. that Kingsrow uses the same
 reading, but audit 1 found no record of how that answer was obtained. How often it matters: on king-rich random
 positions about 2 in 10,000 capture positions have different moves under the two readings; in random games from the
 start, none in 1.6 million (audit 1, B1). Under the other reading a certificate need not stay valid (the extra
@@ -802,7 +802,7 @@ in a generator of your own and re-run rungs 2–3: **not done** by the project o
 ### 3.8 Rung 5: the database premise
 
 **What the premise says.** For goal X: the set of database positions labelled "X does not lose" is closed under the
-game (2.5). Formally, in `docs/en/SCANSIONE.md` 1: for every valid leaf with that label, if X is to move some
+game (2.5). Formally, in `docs/COHERENCE_SCAN.md` 1: for every valid leaf with that label, if X is to move some
 successor is such a leaf or an excluded position (pending capture) from which X can reach such leaves, and if Y is to
 move every successor is; excluded positions are expanded with a small fixed-point computation that handles cycles.
 
@@ -811,7 +811,7 @@ slice from 2 to 8 pieces, for both goals: 304 slices, 644,786,292,322 positions,
 (leaves whose value differs from the minimax of their successors' values) (`misure/2026-11-14_scansione_2_8_completa/riepilogo.txt`, in the source). Because captures only
 remove pieces, positions with at most 8 pieces never lead to more, so this part is closed on its own. The sum of the
 per-slice wall times in that summary is 41,704 s (about 11.6 h) with 28 threads on the cluster; the largest slice
-(`2222`, 8 pieces) needed 52 GiB of memory without splitting (`docs/en/SCANSIONE_VELOCE.md` 11).
+(`2222`, 8 pieces) needed 52 GiB of memory without splitting (`docs/COHERENCE_SCAN_FAST.md` 11).
 
 The scan that produced these reports ran the fast engine (`fast::classify`, `verify/src/scan_fast.cpp`), not the
 checker's leaf predicate (`DamaInstance::leaf`). It reads the same database files, but two parts of its leaf test are
@@ -828,7 +828,7 @@ function, which the audit checked by reading the code):
   `complete_capture_sequences` and `Generator::successors`. These were not compared exhaustively at 2–8 pieces, only
   by the project's tests: every position with 1–5 pieces (312,098,644 valid positions) and 50 million random
   positions, 0 differences (`verify_movegen_tests`, CTest `movegen_masks_symmetry`; cluster jobs 36493 and 36495,
-  `docs/en/SCANSIONE_VELOCE.md` 10.1 and 11; `docs/en/SCANSIONE.md` 1.1). This is audit 3's H1 and the remaining part
+  `docs/COHERENCE_SCAN_FAST.md` 10.1 and 11; `docs/COHERENCE_SCAN.md` 1.1). This is audit 3's H1 and the remaining part
   of finding B2 (section 4).
 
 This concerns the 2–8 piece part of the premise, which rests on the scan; the certificates themselves are checked by
@@ -837,9 +837,9 @@ Audit 3 also re-checked the 304 reports (counts, hashes, completeness), compared
 billion samples (before the exhaustive comparison above), and solved every position with at most 4 pieces by its own
 retrograde analysis written from `REGOLE.md`: 9,690,148 database positions compared, all equal (audit 3, 3).
 
-**Re-run the 2–8 scan** (not re-run here at this size; the project ran 2–4 pieces again for `docs/en/GUIDE.md` 6.2,
+**Re-run the 2–8 scan** (not re-run here at this size; the project ran 2–4 pieces again for `docs/GUIDE.md` 6.2,
 identical reports). A command of the kind the project used (fast engine, full mode, no symmetry; options from
-`docs/en/SCANSIONE_VELOCE.md` 12 and the job file quoted in audit 3, 3):
+`docs/COHERENCE_SCAN_FAST.md` 12 and the job file quoted in audit 3, 3):
 
 ```sh
 V=$BUILD/verify/dama_verify
@@ -851,21 +851,21 @@ $V scansione riepilogo --uscita <reports> --pezzi 8
 Expect hours of a 28-thread machine with about 100 GB of memory (the budget above is 80 GiB of tables plus the
 database pages). The summary must end with `esito COMPLETA_FINO_A 8` and two lines `SCARICATA COERENZA kingsrow2
 98caf23f… obiettivo W|B pezzi_max 8` ("discharged up to 8 pieces"). Compare your reports with the project's summary on
-every line except the executable digest, timings, thread counts and digests (`docs/en/GUIDE.md` 6.2 lists the fields).
+every line except the executable digest, timings, thread counts and digests (`docs/GUIDE.md` 6.2 lists the fields).
 The project's 304 reports themselves are not part of this kit.
 
 **What is not verified: 9 and 10 pieces.** The scan was not run there. In the 9–10 piece slices, positions with pending
 captures form connected zones of millions of positions that must be expanded, and the measured speed drops to about
 11,000 positions per second per thread, i.e. about 45 days for 9 pieces and 7 months for 10 pieces on 4 nodes of 28
-threads (`docs/en/SCANSIONE_VELOCE.md` 11.1 and 12). The proofs rely on 148,173,700 (White) and 262,176,358 (Black)
+threads (`docs/COHERENCE_SCAN_FAST.md` 11.1 and 12). The proofs rely on 148,173,700 (White) and 262,176,358 (Black)
 distinct 9/10-piece leaves, about 38 % of all database leaf records (audit 5). The project's partial evidence, none of
-it a proof (`docs/FOGLIE_9_10.md` 4–5): on a uniform sample of 400 White 9/10-piece leaves, the project's solver with
+it a proof (`docs/LEAVES_9_10.md` 4–5): on a uniform sample of 400 White 9/10-piece leaves, the project's solver with
 **only the 2–8 database** re-proved 396 "White does not lose", each certificate `VALIDO` and without leaves above 8
 pieces; the other 4 were not closed within 600 s; no result contradicted a label. A design for verifying exactly the
-leaves used is in `docs/PROGETTO_VERIFICA_DB_9_10.md` (not implemented, not reviewed). Note also that at 9–10 pieces the
+leaves used is in `docs/DESIGN_DB_9_10_VERIFICATION.md` (not implemented, not reviewed). Note also that at 9–10 pieces the
 premise covers the labels *as read by `egdb_raw`*; that read path has been checked only by CRC and full decoding of
 the files and by the author's published test positions with known values (377, of which 59 have 9 or 10 pieces;
-`docs/en/FORMATO_EGDB.md` and audit 3, C2).
+`docs/EGDB_FORMAT.md` and audit 3, C2).
 
 **What an independent party could do:**
 
@@ -874,11 +874,10 @@ the files and by the author's published test positions with known values (377, o
 2. At 9–10 pieces, verify only the leaves the proofs use: for each, a certificate that continues inside the 9–10 piece
    zone down to 8 pieces (the project's solver did this for 396 of 400 sampled leaves; doing it for all 410 million
    leaves is the open work). `foglie_db` (`tools/foglie_db/`) extracts the leaf lists.
-3. Rebuild the 9–10 piece database independently and compare labels (a large computation; Gilbert's own 10-piece build
-   history is cited in the repository's research notes), or compare with another Italian draughts database if one
-   exists (none independent is known to the project, `docs/en/DESIGN.md` 8 quater).
+3. Rebuild the 9–10 piece database independently and compare labels (a large computation), or compare with another Italian draughts database if one
+   exists (none independent is known to the project, `docs/DESIGN.md` 8 quater).
 4. Sample: pick random 9/10-piece leaves of the proofs and solve them with the 2–8 database only, as in
-   `docs/FOGLIE_9_10.md` 5.
+   `docs/LEAVES_9_10.md` 5.
 
 ### 3.9 This guide's runs
 
@@ -903,11 +902,11 @@ robustness or clarity.
 
 | report | scope | main result |
 |---|---|---|
-| `AUDIT_1_regole.md` | rules and move generators | `REGOLE.md` matches the federation text; four generators agree on 1.88 billion positions; perft to depth 13 |
-| `AUDIT_2_verificatore.md` | the checker | about 38,000 random and hand-made attacks, 0 wrong acceptances; the checker binary `289fd71a…` rebuilt bit for bit |
-| `AUDIT_3_database.md` | database, reader, coherence argument | the copies used are byte-identical and pass CRC and full decode; retrograde check to 4 pieces; scan reports sound; the scan's and the checker's readers agree on every stored 2–8 piece position (Follow-up) |
-| `AUDIT_4_catena.md` | from artefacts to the sentence "draw" | the chain is sound; skeletons re-checked with the Python generator |
-| `AUDIT_5_secondo_controllo.md` | second checker | `sc5` accepts every record of both closures |
+| `AUDIT_1_RULES.md` | rules and move generators | `REGOLE.md` matches the federation text; three generators (the auditor's, `verify`, `core`) agree on 1.88 billion positions, the solver's on more than 4 million, the Python one on 77,095; perft to depth 13 |
+| `AUDIT_2_CHECKER.md` | the checker | about 38,000 random and hand-made attacks, 0 wrong acceptances; the checker binary `289fd71a…` rebuilt bit for bit |
+| `AUDIT_3_DATABASE.md` | database, reader, coherence argument | the copies used are byte-identical and pass CRC and full decode; retrograde check to 4 pieces; scan reports sound; the scan's and the checker's readers agree on every stored 2–8 piece position (Follow-up) |
+| `AUDIT_4_CHAIN.md` | from artefacts to the sentence "draw" | the chain is sound; skeletons re-checked with the Python generator |
+| `AUDIT_5_SECOND_CHECKER.md` | second checker | `sc5` accepts every record of both closures |
 
 Points still open (status as of the reports and this guide):
 
@@ -918,12 +917,13 @@ Points still open (status as of the reports and this guide):
 | audit 1 C2 | C | the cited federation PDF was replaced at its URL (same chapter text) | open |
 | audit 1 C3 | C | "starting square free during a capture" is an interpretation (the only physical one) | open, minor |
 | audit 2 B1, audit 3 B1, audit 4 B2 | B | the database identity binds file names and sizes, not contents | closed for the copies used by the final checks: CRC and full decode passed on both, and their per-file SHA-256 lists are identical (audits 2 and 3); for your copy, rung 0 compares SHA-256 digests |
-| audit 2 C1, audit 5 C1 | C | `CERTIFICATI.md` 5.1 describes a different database identity | open in that document; `CERTIFICATE_FORMAT.md` 8.4 follows the code |
+| audit 2 C1, audit 5 C1 | C | `CERTIFICATE_SPEC.md` 5.1 describes a different database identity | open in that document; `CERTIFICATE_FORMAT.md` 8.4 follows the code |
 | audit 2 C2, audit 4 C2 | C | a block re-read later in a run is checked against the hash on disk at that moment | open; matters only with concurrent writes |
 | audit 2 C3 | C | the verdict line does not repeat the request or the principal's digest | open; the command line is in the log |
 | audit 2 C4 | C | a forged duplicate file can make the check fail (never pass) | open, fail-closed |
 | audit 3 B2 | B | the scan read the labels with a different code path (and an older version) of the reader than the checker | closed for the reader at 2–8 pieces: an exhaustive comparison of the two readers on all 322,393,146,161 stored positions, each also in its mirrored orientation, found 0 differences (audit 3, Follow-up; eight cluster jobs, 37780 to 37833). It does not touch the scan's capture tests, which are separate code from the checker's and are covered by the project's tests (3.8; audit 3, H1), nor 9–10 pieces |
-| audit 3 C1 | C | the scan summary says "pezzi_max 8" while the premise line has no piece count; `CERTIFICATI.md` 3.4 says no result is accepted with undischarged premises | open |
+| audit 3 C1 | C | the scan summary says "pezzi_max 8" while the premise line has no piece count; `CERTIFICATE_SPEC.md` 3.4 says no result is accepted with undischarged premises | open |
+| audit 3 C2 | C | the 9–10 piece premise is about the labels as read by `egdb_raw`, whose 9–10 read path is covered only by CRC, full decoding and the author's 377 test vectors | open, part of the premise (3.8) |
 | audit 3 C3 | C | the scan executable was not rebuilt from its sources | open |
 | audit 4 B1 | B | the Black closure was checked once by the project's checker, on one machine and one compiler | partly addressed: audit 5 re-checked every record of both closures with an independent program (rung 2) |
 | audit 4 C1 | C | the commit of the checker's build is not recorded by the campaign; sources matched by blob hashes | open, documented |
@@ -962,7 +962,7 @@ by the composition step; job certificates are large and binary. The checker acce
 **Why should I believe the solver?** You need not: it is outside the trusted base. The checker regenerates every move
 and checks every record; the solver only proposed the sets.
 
-**Can the 2–8 example run without downloading 118 GB?** Yes: download only the 2–8 package (3.6 GB) and extract it
+**Can the 2–8 example run without downloading the whole database?** Yes: download only the 2–8 package (3.6 GiB) and extract it
 (3.3); its 90 files are `$DB28`. `nodb` and `miniature` need no database at all.
 
 **Why are the example's premise lines about `7a46c08f…` and not `98caf23f…`?** The `db28` certificates declare the 2–8
@@ -972,7 +972,7 @@ are the same in both folders.
 **The author has updated the database.** See "If the database check fails" in 3.3.
 
 **Where is the opening book, the campaign, the logs?** They are provenance, not needed to verify; they are described in
-`docs/en/CAMPAGNA.md` and `docs/en/GUIDE.md` 2, and not part of this kit.
+`docs/CAMPAIGN.md` and `docs/GUIDE.md` 2, and not part of this kit.
 
 ---
 
@@ -987,7 +987,7 @@ translated in the files.
 | `bianco`, `nero` | White, Black | names |
 | `pedina`, `dama` | man, king (`dama` is also the game) | rules |
 | `cert` | check a certificate | `dama_verify` subcommand |
-| `--richiesta <tipo> <obiettivo> <radice>` | request: type, goal, root | option |
+| `--richiesta <type> <goal> <root>` | request: type, goal, root | option |
 | `--pacchetto` | package (folder of referable files) | option |
 | `--db kingsrow2 <folder>` | database of type Kingsrow WLD version 2 | option |
 | `--memoria` | memory (block cache, MiB) | option |

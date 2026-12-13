@@ -1,4 +1,4 @@
-# Second benchmark, closer to the real campaign (docs/OTTIMIZZAZIONE_RISOLUTORE.md):
+# Second benchmark, closer to the real campaign (docs/worklog/SOLVER_OPTIMISATION.md):
 # positions with 10-14 pieces from the middle game, the full 2-8 piece database
 # (no ablation), larger budgets and a 1 GiB table. Chosen with a trial run at 3*10^5
 # expansions: c01-c04 used the whole budget there, c05 was solved (NON_PERDE) after

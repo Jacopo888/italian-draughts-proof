@@ -1,7 +1,7 @@
-/* kr_finto.c -- DLL FINTA con l'interfaccia CheckerBoard, solo per le prove di kr_ospite.c
- * (test_kingsrow.py, classe OspiteC).  Non e' un motore: rimanda indietro i parametri ricevuti,
- * cosi' la prova controlla che l'ospite li passi e li legga senza errori.  Importa egdb_finto()
- * da egdb64.dll (finta anch'essa), come il motore vero importa egdb64.dll dalla cartella superiore.
+/* kr_finto.c -- FAKE DLL with the CheckerBoard interface, only for the tests of kr_ospite.c
+ * (test_kingsrow.py, class OspiteC).  It is not an engine: it sends back the parameters received,
+ * so the test checks that the host passes and reads them without errors.  It imports egdb_finto()
+ * from egdb64.dll (fake too), as the real engine imports egdb64.dll from the parent folder.
  *
  *   x86_64-w64-mingw32-gcc -shared -O2 -o egdb64.dll egdb_finto.c
  *   x86_64-w64-mingw32-gcc -shared -O2 -o kr_italian64.dll kr_finto.c egdb64.dll
@@ -28,9 +28,9 @@ __declspec(dllimport) int egdb_finto(void);
 __declspec(dllexport) int getmove(int b[8][8], int color, double maxtime, char str[1024], int *playnow, int info,
                                   int moreinfo, CBmove *mv) {
     int i, j, somma = 0;
-    if (b[0][0] == 99) /* prova del crash */
+    if (b[0][0] == 99) /* crash test */
         *(volatile int *)0 = 1;
-    if (b[0][0] == 98) /* prova del blocco */
+    if (b[0][0] == 98) /* hang test */
         Sleep(INFINITE);
     for (i = 0; i < 8; i++)
         for (j = 0; j < 8; j++)

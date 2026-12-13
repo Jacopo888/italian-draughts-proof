@@ -1,4 +1,4 @@
-"""A helper job for the parallel second stage on the SAME node (docs/CAMPAGNA.md 26).
+"""A helper job for the parallel second stage on the SAME node (docs/CAMPAIGN.md 26).
 
 The guide keeps being the only writer of the ledger and the only one that checks certificates.  A
 helper (`campagna.py aiuta`, another PBS job on the same node, its own cores and memory) only RUNS
@@ -85,7 +85,7 @@ class Aiuto:
 
     def pubblica(self, voci):
         """voci: [(unit, exit, attempt, minutes, size index)] due and not started by the guide (the size index,
-        docs/CAMPAGNA.md 30: a threshold may come back with another size, minutes alone do not tell it)."""
+        docs/CAMPAIGN.md 30: a threshold may come back with another size, minutes alone do not tell it)."""
         testo = "".join("%s %s %d %g %d\n" % (chiave_unita(un), u, k, t, j) for un, u, k, t, j in voci)
         durevole.scrivi(os.path.join(self.d, "coda.txt"), testo.encode())
 

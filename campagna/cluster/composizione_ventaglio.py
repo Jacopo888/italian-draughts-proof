@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""docs/CAMPAGNA.md 18.1: ONE certificate for a whole fan closed in 37072 (single jobs AND manager),
+"""docs/CAMPAIGN.md 18.1: ONE certificate for a whole fan closed in 37072 (single jobs AND manager),
 leaves in BINARY form, accepted by the UNMODIFIED checker in a folder holding only its closure.
 NOT the campaign.  If `componi` or the checker refuses, the reason is the result (kept in OUT).
 
@@ -22,7 +22,7 @@ from libcampagna.misura import albero  # noqa: E402
 
 
 def aiuto_controllo(st_dir, out, aiutanti, root):
-    """docs/CAMPAGNA.md 26: stop the helpers; per job (guide, each helper) the live workers at once; every
+    """docs/CAMPAIGN.md 26: stop the helpers; per job (guide, each helper) the live workers at once; every
     job folder launched once unless the launch was interrupted; claims left."""
     import re
     for h in aiutanti:
@@ -55,7 +55,7 @@ def aiuto_controllo(st_dir, out, aiutanti, root):
 
 
 def disposizione(st_dir, out):
-    """docs/CAMPAGNA.md 29: from the Cpus_allowed_list read back from every worker right after its start (lanci.log
+    """docs/CAMPAIGN.md 29: from the Cpus_allowed_list read back from every worker right after its start (lanci.log
     of guide and helpers; the same string is in each folder's affinita.txt) and the node's topology: guide teams
     only on socket 0, helper teams only on socket 1, no two live teams sharing a core, every team with exactly its
     size of cores."""
@@ -103,29 +103,29 @@ def main():
     for k in ("ventaglio", "lavoro", "out", "archivio", "bin", "db"):
         p.add_argument("--" + k, required=True)
     p.add_argument("--minuti2", type=float, default=60.0)
-    p.add_argument("--parallelo", action="store_true", help="docs/CAMPAGNA.md 21: second stage = parallel worker")
+    p.add_argument("--parallelo", action="store_true", help="docs/CAMPAIGN.md 21: second stage = parallel worker")
     p.add_argument("--indice-db")
     p.add_argument("--core2p", default="13,13")
     p.add_argument("--soglia", type=float, default=0.0,
-                   help="docs/CAMPAGNA.md 24: threshold rule with this soglia0 (minutes), campaign sizes and caps")
+                   help="docs/CAMPAIGN.md 24: threshold rule with this soglia0 (minutes), campaign sizes and caps")
     p.add_argument("--giri", type=int, default=3, help="with --soglia: rounds esegui + planner")
     p.add_argument("--libro", help="with --soglia: the book copy for the planner (scheletro_W.txt inside)")
     p.add_argument("--sigterm", type=float, default=0.0,
                    help="with --soglia: SIGTERM to the guide's process group this many seconds after the first parallel result, then resume")
     p.add_argument("--aiutante", action="store_true",
-                   help="docs/CAMPAGNA.md 26: with --soglia, a helper process (campagna.py aiuta) on the other half of "
+                   help="docs/CAMPAIGN.md 26: with --soglia, a helper process (campagna.py aiuta) on the other half of "
                         "the job's cores; small sizes (2 lanes of 6 cores, one worker by memory, in each half)")
     p.add_argument("--sigterm-aiutante", type=float, default=0.0,
                    help="with --aiutante: SIGTERM to the helper this many seconds after its first start, then a new helper")
-    p.add_argument("--soglie", help="docs/CAMPAGNA.md 28: order soglie with these thresholds (minutes, comma "
+    p.add_argument("--soglie", help="docs/CAMPAIGN.md 28: order soglie with these thresholds (minutes, comma "
                    "separated) and three small sizes (6 cores; 2 lanes per half of the job)")
-    p.add_argument("--soglie-dopo", help="docs/CAMPAGNA.md 28: after the rounds, an explicit CONFIG change "
+    p.add_argument("--soglie-dopo", help="docs/CAMPAIGN.md 28: after the rounds, an explicit CONFIG change "
                    "(campagna.py configura) to these thresholds, a new helper, then the rounds again")
-    p.add_argument("--ripetizioni", help="docs/CAMPAGNA.md 30: attempts at each threshold of --soglie")
-    p.add_argument("--ripetizioni-dopo", help="docs/CAMPAGNA.md 30: ripetizioni of the CONFIG change (--soglie-dopo)")
-    p.add_argument("--espansioni2p", help="docs/CAMPAGNA.md 30: expansion cap of each size (0 = none)")
+    p.add_argument("--ripetizioni", help="docs/CAMPAIGN.md 30: attempts at each threshold of --soglie")
+    p.add_argument("--ripetizioni-dopo", help="docs/CAMPAIGN.md 30: ripetizioni of the CONFIG change (--soglie-dopo)")
+    p.add_argument("--espansioni2p", help="docs/CAMPAIGN.md 30: expansion cap of each size (0 = none)")
     p.add_argument("--per-socket", action="store_true",
-                   help="docs/CAMPAGNA.md 29: guide on socket 0, helper on socket 1 (half of the job's cores each), "
+                   help="docs/CAMPAIGN.md 29: guide on socket 0, helper on socket 1 (half of the job's cores each), "
                         "sizes 6 / 12 / 12 cores: the shape of 13 / 26 / 26 on a whole node")
     p.add_argument("--fine", type=float, required=True)
     a = p.parse_args()
@@ -142,7 +142,7 @@ def main():
                     "--core2p", a.core2p, "--arresto-automatico", "1", "--memoria-libera-min-gb", "15"]
         exe += ["--core-lavoro", os.environ.get("NCPUS", "28")]
     if a.parallelo and a.soglia:
-        # the campaign's own configuration (docs/CAMPAGNA.md 22.1), with a short first threshold
+        # the campaign's own configuration (docs/CAMPAIGN.md 22.1), with a short first threshold
         i = par_crea.index("--core2p")
         del par_crea[i:i + 2]
         par_crea += ["--core2p", "13,13,13", "--tabella2p", "24576,49152,49152", "--archivio2p", "24576,40960,40960",
@@ -151,7 +151,7 @@ def main():
                      "--disco-max-gb", "400", "--disco-libero-min-gb", "200"]
     aiuto_argv = None
     if a.parallelo and a.soglia and a.aiutante:
-        # docs/CAMPAGNA.md 26: guide and helper, each on half of the job's physical cores (balanced over
+        # docs/CAMPAIGN.md 26: guide and helper, each on half of the job's physical cores (balanced over
         # the sockets, disjoint: --salta-core), each with 2 lanes of 6 cores and its own memory plan
         # (85 GB: one worker alive at a time per job, memory is the limit; the PBS job has 200 GB)
         n = int(os.environ.get("NCPUS", "28"))
@@ -172,13 +172,13 @@ def main():
                             "--salta-core", str(n // 4), "--attesa-fine", "600"] + (
                                 ["--indice-db", a.indice_db] if a.indice_db else [])
     if a.per_socket and aiuto_argv:
-        # docs/CAMPAGNA.md 29: each job on one socket (n/2 physical cores there), not on half of both
+        # docs/CAMPAIGN.md 29: each job on one socket (n/2 physical cores there), not on half of both
         i = aiuto_argv.index("--salta-core")
         del aiuto_argv[i:i + 2]
         aiuto_argv += ["--socket", "1"]
         exe += ["--socket", "0"]
     if a.soglie:
-        # docs/CAMPAGNA.md 28: the order soglie, three sizes (one per threshold), each half of the job (guide,
+        # docs/CAMPAIGN.md 28: the order soglie, three sizes (one per threshold), each half of the job (guide,
         # helper) with 2 lanes of 6 cores; declared peaks of the merged worker with 8-16 GiB tables
         def metti(k, v):
             if k in par_crea:
@@ -243,7 +243,7 @@ def main():
     if aiuto_argv:
         nuovo_aiutante("a")
         if a.sigterm_aiutante:
-            # docs/CAMPAGNA.md 26: the helper stopped in the middle of a job, then a new helper
+            # docs/CAMPAIGN.md 26: the helper stopped in the middle of a job, then a new helper
             import signal
             import threading
 
@@ -263,7 +263,7 @@ def main():
         ric = "%s -I -B %s --pieno %s/scheletro_W.txt --radice %s -- --cache %s/grafo_compatto.npz --succ %s/fuori.npz "               "--risultati %s/r36863_singoli_a.json %s/r36874_singoli_b.json --popolazione %s/uscite.tsv --obiettivo W" % (
                   sys.executable, ROOT / "campagna/strumenti/ricostruttore_sotto.py", L, sk.radice, L, L, L, L, L)
         if a.sigterm:
-            # docs/CAMPAGNA.md 25: a qdel in the middle of stage 2 (SIGTERM to the WHOLE process group, as PBS
+            # docs/CAMPAIGN.md 25: a qdel in the middle of stage 2 (SIGTERM to the WHOLE process group, as PBS
             # does), right after the first parallel result, while its background check runs; then resume
             import signal
             t0 = time.time()
@@ -299,7 +299,7 @@ def main():
             return 1
         rc2 = giri("fase2")
         if a.soglie_dopo and rc2 == 1:
-            # docs/CAMPAGNA.md 28: exits open beyond the last threshold are reported; then the coordinator's
+            # docs/CAMPAIGN.md 28: exits open beyond the last threshold are reported; then the coordinator's
             # explicit CONFIG change (one more threshold); the helper of the old CONFIG ends by itself
             run(cli + ["stato", st_dir, "--aperte"], "aperte-prima", (0,))
             if (st_dir / "aperte.tsv").exists():

@@ -43,7 +43,7 @@ def prefiglio():
 
 
 def verdetto(codice, righe):
-    """docs/CAMPAGNA.md 25: what the unmodified checker said.  A verdict exists only when it exited
+    """docs/CAMPAIGN.md 25: what the unmodified checker said.  A verdict exists only when it exited
     normally with one: code 0 and first line VALIDO (accepted), or code 1 and a first line
     `NON_VALIDO <code> ...` other than E_INTERNO (refused).  Anything else (killed by a signal, code 2
     usage/unreadable, code 3 internal error, empty or truncated output) is INTERROTTA: no verdict."""
@@ -83,10 +83,10 @@ class Campagna:
         self.st = registro.Stato(self.reg.righe)
         self.fermati = False
         self.processi_runtime = self.memoria_runtime = None
-        # docs/CAMPAGNA.md 16: manager states may live in a folder of the node that outlives the
+        # docs/CAMPAIGN.md 16: manager states may live in a folder of the node that outlives the
         # job and the shard (one per goal and CONFIG): a retried exit resumes there
         self.parcheggio = None
-        # docs/CAMPAGNA.md 21: the parallel worker of this machine (esegui --risolutore-par ...)
+        # docs/CAMPAIGN.md 21: the parallel worker of this machine (esegui --risolutore-par ...)
         self.risolutore_par = self.core_totali = self.indice_db = None
         self.arresto = None
         self.cpus = None             # docs 21.6: the job's own physical cores (None: no affinity)
@@ -102,7 +102,7 @@ class Campagna:
     def evento(self, *campi):
         self.reg.scrivi(*campi)
         self.st.applica(self.reg.righe[-1])
-        # docs/CAMPAGNA.md 21.6: automatic stop (CONFIG arresto_automatico 1) on a refused certificate or
+        # docs/CAMPAIGN.md 21.6: automatic stop (CONFIG arresto_automatico 1) on a refused certificate or
         # a lost exit (PERDE / PERDE_INDIZIO): the guide stops by itself, the state stays readable
         if self.cfg.get("arresto_automatico"):
             t = self.reg.righe[-1]
@@ -154,7 +154,7 @@ class Campagna:
 
     def assicura_prove(self):
         """A lost/corrupt closure is an archive error, never permission to redo a solved target.
-        docs/CAMPAGNA.md 32 (audit D3): the full check (SHA-256 of every file of every closure) runs once per PBS job;
+        docs/CAMPAIGN.md 32 (audit D3): the full check (SHA-256 of every file of every closure) runs once per PBS job;
         the closures already checked by this job are listed in prove_controllate.json with the job's id, and a later
         round of the same job checks only closures not in the list (proofs added since).  A file entering the pool is
         hashed when it is added (Pozzo.aggiungi).  Outside PBS (no PBS_JOBID) every call checks everything."""
@@ -236,7 +236,7 @@ class Campagna:
             us = []
         conta = {}
         esp = 0
-        # docs/CAMPAGNA.md 32 (audit D11): one-core seconds (stage 1, manager runs) and team wall seconds (parallel
+        # docs/CAMPAIGN.md 32 (audit D11): one-core seconds (stage 1, manager runs) and team wall seconds (parallel
         # stage) are different units: never added together; the teams also as core-hours (cores x wall, PARALLELO)
         sec1, sec_p, coreh_p = 0.0, 0.0, 0.0
         for u in us:
@@ -256,14 +256,14 @@ class Campagna:
              "certificati_nel_pozzo %d" % len([f for f in os.listdir(self.pozzo.cartella) if not f.endswith(".tmp")])]
         from . import soglia as SO
         if SO.ordine_soglie(self.cfg):
-            # docs/CAMPAGNA.md 28: exits open beyond the last threshold, and what is due at each threshold
+            # docs/CAMPAIGN.md 28: exits open beyond the last threshold, and what is due at each threshold
             oltre = SO.oltre_soglia(us, st, self.cfg)
             dovute = {}
             for _, t in SO.da_lavorare_soglie(us, st, self.cfg):
                 dovute[t] = dovute.get(t, 0) + 1
             r.append("soglie %s; dovute %s; oltre_soglia %d" % (
                 self.cfg.get("soglie"), " ".join("%g:%d" % kv for kv in sorted(dovute.items())) or "-", len(oltre)))
-        # docs/CAMPAGNA.md 35: the state's exits at a glance (two-node rebalancing reads this line)
+        # docs/CAMPAIGN.md 35: the state's exits at a glance (two-node rebalancing reads this line)
         from . import nodi
         q = nodi.quadro(self, us)
         r.append("quadro non_iniziate %d in_corso %d chiuse %d aperte %d" % (
@@ -399,7 +399,7 @@ class Campagna:
                 durevole.fsync_cartella(lav)
         durevole.pulisci_temporanei(lav)
         da_fare = []
-        # docs/CAMPAGNA.md 18.4: exits of fans to be tasted (threshold rule, ordine_mosse assaggio)
+        # docs/CAMPAIGN.md 18.4: exits of fans to be tasted (threshold rule, ordine_mosse assaggio)
         assaggio = []
         if os.path.exists(self.p("assaggio.txt")):
             b = set(self.bersagli())
@@ -441,7 +441,7 @@ class Campagna:
                 sec = time.time() - t0
                 if rc < 0:
                     # killed by a signal (the guide stopping, the node's OOM killer): no outcome, the
-                    # temporary folder goes and the job runs again (docs/CAMPAGNA.md 25)
+                    # temporary folder goes and the job runs again (docs/CAMPAIGN.md 25)
                     shutil.rmtree(tmp, ignore_errors=True)
                     self.interrotta("lavoro singolo %s %s (segnale %d)" % (i, u, -rc))
                     continue
@@ -508,7 +508,7 @@ class Campagna:
 
     @staticmethod
     def si_muove(righe, adesso, finestra):
-        """Pilot rule (docs/USCITE_DAL_LIBRO.md 8.5, `sorveglia`): in the last third of the
+        """Pilot rule (docs/worklog/BOOK_EXITS.md 8.5, `sorveglia`): in the last third of the
         window, the manager's facts (closed nodes) or decided jobs grew."""
         soglia = adesso - finestra / 3.0
         prima = [r for r in righe if r[0] <= soglia]
@@ -524,7 +524,7 @@ class Campagna:
             return self.fase2_soglia(solo, max_bersagli)
         stadio = self.stadio_parallelo()
         if stadio is not None:
-            # docs/CAMPAGNA.md 21: the parallel worker first; the manager gets what it leaves
+            # docs/CAMPAIGN.md 21: the parallel worker first; the manager gets what it leaves
             stadio.esegui(solo, max_bersagli)
             if self.fermati:
                 return
@@ -543,7 +543,7 @@ class Campagna:
         self.riassunto()
 
     def soglie_frammento(self):
-        """A shard (docs/CAMPAGNA.md 16): thresholds computed by the main state, `exit minutes`."""
+        """A shard (docs/CAMPAIGN.md 16): thresholds computed by the main state, `exit minutes`."""
         f = self.p("soglie.txt")
         if not os.path.exists(f):
             return None
@@ -555,12 +555,12 @@ class Campagna:
         return out
 
     def fase2_soglia(self, solo=None, max_bersagli=None):
-        """docs/CAMPAGNA.md 16: each exit up to ITS threshold (cumulative minutes, resumed from the
+        """docs/CAMPAIGN.md 16: each exit up to ITS threshold (cumulative minutes, resumed from the
         parked state), fans stopped at their first failure.  Deterministic order (sorted exits)."""
         fatti, provate = 0, set()
         stadio = self.stadio_parallelo()
         if stadio is not None:
-            # docs/CAMPAGNA.md 23: the threshold jobs run CONCURRENTLY, as many as the admission allows
+            # docs/CAMPAIGN.md 23: the threshold jobs run CONCURRENTLY, as many as the admission allows
             # (lanes, cores, worst-case memory), one at a time per unit (fan or X parent)
             stadio.esegui_soglia(lambda prov: self.lavoro_soglia(solo, prov), max_bersagli)
             self.riassunto()
@@ -595,7 +595,7 @@ class Campagna:
         return [(u, t) for u, t in lavoro if u not in provate and (not solo or u in solo)]
 
     def stadio_parallelo(self):
-        """docs/CAMPAGNA.md 21: the parallel second stage, if CONFIG asks for it (stadio2 parallelo)."""
+        """docs/CAMPAIGN.md 21: the parallel second stage, if CONFIG asks for it (stadio2 parallelo)."""
         if self.cfg.get("stadio2", "gestore") != "parallelo":
             return None
         if not getattr(self, "risolutore_par", None):
@@ -671,7 +671,7 @@ class Campagna:
             else:
                 extra += ["--memoria-gb", str(self.memoria_runtime)]
         if c.get("tetto"):
-            # docs/CAMPAGNA.md 18.3: the physical cap file of the shared core pool (the manager reads
+            # docs/CAMPAIGN.md 18.3: the physical cap file of the shared core pool (the manager reads
             # it at every admission once it supports --tetto); the first value is this run's own
             from . import tetto as TT
             if TT.leggi(os.path.join(cg, TT.NOME)) is None:
@@ -687,7 +687,7 @@ class Campagna:
         estensioni = min(max(0, int((minuti_prima - inizio) // c["minuti2"])), c["estensioni2"])
         limite = inizio + c["minuti2"] * (1 + estensioni)
         if soglia is not None:
-            # docs/CAMPAGNA.md 16: the threshold is on the CUMULATIVE minutes of this manager state
+            # docs/CAMPAIGN.md 16: the threshold is on the CUMULATIVE minutes of this manager state
             limite, estensioni = soglia, c["estensioni2"]
         ultimo_campione = 0.0
         ultimo_salvataggio = 0.0
@@ -739,7 +739,7 @@ class Campagna:
             time.sleep(min(5.0, c["campiona2"] / 4.0))
         adesso = minuti_prima + (time.time() - t0) / 60.0
         # core-seconds of this run (manager, its workers and checks, plus the small `stato` reads):
-        # one line per run, for the idle-core quota per exit (docs/CAMPAGNA.md 15.2)
+        # one line per run, for the idle-core quota per exit (docs/CAMPAIGN.md 15.2)
         ru1 = resource.getrusage(resource.RUSAGE_CHILDREN)
         with open(os.path.join(cg, "cpu.tsv"), "a") as fh:
             fh.write("%s %.1f %.1f %d\n" % (u, time.time() - w0, ru1.ru_utime + ru1.ru_stime - ru0.ru_utime - ru0.ru_stime,

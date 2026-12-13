@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# docs/CAMPAGNA.md 16.6: the small fallback measurement (ten fans of the threshold rule). ONE bounded
+# docs/CAMPAIGN.md 16.6: the small fallback measurement (ten fans of the threshold rule). ONE bounded
 # measurement job, NOT the campaign. Material: _libro_carico/ripiego_misura (book-derived, git-ignored).
 # SOL_FULLDB=1 SOL_HOST=cpu04 scripts/cluster/sol_lungo.sh ripiego 28 720 190 campagna/cluster/ripiego_misura.sh \
 #     solver manager core egdb egdb_raw verify ref corpus scripts docs tools campagna _libro_carico
@@ -25,7 +25,7 @@ trap 'rm -rf -- "$K"' EXIT
 } > "$OUT/build.log" 2>&1
 cp "$SCRATCH/b-verify/dama_verify" "$SCRATCH/b-egdb/egdb_tool" "$SCRATCH/b-solver/dama_solver" "$BUILD/bin/"
 sha256sum "$BUILD/bin/"* "$E" "$SRC"/_libro_carico/ripiego_misura/*/sotto.txt > "$OUT/binari_ingressi.sha256"
-# 1. docs/CAMPAGNA.md 15.4: the composition with an exit closed by the manager, which 37070 left
+# 1. docs/CAMPAIGN.md 15.4: the composition with an exit closed by the manager, which 37070 left
 #    incomplete (3 sibling exits open after 3 minutes each): target closed again, siblings up to 20 min.
 # own label (ripiego): own sources, build, SCRATCH (/scratch_local/<user>/sol/ripiego/<id>) and
 # archive: nothing shared with campagna2, even on the same node

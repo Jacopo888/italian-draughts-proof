@@ -4,7 +4,7 @@
 The whole graph reachable from <fen> is built with ref/ (reference rules), the
 true value of every position is computed by fixed points (infinite play =
 draw), and every position that passes the structural part of the leaf
-predicate (CERTIFICATI 3.3 steps 1-4: moves exist, no capture for either side,
+predicate (CERTIFICATE_SPEC 3.3 steps 1-4: moves exist, no capture for either side,
 both sides have pieces) is looked up with `egdb_tool --pigra batch`.
 Prints the mismatches (a leaf whose label is not the true value) and counts.
 

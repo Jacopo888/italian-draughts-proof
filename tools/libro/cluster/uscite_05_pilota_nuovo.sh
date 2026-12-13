@@ -1,4 +1,4 @@
-# docs/USCITE_DAL_LIBRO.md 11: the pilot on the REPAIRED manager (stall remedies, docs/BLOCCO_DEL_GESTORE.md
+# docs/worklog/BOOK_EXITS.md 11: the pilot on the REPAIRED manager (stall remedies, docs/worklog/MANAGER_STALL.md
 # of the dama-blocco copy), as one long job (scripts/cluster/sol_lungo.sh, label uscite, SOL_FULLDB=1,
 # SOL_HOST=cpu05, 28 cores, up to 1800 minutes, 190 GB). Queue: tools/libro/_carico_uscite/pilota_nuovo.txt
 # (pilot 3's 42 targets in the same order, then the stalled or open targets of pilots 1 and 2;
@@ -39,7 +39,7 @@ else
 fi
 S="$X/pilota-solver"; V="$X/pilota-verify"; E="$X/pilota-egdb_tool"
 # the queue depends on the label (BUILD=/work/.../sol/<label>/build): uscite -> pilota.txt (current
-# skeleton), uscite2 -> pilota2.txt (cost-optimal skeleton, docs/USCITE_DAL_LIBRO.md 9)
+# skeleton), uscite2 -> pilota2.txt (cost-optimal skeleton, docs/worklog/BOOK_EXITS.md 9)
 L=tools/libro/_carico_uscite/pilota_nuovo.txt
 TETTO=$(cat tools/libro/_carico_uscite/tetto_minuti 2>/dev/null || echo 200)
 echo "coda $L, tetto $TETTO minuti"

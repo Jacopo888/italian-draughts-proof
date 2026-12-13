@@ -2,7 +2,7 @@
 identity of every file of the two closures, without dama_verify.
 
 Untrusted audit tool.  It uses the project's THIRD rules implementation (ref/, Python) for the moves, and
-reads the binary headers from the format of docs/CERTIFICATI.md 5.5 (written from the document, not from
+reads the binary headers from the format of docs/CERTIFICATE_SPEC.md 5.5 (written from the document, not from
 verify/).  It does NOT re-check the exit certificates' records (that needs the checker or a new checker).
 
     python3 -I -B catena.py <ref dir> <goal W|B> <final folder> <principal sha> [<sample files to hash fully>]
@@ -43,7 +43,7 @@ def esito(nome, ok, testo):
 
 
 def chiave_fen(k):
-    """13-byte key of CERTIFICATI 5.5.2 -> canonical FEN (INTERFACCIA_CLI 1)."""
+    """13-byte key of CERTIFICATE_SPEC 5.5.2 -> canonical FEN (MOVE_GENERATOR_CLI 1)."""
     lato = k[0]
     w, b, d = struct.unpack(">III", k[1:13])
     if lato not in (0, 1) or w & b or d & ~(w | b) & 0xFFFFFFFF:

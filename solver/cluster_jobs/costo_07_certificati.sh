@@ -41,7 +41,7 @@ def run(t):
     return j[0],g,n
 with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
     results=list(pool.map(run,[(j,g) for j in jobs for g in ('p32','model')]))
-for r in results: print('CERTIFICATI VALIDI',*r)
-print('TOTALE CERTIFICATI VALIDI',sum(r[2] for r in results))
+for r in results: print('CERTIFICATE_SPEC VALIDI',*r)
+print('TOTALE CERTIFICATE_SPEC VALIDI',sum(r[2] for r in results))
 PY
-echo 'COSTO CERTIFICATI COMPLETATI'
+echo 'COSTO CERTIFICATE_SPEC COMPLETATI'

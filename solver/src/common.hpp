@@ -1,4 +1,4 @@
-// common.hpp - basic types shared by the whole solver (docs/RISOLUTORE.md).
+// common.hpp - basic types shared by the whole solver (docs/SOLVER.md).
 #pragma once
 
 #include <array>
@@ -14,16 +14,16 @@
 namespace solver {
 
 // ---------------------------------------------------------------- keys
-// A node key. Dama instance: the 13-byte key of CERTIFICATI 5.5.2
+// A node key. Dama instance: the 13-byte key of CERTIFICATE_SPEC 5.5.2
 // (side, white, black, kings; big-endian), held as integers so that the
 // numeric order (side, white, black, kings) equals the byte order.
-// Abstract instance: `white` = node index, everything else 0 (RISOLUTORE 5.1).
+// Abstract instance: `white` = node index, everything else 0 (SOLVER 5.1).
 struct Key {
     std::uint32_t white = 0, black = 0, kings = 0;
     std::uint8_t side = 0;  // 0 = W, 1 = B (dama); 0 in the abstract instance
 
     friend bool operator==(const Key&, const Key&) = default;
-    // Order of CERTIFICATI 5.5.2 (memcmp of the 13 bytes).
+    // Order of CERTIFICATE_SPEC 5.5.2 (memcmp of the 13 bytes).
     friend bool operator<(const Key& a, const Key& b) {
         if (a.side != b.side) return a.side < b.side;
         if (a.white != b.white) return a.white < b.white;
@@ -104,11 +104,11 @@ inline u64 sat_add(u64 a, u64 b, u64& sat) {
 inline constexpr int W = 0, B = 1;
 inline char side_char(int s) { return s == W ? 'W' : 'B'; }
 
-// Value for the side to move (CERTIFICATI 0): V win, P draw, S loss.
+// Value for the side to move (CERTIFICATE_SPEC 0): V win, P draw, S loss.
 enum class Val : std::uint8_t { V, P, S };
 inline char val_char(Val v) { return v == Val::V ? 'V' : v == Val::P ? 'P' : 'S'; }
 
-// CERTIFICATI 1.4
+// CERTIFICATE_SPEC 1.4
 inline bool non_perde(int side, Val v, int x) {
     return side == x ? (v == Val::V || v == Val::P) : (v == Val::P || v == Val::S);
 }
@@ -146,7 +146,7 @@ std::array<std::uint8_t, 32> sha256(std::string_view bytes);
 std::string sha256_hex(std::string_view bytes);
 std::string normalize_crlf(std::string_view s);
 std::string read_file(const std::string& path);  // throws std::runtime_error
-// Writes <path>.tmp, fsyncs, renames (RISOLUTORE 2.8).
+// Writes <path>.tmp, fsyncs, renames (SOLVER 2.8).
 void write_file_atomic(const std::string& path, std::string_view content);
 // Microseconds spent in the fsync of write_file_atomic by this process (a
 // measurement for statistiche.txt, tempo_fsync).
@@ -167,7 +167,7 @@ inline u64 micros_since(Clock::time_point t) {
     return static_cast<u64>(std::chrono::duration_cast<std::chrono::microseconds>(Clock::now() - t).count());
 }
 
-// Text tokenizer of CERTIFICATI 5.2 (spaces/tabs, '#' comments, LF or CR LF).
+// Text tokenizer of CERTIFICATE_SPEC 5.2 (spaces/tabs, '#' comments, LF or CR LF).
 struct TextLine {
     int number = 0;
     std::vector<std::string> tok;

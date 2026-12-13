@@ -1,4 +1,4 @@
-# Measurement tools of docs/VERIFICA_E_AVVIO.md. Untrusted: they only read
+# Measurement tools of docs/worklog/VERIFICATION_AND_STARTUP.md. Untrusted: they only read
 # certificates with the verifier's own library (verify/, unmodified) and write
 # files that the unmodified `dama_verify` then checks.
 cmake_minimum_required(VERSION 3.20)

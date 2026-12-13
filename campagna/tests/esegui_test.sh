@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# docs/CAMPAGNA.md 7.1: the laptop tests of the campaign driver (no database, WSL, low priority).
+# docs/CAMPAIGN.md 7.1: the laptop tests of the campaign driver (no database, WSL, low priority).
 # Builds the checker and the worker of this copy under ~/dama-build/campagna-* if missing.
 #   campagna/tests/esegui_test.sh [unittest names, e.g. Reale.test_dama_binario]
 set -euo pipefail
@@ -7,6 +7,7 @@ cd "$(dirname "$0")/../.."
 B="$HOME/dama-build"
 export TMPDIR="$B/sol-campagna-tmp"
 mkdir -p "$TMPDIR"
+chmod +x campagna/tests/*_finto.py   # the fake workers are started directly; the repository stores no execute bits
 if [ ! -x "$B/sol-campagna-verify/dama_verify" ]; then
   nice -n 19 cmake -S verify -B "$B/sol-campagna-verify" -G Ninja -DCMAKE_BUILD_TYPE=Release > /dev/null
   nice -n 19 cmake --build "$B/sol-campagna-verify" --target dama_verify -j 2 > /dev/null

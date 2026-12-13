@@ -14,7 +14,7 @@ Soundness checked on every VALIDO:
   * no PREMESSA printed            -> the claim must be true in the real game;
   * truthful database              -> the claim must be true;
   * lying database, premise printed -> the claim must hold in the
-    "certifiable" semantics (NPc / PEc of CERTIFICATI 6.5), i.e. it is
+    "certifiable" semantics (NPc / PEc of CERTIFICATE_SPEC 6.5), i.e. it is
     implied by the database labels (premise).
 Any violation is printed with the files and saved under the output folder.
 

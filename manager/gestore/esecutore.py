@@ -34,7 +34,7 @@ class Fine:
     def __init__(self, codice, segnale, wall=None, ru=None, sessione=None):
         self.codice, self.segnale = codice, segnale
         self.wall, self.ru = wall, ru    # seconds since the launch, os.wait4 rusage (measurement only)
-        # EsecutoreServizio, request `sessione` (docs/CONTINUAZIONE_DEI_LAVORI.md): the job's
+        # EsecutoreServizio, request `sessione` (docs/worklog/JOB_CONTINUATION.md): the job's
         # files are complete and its search is paused where it stopped (a Sessione)
         self.sessione = sessione
 
@@ -148,7 +148,7 @@ class GestitoServizio:
 
 class Sessione:
     """A job of the server paused at the end of its budget (request `sessione`,
-    docs/CONTINUAZIONE_DEI_LAVORI.md): its files are complete, its search waits
+    docs/worklog/JOB_CONTINUATION.md): its files are complete, its search waits
     where it stopped.  `memoria_kib`: what it holds (Pss_Anon, measured at the
     pause); `dati`: expansions, path length, inside a closure, pending results."""
     __slots__ = ("tag", "pid", "memoria_kib", "viva", "servizio", "dati", "inizio")
@@ -160,7 +160,7 @@ class Sessione:
 
 
 class EsecutoreServizio:
-    """Jobs as children of one `dama_solver servizio` process (docs/PROFILO_CATENA.md).
+    """Jobs as children of one `dama_solver servizio` process (docs/worklog/CHAIN_PROFILE.md).
 
     The server opens the instance and the database once and forks a child for
     every request, so a job starts from the same state as a fresh `risolvi`
@@ -184,7 +184,7 @@ class EsecutoreServizio:
         self.per_tag = {}
         self.n = 0
         self.avvii = 0
-        self.sessioni = {}             # tag -> Sessione paused (docs/CONTINUAZIONE_DEI_LAVORI.md)
+        self.sessioni = {}             # tag -> Sessione paused (docs/worklog/JOB_CONTINUATION.md)
         self.in_chiusura = {}          # abandoned, still resident until chiusa or observed death
         self.rifiutate = 0             # continuations refused by the session (then run from the start)
         self.da_scrivere = bytearray()

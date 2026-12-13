@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Differential tester for the three move generators (core, verify, ref).
 
-Drives each implementation through its `batch` mode (docs/INTERFACCIA_CLI.md),
+Drives each implementation through its `batch` mode (docs/MOVE_GENERATOR_CLI.md),
 one long-lived process per implementation (per worker), and compares the
 outputs byte for byte.  Python 3, standard library only.  Run inside WSL.
 
@@ -33,7 +33,7 @@ Checks:
   * `perft` at a deeper depth (4..--deep-max) identical for core and verify,
     on a smaller subset (depth chosen so the tree stays within --deep-budget);
   * input conformity: a table of odd inputs with the accept/reject outcome
-    required by docs/INTERFACCIA_CLI.md (only the `ERRORE` prefix is compared
+    required by docs/MOVE_GENERATOR_CLI.md (only the `ERRORE` prefix is compared
     for errors; accepted inputs must give the same output as the canonical
     form), plus exit codes of the `succ`/`perft` subcommands.
 
@@ -102,7 +102,7 @@ def forward_dirs(colour):
 
 
 def piece_ok(ch, n):
-    """A man may not stand on its own promotion row (INTERFACCIA_CLI.md 1)."""
+    """A man may not stand on its own promotion row (MOVE_GENERATOR_CLI.md 1)."""
     if ch == "w":
         return n > 4
     if ch == "b":
@@ -646,7 +646,7 @@ def test_positions(impls, deep_impls, positions, st, prng, cfg):
 
 def check_masks(impls, positions, fens, agreed, st):
     """The mask functions of verify (movegen.cpp: has_capture for both sides and
-    the moves without capture, used by the consistency scan, docs/SCANSIONE.md
+    the moves without capture, used by the consistency scan, docs/COHERENCE_SCAN.md
     1.1) against the successor sets every implementation agreed on.
 
     Read from the outputs only: a successor with fewer pieces than the position
@@ -835,13 +835,13 @@ def run_shard(args):
 
 
 # ---------------------------------------------------------------------------
-# Input conformity (docs/INTERFACCIA_CLI.md sections 1 and 2).
+# Input conformity (docs/MOVE_GENERATOR_CLI.md sections 1 and 2).
 # ---------------------------------------------------------------------------
 
 F = "W:W7,K14,28:B1"  # example E2
 # (batch line, expected): expected is None for "must be rejected" (ERRORE),
 # otherwise the canonical batch line whose output must be reproduced.
-# Lines marked "choice" are cases INTERFACCIA_CLI.md does not spell out
+# Lines marked "choice" are cases MOVE_GENERATOR_CLI.md does not spell out
 # literally; the outcome is the reading adopted by all three implementations.
 CONFORMITY = [
     # --- accepted ---
@@ -1091,7 +1091,7 @@ def main(argv=None):
     ap.add_argument("--deep-max", type=int, default=6, help="maximum deep perft depth (default 6)")
     ap.add_argument("--deep-budget", type=float, default=2e6, help="approximate leaf budget per deep perft (default 2e6)")
     ap.add_argument("--no-masks", dest="masks", action="store_false",
-                    help="skip the check of verify's mask functions (`maschere`, docs/SCANSIONE.md 1.1)")
+                    help="skip the check of verify's mask functions (`maschere`, docs/COHERENCE_SCAN.md 1.1)")
     ap.add_argument("--no-conformity", action="store_true", help="skip the input-conformity table")
     ap.add_argument("--only-conformity", action="store_true", help="run only the input-conformity table")
     ap.add_argument("--json", help="also write the statistics to this JSON file")

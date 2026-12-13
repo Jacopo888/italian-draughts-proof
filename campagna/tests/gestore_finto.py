@@ -33,7 +33,7 @@ def main():
         visto = None
         while True:
             if tetto:
-                # docs/CAMPAGNA.md 18.3: what a manager with --tetto would read at each admission
+                # docs/CAMPAIGN.md 18.3: what a manager with --tetto would read at each admission
                 try:
                     v = open(tetto).read().split("\n")[1:3]
                 except OSError:

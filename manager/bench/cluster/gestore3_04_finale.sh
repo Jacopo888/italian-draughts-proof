@@ -1,4 +1,4 @@
-# Final checks of docs/REVISIONE_GESTORE.md on the final code (label gestore4, cpu05, 28 CPU):
+# Final checks of docs/worklog/MANAGER_REVIEW.md on the final code (label gestore4, cpu05, 28 CPU):
 #  1. the review's reproducers, one by one: each must FAIL on the initial manager (6d2003d,
 #     gestore3_base.tar) and PASS on the final code; the property tests must pass on both
 #     or on the final code only (they are listed separately);
@@ -17,7 +17,7 @@ for f in test_revisione.py test_protocollo_gestore.py gestore3_riproduttore.py t
     cp "$SRC/manager/tests/$f" "$SCRATCH/base/manager/tests/$f"
 done
 cp -r "$SRC/manager/tests/fixtures" "$SCRATCH/base/manager/tests/"
-# docs/CATENA_UNICA.md: the reproducers of that pass must fail on its starting point (5cdf48c)
+# docs/worklog/SINGLE_CHAIN.md: the reproducers of that pass must fail on its starting point (5cdf48c)
 mkdir -p "$SCRATCH/base2"
 tar -xf "$SRC/manager/bench/cluster/gestore3_insieme_base.tar" -C "$SCRATCH/base2"
 cp -r "$SRC/ref" "$SCRATCH/base2/ref" 2>/dev/null || true
@@ -26,7 +26,7 @@ for f in test_revisione.py test_protocollo_gestore.py gestore3_riproduttore.py t
 done
 BASE="$SCRATCH/base"
 
-# docs/LAVORO_SPRECATO.md: independent baseline of the second manager pass.
+# docs/worklog/WASTED_WORK.md: independent baseline of the second manager pass.
 mkdir -p "$SCRATCH/base5"
 tar -xf "$SRC/manager/bench/cluster/gestore5_base.tar" -C "$SCRATCH/base5"
 cp -r "$SRC/ref" "$SCRATCH/base5/ref"
@@ -82,11 +82,11 @@ for t in test_slow_release_is_killed_directly_and_still_counted test_run_ahead_a
          test_worklist_fixed_points_match_scans; do
     caso - "$t" "${U[@]}" "Revisione.$t"
 done
-echo "== riproduttori di docs/CATENA_UNICA.md: falliscono su 5cdf48c, passano sul codice finale"
+echo "== riproduttori di docs/worklog/SINGLE_CHAIN.md: falliscono su 5cdf48c, passano sul codice finale"
 BASE="$SCRATCH/base2"
 caso falla test_worker_report_mode_follows_resoconto_pieno "${U[@]}" Revisione.test_worker_report_mode_follows_resoconto_pieno
 BASE="$SCRATCH/base"
-echo "== riproduttori di docs/LAVORO_SPRECATO.md"
+echo "== riproduttori di docs/worklog/WASTED_WORK.md"
 BASE="$SCRATCH/base5"
 for t in manager_rejects_worker_invalid_hints manager_bounds_hint_file_before_read config_rejects_invalid_book_parameters \
          book_change_after_cached_guide_is_rejected create_checks_the_copied_book_content book_change_during_read_is_rejected \

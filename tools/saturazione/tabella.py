@@ -1,4 +1,4 @@
-"""Table of a saturation job (docs/SATURAZIONE_TABELLA.md): one line per team run, from satura.jsonl and the
+"""Table of a saturation job (docs/worklog/TABLE_SATURATION.md): one line per team run, from satura.jsonl and the
 runs' saturazione.tsv; then the redo share per 0.5 G stretch, and group means.
 
 usage: tabella.py OUTDIR [OUTDIR ...]

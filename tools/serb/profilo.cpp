@@ -1,4 +1,4 @@
-// serb_profilo -- untrusted measurement tool (docs/VERIFICA_E_AVVIO.md).
+// serb_profilo -- untrusted measurement tool (docs/worklog/VERIFICATION_AND_STARTUP.md).
 //
 // Where the time of `dama_verify cert` goes on a closed binary certificate: it
 // repeats, with the verifier's own library and in the verifier's order, the

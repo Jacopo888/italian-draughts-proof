@@ -1,4 +1,4 @@
-"""Per le attese più lunghe della testa: stato degli slot (tetto, attivi, anticipi) in quell'intervallo."""
+"""For the longest waits of the head: state of the slots (cap, active, run-ahead) in that interval."""
 import gzip
 import sys
 

@@ -1,5 +1,5 @@
 #!/bin/bash
-# docs/BLOCCO_DEL_GESTORE.md: count-only run (label gestore6b, any node, possibly shared):
+# docs/worklog/MANAGER_STALL.md: count-only run (label gestore6b, any node, possibly shared):
 # AB_21_22_10 and SAW_23_24_017 with SL (--consumo stima --linea dividi), 200 minutes each.
 # Question: do they close at all, with which decided jobs and logical expansions? Wall times
 # here are not timings (node load not controlled).

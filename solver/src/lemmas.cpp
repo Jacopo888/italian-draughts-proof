@@ -38,7 +38,7 @@ void Lemmas::load(const std::string& text, const Instance& inst) {
         if (!inst.parse(t[7], root, true)) bad("radice del certificato");
         l.cert_root = t[7];
         // A lemma is (type, goal, node) proved by C: C must have the same type and
-        // goal, or (lemma NON_PERDE for G_X) be PERDE for G_Y (CERTIFICATI 4.2).
+        // goal, or (lemma NON_PERDE for G_X) be PERDE for G_Y (CERTIFICATE_SPEC 4.2).
         const bool same = l.cert_np == l.np && l.cert_goal == l.goal;
         const bool via_win = l.np && !l.cert_np && l.cert_goal != l.goal;
         if (!same && !via_win) bad("tipo/obiettivo del lemma incompatibili con quelli del certificato");

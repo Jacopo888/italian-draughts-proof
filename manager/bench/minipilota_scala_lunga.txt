@@ -1,4 +1,4 @@
-# docs/PUNTA_MOTORE.md: long runs of the manager on the upper rungs of the ladder
+# docs/worklog/ENGINE_DIAGNOSIS.md: long runs of the manager on the upper rungs of the ladder
 # (solver/tests/scala_posizioni.txt): how far does the system reach?
 # name  FEN  goal  initialisation  B0  R  D  minutes
 P20_0W W:W8,21,23,25,26,27,28,30,31,32:B1,2,3,4,5,6,7,13,16,24 W raccomandata 1000000 2 2 20

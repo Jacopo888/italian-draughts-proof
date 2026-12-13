@@ -1,4 +1,4 @@
-"""Read-only watchdog for docs/BLOCCO_DEL_GESTORE.md §4; absent radice means disabled.
+"""Read-only watchdog for docs/worklog/MANAGER_STALL.md §4; absent radice means disabled.
 
 Only complete lines count. A new manager run (inizio) resets the observation.
 No inference is made from worker CPU, pending results or an old trace's timestamps.
@@ -16,7 +16,7 @@ class TracciaRadice:
         self.epoch = None
         self.ultimo = None
         self.stato = None
-        self.cambi = []          # (epoch seconds, root pn) at every new logical state (docs/CAMPAGNA.md 16)
+        self.cambi = []          # (epoch seconds, root pn) at every new logical state (docs/CAMPAIGN.md 16)
 
     def aggiorna(self):
         try:

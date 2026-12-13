@@ -4,14 +4,14 @@
 #   2. CTest suites of core and verify
 #   3. python3 ref/dama_ref.py selftest
 #   4. scripts/confronta.py (differential test of the three generators)
-#   5. certificate corpus (CERTIFICATI.md 8) on the Python checker (the C++
+#   5. certificate corpus (CERTIFICATE_SPEC.md 8) on the Python checker (the C++
 #      checker runs it in its CTest suite, cert_corpus)
 #   6. scripts/confronta_cert.py (differential test of the two certificate
 #      checkers: corpus, extra cases, random graphs, real positions, binary)
 # Exits non-zero as soon as a step fails.
 #
 # The large certificate campaign is a separate invocation, see
-# scripts/RISULTATI_CONFRONTO_CERT.md, e.g.
+# scripts/COMPARISON_RESULTS_CERT.md, e.g.
 #   python3 scripts/confronta_cert.py --seme campagna-1 --grafi 600 --dama 80 --jobs 8
 #
 # Environment variables (optional):

@@ -18,7 +18,7 @@ namespace solver {
 
 #ifdef SOLVER_PARALLEL
 namespace {
-// Local conditions of one record (CERTIFICATI 2.2, 2.3): the body of the serial loop
+// Local conditions of one record (CERTIFICATE_SPEC 2.2, 2.3): the body of the serial loop
 // below, for the parallel worker's multi-threaded self-check. "" when they hold.
 // index_of(k): position of the record of k, or SIZE_MAX. The position text of the messages is
 // built only for a failure (same messages as the serial loop).
@@ -105,7 +105,7 @@ private:
     std::size_t mask_ = 0;
 };
 
-// The self-check of a binary certificate with the job's threads (docs/TRATTO_SERIALE_INTERNO.md):
+// The self-check of a binary certificate with the job's threads (docs/worklog/SERIAL_TAIL.md):
 // the checks of the serial self_check in the same order, with the same first failure. The file
 // hash, read_binary's last check, is computed on its own thread during all the others: when it
 // fails, that is the answer, as in the serial order where it comes before everything else.
@@ -251,7 +251,7 @@ std::string self_check(const std::string& bytes, bool binary, Instance& inst, co
             return "uscita ripetuta: " + inst.text(c.exits[i].key);
     }
     if (!rec.count(c.root)) return "radice senza record";
-    // 3. local conditions (CERTIFICATI 2.2, 2.3)
+    // 3. local conditions (CERTIFICATE_SPEC 2.2, 2.3)
     const int choice_side = np ? goal : 1 - goal;
     auto covered = [&](const Key& k) { return rec.count(k) || ex.count(k); };
     std::vector<Key> F;

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# docs/CAMPAGNA.md 35: on the RECEIVING node, import the other node's proofs (copied by trasferisci_nero.sh into
+# docs/CAMPAIGN.md 35: on the RECEIVING node, import the other node's proofs (copied by trasferisci_nero.sh into
 # $ARCHIVIO/da_<other node>) into this node's state: `campagna.py unisci` re-checks EVERY imported closure with the
 # unmodified verifier, 26 independent processes at a time, before it counts.  Guide and helper of this node finished.
 # Then the composition runs as its own job (componi_nero.sh).

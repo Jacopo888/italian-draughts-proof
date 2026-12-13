@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Campaign driver (docs/CAMPAGNA.md): one goal's skeleton -> exits proved -> ONE certificate.
+"""Campaign driver (docs/CAMPAIGN.md): one goal's skeleton -> exits proved -> ONE certificate.
 Python 3, standard library only, Linux (WSL / cluster nodes).  Untrusted: what counts is the final
 certificate accepted by the unmodified `dama_verify cert`.
 
@@ -8,12 +8,12 @@ certificate accepted by the unmodified `dama_verify cert`.
                 [--egdb-tool E] [--db D] [--processi P] [--specchio DIR] [--max-nuovi N] [--max-bersagli N]
     campagna.py stato <stato> [--uscite]
     campagna.py componi <stato> --verificatore V [--db D] [--esporta DEST]   # + check in DEST (closure only)
-    campagna.py politica <stato> [--applica]          # exits to give up (VIETATA), docs/CAMPAGNA.md 4
+    campagna.py politica <stato> [--applica]          # exits to give up (VIETATA), docs/CAMPAIGN.md 4
     campagna.py pulisci <stato>                      # manager states nobody will resume
     campagna.py ripiega <stato> --comando "TEMPLATE {vietate} {dimostrate} {difficili} {scheletro} {liberi} {uscita}"
     campagna.py soglia <stato> --comando-mosse "TEMPLATE {nodo} {scheletro} {uscita}" \
                 --comando-forza "TEMPLATE {scelte} {forzate} {vietate} {dimostrate} {uscita}"
-                                                     # threshold fallback, docs/CAMPAGNA.md 16
+                                                     # threshold fallback, docs/CAMPAIGN.md 16
     campagna.py scheletro <stato> --nuovo S            # install a skeleton (used by ripiega)
     campagna.py configura <stato> --imposta K=V [...] [--secco]     # explicit CONFIG change (docs 28)
     campagna.py ritorna <stato> --scheletro SHA [--secco]            # back to an earlier skeleton (docs 28)
@@ -117,7 +117,7 @@ def _crea_in(a):
     if a.bersagli:
         shutil.copyfile(a.bersagli, c.p("bersagli.txt"))
     if getattr(a, "ventaglio", False):
-        # docs/CAMPAGNA.md 16.6: the whole skeleton is ONE fan of the threshold rule (a measurement
+        # docs/CAMPAIGN.md 16.6: the whole skeleton is ONE fan of the threshold rule (a measurement
         # of a fallback move): it stops at its first exit over the threshold
         sk = c.scheletro()
         if c.cfg.get("ripiego") != "soglia" or sk.radice not in sk.x:
@@ -141,9 +141,9 @@ def cmd_esegui(a):
     c.core_totali = a.core_totali
     c.indice_db = a.indice_db
     c.con_aiuto = a.con_aiuto
-    c.kr_comando = a.kr_comando        # docs/CAMPAGNA.md 31 (None: Kingsrow attempts fall back to the plain worker)
+    c.kr_comando = a.kr_comando        # docs/CAMPAIGN.md 31 (None: Kingsrow attempts fall back to the plain worker)
     if a.core_lavoro:
-        # docs/CAMPAGNA.md 21.6: the job keeps everything inside its own physical cores, balanced over
+        # docs/CAMPAIGN.md 21.6: the job keeps everything inside its own physical cores, balanced over
         # the sockets; every child (stage 1, manager, checks, parallel jobs) inherits the set
         from libcampagna import affinita
         topo = affinita.topologia()
@@ -154,7 +154,7 @@ def cmd_esegui(a):
             c.nota("affinita' della guida: %s" % affinita.permessi(os.getpid()))
     installa_segnali(c)
     if "1" in a.fase:
-        # docs/CAMPAGNA.md 32: CONFIG processi1 unless --processi is given
+        # docs/CAMPAIGN.md 32: CONFIG processi1 unless --processi is given
         c.fase1(a.processi if a.processi is not None else int(c.cfg.get("processi1", 24)), a.max_nuovi)
     if "2" in a.fase and not c.fermati:
         if not a.gestore:
@@ -170,7 +170,7 @@ def cmd_esegui(a):
 
 def insieme_del_lavoro(a, topo):
     """The job's physical cores: balanced over the sockets (--salta-core for a second job), or, with
-    --socket S (docs/CAMPAGNA.md 29), the cores of socket S only: guide on one socket, helper on the other."""
+    --socket S (docs/CAMPAIGN.md 29), the cores of socket S only: guide on one socket, helper on the other."""
     from libcampagna import affinita
     if a.socket is not None:
         return affinita.insieme_socket(a.core_lavoro, topo, a.socket, a.salta_core)
@@ -178,7 +178,7 @@ def insieme_del_lavoro(a, topo):
 
 
 def cmd_aiuta(a):
-    """docs/CAMPAGNA.md 26: a helper job on the same node as the guide (reads CONFIG and the ledger,
+    """docs/CAMPAIGN.md 26: a helper job on the same node as the guide (reads CONFIG and the ledger,
     never writes them); its own cores (--core-lavoro, --salta-core) and its own admission."""
     from libcampagna.parallelo import aiuta
     c = apri(a.stato, Eseguibili(a.risolutore_par, a.risolutore_par, db=a.db), scrittura=False)
@@ -191,8 +191,8 @@ def cmd_aiuta(a):
             c.cpus = insieme_del_lavoro(a, topo)
             c.topo = topo
             os.sched_setaffinity(0, c.cpus)
-    c.aiutante = True              # docs/CAMPAGNA.md 29: tries the sockets from the last one
-    c.kr_comando = a.kr_comando    # docs/CAMPAGNA.md 31
+    c.aiutante = True              # docs/CAMPAIGN.md 29: tries the sockets from the last one
+    c.kr_comando = a.kr_comando    # docs/CAMPAIGN.md 31
     installa_segnali(c)
     return aiuta(c, os.path.abspath(a.risolutore_par), a.core_totali, a.indice_db, a.chi, a.attesa_fine)
 
@@ -250,7 +250,7 @@ def cmd_componi(a):
 
 
 def da_abbandonare(c):
-    """Policy (docs/CAMPAGNA.md 4): exits of the current skeleton that will not close.  Under the
+    """Policy (docs/CAMPAIGN.md 4): exits of the current skeleton that will not close.  Under the
     threshold rule (16) only lost exits and errors: an open exit may come back in a later round."""
     out = []
     soglia = c.cfg.get("ripiego", "vieta") == "soglia"
@@ -420,7 +420,7 @@ def scelte_storiche(c):
 
 
 def cmd_soglia(a):
-    """docs/CAMPAGNA.md 16: one planning step of the threshold fallback, repeated until nothing
+    """docs/CAMPAIGN.md 16: one planning step of the threshold fallback, repeated until nothing
     changes (a move whose fan already holds a lost exit fails at once, without manager time).
     Deterministic: a function of the ledger, CONFIG and the reconstructor's (deterministic) output."""
     c = apri(a.stato)
@@ -428,7 +428,7 @@ def cmd_soglia(a):
         raise SystemExit("CONFIG ripiego non e' 'soglia'")
     cfg = c.cfg
     if SO.ordine_soglie(cfg):
-        # docs/CAMPAGNA.md 28: no record, no automatic move change: the thresholds of each exit are in the
+        # docs/CAMPAIGN.md 28: no record, no automatic move change: the thresholds of each exit are in the
         # ledger (CORSA2); here only the report (and aperte.tsv)
         print(resoconto_soglie(c), end="")
         scrivi_aperte(c)
@@ -482,7 +482,7 @@ def cmd_soglia(a):
 
 
 def ventagli_del_nodo(c, a, p):
-    """ordine_mosse assaggio (docs/CAMPAGNA.md 18.4): the fan of EVERY move of node p, each from the
+    """ordine_mosse assaggio (docs/CAMPAIGN.md 18.4): the fan of EVERY move of node p, each from the
     deterministic rebuild with that move forced (cached in ripiego/ventagli/<node hash>.json)."""
     import hashlib
     import json
@@ -580,7 +580,7 @@ def _ricostruisci(c, a):
     return True
 
 
-# ---------------------------------------------------------------- docs/CAMPAGNA.md 28
+# ---------------------------------------------------------------- docs/CAMPAIGN.md 28
 
 def scrivi_aperte(c):
     if c.cfg.get("stadio2") == "parallelo":
@@ -638,7 +638,7 @@ def resoconto_soglie(c, uscite=None, st=None):
 
 
 def copia_piccola(stato):
-    """docs/CAMPAGNA.md 28: a dry-run copy of a state: CONFIG, ledger, skeletons, CONFIG history and the
+    """docs/CAMPAIGN.md 28: a dry-run copy of a state: CONFIG, ledger, skeletons, CONFIG history and the
     fallback files; no certificate, no job folder.  The commands then run there for real."""
     import tempfile
     d = os.path.join(tempfile.mkdtemp(prefix="secco_"), os.path.basename(os.path.abspath(stato)))
@@ -660,7 +660,7 @@ def _valore(k, v):
 
 
 def cmd_configura(a):
-    """docs/CAMPAGNA.md 28: an explicit, recorded change of CONFIG.  The previous file goes to
+    """docs/CAMPAIGN.md 28: an explicit, recorded change of CONFIG.  The previous file goes to
     config_storia/<its sha256>.json (the folders of parallel attempts launched under it keep their names),
     the new one replaces CONFIG.json, and the ledger gets `CONFIG <new sha> <previous sha>`.  Refused while
     a result waits for its verification or a helper holds a claim (stop guide and helper first)."""
@@ -716,7 +716,7 @@ def controlla_config(c):
 
 
 def cmd_ritorna(a):
-    """docs/CAMPAGNA.md 28: back to an earlier skeleton of this state (order "soglie" only).  Every fallback
+    """docs/CAMPAIGN.md 28: back to an earlier skeleton of this state (order "soglie" only).  Every fallback
     record still open or ended is voided (`FINE_PROVA ... ANNULLATA`: its forced move no longer binds a
     rebuild), then the skeleton is installed again (`SCHELETRO <sha> <gen + 1>`).  The ledger only grows;
     certificates and job folders are not touched: every exit of that skeleton already proved counts, the
@@ -753,7 +753,7 @@ def cmd_ritorna(a):
 
 
 def cmd_cambia_mossa(a):
-    """docs/CAMPAGNA.md 28: the coordinator changes the move of ONE X node (order "soglie": never automatic).
+    """docs/CAMPAIGN.md 28: the coordinator changes the move of ONE X node (order "soglie": never automatic).
     The node gets a record (MOSSE once, PROVA with the chosen move) and the skeleton is rebuilt with every
     recorded move forced, as the old planner did; the exits of the new fan start from the first threshold.
     A failed rebuild voids the record again (nothing changed)."""
@@ -806,7 +806,7 @@ def cmd_cambia_mossa(a):
 
 
 def cmd_riverifica(a):
-    """docs/CAMPAGNA.md 25: certificates recorded as refused (NON_VALIDO) although the checker gave NO
+    """docs/CAMPAIGN.md 25: certificates recorded as refused (NON_VALIDO) although the checker gave NO
     verdict (its log in diagnosi/ is empty, truncated, or an internal error: before the correction a
     killed checker was read as a refusal) are checked again IN FULL by the unmodified checker.  VALIDO:
     one more line `VERIFICA <sha> VALIDO` (the ledger only grows; the latest verdict counts), the
@@ -871,7 +871,7 @@ def cmd_frammenta(a):
     c = apri(a.stato, scrittura=False)
     soglie = {}
     if a.fase == 2 and c.cfg.get("ripiego", "vieta") == "soglia":
-        # docs/CAMPAGNA.md 16: thresholds from the main state; a whole fan in ONE shard (it stops at
+        # docs/CAMPAIGN.md 16: thresholds from the main state; a whole fan in ONE shard (it stops at
         # its first failure); a parked exit goes to the shard of its node when --per-nodo is given
         sk = c.scheletro()
         lav = SO.da_lavorare(sk, c.st, c.cfg)
@@ -930,7 +930,7 @@ def _scrivi_frammenti(c, a, parti, soglie):
 
 def cmd_unisci(a):
     """Imports another state's (or shard's) ledger.  Every proof imported is re-checked by the unmodified verifier on its
-    closure, exported alone, before it counts.  docs/CAMPAGNA.md 35: --paralleli N runs N independent verifier processes
+    closure, exported alone, before it counts.  docs/CAMPAIGN.md 35: --paralleli N runs N independent verifier processes
     at a time (one closure each, as the background checks); the ledger is still written in the other ledger's order, and
     a refusal or a check without verdict stops the import before anything after it is written."""
     import subprocess
@@ -1028,7 +1028,7 @@ def cmd_unisci(a):
 
 
 def cmd_dividi(a):
-    """docs/CAMPAGNA.md 35: two (or more) shard states with disjoint halves of the exits."""
+    """docs/CAMPAIGN.md 35: two (or more) shard states with disjoint halves of the exits."""
     from libcampagna import nodi
     c = apri(a.stato, scrittura=False)
     for d, mie in nodi.dividi(c, a.dest, a.parti):
@@ -1037,7 +1037,7 @@ def cmd_dividi(a):
 
 
 def cmd_cedi(a):
-    """docs/CAMPAGNA.md 35: rebalancing, giving side (guide and helper of this state stopped)."""
+    """docs/CAMPAIGN.md 35: rebalancing, giving side (guide and helper of this state stopped)."""
     from libcampagna import nodi
     c = apri(a.stato)
     cedute = nodi.cedi(c, a.quante, a.dest)
@@ -1047,7 +1047,7 @@ def cmd_cedi(a):
 
 
 def cmd_ricevi(a):
-    """docs/CAMPAGNA.md 35: rebalancing, receiving side (guide and helper of this state stopped)."""
+    """docs/CAMPAIGN.md 35: rebalancing, receiving side (guide and helper of this state stopped)."""
     from libcampagna import nodi
     c = apri(a.stato)
     nuove, n = nodi.ricevi(c, a.cartella)
@@ -1089,23 +1089,23 @@ def main(argv=None):
     e.add_argument("--specchio")
     e.add_argument("--max-nuovi", type=int)
     e.add_argument("--max-bersagli", type=int)
-    e.add_argument("--parcheggio", help="folder of the node for manager states (docs/CAMPAGNA.md 16)")
-    e.add_argument("--risolutore-par", help="dama_solver_par (stadio2 parallelo, docs/CAMPAGNA.md 21)")
+    e.add_argument("--parcheggio", help="folder of the node for manager states (docs/CAMPAIGN.md 16)")
+    e.add_argument("--risolutore-par", help="dama_solver_par (stadio2 parallelo, docs/CAMPAIGN.md 21)")
     e.add_argument("--core-totali", type=int, default=int(os.environ.get("NCPUS", "28")),
                    help="cores of this job for the parallel stage (one stays for the background checks)")
     e.add_argument("--indice-db", help="shared index image of the database on this node (--indice-db of the worker)")
     e.add_argument("--core-lavoro", type=int, default=0,
                    help="physical cores of this job (0: no affinity); the guide binds itself and its children")
     e.add_argument("--socket", type=int, default=None,
-                   help="docs/CAMPAGNA.md 29: the job's cores all on this socket (guide 0, helper 1)")
+                   help="docs/CAMPAIGN.md 29: the job's cores all on this socket (guide 0, helper 1)")
     e.add_argument("--salta-core", type=int, default=0,
                    help="skip the first N physical cores of each socket (a second job on the same node)")
     e.add_argument("--con-aiuto", action="store_true",
-                   help="threshold rule: share the due jobs with helper jobs on this node (docs/CAMPAGNA.md 26)")
-    e.add_argument("--kr-comando", help="docs/CAMPAGNA.md 31: Kingsrow scoring command, run as "
+                   help="threshold rule: share the due jobs with helper jobs on this node (docs/CAMPAIGN.md 26)")
+    e.add_argument("--kr-comando", help="docs/CAMPAIGN.md 31: Kingsrow scoring command, run as "
                    "<command> <positions file> <seconds> <scores tsv>")
     h = sub.add_parser("aiuta")
-    h.add_argument("--kr-comando", help="docs/CAMPAGNA.md 31: as for esegui")
+    h.add_argument("--kr-comando", help="docs/CAMPAIGN.md 31: as for esegui")
     h.add_argument("stato")
     h.add_argument("--risolutore-par", required=True)
     h.add_argument("--db")
@@ -1178,7 +1178,7 @@ def main(argv=None):
     u.add_argument("--pozzo", help="the shard's certificati/ folder, when reachable: files copied into this pool")
     u.add_argument("--verificatore")
     u.add_argument("--db")
-    u.add_argument("--paralleli", type=int, default=1, help="docs/CAMPAGNA.md 35: verifier processes at a time")
+    u.add_argument("--paralleli", type=int, default=1, help="docs/CAMPAIGN.md 35: verifier processes at a time")
     dv = sub.add_parser("dividi")
     dv.add_argument("stato")
     dv.add_argument("--dest", required=True)

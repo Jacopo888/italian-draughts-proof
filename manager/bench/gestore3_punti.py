@@ -50,7 +50,7 @@ def punto_fisso_pe(g, st):
         rango.update(nuovi)
 
 def punto_fisso_indizi(g, st, pe, indizi):
-    """Least fixed point of "lost for X if the hints are right" (docs/PUNTA_MOTORE.md):
+    """Least fixed point of "lost for X if the hints are right" (docs/worklog/ENGINE_DIAGNOSIS.md):
     the decided PERDE nodes (pe) and the open hint nodes (indizi) are bad; an expanded
     node where X moves is bad when every successor is, one where the opponent moves
     when some successor is.  Only a guide: nothing here enters a certificate."""

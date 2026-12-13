@@ -1,4 +1,4 @@
-"""178 over all pairs (docs/BLOCCO_TABELLA.md, "178 settled").
+"""178 over all pairs (docs/worklog/TABLE_LOCK.md, "178 settled").
 
 python3 -IB tools/tt_lock/rev178.py <runs.jsonl> [<runs.jsonl> ...]
 

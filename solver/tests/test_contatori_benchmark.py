@@ -1,4 +1,4 @@
-"""Regression test of the optimisation work (docs/OTTIMIZZAZIONE_RISOLUTORE.md):
+"""Regression test of the optimisation work (docs/worklog/SOLVER_OPTIMISATION.md):
 the 14 jobs of tests/benchmark_posizioni.txt must give, counter by counter, the
 statistics of the baseline solver (git b9b90db), stored in
 tests/benchmark_contatori_attesi.txt. Every counter except times and memory is

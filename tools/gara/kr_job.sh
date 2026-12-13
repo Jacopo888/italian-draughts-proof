@@ -1,4 +1,4 @@
-# kr_job.sh -- docs/GARA_MOSSE_X.md: Kingsrow (unmodified engine, host under Wine) on the root moves of X of the step-1 exits
+# kr_job.sh -- docs/worklog/X_MOVE_RACE.md: Kingsrow (unmodified engine, host under Wine) on the root moves of X of the step-1 exits
 # tools/gara/kr_posizioni.txt at 1 s and 10 s.  Body of a PBS job pasted by scripts/cluster/sol_job.sh on a
 # node with the 2-10 database (not cpu05):
 #   SOL_FULLDB=1 SOL_HOST=cpu02 scripts/cluster/sol_job.sh garakr 8 30 32 tools/gara/kr_job.sh tools ref

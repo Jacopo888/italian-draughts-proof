@@ -1,13 +1,13 @@
 # egdb — fast, untrusted reader of the Kingsrow Italian WLD database
 
 `egdb/` reads the same files as `egdb_raw/` (Kingsrow Italian WLD database,
-version 2, `.cpr1` / `.idx1`, docs/FORMATO_EGDB.md) and returns **exactly the
+version 2, `.cpr1` / `.idx1`, docs/EGDB_FORMAT.md) and returns **exactly the
 same answers**, as fast as possible. It is meant for the search (`solver/`)
 and for a fast pre-pass of the consistency scan. The design, the measurements
-and the record of every experiment are in `docs/EGDB_VELOCE.md` (Italian).
+and the record of every experiment are in `docs/worklog/FAST_EGDB_READER.md`.
 The subsequent cluster review and optimisations are in
-`docs/OTTIMIZZAZIONE_EGDB.md`.
-The full-database follow-up is in `docs/OTTIMIZZAZIONE_EGDB_2.md`.
+`docs/worklog/EGDB_OPTIMISATION.md`.
+The full-database follow-up is in `docs/worklog/EGDB_OPTIMISATION_2.md`.
 
 C++20, g++ 13 compatible, `-Wall -Wextra -Wpedantic` clean, no dependencies
 beyond the standard library, POSIX `mmap`, `egdb_raw/` and `core/`.
@@ -86,7 +86,7 @@ early returns (no pieces, not covered, not stored, invalid), single-valued
 subslices, flat arrays (RAM), and blocks whose checkpoint line is already
 built — a built line proves this process scanned that block, so the page was
 resident then. It does not detect pages evicted since (on the cluster nodes
-the database fits in RAM; see EGDB_VELOCE.md). It never issues a system call.
+the database fits in RAM; see FAST_EGDB_READER.md). It never issues a system call.
 
 **Sequential access.** `Cursor` visits a normalised (slice, colour) in index
 order: values are decoded run by run straight from the stream into a
@@ -128,7 +128,7 @@ egdb_raw) with `MADV_RANDOM`; the tables use anonymous memory with
 ## Shared index image (`Options::index_image`)
 
 Opening the 2–10 piece database parses 528 MB of `.idx1` text: about 4 s and
-0.7 GB of private tables in every process (`docs/APERTURA_DATABASE.md`). With
+0.7 GB of private tables in every process (`docs/worklog/DATABASE_OPENING.md`). With
 `Options::index_image = FILE` the tables are kept in a file and mapped instead:
 
 - If `FILE` exists and was made from the same files, `open()` maps it
@@ -234,7 +234,7 @@ but no full-database men-only conversion was built in this campaign.
 | `src/internal.hpp` | internal layout: bit tricks (pext/pdep/rev32/next combination), binomials, Tunstall tables, `Sub`, `SliceDesc`, `Line`, `Impl` |
 | `src/open.cpp` | `open()`: file set, `.idx1` (egdb_raw's parser), mappings, block arrays, buckets, flat arrays, prebuild |
 | `src/image.cpp` | the shared index image: write, check, map; the manifest; the build lock |
-| `tool/egdb_apertura.cpp` | what an open costs, for both readers (`docs/APERTURA_DATABASE.md`) |
+| `tool/egdb_apertura.cpp` | what an open costs, for both readers (`docs/worklog/DATABASE_OPENING.md`) |
 | `src/lookup.cpp` | lookup path, two-phase, batch, conditional, checked, rank |
 | `src/cursor.cpp` | unrank, stream decoder, `decode_values`, `Cursor` |
 | `tool/egdb_bench.cpp` | benchmark (below) |
@@ -255,7 +255,7 @@ DAMA_EGDB_DIR=/path/to/db ctest                  # with it
 benchmark/test variants `*_native` are always compiled with `-march=native`
 and the plain ones without it.
 
-Compile-time switches kept for the experiments of EGDB_VELOCE.md (defaults
+Compile-time switches kept for the experiments of FAST_EGDB_READER.md (defaults
 are the measured best): `EGDB_SEG_BYTES` (checkpoint granularity, 256),
 `EGDB_SCAN8` (8 code bytes per scan step, 1), `EGDB_BRANCHLESS_COLEX` (1), e.g.
 `-DCMAKE_CXX_FLAGS=-DEGDB_SEG_BYTES=128` in a separate build directory.
@@ -298,7 +298,7 @@ shared machine). Each measurement is repeated `--reps` times and followed by a
 checkpoint lines it needs. Binaries: `egdb_bench` (portable),
 `egdb_bench_native` (`-march=native`), `egdb_bench_stats`,
 `egdb_bench_native_stats` (with counters, printed as `# stats` lines).
-See `docs/EGDB_VELOCE.md` for the command lines used and the results.
+See `docs/worklog/FAST_EGDB_READER.md` for the command lines used and the results.
 
 ## Measured speed (cluster)
 
@@ -335,5 +335,5 @@ The public API is unchanged. Use `lookup_batch()` once per successor list;
 the solver must still exclude captures on either side before treating stored
 values as leaves. Measurements, sequential access, memory costs, discarded
 experiments and reproducible job scripts are documented in
-`docs/OTTIMIZZAZIONE_EGDB.md`. Full 9–10-piece validation and the second
-optimisation campaign are documented in `docs/OTTIMIZZAZIONE_EGDB_2.md`.
+`docs/worklog/EGDB_OPTIMISATION.md`. Full 9–10-piece validation and the second
+optimisation campaign are documented in `docs/worklog/EGDB_OPTIMISATION_2.md`.

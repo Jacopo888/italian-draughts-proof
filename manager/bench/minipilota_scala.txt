@@ -1,4 +1,4 @@
-# docs/PUNTA_MOTORE.md: targets of the ladder (solver/tests/scala_posizioni.txt) for the manager.
+# docs/worklog/ENGINE_DIAGNOSIS.md: targets of the ladder (solver/tests/scala_posizioni.txt) for the manager.
 # `medi`: 14-18 pieces, not solved by one job of 10^8 expansions (job 36693); `alti`: 20-24 pieces.
 # name  FEN  goal  initialisation  B0  R  D  minutes
 P14_0W B:W6,19,20,23,24,27,28:B1,4,5,9,12,16,26 W raccomandata 1000000 2 2 3

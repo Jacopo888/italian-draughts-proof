@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# docs/CAMPAGNA.md 32 (audit D2): the composition of the Black campaign and its ONE final check, in a small job of its
+# docs/CAMPAIGN.md 32 (audit D2): the composition of the Black campaign and its ONE final check, in a small job of its
 # own on the node holding the state (the state is on that node's local disk).  `campagna.py componi` writes the single
 # certificate from the skeleton and the pool, exports its closure (hard links) to $ARCHIVIO/finale and runs the
 # UNMODIFIED verifier once on it: `dama_verify cert --richiesta NON_PERDE B <root> --db kingsrow2 <db> --pacchetto
 # <finale> <principal>`; the verdict goes to the ledger (COMPOSIZIONE) and verifica_finale.log.  No second check.
 # Run only when the guide said «TUTTE LE USCITE CERTIFICATE» and neither guide nor helper is running (componi takes
-# the state's lock and refuses otherwise).  The check is single-process (docs/CAMPAGNA.md 32.3): 2 cores are enough.
+# the state's lock and refuses otherwise).  The check is single-process (docs/CAMPAIGN.md 32.3): 2 cores are enough.
 #
 #   SOL_FULLDB=1 SOL_HOST=<node of the Black state> scripts/cluster/sol_lungo.sh componib 2 1800 200 \
 #       campagna/cluster/componi_nero.sh solver core egdb egdb_raw verify ref corpus scripts docs tools campagna

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Review job of the TT bucket gate (docs/BLOCCO_TABELLA.md, "Review and integration"), through
+# Review job of the TT bucket gate (docs/worklog/TABLE_LOCK.md, "Review and integration"), through
 # scripts/cluster/sol_lungo.sh with the label `bloccorev`:
 #   git archive <base> solver | gzip > tools/tt_lock/base-solver.tar.gz
 #   SOL_FULLDB=1 SOL_HOST=cpuNN scripts/cluster/sol_lungo.sh bloccorev 28 <min> 200 tools/tt_lock/rev_job.sh \

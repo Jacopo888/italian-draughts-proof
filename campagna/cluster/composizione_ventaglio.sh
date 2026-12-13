@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# docs/CAMPAGNA.md 18.1: ONE certificate for fan C028 of 37072 (single jobs + manager, binary leaves),
+# docs/CAMPAIGN.md 18.1: ONE certificate for fan C028 of 37072 (single jobs + manager, binary leaves),
 # checked by the UNMODIFIED checker. ONE bounded measurement job, NOT the campaign.
 # SOL_FULLDB=1 SOL_HOST=<empty node> scripts/cluster/sol_lungo.sh composizione 28 240 190 #     campagna/cluster/composizione_ventaglio.sh solver manager core egdb egdb_raw verify ref corpus scripts docs tools campagna _libro_carico
 set -euo pipefail

@@ -1,5 +1,5 @@
 // tratto.hpp - parallel worker only: timestamps of the steps between the end of the team and
-// the end of run_job (docs/TRATTO_SERIALE_INTERNO.md), with the resident set and its peak so
+// the end of run_job (docs/worklog/SERIAL_TAIL.md), with the resident set and its peak so
 // far (VmHWM, never reset here: statistiche.txt memoria_picco_rss stays the job's peak).
 // Written by run_job to <uscita>/tratto.tsv. A few dozen marks per job: no cost that matters.
 #pragma once

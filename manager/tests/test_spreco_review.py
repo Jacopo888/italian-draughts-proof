@@ -1,4 +1,4 @@
-"""Adversarial reproducers of docs/LAVORO_SPRECATO.md; no database required."""
+"""Adversarial reproducers of docs/worklog/WASTED_WORK.md; no database required."""
 import hashlib
 import os
 import subprocess

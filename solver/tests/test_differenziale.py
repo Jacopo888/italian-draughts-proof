@@ -1,4 +1,4 @@
-"""Differential test df-pn vs the trivial solver (RISOLUTORE 10.5).
+"""Differential test df-pn vs the trivial solver (SOLVER 10.5).
 
 Random abstract graphs (1-30 nodes) and small real positions (2-4 pieces, no
 database and the 2-piece fake table): for each node/position, both goals and

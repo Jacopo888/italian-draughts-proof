@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# docs/CAMPAGNA.md 35: ONE bounded test of the two-node procedure, NOT the campaign, on one node with two folders standing
+# docs/CAMPAIGN.md 35: ONE bounded test of the two-node procedure, NOT the campaign, on one node with two folders standing
 # for the two nodes (provanero = node A, provanero2 = node B).  The 14-exit Black sample (_libro_carico/campagna/provanero,
 # Kingsrow from the first slow attempt) is divided (`dividi`), two not-started exits are moved from A to B (`cedi` /
 # `ricevi`), then each half runs with the real guide script (campagna_nero.sh with PARTE a|b), A's state is copied to B

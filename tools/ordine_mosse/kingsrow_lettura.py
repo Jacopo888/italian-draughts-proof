@@ -1,4 +1,4 @@
-"""Engine-free part of the Kingsrow experiment (docs/ORDINE_DELLE_MOSSE.md, "Kingsrow come oracolo").
+"""Engine-free part of the Kingsrow experiment (docs/worklog/MOVE_ORDERING.md, "Kingsrow as an oracle").
 
 Nothing here loads or calls the engine.  It holds everything that can be computed and tested
 without it: the candidate mappings between our positions and the 8x8 board of the CheckerBoard
@@ -471,7 +471,7 @@ def _fascia(fen):
 
 
 def confronto(coppie, coppie_tutte=(), segno="nero", forte=30):
-    """Compare the same engine on two machines.  coppie: [(record di riferimento, record nuovo)] of
+    """Compare the same engine on two machines.  coppie: [(reference record, new record)] of
     getmove calls on the same position; coppie_tutte: the same for allscores calls on X-nodes.
     Raw scores are compared directly (same DLL, same sign convention).  Returns a dict of counts,
     also per piece band (<=10 pieces is where a 2-10 database can change the answer)."""

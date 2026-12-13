@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# docs/CAMPAGNA.md 15.4: ONLY the composition test (single certificate with an exit closed by the manager). NOT the campaign.
+# docs/CAMPAIGN.md 15.4: ONLY the composition test (single certificate with an exit closed by the manager). NOT the campaign.
 # sol_lungo.sh campagna2 28 240 190 campagna/cluster/composizione_misura.sh solver manager core egdb egdb_raw verify ref corpus scripts docs tools campagna
 set -euo pipefail
 export HOME="$SCRATCH/home" CMAKE_BUILD_PARALLEL_LEVEL="$NCPUS"

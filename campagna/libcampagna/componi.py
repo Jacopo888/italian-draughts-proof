@@ -1,11 +1,11 @@
-"""docs/CAMPAGNA.md 5: the skeleton as ONE certificate in the existing format (CERTIFICATI.md 5.3).
+"""docs/CAMPAIGN.md 5: the skeleton as ONE certificate in the existing format (CERTIFICATE_SPEC.md 5.3).
 
     X node  (one move)         ->  scelta <node> <chosen successor>
     opponent node (all moves)  ->  tutte <node>          (the checker generates every reply itself)
     exit                       ->  uscita <exit> <i>, rif <i> sha256:<its certificate> NON_PERDE X <exit>
     transposition              ->  one record per position (the skeleton is a graph, not a tree)
 
-This is exactly a composition certificate of the manager (CERTIFICATI 4.7): nothing in the format
+This is exactly a composition certificate of the manager (CERTIFICATE_SPEC 4.7): nothing in the format
 distinguishes it from any other certificate.  The book is not in it: only positions and moves."""
 
 import hashlib

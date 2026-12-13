@@ -1,6 +1,6 @@
-# docs/USCITE_DAL_LIBRO.md, "Prova pilota sulle uscite dure" (label uscite, SOL_FULLDB=1,
+# docs/worklog/BOOK_EXITS.md, "Pilot test on the hard exits" (label uscite, SOL_FULLDB=1,
 # SOL_HOST=cpu03 (first job cpu05), 28 cores, 120 minutes, 190 GB): the manager with the configuration recommended
-# for the pilot (docs/CATENA_UNICA.md 5 of the dama-insieme copy: catena 0, growing table,
+# for the pilot (docs/worklog/SINGLE_CHAIN.md 5 of the dama-insieme copy: catena 0, growing table,
 # --memoria-gb 160; no --catena-unica, no --libro) on the hard exits, one target at a time, in
 # the order of tools/libro/_carico_uscite/pilota.txt (the remaining fixed queue; book-derived,
 # git-ignored).

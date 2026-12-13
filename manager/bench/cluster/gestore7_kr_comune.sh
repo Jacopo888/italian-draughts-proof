@@ -1,6 +1,6 @@
 #!/bin/bash
-# Shared part of the Kingsrow measures on the hard exits (docs/ALTERNATIVE_DI_X.md, "Kingsrow sulle
-# uscite dure"). Sourced by gestore7_kr28.sh and gestore7_kr7.sh. Counts only: no repeats.
+# Shared part of the Kingsrow measures on the hard exits (docs/worklog/ALTERNATIVES_OF_X.md, "Kingsrow on
+# the hard exits"). Sourced by gestore7_kr28.sh and gestore7_kr7.sh. Counts only: no repeats.
 source manager/bench/cluster/gestore7_comune.sh
 cat manager/bench/_privati/gestore7_duri.txt >> "$LISTA6"
 PRIMA=/work/${DAMA_CLUSTER_USER:?cluster account name, see PUBLIC_SNAPSHOT.md}/dama/sol/gestore7b/out/37073          # earlier references, read only

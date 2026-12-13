@@ -1,4 +1,4 @@
-// lemmas.hpp - lemma file of RISOLUTORE 2.5.
+// lemmas.hpp - lemma file of SOLVER 2.5.
 #pragma once
 
 #include "instance.hpp"

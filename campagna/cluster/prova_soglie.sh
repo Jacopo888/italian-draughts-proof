@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# docs/CAMPAGNA.md 28: the ORDER SOGLIE (no automatic move change) with guide + HELPER, the MERGED parallel worker,
+# docs/CAMPAIGN.md 28: the ORDER SOGLIE (no automatic move change) with guide + HELPER, the MERGED parallel worker,
 # fan C028, thresholds 0.5 / 1.5 min, then an explicit CONFIG change to 0.5 / 1.5 / 20 min and a new helper;
 # checked by the UNMODIFIED checker. ONE bounded measurement job, NOT the campaign.
 # SOL_FULLDB=1 SOL_HOST=<empty node> scripts/cluster/sol_lungo.sh provasoglie 28 120 200 #     campagna/cluster/prova_soglie.sh solver manager core egdb egdb_raw verify ref corpus scripts docs tools campagna _libro_carico

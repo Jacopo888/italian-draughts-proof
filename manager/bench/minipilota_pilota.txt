@@ -1,6 +1,6 @@
-# Targets of docs/GESTORE_PER_IL_PILOTA.md: the mini-pilot sets of docs/PROFILO_CATENA.md
+# Targets of docs/worklog/MANAGER_FOR_THE_PILOT.md: the mini-pilot sets of docs/worklog/CHAIN_PROFILE.md
 # (minipilota.txt, minipilota_grandi.txt) with the search options recommended for the
-# pilot (`raccomandata`, docs/LABORATORIO_1_STIME_INIZIALI.md section 4), plus two larger
+# pilot (`raccomandata`, docs/worklog/LAB_1_INITIAL_ESTIMATES.md section 4), plus two larger
 # targets that no single job of 10^7 expansions solves (job 36599: p006 B and p046 W,
 # IGNOTO with both initialisations).  B0, R, D are those of the minimal manager's runs;
 # the continuous manager reads them as B0 and budget-max = B0 * 2^(R-1) unless

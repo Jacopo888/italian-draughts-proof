@@ -1,4 +1,4 @@
-# Plan of the reference job (docs/FASCICOLO_RICERCA_PARALLELA.md section 8).
+# Plan of the reference job (docs/worklog/PARALLEL_SEARCH_BRIEF.md section 8).
 # <phase> <lane> <target> <cores> <cap minutes>
 # Phases 1, 2 and 4 have one lane: alone on the job's 28 cores, wall time valid (empty node only).
 # Phase 3 packs 14 + 7 + 1 + 1 = 23 cores: CPU and expansions valid, wall time indicative.

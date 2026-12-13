@@ -1,4 +1,4 @@
-// prof.hpp - optional section timers (docs/OTTIMIZZAZIONE_RISOLUTORE.md).
+// prof.hpp - optional section timers (docs/worklog/SOLVER_OPTIMISATION.md).
 // Compiled in only with -DSOLVER_PROFILE=1 (CMake option SOLVER_PROFILE=ON) or
 // -DSOLVER_PROFILE=2 (SOLVER_PROFILE_FINE=ON: also the per-child sections,
 // PROF_FINE, whose timers cost more than what they measure: use them only to

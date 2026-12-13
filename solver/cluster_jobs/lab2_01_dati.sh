@@ -1,8 +1,8 @@
-# docs/LABORATORIO_2_STIME_IMPARATE.md, job 1 (label lab2, SOL_FULLDB=1, SOL_HOST=cpu04, 28 cores):
+# docs/worklog/LAB_2_LEARNED_ESTIMATES.md, job 1 (label lab2, SOL_FULLDB=1, SOL_HOST=cpu04, 28 cores):
 #  1. builds the checker and the solver of the working copy (Release) -> $BUILD/bin;
 #  2. TRAINING positions: campiona-gioco with NEW seeds (333400 + pieces), 30 positions per rung
 #     from 12 to 22 pieces, both goals; positions of the two test ladders excluded;
-#     one job each with the guidance of PUNTA_MOTORE (laboratory 1 + --lab-pezzi 3/2 3/2),
+#     one job each with the guidance of ENGINE_DIAGNOSIS (laboratory 1 + --lab-pezzi 3/2 3/2),
 #     3*10^7 expansions, table 4 GiB, database 2-10, training rows dumped (--lab2-dump);
 #  3. VALIDATION positions (seeds 444400 + pieces, 12 per rung, 14-22 pieces, both goals),
 #     with the two baselines at 3*10^7: the reference for the choices of the model (never the

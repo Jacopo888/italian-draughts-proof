@@ -1,4 +1,4 @@
-# docs/PUNTA_MOTORE.md: the ladder. Balanced positions from 12 to 24 pieces sampled from plausible
+# docs/worklog/ENGINE_DIAGNOSIS.md: the ladder. Balanced positions from 12 to 24 pieces sampled from plausible
 # games (dama_solver campiona-gioco 6 <min plies> <max plies> <111400 + pieces> <pieces> <pieces> 4 0;
 # plies 30-120, 30-100, 20-80, 16-60, 12-40, 8-30, 4-10 for 12, 14, ..., 24 pieces), both goals.
 # Last two columns: outcome and expansions of ONE job with the recommended options, 10^8

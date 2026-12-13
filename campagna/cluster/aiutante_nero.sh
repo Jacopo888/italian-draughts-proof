@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# docs/CAMPAGNA.md 31: a HELPER job for the BLACK campaign, on the SAME node as the guide, on socket 1 (docs/CAMPAGNA.md
+# docs/CAMPAIGN.md 31: a HELPER job for the BLACK campaign, on the SAME node as the guide, on socket 1 (docs/CAMPAIGN.md
 # 26, 29).  Modelled on aiutante_bianco.sh: it never writes the ledger; it runs the threshold jobs the guide publishes
 # (aiuto/coda.txt) into the guide's own folders; the guide collects and checks them.  It prepares its own Kingsrow
 # (kingsrow_nero.sh) for the Kingsrow attempts it runs; the exit's lists, once computed by either job, are shared in
@@ -40,7 +40,7 @@ else
   cp "$SCRATCH/b-solver/dama_solver_par" "$B/"
 fi
 sha256sum "$B/dama_solver_par" > "$OUT/binari.sha256"
-# docs/CAMPAGNA.md 31: a CONFIG asking for the lever or Kingsrow needs a worker that reads them (opus/gara-satura, merged
+# docs/CAMPAIGN.md 31: a CONFIG asking for the lever or Kingsrow needs a worker that reads them (opus/gara-satura, merged
 # into main): an older dama_solver_par would ignore the variables silently, so the job refuses to start instead
 if python3 -I -c 'import json,sys; c=json.load(open(sys.argv[1])); sys.exit(not (int(c.get("rimpiazzo2p",0)) or int(c.get("kr_tentativo",0)) or int(c.get("cancello2p",0))))' "$S/CONFIG.json"; then
   for v in DAMA_SATURA_RIMPIAZZO DAMA_TT_BUCKET_GATE DAMA_GARA_KR DAMA_GARA_ELENCO DAMA_GARA_LIVELLO2; do

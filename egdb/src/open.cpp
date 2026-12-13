@@ -1,5 +1,5 @@
 // egdb::Database::open: parses the .idx1 files with egdb_raw's parser, maps
-// the .cpr1 files, builds the flat lookup tables of docs/EGDB_VELOCE.md.
+// the .cpr1 files, builds the flat lookup tables of docs/worklog/FAST_EGDB_READER.md.
 // The structural checks repeat those of egdb_raw (FORMATO 2, 5.1, 5.2, 6) so
 // that no lookup can read outside the stream of its subslice.
 #include "internal.hpp"
@@ -284,7 +284,7 @@ void Database::Impl::load(const std::string& dir, const Options& o) {
         }
     }
 
-    // ---- the index: from the shared image (docs/APERTURA_DATABASE.md), or from the .idx1 files
+    // ---- the index: from the shared image (docs/worklog/DATABASE_OPENING.md), or from the .idx1 files
     if (o.index_image.empty()) {
         read_index_files();
     } else if (map_image(o.index_image)) {

@@ -1,5 +1,5 @@
 #!/bin/bash
-# docs/VERIFICA_E_AVVIO.md, cluster job: certificates of the test targets (kept on the node's local disk,
+# docs/worklog/VERIFICATION_AND_STARTUP.md, cluster job: certificates of the test targets (kept on the node's local disk,
 # never in git), then verifier, pieces, profile, start/end measurements. One node, 28 cores, 200 GB.
 set -euo pipefail
 : "${DAMA_EGDB_FULL:?full 2-10 DB required}"

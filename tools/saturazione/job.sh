@@ -1,5 +1,5 @@
 #!/bin/bash
-# Saturation of the shared table (docs/SATURAZIONE_TABELLA.md). Run through scripts/cluster/sol_grande.sh (label
+# Saturation of the shared table (docs/worklog/TABLE_SATURATION.md). Run through scripts/cluster/sol_grande.sh (label
 # `satura`): builds the measurement worker (-DSOLVER_PAR_PROFILE=ON) of this tree, the verifier, checks that the
 # legacy dama_solver is byte-identical to main's (tools/saturazione/_privati/v_main.tar = git archive 9afbe45 solver),
 # checks the registry (tools/saturazione/prova_piccola.py, release and ThreadSanitizer; parallel fixtures with the

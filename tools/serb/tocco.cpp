@@ -1,4 +1,4 @@
-// serb_tocco -- untrusted micro-benchmark (docs/VERIFICA_E_AVVIO.md): cost of the first
+// serb_tocco -- untrusted micro-benchmark (docs/worklog/VERIFICATION_AND_STARTUP.md): cost of the first
 // touch and of the release of a large anonymous mapping, as the worker's table and archive.
 //
 // usage: serb_tocco <GiB> <threads> <4k|thp|thpc|thpp> <munmap|exit>

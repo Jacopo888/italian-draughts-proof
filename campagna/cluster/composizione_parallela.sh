@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# docs/CAMPAGNA.md 21: ONE certificate for fan C028 with the PARALLEL second stage (dama_solver_par),
+# docs/CAMPAIGN.md 21: ONE certificate for fan C028 with the PARALLEL second stage (dama_solver_par),
 # checked by the UNMODIFIED checker. ONE bounded measurement job, NOT the campaign.
 # SOL_FULLDB=1 SOL_HOST=<empty node> scripts/cluster/sol_lungo.sh campagna2 28 240 200 #     campagna/cluster/composizione_parallela.sh solver manager core egdb egdb_raw verify ref corpus scripts docs tools campagna _libro_carico
 set -euo pipefail

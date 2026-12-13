@@ -1,4 +1,4 @@
-# docs/PUNTA_MOTORE.md, job 2 (label punta, SOL_FULLDB=1, 28 cores, idle node): before/after
+# docs/worklog/ENGINE_DIAGNOSIS.md, job 2 (label punta, SOL_FULLDB=1, 28 cores, idle node): before/after
 # on the manager runs.
 #   base   solver before this pass ($BUILD/bin/punta-base, job punta_01), the configuration
 #          recommended before it: pn, window 168, chains of factor 4, every attempt reports in full;

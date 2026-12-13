@@ -1,4 +1,4 @@
-// output.cpp - run_job: the whole job of RISOLUTORE 2 (search, extraction 6,
+// output.cpp - run_job: the whole job of SOLVER 2 (search, extraction 6,
 // writing 6.7, self-check 6.8, children certificates 6.9, files of 2.8).
 #include "job.hpp"
 #ifdef SOLVER_PAR_PROFILE
@@ -64,7 +64,7 @@ struct CpuTimes {
     u64 user = 0, sys = 0;  // microseconds
 };
 // CPU of the job's process. A process forked from a paused session to write the
-// files of an attempt (docs/CONTINUAZIONE_DEI_LAVORI.md) starts with zero usage:
+// files of an attempt (docs/worklog/JOB_CONTINUATION.md) starts with zero usage:
 // the session's usage at the fork is added (set_cpu_base), so that the counters
 // are the job's as in a process that ran the attempt alone.
 u64 g_cpu_base_user = 0, g_cpu_base_sys = 0;
@@ -198,7 +198,7 @@ struct Written {
 };
 
 #ifdef SOLVER_PARALLEL
-// Binary certificate with several threads (docs/TRATTO_SERIALE_INTERNO.md): the file is written
+// Binary certificate with several threads (docs/worklog/SERIAL_TAIL.md): the file is written
 // while it is encoded (a writer thread follows the encoder's file-hash pass) and re-read from the
 // file while it is written (a reader thread follows the writer through a second descriptor of the
 // same file and hashes what it reads). So the two sequential passes of the file hash, the writer's
@@ -457,9 +457,9 @@ std::string config_text(const Config& cfg, const Instance& inst, const Key& root
         if (L.pezzi_a)  // only when on (old files unchanged otherwise)
             o << "lab_pezzi " << L.pezzi_a << "/" << L.pezzi_b << " soglia " << L.pezzi_soglia << "\n";
         if (L.pezzi_dn_a) o << "lab_pezzi_dn " << L.pezzi_dn_a << "/" << L.pezzi_dn_b << " soglia " << L.pezzi_soglia << "\n";
-        if (cfg.lab2.modello)  // docs/LABORATORIO_2_STIME_IMPARATE.md: the model by content, and its temperature
+        if (cfg.lab2.modello)  // docs/worklog/LAB_2_LEARNED_ESTIMATES.md: the model by content, and its temperature
             o << "lab2_modello " << cfg.lab2.modello->hash << " tau " << cfg.lab2.tau_a << "/" << cfg.lab2.tau_b << "\n";
-        if (cfg.libro)  // docs/LIBRO_COME_GUIDA.md: the hint file by content, and its parameters
+        if (cfg.libro)  // docs/worklog/BOOK_AS_GUIDE.md: the hint file by content, and its parameters
             o << "libro_suggerimenti " << cfg.libro->hash << " voci " << cfg.libro->voci << " passo " << cfg.libro->passo
               << " fattore " << cfg.libro->fattore << " livelli " << cfg.libro->livelli << "\n";
         o << "diagnosi " << (L.diagnosi ? "si" : "no") << "\n";
@@ -542,7 +542,7 @@ std::string esito_text(const Instance& inst, const Key& root, const Config& cfg,
     return body + "impronta " + sha256_hex(body) + "\n";
 }
 
-// Config::resoconto leggero (docs/PUNTA_MOTORE.md): the files of an attempt whose search
+// Config::resoconto leggero (docs/worklog/ENGINE_DIAGNOSIS.md): the files of an attempt whose search
 // budget is exhausted, written at the stop point. esito.txt says IGNOTO
 // budget_espansioni; figli.txt has the numbers of the root and of its children as they
 // are (Session::light_child_data); statistiche.txt the counters of the search so far, on a
@@ -617,7 +617,7 @@ JobResult run_job(Instance& inst, const Lemmas* lemmas, const Config& cfg, const
             throw UsageError("memoria dichiarata insufficiente: servono almeno " +
                              std::to_string(static_cast<u64>(std::min<MemorySize>(UINT64_MAX, need >> 20))) + " MiB");
     }
-    if (!cfg.archivio_leggi.empty()) {  // docs/PUNTA_MOTORE.md: results of other jobs (experiment)
+    if (!cfg.archivio_leggi.empty()) {  // docs/worklog/ENGINE_DIAGNOSIS.md: results of other jobs (experiment)
         u64 records = 0, hints = 0;
         std::size_t a = 0, index = 0;
         while (a <= cfg.archivio_leggi.size()) {
@@ -772,7 +772,7 @@ JobResult run_job(Instance& inst, const Lemmas* lemmas, const Config& cfg, const
 
     st.tempo_figli = micros_since(t_figli);
     TRATTO("figli");
-    if (!cfg.archivio_scrivi.empty()) {  // docs/PUNTA_MOTORE.md: what this job proved, for other jobs
+    if (!cfg.archivio_scrivi.empty()) {  // docs/worklog/ENGINE_DIAGNOSIS.md: what this job proved, for other jobs
         const auto [records, hints] = s.save_external(cfg.archivio_scrivi);
         std::fprintf(stderr, "archivio scritto: %llu record NON_PERDE, %llu indizi\n", (unsigned long long)records,
                      (unsigned long long)hints);

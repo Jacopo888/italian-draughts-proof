@@ -1,5 +1,5 @@
-// Dama instance (RISOLUTORE 8.1, 8.2): core/ for moves, egdb_raw/ or the fake
-// table of CERTIFICATI 5.4 for the database. Not trusted.
+// Dama instance (SOLVER 8.1, 8.2): core/ for moves, egdb_raw/ or the fake
+// table of CERTIFICATE_SPEC 5.4 for the database. Not trusted.
 #include "instance.hpp"
 #include "prof.hpp"
 
@@ -54,7 +54,7 @@ egdb_raw::Position key_to_egdb(const Key& k) {
     e.white = core_mask_to_egdb(k.white);
     e.black = core_mask_to_egdb(k.black);
     e.kings = core_mask_to_egdb(k.kings);
-    // core::WHITE = 0, egdb_raw::Color::White = 1 (RISOLUTORE 12.3 point 5).
+    // core::WHITE = 0, egdb_raw::Color::White = 1 (SOLVER 12.3 point 5).
     e.to_move = k.side == 0 ? egdb_raw::Color::White : egdb_raw::Color::Black;
     return e;
 }
@@ -459,7 +459,7 @@ public:
         const bool cap = dama::has_capture(p);
         lab2_key_ = k, lab2_cap_ = cap;  // read by lab2_features (laboratory 2)
         if (pieces) {
-            // docs/PUNTA_MOTORE.md: the same quiescence, which also reports the pieces left
+            // docs/worklog/ENGINE_DIAGNOSIS.md: the same quiescence, which also reports the pieces left
             // at the end of its line (same visits, same values, same qnodes_ limit)
             if (cap) {
                 dama::SuccessorList captures;

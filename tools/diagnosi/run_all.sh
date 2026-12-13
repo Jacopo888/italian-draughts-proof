@@ -1,5 +1,5 @@
 #!/bin/bash
-# Digests of the attempts' traces (docs/DIAGNOSI_ULTIMA_USCITA.md), one at a time (zstd + python3), niced, read-only on the state.
+# Digests of the attempts' traces (docs/worklog/LAST_EXIT_DIAGNOSIS.md), one at a time (zstd + python3), niced, read-only on the state.
 # bash run_all.sh <out dir> <attempt folder>...   (run on the login node with nohup)
 S=/scratch_cpu05/${DAMA_CLUSTER_USER:?cluster account name, see PUBLIC_SNAPSHOT.md}/dama/campagna/campagnaB/B
 OUT=$1; shift

@@ -1,4 +1,4 @@
-"""Saturation runs (docs/SATURAZIONE_TABELLA.md): parallel teams side by side, each bound to its own CPUs, with the
+"""Saturation runs (docs/worklog/TABLE_SATURATION.md): parallel teams side by side, each bound to its own CPUs, with the
 saturation registry on (DAMA_SATURA=1) and the 10 s trace. Copy of tools/portata/portata.py (docs/PORTATA_PER_NODO.md)
 that also keeps each team's saturazione.tsv and trace.
 

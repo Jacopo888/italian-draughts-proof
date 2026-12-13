@@ -3,8 +3,8 @@
 This document specifies the certificate files of the proof that Italian draughts is a draw, precisely enough to write
 a checker for them from scratch. It is derived from the code of the project's checker (`verify/src/cert_*.cpp`,
 `verify/src/fen.cpp`, `verify/src/board.cpp`, `verify/include/dama_verify/cert.hpp` in the source snapshot) and
-cross-checked with the project's specification `docs/en/CERTIFICATI.md` (a translation; the Italian
-`docs/CERTIFICATI.md` is the original) and with the independent second checker `tools/audit/5/sc5.cpp`. Where the
+cross-checked with the project's specification `docs/CERTIFICATE_SPEC.md` (a translation; the Italian
+`docs/italian/CERTIFICATI.md` is the original) and with the independent second checker `tools/audit/5/sc5.cpp`. Where the
 specification and the code differ, this document follows the code and says so (section 10).
 
 Only what the real proof uses is specified in full: certificates of type `NON_PERDE` ("does not lose") for the
@@ -16,7 +16,7 @@ Words in `code` that are Italian are part of the format and are not translated; 
 
 Contents: 1 Positions · 2 Successors · 3 Digests · 4 Text certificate · 5 Binary certificate · 6 Closure and
 package · 7 Acceptance conditions (the checklist) · 8 The database leaf · 9 Parts not used by the proof ·
-10 Differences from `CERTIFICATI.md` · 11 Glossary
+10 Differences from `CERTIFICATE_SPEC.md` · 11 Glossary
 
 ---
 
@@ -25,7 +25,7 @@ package · 7 Acceptance conditions (the checklist) · 8 The database leaf · 9 P
 ### 1.1 Board and squares
 
 The 32 dark squares are numbered 1–32 as in the rules (`docs/REGOLE.md` 2.1–2.3, English reading aid
-`docs/en/REGOLE.md`): row by row from the top left, Black's back row is 1–4, White's back row is 29–32. White men move
+`docs/RULES.md`): row by row from the top left, Black's back row is 1–4, White's back row is 29–32. White men move
 towards lower numbers and promote on 1–4; Black men move towards higher numbers and promote on 29–32. A position is
 the placement of the pieces plus the side to move; nothing else (no move counters, no history).
 
@@ -50,7 +50,7 @@ In a certificate every position must be written in **canonical form**: no spaces
 increasing square order, `K` directly before the number. A checker must reject any other spelling (the project's
 checker parses the text and requires that printing it back gives the identical string, `cert_dama.cpp` `parse_node`).
 On the command line, and only there, a tolerant form is accepted (items in any order, a final `.`, the wrapper
-`[FEN "..."]`, surrounding white space; `docs/en/INTERFACCIA_CLI.md` 1).
+`[FEN "..."]`, surrounding white space; `docs/MOVE_GENERATOR_CLI.md` 1).
 
 ### 1.4 Key (binary form, 13 bytes)
 
@@ -79,7 +79,7 @@ every successor is the other side. A position with `succ(q) = ∅` is a loss for
 with no pieces).
 
 The checker never reads a successor from a file: it regenerates `succ(q)` for every record it checks. An independent
-checker must therefore contain a move generator; section 7 of `VERIFICATION_GUIDE.md` (rung 4) lists the points of
+checker must therefore contain a move generator; section 3.7 of `VERIFICATION_GUIDE.md` (rung 4) lists the points of
 the rules that generators get wrong and the perft numbers to test one against.
 
 For determinism only (which error is reported first), the project's checker examines successors in increasing key
@@ -149,7 +149,7 @@ fine
   line: two records with the same position, two exits, or a record and an exit, are `E_DUPLICATO`.
 - In a `NON_PERDE` certificate a record has no rank; `scelta q w rango k` or similar is `E_RECORD_MALFORMATO`.
 
-The real principals (`ae19e320….txt`, `b5f14a94….txt`) have the header shown in `VERIFICATION_GUIDE.md` 4.2, then
+The real principals (`ae19e320….txt`, `b5f14a94….txt`) have the header shown in `docs/GUIDE.md` 4.3, then
 2,097 (White) / 3,912 (Black) `rif` lines, as many `uscita` lines, and the `scelta`/`tutte` records of the upper part
 of the proof.
 
@@ -337,7 +337,7 @@ database's coherent set; when Y is to move the record is `tutte` (C7 forbids `sc
 every move of Y stays in U (C8) or Y has no move and loses. So X is never to move without a move: a finished game is
 never lost by X, and an infinite game is a draw by the definition of the game. U may contain cycles; nothing in the
 argument needs the game to end. This is the greatest-fixed-point (safety) reading of "does not lose", which is exactly
-right for a game in which infinite play is a draw (`docs/en/CERTIFICATI.md` 2.4 and 4.3).
+right for a game in which infinite play is a draw (`docs/CERTIFICATE_SPEC.md` 2.4 and 4.3).
 
 ---
 
@@ -369,7 +369,7 @@ stores, for each covered position, win, loss or draw **for the side to move**. I
 The checker cannot check a stored value. A leaf accepted by C9 makes the verdict conditional on
 `PREMESSA COERENZA kingsrow2 <manifest> obiettivo X`: the positions that this database labels "X does not lose" (X to
 move: win or draw; Y to move: draw or loss) form, together with the positions excluded by steps 1–3 that must be
-expanded, a set in which X can stay forever (`docs/en/DESIGN.md` 2.5, `docs/en/SCANSIONE.md`). It does not require the
+expanded, a set in which X can stay forever (`docs/DESIGN.md` 2.5, `docs/COHERENCE_SCAN.md`). It does not require the
 labels to be the true values. `VERIFICATION_GUIDE.md`, rung 5, says how far it has been verified.
 
 ### 8.4 Identity (manifest)
@@ -412,18 +412,18 @@ of them, so a checker written only to check the proof may reject them.
 
 ---
 
-## 10. Differences between this document (the code) and `docs/en/CERTIFICATI.md`
+## 10. Differences between this document (the code) and `docs/CERTIFICATE_SPEC.md`
 
-| # | `CERTIFICATI.md` | code (and this document) |
+| # | `CERTIFICATE_SPEC.md` | code (and this document) |
 |---|---|---|
-| D1 | 5.1: the database digest is the SHA-256 of a manifest of one line `<file name> <sha256 of the file>` per file, computed by reading all files | the manifest is `<name> <size> <expected CRC-32>` (8.4) and reads no file content (`build_manifest`; also noted in `docs/en/GUIDE.md` 4.3, audits 2 C1, 3 B1, 4 B2, 5 C1) |
+| D1 | 5.1: the database digest is the SHA-256 of a manifest of one line `<file name> <sha256 of the file>` per file, computed by reading all files | the manifest is `<name> <size> <expected CRC-32>` (8.4) and reads no file content (`build_manifest`; also noted in `docs/GUIDE.md` 4.3, audits 2 C1, 3 B1, 4 B2, 5 C1) |
 | D2 | 3.2: Kingsrow `copre` means at most 5 pieces per side and stored side to move, without saying who enforces it | the reader's `coverage()` enforces it (`egdb_raw/README.md`, "Trust boundary"; audit 5 C2 found no leaf with more than 5 pieces on a side in either closure) |
 | D3 | 5.6: membership queries go through a cache whose blocks are re-verified when loaded | they are re-verified against the hash stored next to them on disk at that moment, not against the hash seen in the integrity pass (audits 2 C2, 4 C2); it matters only if a file is rewritten during a run |
 | D4 | 4.6 / 7.3: modes `--registro`, `--aperti`, `--fusione`, exit code 4 | not implemented; the options exit with code 2 |
 | D5 | 3.4: "no final result is accepted with undischarged premises" | the published result is stated with the premise discharged only up to 8 pieces (audit 3 C1); the checker prints the premise without a piece count |
 
 No difference was found in the byte layout, the order rules, the record semantics or the error codes used here; the
-second checker `sc5`, written from `CERTIFICATI.md` without reading `verify/`, reads the same files and reached the
+second checker `sc5`, written from `CERTIFICATE_SPEC.md` without reading `verify/`, reads the same files and reached the
 same verdict on every record of both closures (audit 5).
 
 ---

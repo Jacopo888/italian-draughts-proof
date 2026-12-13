@@ -40,7 +40,7 @@ public:
     }
 };
 
-// Second level of the split (docs/GARA_MOSSE_X.md §6): a search that has the listed X node `index` of its
+// Second level of the split (docs/worklog/X_MOVE_RACE.md §6): a search that has the listed X node `index` of its
 // path below its innermost activation unwinds to that node's activation, which reads its children again.
 struct NodeRecall { std::size_t index; };
 // A second-level line's own move at its node is refuted: its search task ends (the node is not refuted).
@@ -58,7 +58,7 @@ public:
     void loss(const Key& k, bool choice, const Key& witness, std::int64_t rank);
     void ticket();
     void await_owner(const Key& k, u64 h);
-    // The leader's root frame at each root iteration (Session::root_watch_, docs/GARA_MOSSE_X.md).
+    // The leader's root frame at each root iteration (Session::root_watch_, docs/worklog/X_MOVE_RACE.md).
     void root_numbers(const std::vector<Key>& F, const std::vector<ChildState>& S, int chosen);
     // Live numbers of the root move searched by line `line` (0: the leader's current move).
     void line_numbers(unsigned line, const Key& move, u64 pn, u64 dn);
@@ -87,7 +87,7 @@ public:
     // Shard of a key of hash h (archive shards; Session::TeamArchive after the team).
     static unsigned shard_of(const TT& tt, u64 h) { return unsigned(tt.bucket(h) % shard_count); }
 #ifdef SOLVER_PAR_PROFILE
-    // Test bench of the tail after the team (docs/TRATTO_SERIALE_INTERNO.md), measurement
+    // Test bench of the tail after the team (docs/worklog/SERIAL_TAIL.md), measurement
     // builds only: DAMA_SERA_DUMP=<file> saves the sharded archive when the team ends;
     // replay() (run_job, DAMA_SERA_REPLAY=<file>) skips the search and starts the tail
     // from such a file, with the same options (same table: same shard of every key).
@@ -134,7 +134,7 @@ private:
         std::vector<std::shared_ptr<std::atomic<bool>>> dependencies;
         u64 proof_limit = INF, disproof_limit = INF;
         bool seed = false;  // the task that searches its split line's root move
-        unsigned line = 0;  // root line (docs/GARA_MOSSE_X.md): 0 = the leader's, k = the k-th other X move
+        unsigned line = 0;  // root line (docs/worklog/X_MOVE_RACE.md): 0 = the leader's, k = the k-th other X move
     };
     struct Sample { Key key; u64 task, time, cpu; };
     struct alignas(64) Worker {  // own lines: hot per-thread counters
@@ -188,7 +188,7 @@ private:
         bool archive_prefetch = true;   // DAMA_PORTATA_PREFETCH_ARCHIVIO=0 off: archive slot of a new child
         bool own_config = true;         // DAMA_PORTATA_CFG_PROPRIA=0 off: each worker reads its own Config copy
         // DAMA_SATURA_RIMPIAZZO=1 on: a full bucket keeps the open and INDIZIO entries of expanded positions
-        // (docs/SATURAZIONE_TABELLA.md section 12); off by default.
+        // (docs/worklog/TABLE_SATURATION.md section 12); off by default.
         bool keep_expanded = false;
         bool bucket_gate = false;       // DAMA_TT_BUCKET_GATE=1: use bucket-local TT writer locks
     };
@@ -221,7 +221,7 @@ private:
     u64 huge_ns_ = 0, huge_ok_ = 0, huge_chunks_ = 0;
     int huge_errno_ = 0;  // first failure: errno of POPULATE_WRITE, or 1000 + errno of COLLAPSE
     void huge_table();
-    // Root watch and trace (docs/GARA_MOSSE_X.md). DAMA_GARA_TRACCIA=<file>: every DAMA_GARA_PASSO
+    // Root watch and trace (docs/worklog/X_MOVE_RACE.md). DAMA_GARA_TRACCIA=<file>: every DAMA_GARA_PASSO
     // seconds (default 2) one line with the tickets, the archive, how tasks ended and the numbers of
     // every root move as the leader last computed them. Tasks end per physical slot: proved, proved
     // conditionally, disproved, open (threshold exit), cancelled (X choice changed above), yield or
@@ -242,7 +242,7 @@ private:
     bool gara_done_ = false;
     void gara_trace_loop(const std::string& path, Clock::time_point t0);
     char watch_probe(const Key& k, u64& pn, u64& dn);
-    // Conditional split of the root (docs/GARA_MOSSE_X.md §3), off unless DAMA_GARA_DIVISA=1. Once the
+    // Conditional split of the root (docs/worklog/X_MOVE_RACE.md §3), off unless DAMA_GARA_DIVISA=1. Once the
     // team has drawn `signal` tickets without a result, up to `extra` other open X moves at the root whose
     // pn is within `factor` of the best are each given to a line of `quota` workers (same team, same
     // table): one task searches that move to its end, its replies are donated within the line. The

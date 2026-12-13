@@ -1,4 +1,4 @@
-"""Realistic-regime benchmark of the solver (docs/OTTIMIZZAZIONE_RISOLUTORE_3.md).
+"""Realistic-regime benchmark of the solver (docs/worklog/SOLVER_OPTIMISATION_3.md).
 
 Runs the jobs of a list (tests/benchmark_realistico_3.txt) for several variants
 (executables, extra options, environment), several repetitions, with up to
@@ -370,7 +370,7 @@ def summary(path, ref):
 
 
 def details(rows, variants, jobs, ref):
-    """Tables of docs/OTTIMIZZAZIONE_RISOLUTORE_3.md: variants with counters
+    """Tables of docs/worklog/SOLVER_OPTIMISATION_3.md: variants with counters
     identical to the reference (pure speed) compared on search time of the jobs
     where the reference searches >= 5 s; outcome per job; group medians."""
     med = statistics.median

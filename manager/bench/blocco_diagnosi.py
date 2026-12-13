@@ -1,4 +1,4 @@
-"""Diagnosis of a stalled run from its log and trace (docs/BLOCCO_DEL_GESTORE.md).
+"""Diagnosis of a stalled run from its log and trace (docs/worklog/MANAGER_STALL.md).
 
     python3 -I -B blocco_diagnosi.py DIR [DIR ...]
 

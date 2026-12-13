@@ -1,4 +1,4 @@
-"""Features of X's moves for the orders of docs/ORDINE_DELLE_MOSSE.md, with the reference
+"""Features of X's moves for the orders of docs/worklog/MOVE_ORDERING.md, with the reference
 generator of ref/ (no new move generator).  Standard library only.
 
 For the position c after X's move (opponent to move):

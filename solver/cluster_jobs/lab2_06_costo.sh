@@ -1,4 +1,4 @@
-# docs/LABORATORIO_2_STIME_IMPARATE.md, second iteration: the cost per expansion of the model
+# docs/worklog/LAB_2_LEARNED_ESTIMATES.md, second iteration: the cost per expansion of the model
 # (label lab2, SOL_FULLDB=1, SOL_HOST=cpu04, 28 cores, idle node).
 #   - Release binary: 24 validation jobs at 18-22 pieces (solver/lab2/validazione.txt), 2*10^7
 #     expansions, p32 (piece rule) and modello (laboratory 1 + model), twice (A B then B A order

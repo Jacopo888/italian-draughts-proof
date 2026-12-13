@@ -25,8 +25,8 @@
 | 36952 / F1 | cpu04 | P18_4W | NON_PERDE | 6.30 | 149.55 | 610.259 | 30.762 | 75.000 | 0.000 | 0.000 | 402.319 | 102.178 | 0.000 | 12.230 |
 | 36952 / F2 | cpu04 | P18_4W | NON_PERDE | 3.74 | 149.08 | 622.560 | 30.762 | 75.000 | 0.000 | 0.000 | 402.319 | 114.480 | 0.000 | 12.269 |
 
-Dispersione: intervallo osservato; una sola corsa non misura la dispersione.
-* Carico >28: tempo escluso dalla dispersione. Carico assente: tempo non attestato.
+Dispersion: observed range; a single run does not measure dispersion.
+* Load >28: time excluded from the dispersion. Load missing: time not attested.
 cpu04 L20_4_B B NON_PERDE n=2: s 131.07 [130.67, 131.48], n=2; M 1425.178 [1424.890, 1425.467]; utile G/h 34.079 [33.973, 34.184]
 cpu04 L20_4_B F NON_PERDE n=2: s 131.35 [130.66, 132.04], n=2; M 1423.379 [1416.471, 1430.286]; utile G/h 34.444 [34.186, 34.701]
 cpu04 P14_0W B NON_PERDE n=2: s 446.25 [444.40, 448.09], n=2; M 4380.249 [4376.222, 4384.275]; utile G/h 9.167 [9.129, 9.205]
@@ -40,79 +40,79 @@ cpu04 P18_0W F NON_PERDE n=2: s 86.93 [86.93, 86.94], n=2; M 871.893 [869.433, 8
 cpu04 P18_4W B NON_PERDE n=2: s 161.34 [159.84, 162.84], n=2; M 1127.140 [1120.530, 1133.750]; utile G/h 11.338 [11.232, 11.444]
 cpu04 P18_4W F NON_PERDE n=2: s 149.32 [149.08, 149.55], n=2; M 616.409 [610.259, 622.560]; utile G/h 12.250 [12.230, 12.269]
 
-36952/L20_4_B/B1 IG sulla prova: riusate 56.000 M, non riusate 0.000 M.
+36952/L20_4_B/B1 IG on the proof: reused 56.000 M, not reused 0.000 M.
 36952/L20_4_B/B1 ritardo alternative_x: n=7, mediana 11.792 s, p95 12.024 s, max 12.024 s.
 36952/L20_4_B/B1 ritardo anticipo_scartato: n=4, mediana 12.396 s, p95 12.504 s, max 12.504 s.
-36952/L20_4_B/B2 IG sulla prova: riusate 56.000 M, non riusate 0.000 M.
+36952/L20_4_B/B2 IG on the proof: reused 56.000 M, not reused 0.000 M.
 36952/L20_4_B/B2 ritardo alternative_x: n=4, mediana 11.965 s, p95 12.128 s, max 12.128 s.
 36952/L20_4_B/B2 ritardo anticipo_scartato: n=8, mediana 12.482 s, p95 12.977 s, max 12.977 s.
-36952/L20_4_B/F1 IG sulla prova: riusate 56.000 M, non riusate 0.000 M.
+36952/L20_4_B/F1 IG on the proof: reused 56.000 M, not reused 0.000 M.
 36952/L20_4_B/F1 ritardo alternative_x: n=6, mediana 11.943 s, p95 12.105 s, max 12.105 s.
 36952/L20_4_B/F1 ritardo anticipo_scartato: n=5, mediana 12.536 s, p95 12.927 s, max 12.927 s.
-36952/L20_4_B/F2 IG sulla prova: riusate 56.000 M, non riusate 0.000 M.
+36952/L20_4_B/F2 IG on the proof: reused 56.000 M, not reused 0.000 M.
 36952/L20_4_B/F2 ritardo alternative_x: n=7, mediana 12.388 s, p95 12.513 s, max 12.513 s.
 36952/L20_4_B/F2 ritardo anticipo_scartato: n=6, mediana 12.897 s, p95 13.364 s, max 13.364 s.
-36952/P14_0W/B1 IG sulla prova: riusate 151.000 M, non riusate 0.000 M.
+36952/P14_0W/B1 IG on the proof: reused 151.000 M, not reused 0.000 M.
 36952/P14_0W/B1 ritardo alternative_x: n=7, mediana 13.217 s, p95 31.696 s, max 31.696 s.
 36952/P14_0W/B1 ritardo anticipo_scartato: n=61, mediana 103.636 s, p95 408.561 s, max 426.968 s.
-36952/P14_0W/B2 IG sulla prova: riusate 151.000 M, non riusate 0.000 M.
+36952/P14_0W/B2 IG on the proof: reused 151.000 M, not reused 0.000 M.
 36952/P14_0W/B2 ritardo alternative_x: n=7, mediana 12.743 s, p95 30.780 s, max 30.780 s.
 36952/P14_0W/B2 ritardo anticipo_scartato: n=61, mediana 96.323 s, p95 411.691 s, max 430.617 s.
-36952/P14_0W/F1 IG sulla prova: riusate 151.000 M, non riusate 0.000 M.
+36952/P14_0W/F1 IG on the proof: reused 151.000 M, not reused 0.000 M.
 36952/P14_0W/F1 ritardo alternative_x: n=5, mediana 12.086 s, p95 30.560 s, max 30.560 s.
 36952/P14_0W/F1 ritardo anticipo_scartato: n=12, mediana 0.076 s, p95 1.033 s, max 1.033 s.
-36952/P14_0W/F2 IG sulla prova: riusate 151.000 M, non riusate 0.000 M.
+36952/P14_0W/F2 IG on the proof: reused 151.000 M, not reused 0.000 M.
 36952/P14_0W/F2 ritardo alternative_x: n=5, mediana 13.095 s, p95 31.249 s, max 31.249 s.
 36952/P14_0W/F2 ritardo anticipo_scartato: n=12, mediana 0.138 s, p95 0.918 s, max 0.918 s.
-36952/P16_0W/B1 IG sulla prova: riusate 92.000 M, non riusate 0.000 M.
+36952/P16_0W/B1 IG on the proof: reused 92.000 M, not reused 0.000 M.
 36952/P16_0W/B1 ritardo alternative_x: n=3, mediana 11.227 s, p95 24.407 s, max 24.407 s.
 36952/P16_0W/B1 ritardo anticipo_scartato: n=23, mediana 78.631 s, p95 156.223 s, max 156.486 s.
-36952/P16_0W/B2 IG sulla prova: riusate 92.000 M, non riusate 0.000 M.
+36952/P16_0W/B2 IG on the proof: reused 92.000 M, not reused 0.000 M.
 36952/P16_0W/B2 ritardo alternative_x: n=3, mediana 11.367 s, p95 25.793 s, max 25.793 s.
 36952/P16_0W/B2 ritardo anticipo_scartato: n=23, mediana 79.034 s, p95 154.820 s, max 155.061 s.
-36952/P16_0W/F1 IG sulla prova: riusate 92.000 M, non riusate 0.000 M.
+36952/P16_0W/F1 IG on the proof: reused 92.000 M, not reused 0.000 M.
 36952/P16_0W/F1 ritardo alternative_x: n=3, mediana 10.511 s, p95 25.551 s, max 25.551 s.
 36952/P16_0W/F1 ritardo anticipo_scartato: n=6, mediana 0.130 s, p95 0.371 s, max 0.371 s.
-36952/P16_0W/F2 IG sulla prova: riusate 92.000 M, non riusate 0.000 M.
+36952/P16_0W/F2 IG on the proof: reused 92.000 M, not reused 0.000 M.
 36952/P16_0W/F2 ritardo alternative_x: n=3, mediana 10.781 s, p95 25.191 s, max 25.191 s.
 36952/P16_0W/F2 ritardo anticipo_scartato: n=6, mediana 0.157 s, p95 0.376 s, max 0.376 s.
-36952/P16_1B/B1 IG sulla prova: riusate 60.000 M, non riusate 0.000 M.
+36952/P16_1B/B1 IG on the proof: reused 60.000 M, not reused 0.000 M.
 36952/P16_1B/B1 ritardo alternative_x: n=5, mediana 3.739 s, p95 57.787 s, max 57.787 s.
 36952/P16_1B/B1 ritardo anticipo_scartato: n=19, mediana 13.451 s, p95 107.806 s, max 107.806 s.
 36952/P16_1B/B1 ritardo prova_finale: n=1, mediana 4.602 s, p95 4.602 s, max 4.602 s.
-36952/P16_1B/B2 IG sulla prova: riusate 60.000 M, non riusate 0.000 M.
+36952/P16_1B/B2 IG on the proof: reused 60.000 M, not reused 0.000 M.
 36952/P16_1B/B2 ritardo alternative_x: n=5, mediana 3.193 s, p95 55.874 s, max 55.874 s.
 36952/P16_1B/B2 ritardo anticipo_scartato: n=19, mediana 15.636 s, p95 111.310 s, max 111.310 s.
 36952/P16_1B/B2 ritardo prova_finale: n=1, mediana 4.051 s, p95 4.051 s, max 4.051 s.
-36952/P16_1B/F1 IG sulla prova: riusate 60.000 M, non riusate 0.000 M.
+36952/P16_1B/F1 IG on the proof: reused 60.000 M, not reused 0.000 M.
 36952/P16_1B/F1 ritardo alternative_x: n=5, mediana 3.162 s, p95 54.737 s, max 54.737 s.
 36952/P16_1B/F1 ritardo anticipo_scartato: n=6, mediana 5.360 s, p95 12.996 s, max 12.996 s.
 36952/P16_1B/F1 ritardo prova_finale: n=1, mediana 5.930 s, p95 5.930 s, max 5.930 s.
-36952/P16_1B/F2 IG sulla prova: riusate 60.000 M, non riusate 0.000 M.
+36952/P16_1B/F2 IG on the proof: reused 60.000 M, not reused 0.000 M.
 36952/P16_1B/F2 ritardo alternative_x: n=5, mediana 5.133 s, p95 53.757 s, max 53.757 s.
 36952/P16_1B/F2 ritardo anticipo_scartato: n=5, mediana 0.184 s, p95 13.005 s, max 13.005 s.
 36952/P16_1B/F2 ritardo prova_finale: n=1, mediana 3.924 s, p95 3.924 s, max 3.924 s.
-36952/P18_0W/B1 IG sulla prova: riusate 30.000 M, non riusate 0.000 M.
+36952/P18_0W/B1 IG on the proof: reused 30.000 M, not reused 0.000 M.
 36952/P18_0W/B1 ritardo anticipo_scartato: n=20, mediana 19.502 s, p95 32.421 s, max 33.355 s.
-36952/P18_0W/B2 IG sulla prova: riusate 30.000 M, non riusate 0.000 M.
+36952/P18_0W/B2 IG on the proof: reused 30.000 M, not reused 0.000 M.
 36952/P18_0W/B2 ritardo anticipo_scartato: n=26, mediana 18.120 s, p95 35.348 s, max 36.346 s.
-36952/P18_0W/F1 IG sulla prova: riusate 30.000 M, non riusate 0.000 M.
+36952/P18_0W/F1 IG on the proof: reused 30.000 M, not reused 0.000 M.
 36952/P18_0W/F1 ritardo anticipo_scartato: n=23, mediana 17.410 s, p95 31.200 s, max 31.352 s.
-36952/P18_0W/F2 IG sulla prova: riusate 30.000 M, non riusate 0.000 M.
+36952/P18_0W/F2 IG on the proof: reused 30.000 M, not reused 0.000 M.
 36952/P18_0W/F2 ritardo anticipo_scartato: n=23, mediana 14.048 s, p95 31.481 s, max 31.645 s.
-36952/P18_4W/B1 IG sulla prova: riusate 75.000 M, non riusate 0.000 M.
+36952/P18_4W/B1 IG on the proof: reused 75.000 M, not reused 0.000 M.
 36952/P18_4W/B1 ritardo alternative_x: n=5, mediana 1.481 s, p95 1.637 s, max 1.637 s.
 36952/P18_4W/B1 ritardo anticipo_scartato: n=53, mediana 19.439 s, p95 132.905 s, max 157.588 s.
 36952/P18_4W/B1 ritardo prova_finale: n=1, mediana 1.052 s, p95 1.052 s, max 1.052 s.
-36952/P18_4W/B2 IG sulla prova: riusate 75.000 M, non riusate 0.000 M.
+36952/P18_4W/B2 IG on the proof: reused 75.000 M, not reused 0.000 M.
 36952/P18_4W/B2 ritardo alternative_x: n=5, mediana 1.478 s, p95 1.561 s, max 1.561 s.
 36952/P18_4W/B2 ritardo anticipo_scartato: n=53, mediana 20.541 s, p95 129.494 s, max 154.592 s.
 36952/P18_4W/B2 ritardo prova_finale: n=1, mediana 1.038 s, p95 1.038 s, max 1.038 s.
-36952/P18_4W/F1 IG sulla prova: riusate 75.000 M, non riusate 0.000 M.
+36952/P18_4W/F1 IG on the proof: reused 75.000 M, not reused 0.000 M.
 36952/P18_4W/F1 ritardo alternative_x: n=7, mediana 1.550 s, p95 6.376 s, max 6.376 s.
 36952/P18_4W/F1 ritardo anticipo_scartato: n=15, mediana 0.306 s, p95 20.552 s, max 20.552 s.
 36952/P18_4W/F1 ritardo prova_finale: n=1, mediana 1.068 s, p95 1.068 s, max 1.068 s.
-36952/P18_4W/F2 IG sulla prova: riusate 75.000 M, non riusate 0.000 M.
+36952/P18_4W/F2 IG on the proof: reused 75.000 M, not reused 0.000 M.
 36952/P18_4W/F2 ritardo alternative_x: n=5, mediana 1.531 s, p95 1.580 s, max 1.580 s.
 36952/P18_4W/F2 ritardo anticipo_scartato: n=16, mediana 0.445 s, p95 29.642 s, max 29.642 s.
 36952/P18_4W/F2 ritardo prova_finale: n=1, mediana 1.080 s, p95 1.080 s, max 1.080 s.

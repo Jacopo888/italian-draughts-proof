@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Local, database-free checks of docs/BLOCCO_DEL_GESTORE.md (WSL, nice -n 19):
+# Local, database-free checks of docs/worklog/MANAGER_STALL.md (WSL, nice -n 19):
 #   blocco_locale.sh <onde|leggero|anticipo|spreco> <test> [...]
 # Same modes as quick_review.sh, with the build folders ~/dama-build/blocco-*.
 set -euo pipefail

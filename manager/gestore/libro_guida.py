@@ -1,4 +1,4 @@
-"""Book hints as untrusted guidance of the manager (docs/LIBRO_COME_GUIDA.md).  Off by default.
+"""Book hints as untrusted guidance of the manager (docs/worklog/BOOK_AS_GUIDE.md).  Off by default.
 
 `crea --libro <file>` copies a hint file (tools/libro/libro.py suggerimenti) into the state
 folder as libro.txt; CONFIG (version 5) names it by content.  For the goal G_X a node found in
@@ -190,7 +190,7 @@ class Guida:
         return [c for _, c in sorted(enumerate(figli), key=chiave)]
 
     def semina(self, ist, G, righe, foglie, livelli, max_nodi, classifica):
-        """docs/LIBRO_COME_GUIDA.md (seme): NODO lines along book lines below `foglie`."""
+        """docs/worklog/BOOK_AS_GUIDE.md (seme): NODO lines along book lines below `foglie`."""
         espansi = {gen for _, (c, gen) in righe if gen != "-"}
         fronte = [n for n in foglie if n in self.valori]
         for _ in range(livelli):

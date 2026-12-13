@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""docs/CAMPAGNA.md 21: the parallel second stage with a FAKE parallel worker (same files; the real
+"""docs/CAMPAIGN.md 21: the parallel second stage with a FAKE parallel worker (same files; the real
 serial worker inside for the closures), the real checker and the real manager.  No database."""
 import json
 import os
@@ -75,7 +75,7 @@ class Parallelo(Base):
         avvii = sorted(t for u, ev, t, _ in lg if ev == "avvio")
         uscite = sorted(t for u, ev, t, _ in lg if ev == "uscita")
         # one lane (2 + 2 cores > 3 - 1): the 2nd job waits for the 1st PROCESS to exit, not only for its
-        # esito.txt (the process still holds its memory: hard cap, docs/CAMPAGNA.md 21.5)
+        # esito.txt (the process still holds its memory: hard cap, docs/CAMPAIGN.md 21.5)
         self.assertGreaterEqual(avvii[1], uscite[0])
         rc, out = self.componi()
         self.assertIn("verifica VALIDO", out)
@@ -139,7 +139,7 @@ class Parallelo(Base):
         self.assertIn("GUARDIA", open(os.path.join(self.st, "lanci.log")).read())
 
     def test_corsie_per_socket(self):
-        """docs/CAMPAGNA.md 21.6: physical cores only, balanced over sockets; one lane per socket."""
+        """docs/CAMPAIGN.md 21.6: physical cores only, balanced over sockets; one lane per socket."""
         from libcampagna import affinita
         topo = {}
         for s_ in (0, 1):                      # 2 sockets x 28 cores x 2 threads, Linux numbering
@@ -196,7 +196,7 @@ class Parallelo(Base):
             os.remove(self.piano + ".conto")
 
     def test_soglia_due_corsie_insieme(self):
-        """docs/CAMPAGNA.md 23 (Bianco 37211): with the threshold rule the parallel jobs ran one at a
+        """docs/CAMPAIGN.md 23 (Bianco 37211): with the threshold rule the parallel jobs ran one at a
         time.  6 exits under 6 different X parents, 2 lanes: now 2 jobs alive together, never more."""
         g = ["GRAFO 1", "nodo r W -> a", "nodo a B -> %s" % " ".join("b%d" % i for i in range(6))]
         for i in range(6):
@@ -229,7 +229,7 @@ class Parallelo(Base):
             picco = max(picco, vivi)
         self.assertEqual(picco, 2, ev)
 
-    # ------------------------------------------------------------ the helper job (docs/CAMPAGNA.md 26)
+    # ------------------------------------------------------------ the helper job (docs/CAMPAIGN.md 26)
 
     def _sei_padri(self, piano):
         """6 exits under 6 different X parents (6 units), threshold rule; guide and helper 1 lane each."""
@@ -305,7 +305,7 @@ class Parallelo(Base):
         return st
 
     def test_aiutante_sullo_stesso_nodo(self):
-        """docs/CAMPAGNA.md 26: guide + helper: no exit run twice, never more than the admitted live
+        """docs/CAMPAIGN.md 26: guide + helper: no exit run twice, never more than the admitted live
         workers per job, the helper's results collected by the guide (the only ledger writer), the helper
         ends at the guide's end mark."""
         self._sei_padri({"*": ["lento"]})
@@ -368,7 +368,7 @@ class Parallelo(Base):
                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
 
     def test_verdetto_solo_se_il_verificatore_lo_da(self):
-        """docs/CAMPAGNA.md 25: killed, usage error, internal error, empty output = no verdict."""
+        """docs/CAMPAIGN.md 25: killed, usage error, internal error, empty output = no verdict."""
         from libcampagna.esegui import verdetto
         self.assertEqual(verdetto(0, ["VALIDO", "PREMESSA x"]), "VALIDO")
         self.assertEqual(verdetto(1, ["NON_VALIDO E_FOGLIA_FALSA c n"]), "NON_VALIDO")

@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Command line of the Kingsrow book reader (UNTRUSTED tool, docs/FORMATO_LIBRO.md,
-docs/LIBRO_COME_GUIDA.md).  Python 3, standard library only.
+"""Command line of the Kingsrow book reader (UNTRUSTED tool, docs/worklog/BOOK_FORMAT.md,
+docs/worklog/BOOK_AS_GUIDE.md).  Python 3, standard library only.
 
   libro.py controlla [--libro F]
       structural checks and counts (no move generator needed)
   libro.py grafo --verify EXE --uscita F.tsv [--libro F]
       every book position with its legal successors (from `EXE batch`, the interface
-      of docs/INTERFACCIA_CLI.md) and the indices of those that are in the book;
+      of docs/MOVE_GENERATOR_CLI.md) and the indices of those that are in the book;
       also the distance in plies from the start along book moves.  Columns:
       idx fen valore mossa mossa2 pezzi ply n_successori figli(idx,...|-)
   libro.py campione --grafo F.tsv --seme S --uscita L.txt [--pezzi 12,14,16,18] [--per-classe N]
                [--budget B] [--secondi S] [--tabella M] [--figli N]
-      the reliability sample (docs/LIBRO_COME_GUIDA.md, part 2): book positions without
+      the reliability sample (docs/worklog/BOOK_AS_GUIDE.md, part 2): book positions without
       kings stratified by piece count and score class, both goals, in the list format of
       solver/lab2/banco.py; with --figli N also N parents per rung with their best book
       child and a random non-book child (goal: the side to move at the parent)
@@ -19,11 +19,11 @@ docs/LIBRO_COME_GUIDA.md).  Python 3, standard library only.
       targets on book lines (positions with many book descendants)
   libro.py suggerimenti --grafo F.tsv --radici T.txt --uscita H.txt [--max N]
       the hint file: the book positions reachable along book moves from the roots
-      (format in docs/LIBRO_COME_GUIDA.md, section "file dei suggerimenti")
+      (format in docs/worklog/BOOK_AS_GUIDE.md, section "file dei suggerimenti")
   libro.py uscite --grafo F.tsv --uscita U.tsv
       every exit of the proof skeleton of each goal (A: opponent reply outside the book, the
       position after it; B: X without a book move) and the in-book siblings (C, controls), with
-      piece count, ply, parent's score, the reply, cheap features (docs/USCITE_DAL_LIBRO.md)
+      piece count, ply, parent's score, the reply, cheap features (docs/worklog/BOOK_EXITS.md)
   libro.py campione-uscite --popolazione U.tsv --seme S --uscita L.txt [--per-strato 40]
       the stratified sample (goal x piece stratum x tipo) in the list format of banco.py, and
       L.txt.strati.tsv with the population of every stratum
@@ -96,7 +96,7 @@ def cmd_controlla(a):
 
 
 def successori(verify, fens):
-    """Lists of successor FENs, through `verify batch` (docs/INTERFACCIA_CLI.md)."""
+    """Lists of successor FENs, through `verify batch` (docs/MOVE_GENERATOR_CLI.md)."""
     p = subprocess.Popen([verify, "batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                          text=True, bufsize=1 << 20)
     import threading
@@ -360,7 +360,7 @@ NON_BALLOTTAGGIO = 10 ** 5   # difficulty of a 3-ply position outside Gilbert's 
 
 
 def cmd_aperture(a):
-    """docs/LIBRO_COME_GUIDA.md: the 3-ply positions each goal's proof needs, under the book's
+    """docs/worklog/BOOK_AS_GUIDE.md: the 3-ply positions each goal's proof needs, under the book's
     choices (best score for the proving side) and under Gilbert's difficulty as a prior."""
     g = Grafo(a.grafo)
     ball = leggi_gilbert(a.gilbert)
@@ -427,7 +427,7 @@ def cmd_aperture(a):
 
 
 def cmd_esaurimento(a):
-    """docs/LIBRO_COME_GUIDA.md: where the book runs out."""
+    """docs/worklog/BOOK_AS_GUIDE.md: where the book runs out."""
     g = Grafo(a.grafo)
     r = g.indice[INIZIO]
     foglie = [i for i in range(len(g.fen)) if not g.figli[i] and g.ply[i] >= 0]
@@ -472,7 +472,7 @@ def cmd_esaurimento(a):
 
 
 def scheletro(g, x):
-    """Proof skeleton of goal x (docs/LIBRO_COME_GUIDA.md 3.1), the same visit as `esaurimento`:
+    """Proof skeleton of goal x (docs/worklog/BOOK_AS_GUIDE.md 3.1), the same visit as `esaurimento`:
     (visited book positions, X nodes without a book move, opponent nodes) in visit order."""
     segno = 1 if x == "B" else -1
     r = g.indice[INIZIO]
@@ -533,7 +533,7 @@ COLONNE_USCITE = ("goal tipo fen pezzi ply molteplicita val_padre val_pos mossa 
 
 
 def cmd_uscite(a):
-    """docs/USCITE_DAL_LIBRO.md: every exit of the proof skeleton of each goal, plus the
+    """docs/worklog/BOOK_EXITS.md: every exit of the proof skeleton of each goal, plus the
     in-book skeleton positions that are siblings of an exit (the control population).
     tipo A = opponent reply outside the book (the position after it, X to move);
     tipo B = X to move without a book move (the book leaf itself);

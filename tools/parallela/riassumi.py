@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Table of the slow-exit measurement (docs/FASCICOLO_RICERCA_PARALLELA.md, section 7).
+"""Table of the slow-exit measurement (docs/worklog/PARALLEL_SEARCH_BRIEF.md, section 7).
 
     python3 -I -B tools/parallela/riassumi.py DIR [DIR ...] [--md OUT.md] [--tsv OUT.tsv] [--json OUT.json]
 

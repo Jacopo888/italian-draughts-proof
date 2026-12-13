@@ -1,4 +1,4 @@
-# Step 1 (docs/GARA_MOSSE_X.md): each root move of X alone, 6 G expansion cap, 48 GiB table and archive.
+# Step 1 (docs/worklog/X_MOVE_RACE.md): each root move of X alone, 6 G expansion cap, 48 GiB table and archive.
 # Runs are interleaved by repetition (first repetition of every row, then the second, ...).
 f178_10-14 178 10-14 3
 f178_11-14 178 11-14 3

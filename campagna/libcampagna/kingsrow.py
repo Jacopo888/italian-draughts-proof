@@ -1,4 +1,4 @@
-"""docs/CAMPAGNA.md 31: the environment of a parallel attempt (replacement lever, Kingsrow's choice of X's moves).
+"""docs/CAMPAIGN.md 31: the environment of a parallel attempt (replacement lever, Kingsrow's choice of X's moves).
 
 CONFIG rimpiazzo2p 1: every parallel attempt gets DAMA_SATURA_RIMPIAZZO=1.  CONFIG kr_tentativo K > 0: attempt k >= K
 of an exit (an exit that did not close at its earlier attempts: "hard") gets Kingsrow's order of X's moves:
@@ -11,13 +11,13 @@ of an exit (an exit that did not close at its earlier attempts: "hard") gets Kin
   played out; each reply of the opponent's first real choice followed through its forced moves to an X position
   with two or more moves; the reply whose X position is worst for X by Kingsrow): Kingsrow scores the children of
   every candidate X node -> <id>.livello2-n<n>, one node per root move ("node <X node> <root move>" then its moves),
-  exactly the placement of tools/gara/livello2.py (opus/gara-satura a6eae39, docs/GARA_MOSSE_X.md 5b);
+  exactly the placement of tools/gara/livello2.py (opus/gara-satura a6eae39, docs/worklog/X_MOVE_RACE.md 5b);
 - both rounds run on the lane the attempt is about to use, one engine per core, BEFORE the team starts: the time
   is logged and never taken from the attempt's cap (--max-secondi is the worker's own clock);
 - every file is computed ONCE per exit in <state>/kingsrow/ and reused by later attempts (guide or helper);
 - the worker runs with DAMA_GARA_DIVISA=1 DAMA_GARA_KR=n DAMA_GARA_MORBIDE DAMA_GARA_RIESAME DAMA_GARA_ELENCO
   (n = min(first value of kr_linee, number of root moves)) and, with level 2, DAMA_GARA_LIVELLO2;
-- kr_salta s > 0 (docs/CAMPAGNA.md 41, per size): the worker's list is <id>.lista-s<s>, Kingsrow's order with its first s
+- kr_salta s > 0 (docs/CAMPAIGN.md 41, per size): the worker's list is <id>.lista-s<s>, Kingsrow's order with its first s
   moves moved to the end (the leader takes move s+1; a skipped move can still get a line once a listed one ends, and is
   open to the leader once its move is refuted), and level 2 is <id>.livello2-n<n>-s<s>, under the moves searched; both
   derived from <id>.lista (no new root round).  s is reduced so that the attempt keeps its n lines.
@@ -53,7 +53,7 @@ def nome(u):
 
 
 def livello(cfg, j=None):
-    """docs/CAMPAGNA.md 38: Kingsrow's depth for an attempt of size j (1-based, as core2p / soglie): kr_livelli is one value
+    """docs/CAMPAIGN.md 38: Kingsrow's depth for an attempt of size j (1-based, as core2p / soglie): kr_livelli is one value
     per size ("-" or 0 = no Kingsrow at that size, 1 = root only, 2 = root and second level) or one value for every size;
     the last value holds beyond the list.  Without j (old callers): the first value."""
     v = [x.strip() for x in str(cfg.get("kr_livelli", "1")).split(",") if x.strip()] or ["1"]
@@ -62,14 +62,14 @@ def livello(cfg, j=None):
 
 
 def salto(cfg, j=None):
-    """docs/CAMPAGNA.md 41: Kingsrow's first root moves an attempt of size j leaves aside (kr_salta, per size as
+    """docs/CAMPAIGN.md 41: Kingsrow's first root moves an attempt of size j leaves aside (kr_salta, per size as
     kr_livelli; default 0)."""
     v = [x.strip() for x in str(cfg.get("kr_salta", "0")).split(",") if x.strip()] or ["0"]
     return int(v[min(j or 1, len(v)) - 1])
 
 
 def traccia(cfg, j=None):
-    """docs/CAMPAGNA.md 42: whether a Kingsrow attempt of size j writes the worker's root trace (kr_traccia, per size as
+    """docs/CAMPAIGN.md 42: whether a Kingsrow attempt of size j writes the worker's root trace (kr_traccia, per size as
     kr_livelli; default 0)."""
     v = [x.strip() for x in str(cfg.get("kr_traccia", "0")).split(",") if x.strip()] or ["0"]
     return v[min(j or 1, len(v)) - 1] == "1"
@@ -216,7 +216,7 @@ def scegli_livello2(x, candidati, punti):
 
 
 def liste(cartella, u, cfg, comando, cpus=None, fermo=None):
-    """docs/CAMPAGNA.md 31.  (root list path or None, level-2 file path or None, note).  Round 1: Kingsrow on the
+    """docs/CAMPAIGN.md 31.  (root list path or None, level-2 file path or None, note).  Round 1: Kingsrow on the
     root's children -> <id>.lista.  Round 2 (kr_livelli 2): Kingsrow on the children of the candidate X nodes under
     the first n root moves -> <id>.livello2-n<n> (one node per root move, the format of DAMA_GARA_LIVELLO2).  Each
     file is computed once per exit and reused by every later attempt; a failed round is tried again next time.
@@ -243,7 +243,7 @@ def liste(cartella, u, cfg, comando, cpus=None, fermo=None):
     ordine = [r.strip() for r in open(lista) if r.strip() and not r.startswith("#")]
     s = salto_effettivo(cfg, len(ordine))
     if s:
-        # docs/CAMPAGNA.md 41: Kingsrow's first s moves to the end; <id>.lista itself is never rewritten
+        # docs/CAMPAIGN.md 41: Kingsrow's first s moves to the end; <id>.lista itself is never rewritten
         ordine = ordine[s:] + ordine[:s]
         lista = base + ".lista-s%d" % s
         testo = ("\n".join(["# %s: root moves by Kingsrow, the first %d moved to the end (kr_salta)" % (u, s)] + ordine)
@@ -284,7 +284,7 @@ def _base(u):
 
 
 def da_preparare(camp, u, k, core, j=None):
-    """docs/CAMPAGNA.md 33: True when attempt k (size j) of u is a Kingsrow attempt whose lists are not on disk yet (and
+    """docs/CAMPAIGN.md 33: True when attempt k (size j) of u is a Kingsrow attempt whose lists are not on disk yet (and
     a Kingsrow command exists): the stage then prepares them in the background on the attempt's lane.  Only the rounds
     of that size's depth (docs 38: depth 1 never computes the second level)."""
     cfg = per_taglia(camp.cfg, j)
@@ -323,16 +323,16 @@ def prepara(camp, u, cpus, j=None):
 def ambiente(camp, u, k, core, cpus=None, calcola=True, motivo=None, j=None, uscita=None):
     """({variable: value} for the worker of attempt k of exit u, one-line note for lanci.log or None).
     `cpus`: the lane the attempt will use (Kingsrow runs there before the team starts).  calcola=False: the lists
-    were prepared in the background (docs/CAMPAGNA.md 33); Kingsrow is not called again here, and `motivo` is the
-    reason a failed preparation gave.  j: the attempt's size (docs/CAMPAGNA.md 38: Kingsrow's depth per size).
+    were prepared in the background (docs/CAMPAIGN.md 33); Kingsrow is not called again here, and `motivo` is the
+    reason a failed preparation gave.  j: the attempt's size (docs/CAMPAIGN.md 38: Kingsrow's depth per size).
     uscita: the worker's --uscita folder; with kr_traccia 1 at size j a Kingsrow attempt writes its root trace there
-    (docs/CAMPAGNA.md 42)."""
+    (docs/CAMPAIGN.md 42)."""
     cfg = per_taglia(camp.cfg, j)
     env = {}
     if int(cfg.get("rimpiazzo2p", 0)):
         env["DAMA_SATURA_RIMPIAZZO"] = "1"
     if int(cfg.get("cancello2p", 0)):
-        env["DAMA_TT_BUCKET_GATE"] = "1"            # docs/CAMPAGNA.md 39
+        env["DAMA_TT_BUCKET_GATE"] = "1"            # docs/CAMPAIGN.md 39
     kt = int(cfg.get("kr_tentativo", 0))
     if not kt or k < kt or not livello(cfg):
         return env, None
@@ -378,7 +378,7 @@ def ambiente(camp, u, k, core, cpus=None, calcola=True, motivo=None, j=None, usc
             env["DAMA_GARA_LIVELLO2"] = l2
         nota += "; secondo livello: %d nodi di X" % nodi
     if traccia(cfg) and uscita:
-        # docs/CAMPAGNA.md 42: the worker's root trace, inside the attempt's own folder
+        # docs/CAMPAIGN.md 42: the worker's root trace, inside the attempt's own folder
         passo = float(cfg.get("kr_traccia_passo", 10.0))
         env.update(DAMA_GARA_TRACCIA=os.path.join(uscita, "traccia_gara.tsv"), DAMA_GARA_PASSO="%g" % passo)
         nota += "; traccia ogni %g s" % passo

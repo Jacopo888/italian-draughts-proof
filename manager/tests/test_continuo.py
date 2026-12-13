@@ -1,4 +1,4 @@
-"""The continuous proof-number manager (docs/GESTORE_PER_IL_PILOTA.md).
+"""The continuous proof-number manager (docs/worklog/MANAGER_FOR_THE_PILOT.md).
 
 The whole suite also runs with DAMA_GESTORE_CREA="--politica pn ..." (oracle,
 real positions, injected faults, invariants M2-M6, kill/restart with byte-equal

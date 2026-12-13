@@ -16,7 +16,7 @@ Italian draughts weak solution: verifier image (no database, no certificates ins
 Volumes (mount read-only with :ro; mount only what the command needs):
   /data/white    the folder "white" of the certificates (2,098 files, 134.8 GB)
   /data/black    the folder "black" of the certificates (3,913 files, 269.1 GB)
-  /data/db       the endgame database folder (192 files of Ed Gilbert's Kingsrow Italian WLD db, ~118 GB)
+  /data/db       the endgame database folder (192 files of Ed Gilbert's Kingsrow Italian WLD db, ~127 GB)
   /data/db28     optional: a folder with only the 90 files of 2-8 pieces (for the db28 cases of the example)
   /data/quick    a folder of downloaded certificate files, for "quick"
   /work          logs are written here (current folder of the commands); mount a folder to keep them

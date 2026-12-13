@@ -1,4 +1,4 @@
-// closure.cpp - CHIUSURA (RISOLUTORE 4.3.2): explicit graph of the explored,
+// closure.cpp - CHIUSURA (SOLVER 4.3.2): explicit graph of the explored,
 // unresolved part; greatest fixed point (NON_PERDE), least fixed point with
 // ranks (PERDE), least fixed point with hints (INDIZIO); forced expansions.
 #include "search.hpp"

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# docs/CAMPAGNA.md 36: PHASE A of the Black campaign on one node: stage 1 only (`esegui --fase 1`) on that node's shard
+# docs/CAMPAIGN.md 36: PHASE A of the Black campaign on one node: stage 1 only (`esegui --fase 1`) on that node's shard
 # state, CONFIG budget1 2e8 and processi1 24, in ONE big-memory job (scripts/cluster/sol_grande.sh, up to 440 GB) with
 # nothing else of ours on the node; no helper.  At 2e8 a single job peaks at ~17 GB (table and archive capped): 24 x 17 =
 # 408 GB in the worst case, which a 200 GB job does not hold (§34.4).

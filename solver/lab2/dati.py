@@ -1,4 +1,4 @@
-"""Laboratory 2 (docs/LABORATORIO_2_STIME_IMPARATE.md): reading the training rows.
+"""Laboratory 2 (docs/worklog/LAB_2_LEARNED_ESTIMATES.md): reading the training rows.
 
 A dump (`dama_solver risolvi ... --lab2-dump <file>`) is one text header line followed by
 fixed 88-byte little-endian rows (solver/src/search.cpp, Session::lab2_dump):

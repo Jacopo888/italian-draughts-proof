@@ -1,4 +1,4 @@
-"""docs/CAMPAGNA.md 28: `aperte.tsv`, the attempts of the parallel stage that did not close, for the study
+"""docs/CAMPAIGN.md 28: `aperte.tsv`, the attempts of the parallel stage that did not close, for the study
 of WHY an exit does not close in 15 or 30 minutes.  Rewritten by the guide after every parallel outcome
 (atomically; read-only for everybody else).  One line per attempt that ended without a proof, for every
 exit that had one (closed later or not, in the current skeleton or not).  Nothing here is deleted: the

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""docs/CAMPAGNA.md 16: the owner's threshold fallback.  No database: abstract graphs, the REAL worker
+"""docs/CAMPAIGN.md 16: the owner's threshold fallback.  No database: abstract graphs, the REAL worker
 and checker, the real manager for a closure, a fake manager that never closes for the thresholds,
 the fake reconstructor of test_campagna (same DP, moves in candidate order = "book score").
 
@@ -226,7 +226,7 @@ class Soglia(Base):
         self.assertIn("verifica VALIDO", self.componi()[1])
 
     def test_tetto_letto_dal_gestore_finto(self):
-        """docs/CAMPAGNA.md 18.3: the campaign writes the cap file next to the manager state and passes
+        """docs/CAMPAIGN.md 18.3: the campaign writes the cap file next to the manager state and passes
         --tetto; a (fake) manager that reads it sees the first value and a change during the run."""
         import json
         from libcampagna import tetto as TT
@@ -320,7 +320,7 @@ class Unita(unittest.TestCase):
         self.assertEqual(SO.prossima(st, cfg, "p", "u"), (3, 0))
 
     def test_terminazione_conta_i_passi(self):
-        """The bound of docs/CAMPAGNA.md 16.2: each step moves one record forward in (round, index)."""
+        """The bound of docs/CAMPAIGN.md 16.2: each step moves one record forward in (round, index)."""
         cfg = dict(config.PREDEFINITI, soglia0=20.0, giri=4)
         mosse = "m0;m1;m2"
         righe = [["MOSSE", "p", "3", mosse], ["PROVA", "p", "0", "0", "20"]]

@@ -1,6 +1,6 @@
 #!/bin/bash
-# Tests of tools/foglie_db (docs/FOGLIE_9_10.md 2.3). Uso:
-#   tools/foglie_db/prove/prove.sh <build> [<cartella del database 2-8>]
+# Tests of tools/foglie_db (docs/LEAVES_9_10.md 2.3). Usage:
+#   tools/foglie_db/prove/prove.sh <build> [<folder of the 2-8 database>]
 # <build>: the build folder of tools/foglie_db (with foglie_db and verify/dama_verify).
 # Without the database only the tests on fake tables run.
 set -u
@@ -33,7 +33,7 @@ done < "$W/p/atteso.txt"
 if diff <(grep -v -e '^secondi' -e '^file_distinte' "$W/p/out/conta.txt") <(grep -v -e '^secondi' -e '^file_distinte' "$W/p/out1/conta.txt") > /dev/null &&
    cmp -s "$W/p/out/fette.tsv" "$W/p/out1/fette.tsv"; then ok "1 thread e fusione a due livelli: stesso risultato"; else ko "risultato diverso con 1 thread"; fi
 
-# 2. sostegno on fake tables (R2 of CERTIFICATI 8.3: W:W30:BK22, White to move loses).
+# 2. sostegno on fake tables (R2 of CERTIFICATE_SPEC 8.3: W:W30:BK22, White to move loses).
 printf 'TABELLA-FINTA 1\ncopertura 1\nW:W30:BK22 V\nfine\n' > "$W/bugia.txt"
 echo "W:W30:BK22" > "$W/r2.txt"
 "$T" sostegno --db finta "$W/bugia.txt" --obiettivo W --posizioni "$W/r2.txt" --uscita "$W/s1" --soglia 1 2> /dev/null

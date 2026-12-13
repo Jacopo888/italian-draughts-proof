@@ -1,4 +1,4 @@
-# docs/USCITE_DAL_LIBRO.md, single jobs (label uscite, SOL_FULLDB=1, SOL_HOST=cpu04, 28 cores):
+# docs/worklog/BOOK_EXITS.md, single jobs (label uscite, SOL_FULLDB=1, SOL_HOST=cpu04, 28 cores):
 # what does it cost to prove "X does not lose" at an exit of the book's proof skeleton, against an
 # in-book skeleton position with the same piece count?
 #   1. builds the checker and the solver of the working copy (Release);

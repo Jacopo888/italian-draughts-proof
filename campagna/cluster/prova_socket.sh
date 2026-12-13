@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# docs/CAMPAGNA.md 29: guide on socket 0 and helper on socket 1 (14 cores each), sizes 6 / 12 / 12 (the shape of 13 / 26 / 26),
+# docs/CAMPAIGN.md 29: guide on socket 0 and helper on socket 1 (14 cores each), sizes 6 / 12 / 12 (the shape of 13 / 26 / 26),
 # fan C028, the real worker, thresholds 0.5 / 1.5 min then an explicit CONFIG change to 0.5 / 1.5 / 20 min; layout read back
 # from the processes (disposizione.json); checked by the UNMODIFIED checker. ONE bounded job, NOT the campaign.
 # SOL_FULLDB=1 SOL_HOST=<empty node> scripts/cluster/sol_lungo.sh provasocket 28 120 200 #     campagna/cluster/prova_socket.sh solver manager core egdb egdb_raw verify ref corpus scripts docs tools campagna _libro_carico

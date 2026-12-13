@@ -1,4 +1,4 @@
-"""CPU sets of one campaign job on a node that it shares (docs/CAMPAGNA.md 21.6).
+"""CPU sets of one campaign job on a node that it shares (docs/CAMPAIGN.md 21.6).
 
 The PBS job sees all the CPUs of the node (112 threads, 56 physical cores, 2 sockets), so the guide
 keeps everything inside its own cores: physical cores only (one thread per core, never the twin), the
@@ -80,7 +80,7 @@ def permessi(pid):
 
 
 def insieme_socket(n, topo, socket, salta=0):
-    """docs/CAMPAGNA.md 29: n physical cores of ONE socket (the job owns that socket: guide on one, helper on
+    """docs/CAMPAIGN.md 29: n physical cores of ONE socket (the job owns that socket: guide on one, helper on
     the other, so they never share a socket and a team can take the whole socket)."""
     per = fisici(topo)
     if socket not in per:
@@ -92,7 +92,7 @@ def insieme_socket(n, topo, socket, salta=0):
 
 
 def corsie_per_taglia(cpus, cores, topo):
-    """docs/CAMPAGNA.md 29: lanes for EVERY team size, each lane inside one socket.
+    """docs/CAMPAIGN.md 29: lanes for EVERY team size, each lane inside one socket.
 
     Reserve for the background checks: one core per socket (the last one), two when the job holds a single
     socket.  For each size c in `cores` the remaining cores of each socket are cut in consecutive lanes of c
@@ -124,7 +124,7 @@ def corsie_per_taglia(cpus, cores, topo):
 
 
 def gemelli(cpus, topo):
-    """docs/CAMPAGNA.md 34 (CONFIG gemelli2p 1): the CPUs of `cpus` plus every other hardware thread of the same
+    """docs/CAMPAIGN.md 34 (CONFIG gemelli2p 1): the CPUs of `cpus` plus every other hardware thread of the same
     physical cores (the hyperthread twins), sorted."""
     nuclei = {topo[x] for x in cpus if x in topo}
     return sorted(set(cpus) | {c for c, t in topo.items() if t in nuclei})

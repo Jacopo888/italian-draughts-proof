@@ -1,4 +1,4 @@
-"""Book hints as untrusted guidance (docs/LIBRO_COME_GUIDA.md, solver/src/libro_guida.*).
+"""Book hints as untrusted guidance (docs/worklog/BOOK_AS_GUIDE.md, solver/src/libro_guida.*).
 
   B1  hint files: a good file is accepted; a wrong header, a missing `fine`, a FEN not in
       canonical form, a repeated position, an unknown line, text after `fine` and the

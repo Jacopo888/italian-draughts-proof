@@ -1,4 +1,4 @@
-"""How much work do the jobs of a target repeat? (docs/PUNTA_MOTORE.md, measurement)
+"""How much work do the jobs of a target repeat? (docs/worklog/ENGINE_DIAGNOSIS.md, measurement)
 
 The manager splits a target into jobs on the nodes two plies below the root; every job
 searches alone, with its own table and archive, and nothing a job proves below its root

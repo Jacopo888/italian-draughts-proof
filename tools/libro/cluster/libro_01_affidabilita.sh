@@ -1,4 +1,4 @@
-# docs/LIBRO_COME_GUIDA.md, part 2 (label libro, SOL_FULLDB=1, 16 cores): how reliable are the
+# docs/worklog/BOOK_AS_GUIDE.md, part 2 (label libro, SOL_FULLDB=1, 16 cores): how reliable are the
 # scores of the Kingsrow book where our system can settle the question?
 #   1. builds the checker and the solver of the working copy (Release);
 #   2. runs the list _libro_carico/affidabilita.txt (book positions of 12-18 pieces, both goals,

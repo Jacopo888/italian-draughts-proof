@@ -1,4 +1,4 @@
-"""Bench of laboratory 1 (docs/LABORATORIO_1_STIME_INIZIALI.md).
+"""Bench of laboratory 1 (docs/worklog/LAB_1_INITIAL_ESTIMATES.md).
 
 Runs the jobs of a list (tests/lab1_insieme.txt, or the realistic list of round
 3) for several variants, with up to --paralleli processes at the same time, each

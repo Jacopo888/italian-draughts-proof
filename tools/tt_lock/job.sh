@@ -1,5 +1,5 @@
 #!/bin/bash
-# PBS body for scripts/cluster/sol_job.sh, from docs/BLOCCO_TABELLA.md.
+# PBS body for scripts/cluster/sol_job.sh, from docs/worklog/TABLE_LOCK.md.
 set -euo pipefail
 : "${DAMA_EGDB_FULL:?full 2-10 DB required}"
 T=$SRC/tools/tt_lock

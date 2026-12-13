@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# docs/CAMPAGNA.md 29: long sizes on a whole socket (26 cores), CONFIG change of the White campaign; APPLICA=0
+# docs/CAMPAIGN.md 29: long sizes on a whole socket (26 cores), CONFIG change of the White campaign; APPLICA=0
 # (dry run on a copy).  Guide and helper stopped.
 #   SOL_FULLDB=1 SOL_HOST=cpu03 scripts/cluster/sol_job.sh configura 2 15 8 campagna/cluster/socket_bianco_secco.sh campagna
 APPLICA=0

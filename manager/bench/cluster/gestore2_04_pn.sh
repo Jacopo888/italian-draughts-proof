@@ -1,4 +1,4 @@
-# docs/GESTORE_PER_IL_PILOTA.md, job 4 (label gestore2): the continuous manager with its
+# docs/worklog/MANAGER_FOR_THE_PILOT.md, job 4 (label gestore2): the continuous manager with its
 # final code (convergence rule of 2.3) on l2 and x1 (minipilota_pilota_l2.txt): sequenza
 # fissa with the window 2P and 6P, sequenza libera, against the minimal manager.  Long jobs
 # (budget-max 32 B0).  Binaries of job 1 in $BUILD/bin.  Run with SOL_FULLDB=1.

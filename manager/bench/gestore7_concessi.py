@@ -1,4 +1,4 @@
-"""Media nel tempo dei core concessi (somma dei tetti) in una fase elastica, da tetti.tsv e risultato.json."""
+"""Average over time of the granted cores (sum of the caps) in an elastic phase, from tetti.tsv and risultato.json."""
 import json
 import sys
 from pathlib import Path

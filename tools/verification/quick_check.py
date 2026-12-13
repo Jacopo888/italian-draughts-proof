@@ -24,7 +24,7 @@ with their published names. For every file it checks:
 
 What a PASS means: the files you have are byte for byte the published ones, and they declare the claimed statement
 (rules, database, goal, root). What it does NOT mean: that the closure is a valid proof. Validity (every move legal,
-every reply of the opponent covered, every leaf agreeing with the database, no losing cycle) is established only by
+every reply of the opponent covered, every leaf agreeing with the database) is established only by
 running a checker on the whole closure with the database: VERIFICATION_GUIDE.md 3.4 (dama_verify) and 3.5 (sc5).
 
 --suggest [N] prints the two principals and the N smallest binary files of each side (default 3), with sizes, as a

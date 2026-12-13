@@ -1,4 +1,4 @@
-"""Tables of docs/GESTORE_PER_IL_PILOTA.md: the minimal manager against the
+"""Tables of docs/worklog/MANAGER_FOR_THE_PILOT.md: the minimal manager against the
 continuous proof-number manager, from the mini-pilot summaries.
 
     python3 -I -B confronto.py <dir of minipilota --uscita> [<dir> ...]
@@ -62,7 +62,7 @@ def riga(r):
 
 
 def riga_continuazione(r):
-    """docs/CONTINUAZIONE_DEI_LAVORI.md: expansions actually done, redone, sessions, memory."""
+    """docs/worklog/JOB_CONTINUATION.md: expansions actually done, redone, sessions, memory."""
     m = r["meta"]
     lav = r["lavori"]
     esp = lav["somma"]["espansioni"]

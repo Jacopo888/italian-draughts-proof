@@ -1,5 +1,5 @@
 # Opening the database, job 2 (label apri): builds of the new code and every
-# test (docs/APERTURA_DATABASE.md, "Prove"). Run with SOL_FULLDB=1.
+# test (docs/worklog/DATABASE_OPENING.md, "Prove"). Run with SOL_FULLDB=1.
 # Needs the baseline binaries of job 1 in $BUILD/bin (base-*).
 set -euo pipefail
 export HOME="$SCRATCH/home"; mkdir -p "$HOME" "$BUILD/bin"

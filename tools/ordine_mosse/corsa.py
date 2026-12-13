@@ -1,4 +1,4 @@
-"""Offline reconstruction of one closed manager run (docs/ORDINE_DELLE_MOSSE.md).
+"""Offline reconstruction of one closed manager run (docs/worklog/MOVE_ORDERING.md).
 
 Read only.  Input: a target folder written by manager/bench/minipilota.py
 (registro.log.gz with the final snapshot, traccia.tsv.gz, CONFIG, optional spreco.json).

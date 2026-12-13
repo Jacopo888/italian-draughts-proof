@@ -1,4 +1,4 @@
-// instance.hpp - abstract instance interface (RISOLUTORE 8.1, S16).
+// instance.hpp - abstract instance interface (SOLVER 8.1, S16).
 // The search, the closure, the extraction and the trivial solver see only this.
 #pragma once
 
@@ -14,7 +14,7 @@ namespace solver {
 
 enum class DbKind : std::uint8_t { Nessuno, Grafo, Kingsrow2, Finta };
 
-// Laboratory 2 (docs/LABORATORIO_2_STIME_IMPARATE.md): features of a position for the goal
+// Laboratory 2 (docs/worklog/LAB_2_LEARNED_ESTIMATES.md): features of a position for the goal
 // side X, all small integers computed from the bitboards. The indices are part of the model
 // file format (solver/lab2/): never renumber, only append (and raise LAB2_NF).
 enum Lab2Feature : int {
@@ -86,7 +86,7 @@ public:
         successors(k, children);
         return children.size();
     }
-    // Laboratory 1 (docs/LABORATORIO_1_STIME_INIZIALI.md): heuristic class of
+    // Laboratory 1 (docs/worklog/LAB_1_INITIAL_ESTIMATES.md): heuristic class of
     // k for the goal "`goal` does not lose", used ONLY to initialise numbers
     // (never a terminal, never a result): -2 the database says goal loses
     // (after forced captures), -1 goal behind in material, 0 even, +1 ahead,
@@ -98,7 +98,7 @@ public:
     }
     // Same two pure results; a game adapter may share move generation between
     // mobility and evaluation. No partial quiescence result is reused.
-    // pieces (docs/PUNTA_MOTORE.md, --lab-pezzi): when not null, the number of pieces
+    // pieces (docs/worklog/ENGINE_DIAGNOSIS.md, --lab-pezzi): when not null, the number of pieces
     // on the board once the forced captures are resolved (the position itself when it
     // is quiet, or when the instance does not resolve captures).
     virtual std::pair<unsigned, int> iniz_mobilita_valore(const Key& k, int goal, int mode, int* pieces = nullptr) {
@@ -106,7 +106,7 @@ public:
         if (pieces) *pieces = std::popcount(k.white | k.black);
         return {mobility, iniz_valore(k, goal, mode)};
     }
-    // Laboratory 2 (docs/LABORATORIO_2_STIME_IMPARATE.md): the features of k for the goal
+    // Laboratory 2 (docs/worklog/LAB_2_LEARNED_ESTIMATES.md): the features of k for the goal
     // "`goal` does not lose", seen from X = goal (colours swapped when X is Black), used ONLY
     // by the learned initial estimates and by their training dump (never a terminal, never a
     // result). mobility, qclass and qpieces are what iniz_mobilita_valore(k, goal, 2, &qpieces)
@@ -128,7 +128,7 @@ public:
     }
     virtual Classification classify_prepared(const Key& k, std::uint8_t) { return classify(k); }
     virtual std::string text(const Key& k) const = 0;  // canonical FEN or id
-    // Text -> key; dama: any FEN accepted by INTERFACCIA_CLI (strict=false) or
+    // Text -> key; dama: any FEN accepted by MOVE_GENERATOR_CLI (strict=false) or
     // canonical only (strict=true).
     virtual bool parse(std::string_view s, Key& k, bool strict = false) const = 0;
     // Identity of the database to declare in a certificate with `foglia` records.
@@ -146,7 +146,7 @@ protected:
     Stats& st() { return stats_ ? *stats_ : dummy_; }
 };
 
-// Abstract graph of CERTIFICATI 5.2 (instance_graph.cpp).
+// Abstract graph of CERTIFICATE_SPEC 5.2 (instance_graph.cpp).
 std::unique_ptr<Instance> make_graph_instance(const std::string& text);  // throws UsageError
 std::size_t graph_node_count(const Instance& inst);
 Key graph_node_key(std::size_t index);
@@ -160,7 +160,7 @@ struct DamaDbConfig {
     bool timing_sample = true;  // 9.3 tempo_letture_database: one read in 64 timed
     bool raw_reader = false; // differential twin, --lettore-db raw
     bool batch = false; // per-node preparation measured slower; retained for experiments
-    std::string index_image; // --indice-db <file>: egdb::Options::index_image (docs/APERTURA_DATABASE.md)
+    std::string index_image; // --indice-db <file>: egdb::Options::index_image (docs/worklog/DATABASE_OPENING.md)
 };
 std::unique_ptr<Instance> make_dama_instance(const DamaDbConfig& cfg);  // throws UsageError
 

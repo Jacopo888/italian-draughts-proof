@@ -1,5 +1,5 @@
 #!/bin/bash
-# B-F-V-V-F-B on a dedicated node (docs/RISERVA_DI_CORE.md 3.3). B serial with 28 workers;
+# B-F-V-V-F-B on a dedicated node (docs/worklog/CORE_RESERVE.md 3.3). B serial with 28 workers;
 # F shared, cores beyond the decided demand idle (as 37084, with the head's memory fix);
 # V shared, those cores to the oldest target still running.
 source manager/bench/cluster/gestore7_comune.sh

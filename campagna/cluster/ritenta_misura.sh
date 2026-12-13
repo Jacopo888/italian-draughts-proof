@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# docs/CAMPAGNA.md 18.2: the exits over the threshold of 37072 and 37074, resumed 15 -> 30 -> 60 minutes.
+# docs/CAMPAIGN.md 18.2: the exits over the threshold of 37072 and 37074, resumed 15 -> 30 -> 60 minutes.
 # ONE bounded measurement job, NOT the campaign. Material: _libro_carico/ritenta/uscite.json (git-ignored).
 # SOL_FULLDB=1 SOL_HOST=<empty node> scripts/cluster/sol_lungo.sh ritenta 28 420 190 campagna/cluster/ritenta_misura.sh solver manager core egdb egdb_raw verify ref corpus scripts docs tools campagna _libro_carico
 set -euo pipefail

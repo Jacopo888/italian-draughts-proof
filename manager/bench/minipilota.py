@@ -1,4 +1,4 @@
-"""Mini-pilot of the whole chain (docs/PROFILO_CATENA.md): manager -> workers ->
+"""Mini-pilot of the whole chain (docs/worklog/CHAIN_PROFILE.md): manager -> workers ->
 certificates -> checker -> composition, on one node.
 
 For every target of a list it creates a state folder, runs
@@ -14,9 +14,9 @@ List lines (comments with #):
     <name> <FEN> <W|B> <costante|mobilita|raccomandata> <B0> <R> <D> [<minutes>]
 
 `raccomandata` = the search options recommended for the pilot by
-docs/LABORATORIO_1_STIME_INIZIALI.md section 4 (OPZIONI_RACCOMANDATE).
+docs/worklog/LAB_1_INITIAL_ESTIMATES.md section 4 (OPZIONI_RACCOMANDATE).
 --crea-opzioni adds options to `crea` (e.g. "--politica pn --budget-max 32000000").
-After the run (docs/GESTORE_PER_IL_PILOTA.md): the root certificate is checked by
+After the run (docs/worklog/MANAGER_FOR_THE_PILOT.md): the root certificate is checked by
 dama_verify in an empty folder holding only its closure; with --compatta the
 state folder is then pruned (`dama_gestore compatta`) and measured again.
 

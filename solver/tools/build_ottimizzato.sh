@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds dama_solver in one of the configurations of docs/OTTIMIZZAZIONE_RISOLUTORE.md:
+# Builds dama_solver in one of the configurations of docs/worklog/SOLVER_OPTIMISATION.md:
 #
 #   build_ottimizzato.sh <build-dir> <portabile|nativo> [lto] [pgo]
 #

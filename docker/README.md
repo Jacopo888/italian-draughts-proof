@@ -23,7 +23,7 @@ docker build -t italian-draughts-proof -f docker/Dockerfile .
 ```
 
 A few minutes. The SHA-256 of the executables is printed by `docker run --rm italian-draughts-proof sums`; it differs
-from the project's (`docs/en/GUIDE.md`) because the compiler and libraries differ, which does not matter: what is
+from the project's (`docs/GUIDE.md`) because the compiler and libraries differ, which does not matter: what is
 checked is the source (`git rev-parse HEAD:verify HEAD:egdb_raw HEAD:docs/REGOLE.md`) and the program's behaviour.
 
 ## Volumes
@@ -32,7 +32,7 @@ checked is the source (`git rev-parse HEAD:verify HEAD:egdb_raw HEAD:docs/REGOLE
 |---|---|
 | `/data/white` | the folder `white/` of the certificates (2,098 files, 134.8 GB) |
 | `/data/black` | the folder `black/` (3,913 files, 269.1 GB) |
-| `/data/db` | the database folder: the 192 files of the Kingsrow Italian WLD database, 2–10 pieces (~118 GB) |
+| `/data/db` | the database folder: the 192 files of the Kingsrow Italian WLD database, 2–10 pieces (about 127 GB) |
 | `/data/db28` | optional: a folder with only the 90 files of 2–8 pieces, for the 4 example cases that need them |
 | `/data/quick` | a folder of downloaded certificate files, for `quick` |
 | `/work` | the current folder of the commands: `run_verifier.sh` and `run_second_checker.sh` write their logs here; mount a folder (read-write) to keep them |
@@ -61,10 +61,12 @@ The commands call the kit's scripts unchanged (`tools/verification/check_integri
 
 ## Resources and platforms
 
-- **Memory.** `verify` needs up to about 36 GiB (White peak 32.2 GB, Black 37.4 GB in the project's runs). On Docker
+- **Memory.** `verify` needs up to about 36 GiB (peaks in the project's runs: White 32.2 GB, Black 35.6 GiB = 38.3 GB). On Docker
   Desktop (Windows, macOS) the containers run in a virtual machine whose memory is capped (Settings, Resources; on
-  Windows with the WSL 2 backend, `memory=` in `%UserProfile%\.wslconfig`); raise it before `verify`. `sc5` needs
-  less memory but benefits from many cores.
+  Windows with the WSL 2 backend, `memory=` in `%UserProfile%\.wslconfig`); raise it before `verify`. `sc5` uses
+  all cores and maps the certificate and database files in memory: on cluster nodes with plenty of RAM its peak was
+  about 152 GiB (White) and 279 GiB (Black), mostly file pages that the system can reclaim. It was not tested on a
+  machine with little memory; with less RAM expect it to be slower, or lower `THREADS`.
 - **Disk.** Nothing is copied: the certificates and the database are read in place through the volumes. On Windows,
   a folder on a Windows drive (`-v D:\proof\white:/data/white:ro`) is read through a file-sharing layer that is slower
   than a Linux disk; for the full checks, a folder inside the WSL 2 file system is faster.
@@ -74,7 +76,7 @@ The commands call the kit's scripts unchanged (`tools/verification/check_integri
 
 ## Status
 
-The image is built and its `selftest` and `example` commands are run by the CI on every push
-(`.github/workflows/ci.yml`). The full-closure commands (`integrity all`, `verify`, `second`) run the same scripts as
+The image is built and its `selftest` and `example` commands are run by GitHub Actions
+(`.github/workflows/docker.yml`) whenever something the image is built from changes on `main` or in a pull request. The full-closure commands (`integrity all`, `verify`, `second`) run the same scripts as
 the native kit, but have not been run inside the container on the real data: they need the 404 GB of certificates
 and the database.

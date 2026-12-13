@@ -1,4 +1,4 @@
-"""Table of the paired gate off/on runs of rev_pairs.py (docs/BLOCCO_TABELLA.md, review).
+"""Table of the paired gate off/on runs of rev_pairs.py (docs/worklog/TABLE_LOCK.md, review).
 
 python3 -IB tools/tt_lock/rev_table.py <runs.jsonl>
 

@@ -1,4 +1,4 @@
-"""Robustness, invariants, budgets, extraction and self-check (RISOLUTORE 10.6, 10.7).
+"""Robustness, invariants, budgets, extraction and self-check (SOLVER 10.6, 10.7).
 
 - tiny tables (4, 16, 256 entries) and large; eps 0, 1/4, 1; immediate/deferred;
   TCA yes/no; random INIZ: certain outcomes equal the reference run, IGNOTO

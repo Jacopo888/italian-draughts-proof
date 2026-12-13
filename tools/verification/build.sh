@@ -9,7 +9,7 @@
 #   $BUILD/sc5/sc5                 the second checker of audit 5 (rung 2)  from $SRC/tools/audit/5/sc5.cpp
 # The first two with the commands the project's final checks used (CMake, Release, compiler's default
 # target); Ninja is used if it is installed, otherwise make. sc5 with the g++ command of
-# docs/audit/AUDIT_5_secondo_controllo.md section 5 (without -march=native, so that the binary runs on
+# docs/audit/AUDIT_5_SECOND_CHECKER.md section 5 (without -march=native, so that the binary runs on
 # any x86-64 machine). Needs: CMake >= 3.21, a C++20 compiler (g++ 13 or later), Linux.
 set -eu
 [ -n "${SRC:-}" ] && [ -d "$SRC/verify" ] || { echo "set SRC to the unpacked source folder (it contains verify/, egdb_raw/, docs/)" >&2; exit 2; }

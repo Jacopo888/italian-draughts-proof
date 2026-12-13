@@ -1,4 +1,4 @@
-# docs/CAMPAGNA.md 28: common body of ritorno_bianco_secco.sh (APPLICA=0: on a copy of the small files on the
+# docs/CAMPAIGN.md 28: common body of ritorno_bianco_secco.sh (APPLICA=0: on a copy of the small files on the
 # job's scratch) and ritorno_bianco.sh (APPLICA=1: on the live state).  Run on the node of the campaign with
 # guide and helper STOPPED.  Order: the explicit CONFIG change (`configura`), then `ritorna` to the gen 1
 # skeleton.  Nothing else is touched: certificates, job folders and the pool stay as they are.
@@ -7,7 +7,7 @@ S=/scratch_local/${DAMA_CLUSTER_USER:?cluster account name, see PUBLIC_SNAPSHOT.
 GEN1=799ed7e32c0d01d38f106484b51de1245b2e0f9477ef93c62d0235bc992505a0
 [ -f "$S/CONFIG.json" ] || { echo "nessuno stato in $S (nodo sbagliato?)"; exit 2; }
 if pgrep -u "$(id -u)" -f "campagna.py (esegui|aiuta) $S" > /dev/null; then echo "guida o aiutante vivi su $S: fermarli prima"; exit 2; fi
-# the CONFIG of docs/CAMPAGNA.md 28.4 (one value per threshold: 15, 30, 60 minutes)
+# the CONFIG of docs/CAMPAIGN.md 28.4 (one value per threshold: 15, 30, 60 minutes)
 IMPOSTA=(--imposta ordine_ripiego=soglie --imposta soglie=15,30,60
          --imposta core2p=13,13,13 --imposta tabella2p=49152,49152,49152 --imposta archivio2p=20480,36864,65536
          --imposta secondi2p=900,1800,3600 --imposta picco2p_gb=105,130,165 --imposta memoria2p_gb=195)

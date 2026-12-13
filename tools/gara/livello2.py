@@ -1,4 +1,4 @@
-"""Second-level lists for the split (docs/GARA_MOSSE_X.md §6 and §5b), computed ahead of an attempt.
+"""Second-level lists for the split (docs/worklog/X_MOVE_RACE.md §6 and §5b), computed ahead of an attempt.
 
     python3 livello2.py posizioni <exits> <out.json> <positions.txt> [--mosse 2]
     python3 livello2.py ordina <kr_punteggi.tsv> <out.json> <dir>

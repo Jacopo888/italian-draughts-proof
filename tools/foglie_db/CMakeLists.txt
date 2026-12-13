@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.20)
 project(foglie_db LANGUAGES CXX)
 # Database leaves used by a certificate closure, and the study of their
-# support down to <= 8 pieces (docs/FOGLIE_9_10.md). Read-only measurement
+# support down to <= 8 pieces (docs/LEAVES_9_10.md). Read-only measurement
 # tool, not part of the trusted base. It links the unmodified sources of
 # verify/ (certificate readers, dama instance, valid-leaf predicate,
 # classification, expansion, per-leaf check of the scan) and egdb_raw/.

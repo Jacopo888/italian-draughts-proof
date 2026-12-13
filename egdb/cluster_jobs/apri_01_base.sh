@@ -1,5 +1,5 @@
 # Opening the database, job 1 (label apri): where the time and the memory of
-# an open go, on the code BEFORE docs/APERTURA_DATABASE.md (HEAD c2236c1,
+# an open go, on the code BEFORE docs/worklog/DATABASE_OPENING.md (HEAD c2236c1,
 # archive egdb/cluster_jobs/apri_base.tar.gz). Run with SOL_FULLDB=1.
 # Builds in $SCRATCH; binaries in $BUILD/bin (base-*), reused by later jobs.
 set -euo pipefail
@@ -81,7 +81,7 @@ for reader in raw egdb; do
   rm -f "$SCRATCH"/p28_"$reader"_*.txt
 done
 
-# ---- 5. certificates for the checker: a small and a large one (CERTIFICATI, PROFILO_CATENA 2)
+# ---- 5. certificates for the checker: a small and a large one (CERTIFICATE_SPEC, CHAIN_PROFILE 2)
 echo "== certificati"
 C="$SCRATCH/cert"; mkdir -p "$C"
 $T -f "risolvi p076 wall %e user %U sys %S maxrss_kib %M" "$S" risolvi --obiettivo B --fen "B:W19,22,25,29,32:B1,2,3,4,6,12" \

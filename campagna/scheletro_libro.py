@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""docs/CAMPAGNA.md 2: the proof skeleton of one goal, from Kingsrow's book, written in the
+"""docs/CAMPAIGN.md 2: the proof skeleton of one goal, from Kingsrow's book, written in the
 campaign's skeleton format (campagna/libcampagna/scheletro.py).  Untrusted (it only chooses moves:
 the book never enters the proof).  Needs numpy and tools/libro/scheletri.py; runs where the book
 data are (the laptop), never on the cluster.
@@ -8,14 +8,14 @@ data are (the laptop), never on the cluster.
         --risultati R1.json R2.json --popolazione _libro/uscite.tsv --obiettivo W \
         [--pavimento -3] [--H 1e11] [--vietate F] [--dimostrate F] --uscita S.txt
 
-The skeleton is the cost-optimal one of docs/SCHELETRI_DEL_LIBRO.md 1.5 / 9 ("originale": base
-model, closed floor, hard-exit charge H).  For the fallback (docs/CAMPAGNA.md 4):
+The skeleton is the cost-optimal one of docs/worklog/BOOK_SKELETONS.md 1.5 / 9 ("originale": base
+model, closed floor, hard-exit charge H).  For the fallback (docs/CAMPAIGN.md 4):
   --vietate F     exits (one FEN per line) that must not be exits any more: cost infinite;
   --dimostrate F  exits already proved: cost 0 (sunk), so the new skeleton keeps them when it can;
   --difficili F.. exits whose single job failed (stage 1): priced as hard (failed job + manager);
   --locale S      the current skeleton: its X moves stay, except at the ancestors of forbidden exits
                   (recommended: without it the flat optimum can move the skeleton far from the failure).
-Threshold fallback (docs/CAMPAGNA.md 16):
+Threshold fallback (docs/CAMPAIGN.md 16):
   --mosse NODE    write the admissible book moves of X node NODE (FEN after the move), best score for X
                   first, then the others inside the safety floor (--pavimento); no DP;
   --scelte F --forzate F   rebuild: every X node in --forzate plays its forced move, every X node in
@@ -53,7 +53,7 @@ class FuoriSenza:
 
 
 class ModelloAffondato(S.Modello):
-    """docs/CAMPAGNA.md 4: the cost model with what the campaign already knows.  Proved exits cost
+    """docs/CAMPAIGN.md 4: the cost model with what the campaign already knows.  Proved exits cost
     0 (sunk); exits whose single job failed cost a failed single job plus the manager (closes with
     probability Q at M_GEST, else the hard charge H); forbidden ones infinity (S.Modello)."""
     gratis = frozenset()
@@ -79,7 +79,7 @@ def leggi_fen(p):
 
 
 def congela(g, attuale, vietate, liberi_prima=(), solo_sotto=None):
-    """Local fallback (docs/CAMPAGNA.md 4): every X node of the current skeleton keeps its move,
+    """Local fallback (docs/CAMPAIGN.md 4): every X node of the current skeleton keeps its move,
     except the X nodes from which a forbidden exit is reachable inside the skeleton (its ancestors):
     only there may the DP choose another book move.  Done by giving the frozen nodes a single book
     child (Grafo.figli reads its cache first).  Returns (frozen, freed)."""
@@ -115,7 +115,7 @@ def congela(g, attuale, vietate, liberi_prima=(), solo_sotto=None):
                 coda.append(p)
     liberi = {n for n in su if n in attuale.x}
     if solo_sotto is not None:
-        # docs/CAMPAGNA.md 19: a fallback measured on one node: nothing above it may change
+        # docs/CAMPAIGN.md 19: a fallback measured on one node: nothing above it may change
         liberi &= SK.raggiungibili(attuale, solo_sotto)
     fermi = 0
     for f, c in attuale.x.items():

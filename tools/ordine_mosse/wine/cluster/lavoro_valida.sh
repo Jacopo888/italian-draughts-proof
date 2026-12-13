@@ -1,24 +1,24 @@
-# lavoro_valida.sh -- corpo del lavoro PBS di VALIDAZIONE di Kingsrow sotto Wine.
-# Non si lancia da solo: lo incolla scripts/cluster/sol_job.sh in un lavoro, su un nodo con il DB 2-10:
+# lavoro_valida.sh -- body of the PBS job for the VALIDATION of Kingsrow under Wine.
+# Not launched on its own: scripts/cluster/sol_job.sh pastes it into a job, on a node with the 2-10 DB:
 #
 #   SOL_FULLDB=1 scripts/cluster/sol_job.sh krwine 28 120 96 tools/ordine_mosse/wine/cluster/lavoro_valida.sh tools ref
 #
-# Prima: copia_sul_cluster.sh, 1_costruisci_immagine.sh (l'immagine), tutto approvato dall'utente.
-# Variabili facoltative: KR_CAMPIONE (100), KR_PARALLELI (4, per confronta), KR_LIVELLI (1,7,14,21,28),
-# KR_RETE (none|host), KR_PID (1|0), KR_PREFISSO (copia|collegamenti), KR_PASSI (es. "0 1 2 3": solo
-# quei passi).  Si fermano al primo passo che non passa; i risultati tornano in _cluster/krwine/<id>/.
+# Before: copia_sul_cluster.sh, 1_costruisci_immagine.sh (the image), all approved by the user.
+# Optional variables: KR_CAMPIONE (100), KR_PARALLELI (4, for confronta), KR_LIVELLI (1,7,14,21,28),
+# KR_RETE (none|host), KR_PID (1|0), KR_PREFISSO (copia|collegamenti), KR_PASSI (e.g. "0 1 2 3": only
+# those steps).  They stop at the first step that does not pass; the results come back to _cluster/krwine/<id>/.
 #
-# Passi e criteri di uscita:
-#   0 ambiente     nodo con DB 2-10 (192 file), impronte del motore giuste, istruzioni della CPU registrate
-#   1 compila      kr_ospite.exe e la variante di prova compilati qui (impronte registrate)
-#   2 prefisso     prefisso Wine modello creato senza display (codice 0, z: -> /)
-#   3 ospite       DLL finte sotto Wine: "VERIFICA OSPITE: PASSA" (canale, eccezioni, impronte, uscita)
-#   4 sonda        get gametype = 22, set dbpath accettato, nessun file nuovo nella cartella del motore
-#   5 valida       VERDETTO 0, 1-2, 3 PASSA (4 se c'e' il campione del libro), mappatura e segno = PC
-#   6 confronta 8  stesse posizioni del PC, max_dbpieces 8: soglie proposte (segno, rango, mossa)
-#   7 confronta 10 le stesse con max_dbpieces 10: le differenze si concentrano sotto i 10 pezzi
-#   8 velocita     kN/s con 1..28 motori (max_dbpieces 8; poi 1 e 14 con 10), memoria campionata
-#   9 pulizia      nessun processo dell'ospite, di Wine o del contenitore rimasto in vita
+# Steps and exit criteria:
+#   0 ambiente     node with the 2-10 DB (192 files), right engine digests, CPU instructions recorded
+#   1 compila      kr_ospite.exe and the test variant built here (digests recorded)
+#   2 prefisso     model Wine prefix created without a display (code 0, z: -> /)
+#   3 ospite       fake DLLs under Wine: "VERIFICA OSPITE: PASSA" (channel, exceptions, digests, exit)
+#   4 sonda        get gametype = 22, set dbpath accepted, no new file in the engine folder
+#   5 valida       VERDETTO 0, 1-2, 3 PASSA (4 if the book sample is there), mapping and sign = PC
+#   6 confronta 8  same positions as on the PC, max_dbpieces 8: proposed thresholds (sign, rank, move)
+#   7 confronta 10 the same with max_dbpieces 10: the differences concentrate below 10 pieces
+#   8 velocita     kN/s with 1..28 engines (max_dbpieces 8; then 1 and 14 with 10), memory sampled
+#   9 pulizia      no process of the host, of Wine or of the container left alive
 (
 set -u
 source "$SRC/tools/ordine_mosse/wine/cluster/comune.sh"
@@ -30,7 +30,7 @@ LIVELLI=$(echo "$LIVELLI" | tr ',' '\n' | awk -v n="$NCPUS" '$1 <= n' | paste -s
 K=$OUT/kingsrow
 mkdir -p "$K" "$LAVORO/lavoro" "$BIN" "$SCRATCH/cwd"
 fai() { [[ " $PASSI " == *" $1 "* ]]; }
-stop() { echo "STOP al passo $1: $2"; exit 1; }
+stop() { echo "STOP at step $1: $2"; exit 1; }
 passo() { echo; echo "== passo $1: $2  ($(date +%T))"; }
 
 apptainer_base
@@ -39,13 +39,13 @@ CMD=$(come_json "${LANCIO[@]}" /kr/bin/kr_ospite.exe 'Z:\kr\app')
 G=(python3 -I -B "$SRC/tools/ordine_mosse/kingsrow_guida.py" --eseguo-kingsrow)
 COMUNE=(--motore ospite --comando "$CMD" --app "$KR_APP" --db 'Z:\kr\db' --cartella "$K" --cwd "$SCRATCH/cwd"
         --convenzioni "$K/convenzioni.json")
-echo "comando dell'ospite: $CMD"
+echo "host command: $CMD"
 
 if fai 0; then
     passo 0 ambiente
     lscpu | grep -E '^(Model name|CPU\(s\)|Thread|Core|Socket|NUMA node\(s\))'
-    echo "istruzioni: $(grep -o -w -E 'sse4_2|popcnt|avx|avx2|bmi1|bmi2|lzcnt|avx512f' /proc/cpuinfo | sort -u | tr '\n' ' ')"
-    echo "CPU concesse al lavoro: $(python3 -c 'import os; print(sorted(os.sched_getaffinity(0)))')"
+    echo "instructions: $(grep -o -w -E 'sse4_2|popcnt|avx|avx2|bmi1|bmi2|lzcnt|avx512f' /proc/cpuinfo | sort -u | tr '\n' ' ')"
+    echo "CPUs granted to the job: $(python3 -c 'import os; print(sorted(os.sched_getaffinity(0)))')"
     free -g | head -2
     apptainer --version
     python3 --version
@@ -80,10 +80,10 @@ if fai 3; then
     grep -q "VERIFICA OSPITE: PASSA" "$K/verifica_ospite.txt" || stop 3 "l'ospite non passa la verifica con le DLL finte"
     T0=$(date +%s%N)
     printf 'PING\nESCI\n' | "${LANCIO[@]}" /kr/bin/kr_ospite_prova.exe 'Z:\kr\bin\prova\app' >/dev/null
-    echo "avvio e chiusura di un ospite (contenitore + prefisso + Wine): $(( ($(date +%s%N) - T0) / 1000000 )) ms"
+    echo "start and stop of a host (container + prefix + Wine): $(( ($(date +%s%N) - T0) / 1000000 )) ms"
 fi
 
-# (ciclo di campionamento della memoria per i passi con il motore vero)
+# (memory sampling loop for the steps with the real engine)
 ( while sleep 15; do
       echo "$(date +%s) usata_MB=$(free -m | awk '/Mem:/ {print $3}') $(ps -u "$USER" -o rss=,comm= \
           | awk '/kr_ospite|wine|preloader/ {n++; s+=$1} END {printf "processi_wine=%d rss_MB=%.0f", n, s/1024}')"
@@ -121,7 +121,7 @@ if fai 6; then
     "${G[@]}" confronta "${COMUNE[@]}" --max-pezzi 8 --etichetta db8 --riferimento "$INGRESSI/lotto_pc.jsonl" \
         --campione "$CAMPIONE" --paralleli "$PARALLELI" | tee "$K/confronta_db8.txt"
     grep -q "VERDETTO confronto confronto_db8: PASSA" "$K/confronta_db8.txt" \
-        || echo "ATTENZIONE: confronto db8 sotto le soglie proposte (si prosegue: decide l'utente)"
+        || echo "WARNING: db8 comparison below the proposed thresholds (going on: the user decides)"
 fi
 
 if fai 7; then
@@ -142,9 +142,9 @@ if fai 9; then
     passo 9 "pulizia"
     sleep 5
     RIMASTI=$(pgrep -u "$USER" -a -f 'kr_ospite|wineserver|kr_avvia|wine64-preloader' || true)
-    if [ -n "$RIMASTI" ]; then echo "$RIMASTI"; stop 9 "processi rimasti dopo la fine della guida"; fi
-    echo "nessun processo rimasto"
+    if [ -n "$RIMASTI" ]; then echo "$RIMASTI"; stop 9 "processes left after the end of the guide"; fi
+    echo "no process left"
 fi
-echo "VALIDAZIONE: tutti i passi richiesti eseguiti"
+echo "VALIDATION: all the requested steps done"
 )
-echo "esito della validazione: $?"
+echo "outcome of the validation: $?"

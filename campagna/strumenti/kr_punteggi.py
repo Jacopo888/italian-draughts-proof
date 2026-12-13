@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""docs/CAMPAGNA.md 31: Kingsrow's score of a batch of positions for the campaign (the order of X's moves of a hard exit).
+"""docs/CAMPAIGN.md 31: Kingsrow's score of a batch of positions for the campaign (the order of X's moves of a hard exit).
 
     kr_punteggi.py --config K/config.json <positions file> <seconds> <scores tsv> <engines>
 

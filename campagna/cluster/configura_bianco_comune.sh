@@ -1,4 +1,4 @@
-# docs/CAMPAGNA.md 29: common body of the explicit CONFIG changes of the White campaign (sourced; IMPOSTA and
+# docs/CAMPAIGN.md 29: common body of the explicit CONFIG changes of the White campaign (sourced; IMPOSTA and
 # APPLICA set by the caller).  APPLICA=0: on a copy of the small files on the job's scratch (the live state is only
 # read); APPLICA=1: on the live state.  Guide and helper STOPPED (configura refuses otherwise).
 set -euo pipefail

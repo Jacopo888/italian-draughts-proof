@@ -1,5 +1,5 @@
-// Internal layout of egdb::Database (not installed). See docs/EGDB_VELOCE.md
-// for the reasons behind every structure; FORMATO = docs/FORMATO_EGDB.md.
+// Internal layout of egdb::Database (not installed). See docs/worklog/FAST_EGDB_READER.md
+// for the reasons behind every structure; FORMATO = docs/EGDB_FORMAT.md.
 #pragma once
 
 #include "egdb/egdb.hpp"

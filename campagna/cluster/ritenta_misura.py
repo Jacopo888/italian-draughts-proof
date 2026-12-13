@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""docs/CAMPAGNA.md 18.2: the exits over the threshold, run again with the threshold rule's own
+"""docs/CAMPAIGN.md 18.2: the exits over the threshold, run again with the threshold rule's own
 mechanism: one manager state per exit, parked, RESUMED (not restarted) up to cumulative 15, then 30,
 then 60 minutes, round by round (all exits to 15, all to 30, all to 60).  NOT the campaign.
 

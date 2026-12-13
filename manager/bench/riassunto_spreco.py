@@ -68,7 +68,7 @@ def main(paths):
             used = sum(v['riusate_nel_successore'] for v in ignoti)
             thrown = sum(v['espansioni'] for v in ignoti) - used
             label = '%s/%s/%s' % (os.path.basename(root), m['nome'], tag)
-            notes.append('%s IG sulla prova: riusate %.3f M, non riusate %.3f M.' % (label, used / 1e6, thrown / 1e6))
+            notes.append('%s IG on the proof: reused %.3f M, not reused %.3f M.' % (label, used / 1e6, thrown / 1e6))
             for reason in sorted({v['categoria'] for v in a['esecuzioni']}):
                 delays = sorted(v['ritardo_stop_s'] for v in a['esecuzioni']
                                 if v['categoria'] == reason and v['ritardo_stop_s'] is not None)
@@ -77,8 +77,8 @@ def main(paths):
                                  (label, reason, len(delays), statistics.median(delays), delays[(95 * len(delays) - 1) // 100], max(delays)))
             if not a['contabilita_completa']:
                 notes.append('DATO INCOMPLETO: ' + str(a['non_misurati']))
-    print('\nDispersione: intervallo osservato; una sola corsa non misura la dispersione.')
-    print('* Carico >28: tempo escluso dalla dispersione. Carico assente: tempo non attestato.')
+    print('\nDispersion: observed range; a single run does not measure dispersion.')
+    print('* Load >28: time excluded from the dispersion. Load missing: time not attested.')
     for (node, name, tag, outcome), rows in sorted(groups.items()):
         ws = [r[0] for r in rows if r[3]]
         es = [r[1] / 1e6 for r in rows]

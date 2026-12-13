@@ -1,6 +1,6 @@
-# docs/CONTINUAZIONE_DEI_LAVORI.md, job 2 (label continua): the mini-pilot with the settings
-# of docs/GESTORE_PER_IL_PILOTA.md 10 (pn, window 168, budget-max 32 B0, --memoria-gb 180,
-# servizio, snapshots) and the worker of docs/LAVORATORE_PER_LAVORO.md 9 (table sized from
+# docs/worklog/JOB_CONTINUATION.md, job 2 (label continua): the mini-pilot with the settings
+# of docs/worklog/MANAGER_FOR_THE_PILOT.md 10 (pn, window 168, budget-max 32 B0, --memoria-gb 180,
+# servizio, snapshots) and the worker of docs/worklog/WORKER_PER_JOB_COST.md 9 (table sized from
 # the budget, recommended options): the manager as it is (attuale) against continuation
 # with chains of factor 4 (cont4) and chains up to budget-max (cont0).  Targets: base set,
 # large set without l2, then l2 with 15 minutes.  Binaries of job 1.  SOL_FULLDB=1.

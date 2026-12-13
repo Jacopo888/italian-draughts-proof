@@ -1,4 +1,4 @@
-# docs/GESTORE_PER_IL_PILOTA.md: the hardest large target (l2, not closed in 10 minutes by
+# docs/worklog/MANAGER_FOR_THE_PILOT.md: the hardest large target (l2, not closed in 10 minutes by
 # either manager in job 36619) with a longer limit, and x1, with the recommended options.
 # name  FEN  goal  initialisation  B0  R  D  minutes
 l2 W:W19,25,26,30,31,32:B3,4,7,8,9,10,24 W raccomandata 1000000 2 2 15

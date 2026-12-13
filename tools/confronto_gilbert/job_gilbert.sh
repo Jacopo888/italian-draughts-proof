@@ -1,5 +1,5 @@
-# Lavoro sul cluster per docs/CONFRONTO_SORGENTI_GILBERT.md (punti 4d, 5, 6).
-# Lancio, dalla radice della copia di lavoro (Git Bash):
+# Cluster job for docs/SOURCE_COMPARISON_GILBERT.md (points 4d, 5, 6).
+# Launch, from the root of the working copy (Git Bash):
 #   SOL_FULLDB=1 SOL_HOST=cpu05 scripts/cluster/sol_job.sh gilbert 4 30 16 tools/confronto_gilbert/job_gilbert.sh core egdb egdb_raw verify ref scripts docs tools
 set -u
 [ -n "${DAMA_EGDB_FULL:-}" ] || { echo "DAMA_EGDB_FULL non definita: serve il nodo con il database 2-10"; exit 1; }

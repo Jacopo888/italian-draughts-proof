@@ -1,43 +1,43 @@
-/* kr_ospite.c -- ospite Windows per il motore Kingsrow Italian (docs/KINGSROW_SUL_CLUSTER.md).
+/* kr_ospite.c -- Windows host for the Kingsrow Italian engine (docs/worklog/KINGSROW_ON_THE_CLUSTER.md).
  *
- * Carica kr_italian64.dll NON modificata e la espone su stdin/stdout con un protocollo a righe.
- * Gira sotto Wine sul cluster (o nativo su Windows).  Usa solo l'interfaccia documentata di
- * CheckerBoard: getmove ed enginecommand (stesse firme di tools/ordine_mosse/kingsrow_guida.py).
+ * Loads the UNMODIFIED kr_italian64.dll and exposes it on stdin/stdout with a line protocol.
+ * Runs under Wine on the cluster (or natively on Windows).  Uses only the documented interface of
+ * CheckerBoard: getmove and enginecommand (same signatures as tools/ordine_mosse/kingsrow_guida.py).
  *
- * Compilazione (dentro il contenitore, vedi wine/cluster/compila_ospite.sh):
+ * Build (inside the container, see wine/cluster/compila_ospite.sh):
  *   x86_64-w64-mingw32-gcc -O2 -Wall -Wextra -mconsole -o kr_ospite.exe kr_ospite.c
  *
- * Uso:   kr_ospite.exe <cartella app>
- *   <cartella app> contiene egdb64.dll e engines\kr_italian64.dll (percorso Windows, es. Z:\kr\app).
+ * Usage:   kr_ospite.exe <app folder>
+ *   <app folder> contains egdb64.dll and engines\kr_italian64.dll (Windows path, e.g. Z:\kr\app).
  *
- * Avvio, prima di caricare qualunque cosa:
- *   1. impronte SHA-256 dei due file uguali a quelle attese (scritte qui sotto), altrimenti rifiuto;
- *   2. cartella di lavoro = <app>\engines (il motore trova i suoi pesi solo da li');
- *   3. SetDllDirectory(<app>) (egdb64.dll e' importata da kr_italian64.dll), poi LoadLibraryEx.
+ * Start-up, before loading anything:
+ *   1. SHA-256 digests of the two files equal to the expected ones (written below), otherwise refusal;
+ *   2. working folder = <app>\engines (the engine finds its weights only from there);
+ *   3. SetDllDirectory(<app>) (egdb64.dll is imported by kr_italian64.dll), then LoadLibraryEx.
  *
- * Protocollo.  Una richiesta per riga (ASCII, '\n' finale, '\r' ignorato), una risposta per riga.
- * Ogni risposta comincia con "@kr " seguito da un oggetto JSON su una riga; le righe senza quel
- * prefisso (eventuali messaggi di Wine) vanno ignorate da chi legge.  Stringhe del motore: i byte
- * >= 0x80 e i caratteri di controllo sono scritti come \u00XX (cioe' come latin-1).
+ * Protocol.  One request per line (ASCII, final '\n', '\r' ignored), one reply per line.
+ * Every reply starts with "@kr " followed by a JSON object on one line; lines without that
+ * prefix (possible Wine messages) must be ignored by the reader.  Engine strings: bytes
+ * >= 0x80 and control characters are written as \u00XX (i.e. as latin-1).
  *
- *   all'avvio   -> {"stato":"pronto","versione":1,"pid":N,"cwd":"..."}
- *                  oppure {"stato":"errore","motivo":"..."} e uscita con codice 2
+ *   at start-up -> {"stato":"pronto","versione":1,"pid":N,"cwd":"..."}
+ *                  or {"stato":"errore","motivo":"..."} and exit with code 2
  *   PING        -> {"ok":true,"pong":true,"versione":1}
- *   ENGINECOMMAND <testo>
- *               -> {"ok":true,"ritorno":R,"risposta":"..."}       (testo troncato a 255 byte)
- *   GETMOVE <colore> <maxtime> <info> <moreinfo> <64 interi: board[0][0] board[0][1] ... board[7][7]>
- *               -> {"ok":true,"ritorno":R,"str":"...","board":[[8 interi] x 8],
+ *   ENGINECOMMAND <text>
+ *               -> {"ok":true,"ritorno":R,"risposta":"..."}       (text truncated to 255 bytes)
+ *   GETMOVE <colour> <maxtime> <info> <moreinfo> <64 integers: board[0][0] board[0][1] ... board[7][7]>
+ *               -> {"ok":true,"ritorno":R,"str":"...","board":[[8 integers] x 8],
  *                   "mossa":{"jumps":..,"newpiece":..,"oldpiece":..,"from":[x,y],"to":[x,y],
- *                            "path":[[x,y] x 12],"del":[[x,y] x 12],"delpiece":[12 interi]},
+ *                            "path":[[x,y] x 12],"del":[[x,y] x 12],"delpiece":[12 integers]},
  *                   "secondi_ospite":S}
- *   ESCI        -> {"ok":true,"addio":true} e uscita con codice 0
- *   richiesta non valida -> {"ok":false,"errore":"..."} (l'ospite resta in ascolto)
- *   eccezione non gestita (anche dentro la DLL)
+ *   ESCI        -> {"ok":true,"addio":true} and exit with code 0
+ *   invalid request -> {"ok":false,"errore":"..."} (the host keeps listening)
+ *   unhandled exception (also inside the DLL)
  *               -> {"ok":false,"fatale":true,"errore":"eccezione","codice":"0x...","indirizzo":"0x..."}
- *                  e uscita con codice 3
- *   fine dell'ingresso (EOF) -> uscita con codice 0, senza risposta.
+ *                  and exit with code 3
+ *   end of input (EOF) -> exit with code 0, no reply.
  *
- * Il programma non scrive file, non apre la rete, non crea finestre.
+ * The program writes no files, opens no network connection, creates no windows.
  */
 
 #define WIN32_LEAN_AND_MEAN
@@ -51,8 +51,8 @@
 
 #define VERSIONE_PROTOCOLLO 1
 
-/* Impronte attese.  Le prove (test_kingsrow.py) compilano una variante con le impronte delle DLL
- * finte; l'eseguibile del cluster si compila SENZA questi -D. */
+/* Expected digests.  The tests (test_kingsrow.py) build a variant with the digests of the fake
+ * DLLs; the cluster executable is built WITHOUT these -D. */
 #ifndef KR_ATTESO_KR
 #define KR_ATTESO_KR "91fbbd16ce36c2997493318b3ee9872bd564930d3fd6c2586d1bb82442e05de3"
 #endif
@@ -60,7 +60,7 @@
 #define KR_ATTESO_EGDB "eb3dadda930cd4215f8c658c1683bbecd38391953aacfd2ff2c39f40b7d772f3"
 #endif
 
-/* ------------------------------------------------------------ interfaccia CheckerBoard (x64) */
+/* ------------------------------------------------------------ CheckerBoard interface (x64) */
 
 typedef struct {
     int x, y;
@@ -77,7 +77,7 @@ typedef struct {
 /* int getmove(int board[8][8], int color, double maxtime, char str[1024], int *playnow,
  *             int info, int moreinfo, struct CBmove *move);
  * int enginecommand(char str[256], char reply[1024]);
- * In x64 c'e' una sola convenzione di chiamata (WINAPI/__stdcall sono ignorati). */
+ * On x64 there is a single calling convention (WINAPI/__stdcall are ignored). */
 typedef int (*getmove_t)(int board[8][8], int color, double maxtime, char str[1024], int *playnow, int info,
                          int moreinfo, CBmove *move);
 typedef int (*enginecommand_t)(char str[256], char reply[1024]);
@@ -85,7 +85,7 @@ typedef int (*enginecommand_t)(char str[256], char reply[1024]);
 static getmove_t gm;
 static enginecommand_t ec;
 
-/* ------------------------------------------------------------ uscita: una riga per risposta */
+/* ------------------------------------------------------------ output: one line per reply */
 
 static void inizio(void) { fputs("@kr {", stdout); }
 
@@ -130,7 +130,7 @@ static void rifiuto(const char *motivo) {
     fine();
 }
 
-/* Qualunque eccezione non gestita (anche nella DLL): una riga, poi uscita.  Mai un crash muto. */
+/* Any unhandled exception (also in the DLL): one line, then exit.  Never a silent crash. */
 static LONG WINAPI filtro(EXCEPTION_POINTERS *e) {
     char buf[64];
     inizio();
@@ -219,7 +219,7 @@ static void sha_fine(sha256 *s, char esa[65]) {
     esa[64] = 0;
 }
 
-/* 0 se il file ha l'impronta attesa; altrimenti scrive il motivo in motivo[]. */
+/* 0 if the file has the expected digest; otherwise writes the reason into motivo[]. */
 static int controlla(const char *percorso, const char *atteso, char *motivo, size_t nm) {
     static unsigned char buf[1 << 16];
     char esa[65];
@@ -242,7 +242,7 @@ static int controlla(const char *percorso, const char *atteso, char *motivo, siz
     return 0;
 }
 
-/* ------------------------------------------------------------ richieste */
+/* ------------------------------------------------------------ requests */
 
 static double adesso(void) {
     static LARGE_INTEGER fr;
@@ -358,7 +358,7 @@ static void fai_mossa(const char *resto) {
     fine();
 }
 
-/* ------------------------------------------------------------ avvio */
+/* ------------------------------------------------------------ start-up */
 
 int main(int argc, char **argv) {
     static char riga[8192];
@@ -384,18 +384,18 @@ int main(int argc, char **argv) {
     snprintf(eng, sizeof eng, "%s\\engines", argv[1]);
     snprintf(kr, sizeof kr, "%s\\engines\\kr_italian64.dll", argv[1]);
 
-    /* 1. impronte, prima di caricare qualunque cosa */
+    /* 1. digests, before loading anything */
     if (controlla(egdb, KR_ATTESO_EGDB, motivo, sizeof motivo) || controlla(kr, KR_ATTESO_KR, motivo, sizeof motivo)) {
         rifiuto(motivo);
         return 2;
     }
-    /* 2. cartella di lavoro: quella del motore */
+    /* 2. working folder: the engine's */
     if (!SetCurrentDirectoryA(eng)) {
         snprintf(motivo, sizeof motivo, "SetCurrentDirectory(%s) fallita, errore %lu", eng, GetLastError());
         rifiuto(motivo);
         return 2;
     }
-    /* 3. caricamento */
+    /* 3. loading */
     SetDllDirectoryA(argv[1]);
     h = LoadLibraryExA(kr, NULL, LOAD_WITH_ALTERED_SEARCH_PATH);
     if (!h) {

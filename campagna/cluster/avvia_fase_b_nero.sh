@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# docs/CAMPAGNA.md 36: the switch from phase A to phase B on ONE node, run from Git Bash at the root of sol/campagna:
+# docs/CAMPAIGN.md 36: the switch from phase A to phase B on ONE node, run from Git Bash at the root of sol/campagna:
 #   campagna/cluster/avvia_fase_b_nero.sh <node> <a|b>
 # Checks (from the login node) that the node's state is shard <a|b>, that phase A is complete (no FASE1_IN_CORSO, no
 # ARRESTO.txt) and that no job of ours is running on that node; then submits the guide and the helper (28 cores, 200 GB

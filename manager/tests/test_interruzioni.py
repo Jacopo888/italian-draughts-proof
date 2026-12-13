@@ -1,4 +1,4 @@
-"""Kill/restart tests (RISOLUTORE 11.5, first point; M3, M4, M6).
+"""Kill/restart tests (SOLVER 11.5, first point; M3, M4, M6).
 
 Scenarios (each first run once without interruptions = reference):
   grafo  a random abstract graph, tiny budgets: many waves, splits, a composition
@@ -44,7 +44,7 @@ R = Rapporto("interruzioni")
 N_UCCISIONI = int(os.environ.get("DAMA_GESTORE_UCCIDI_N", "100"))
 PUNTI = ["riga", "certificato", "esito", "verifica", "lavoro", "composizione"]
 if PN:
-    # docs/GESTORE_PER_IL_PILOTA.md: a job folder half packed; snapshot written, not renamed;
+    # docs/worklog/MANAGER_FOR_THE_PILOT.md: a job folder half packed; snapshot written, not renamed;
     # during log compaction; POTATURA lines written, files not yet removed (final pruning)
     PUNTI += ["pacco"]
     if "--istantanea" in ESEGUI:

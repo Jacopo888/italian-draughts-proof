@@ -1,4 +1,4 @@
-"""Cost of each root move of X taken alone, and runs of the conditional split (docs/GARA_MOSSE_X.md).
+"""Cost of each root move of X taken alone, and runs of the conditional split (docs/worklog/X_MOVE_RACE.md).
 
 python3 -IB tools/gara/gara.py <dama_solver_par> <dama_verify> <db> <out> <scratch> <plan> [--lanes s0:28,s1:28]
 

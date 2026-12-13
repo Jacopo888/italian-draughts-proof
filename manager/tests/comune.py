@@ -1,4 +1,4 @@
-"""Shared helpers of the manager tests (RISOLUTORE 11.5).
+"""Shared helpers of the manager tests (SOLVER 11.5).
 
 Environment:
   DAMA_RADICE        project root (default: two levels above this file)
@@ -12,7 +12,7 @@ Environment:
   DAMA_GESTORE_ESEGUI extra options of every `esegui` (e.g. "--esecutore servizio",
                      "--verifica seriale --figli tutti"): the same tests in another mode
   DAMA_GESTORE_CREA  extra options of every `crea` (e.g. "--politica pn --finestra 4"):
-                     the same tests with another policy (docs/GESTORE_PER_IL_PILOTA.md)
+                     the same tests with another policy (docs/worklog/MANAGER_FOR_THE_PILOT.md)
 """
 
 import os

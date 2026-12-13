@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""docs/CAMPAGNA.md 7: choose the sub-skeleton of the end-to-end test.  Internal nodes of the
+"""docs/CAMPAIGN.md 7: choose the sub-skeleton of the end-to-end test.  Internal nodes of the
 skeleton whose exits are ALL already measured (stage 1 resolved, or a manager run that closed),
 with a few dozen exits.  Reads book-derived files: run it on the laptop, write under _libro/.
 

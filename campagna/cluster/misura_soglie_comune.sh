@@ -1,4 +1,4 @@
-# docs/CAMPAGNA.md 28: common body of misura_soglie_a.sh / _b.sh (sourced; FASI set by the caller).
+# docs/CAMPAIGN.md 28: common body of misura_soglie_a.sh / _b.sh (sourced; FASI set by the caller).
 set -euo pipefail
 export HOME="$SCRATCH/home" CMAKE_BUILD_PARALLEL_LEVEL="$NCPUS"
 mkdir -p "$HOME" "$BUILD/bin"

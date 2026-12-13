@@ -1,4 +1,4 @@
-# docs/LABORATORIO_2_STIME_IMPARATE.md, second iteration, job "dati 2" (label lab2, SOL_FULLDB=1,
+# docs/worklog/LAB_2_LEARNED_ESTIMATES.md, second iteration, job "dati 2" (label lab2, SOL_FULLDB=1,
 # SOL_HOST=cpu04, 28 cores): training rows collected under the guidance of the MODEL itself.
 #   - the 240 training jobs of 12-18 pieces of the first iteration (solver/lab2/addestramento.txt),
 #     3*10^7 expansions;

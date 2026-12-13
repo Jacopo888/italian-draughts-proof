@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 project(dama_solver LANGUAGES CXX)
 
-# Baseline solver (worker) of docs/RISOLUTORE.md. NOT trusted: its results count
+# Baseline solver (worker) of docs/SOLVER.md. NOT trusted: its results count
 # only through certificates accepted by `dama_verify cert`. Links core/ (move
 # generation) and egdb_raw/ (raw database reader); never verify/ nor ref/.
 
@@ -31,7 +31,7 @@ add_subdirectory(${DAMA_ROOT}/egdb_raw ${CMAKE_CURRENT_BINARY_DIR}/egdb_raw EXCL
 add_library(egdb_core_lib ALIAS solver_core_lib)
 add_subdirectory(${DAMA_ROOT}/egdb ${CMAKE_CURRENT_BINARY_DIR}/egdb EXCLUDE_FROM_ALL)
 
-# Rules hash (CERTIFICATI 5.1): SHA-256 of docs/REGOLE.md after CR LF -> LF,
+# Rules hash (CERTIFICATE_SPEC 5.1): SHA-256 of docs/REGOLE.md after CR LF -> LF,
 # computed at build time by our own tool (SHA-256 of egdb_raw).
 set(REGOLE_MD ${DAMA_ROOT}/docs/REGOLE.md)
 set(GEN_DIR ${CMAKE_CURRENT_BINARY_DIR}/generated)
@@ -49,7 +49,7 @@ add_custom_target(solver_generated DEPENDS ${GEN_DIR}/rules_hash.hpp)
 string(TOUPPER "${CMAKE_BUILD_TYPE}" _BT)
 set(SOLVER_BUILD_INFO "${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION} ${CMAKE_BUILD_TYPE} ${CMAKE_CXX_FLAGS} ${CMAKE_CXX_FLAGS_${_BT}}")
 
-# Section timers of docs/OTTIMIZZAZIONE_RISOLUTORE.md (rdtsc; off by default and
+# Section timers of docs/worklog/SOLVER_OPTIMISATION.md (rdtsc; off by default and
 # then zero cost): -DSOLVER_PROFILE=ON prints a per-section table on stderr.
 option(SOLVER_PROFILE "rdtsc section timers in the search (diagnostics only)" OFF)
 option(SOLVER_PROFILE_FINE "also the per-child lookup timers (implies SOLVER_PROFILE)" OFF)
@@ -77,13 +77,13 @@ target_include_directories(solver_lib PUBLIC src ${GEN_DIR})
 target_link_libraries(solver_lib PUBLIC solver_core_lib egdb egdb_raw Threads::Threads)
 target_compile_options(solver_lib PRIVATE -Wall -Wextra)
 # Experiment switch: the split-line table layout instead of the 40-byte records
-# (docs/OTTIMIZZAZIONE_RISOLUTORE.md, step 3 and E3: slower on the cluster).
+# (docs/worklog/SOLVER_OPTIMISATION.md, step 3 and E3: slower on the cluster).
 option(SOLVER_TT_RIGHE "experiment: transposition table split in key and number lines" OFF)
 option(SOLVER_TT_SIMD "experiment: SSE2 full-key comparison (portable C++ twin retained)" OFF)
 option(SOLVER_TT_COMPATTA "experiment: 32-byte hot entries plus exact work side array" OFF)
 option(SOLVER_MAP_ALLINEATA "align full-line map slots to cache lines" ON)
 option(SOLVER_TT_CONTROL "experiment: conservative occupancy summary per TT bucket" OFF)
-# Algorithmic option (docs/OTTIMIZZAZIONE_RISOLUTORE_3.md): every table is
+# Algorithmic option (docs/worklog/SOLVER_OPTIMISATION_3.md): every table is
 # placed by core's incremental Zobrist hash instead of the baseline hash. Same
 # keys, same order, same rules; different bucket placement, hence different
 # replacement and counters. Off by default.
@@ -128,7 +128,7 @@ elseif(SOLVER_PROFILE)
   target_compile_definitions(solver_lib PUBLIC SOLVER_PROFILE=1)
 endif()
 
-# The trivial solver for differential testing (RISOLUTORE 10.5): separate file,
+# The trivial solver for differential testing (SOLVER 10.5): separate file,
 # no code in common with MID, table, archive or PEND; it uses only the instance.
 add_library(solver_simple STATIC src/simple_solver.cpp)
 target_include_directories(solver_simple PUBLIC src)
@@ -149,14 +149,14 @@ target_compile_options(par_solver_lib PRIVATE -Wall -Wextra)
 target_compile_definitions(par_solver_lib PUBLIC SOLVER_PARALLEL
   "$<FILTER:$<TARGET_PROPERTY:solver_lib,INTERFACE_COMPILE_DEFINITIONS>,EXCLUDE,^SOLVER_PROFILE(=|$)>")
 target_compile_definitions(par_solver_lib PRIVATE SOLVER_BUILD_INFO="${SOLVER_BUILD_INFO} parallel")
-# Measurement build only: per-thread time by category and a 10 s trace (docs/INDAGINE_PAVIMENTO_PARALLELA.md).
+# Measurement build only: per-thread time by category and a 10 s trace (docs/worklog/PARALLEL_TIME_FLOOR.md).
 option(SOLVER_PAR_PROFILE "parallel worker: time categories and periodic trace (measurement only)" OFF)
 if(SOLVER_PAR_PROFILE)
   target_compile_definitions(par_solver_lib PUBLIC SOLVER_PAR_PROFILE)
 endif()
 add_executable(dama_solver_par EXCLUDE_FROM_ALL src/main.cpp src/selftest.cpp src/simple_solver.cpp)
 target_link_libraries(dama_solver_par PRIVATE par_solver_lib)
-# Checks of the parallel tail (docs/TRATTO_SERIALE_INTERNO.md): sort, binary writer and reader.
+# Checks of the parallel tail (docs/worklog/SERIAL_TAIL.md): sort, binary writer and reader.
 add_executable(sera_prova_certio EXCLUDE_FROM_ALL ${DAMA_ROOT}/tools/sera/prova_certio.cpp)
 target_link_libraries(sera_prova_certio PRIVATE par_solver_lib)
 
@@ -200,24 +200,24 @@ set_tests_properties(ablazione_A PROPERTIES ENVIRONMENT
 add_test(NAME contatori_benchmark COMMAND ${PYRUN} ${T}/test_contatori_benchmark.py ${COMMON_ARGS})
 # Frozen before the worker-review speed changes, with the pilot's options.
 add_test(NAME raccomandate COMMAND ${PYRUN} ${T}/test_raccomandate.py ${COMMON_ARGS})
-# Per-job worker (docs/LAVORATORE_PER_LAVORO.md): table sized from the budget,
+# Per-job worker (docs/worklog/WORKER_PER_JOB_COST.md): table sized from the budget,
 # same job with any table that loses no entry, servizio = risolvi.
 add_test(NAME lavoratore COMMAND ${PYRUN} ${T}/test_lavoratore.py ${COMMON_ARGS})
 set_tests_properties(lavoratore PROPERTIES TIMEOUT 3600)
-# Continuation (docs/CONTINUAZIONE_DEI_LAVORI.md): a job paused at the end of its budget
+# Continuation (docs/worklog/JOB_CONTINUATION.md): a job paused at the end of its budget
 # and continued in k steps to B' gives the files of the job run from the start with B'.
 add_test(NAME continuazione COMMAND ${PYRUN} ${T}/test_continuazione.py ${COMMON_ARGS})
 set_tests_properties(continuazione PROPERTIES TIMEOUT 7200)
-# Light reports (docs/PUNTA_MOTORE.md): an attempt paused with --resoconto leggero writes the
+# Light reports (docs/worklog/ENGINE_DIAGNOSIS.md): an attempt paused with --resoconto leggero writes the
 # files of the job that ends at that budget with the same option, and a chain of such
 # pauses ends with the files of the plain job with the final budget.
 add_test(NAME resoconto_leggero COMMAND ${PYRUN} ${T}/test_resoconto_leggero.py ${COMMON_ARGS})
 set_tests_properties(resoconto_leggero PROPERTIES TIMEOUT 7200)
-# Learned initial estimates (docs/LABORATORIO_2_STIME_IMPARATE.md): model files, determinism,
+# Learned initial estimates (docs/worklog/LAB_2_LEARNED_ESTIMATES.md): model files, determinism,
 # the factors applied are the model's, the training dump does not change the search.
 add_test(NAME lab2 COMMAND ${PYRUN} ${T}/test_lab2.py ${COMMON_ARGS})
 add_test(NAME tabella_review COMMAND ${PYRUN} ${T}/test_tabella_review.py ${COMMON_ARGS})
-# Book hints (docs/LIBRO_COME_GUIDA.md): hint files, determinism, off = the old search, same
+# Book hints (docs/worklog/BOOK_AS_GUIDE.md): hint files, determinism, off = the old search, same
 # outcomes, configurazione.txt declares the file.
 add_test(NAME libro COMMAND ${PYRUN} ${T}/test_libro.py ${COMMON_ARGS})
 set_tests_properties(libro PROPERTIES TIMEOUT 3600)
@@ -234,7 +234,7 @@ option(SOLVER_TEST_INCREMENTAL "also run the behavioral suite with incremental c
 option(SOLVER_TEST_MOBILITY "also run the behavioral suite with mobility initialization" OFF)
 option(SOLVER_TEST_AGING "also run the behavioral suite with age-decayed TT replacement" OFF)
 option(SOLVER_TEST_PERIODIC "also run the behavioral suite with scheduled closure" OFF)
-# Laboratory 1 (docs/LABORATORIO_1_STIME_INIZIALI.md): the behavioral suite with
+# Laboratory 1 (docs/worklog/LAB_1_INITIAL_ESTIMATES.md): the behavioral suite with
 # any set of options, e.g. -DSOLVER_TEST_LAB1_OPZIONI="--iniz mobilita --lab-tca-limite 4".
 set(SOLVER_TEST_LAB1_OPZIONI "" CACHE STRING "also run the behavioral suite with these solver options")
 foreach(algorithm incrementali mobilita invecchiamento periodica lab1)

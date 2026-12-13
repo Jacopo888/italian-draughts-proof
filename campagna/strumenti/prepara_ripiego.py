@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""docs/CAMPAGNA.md 16.6: material of the small fallback measurement (laptop, book data, numpy).
+"""docs/CAMPAIGN.md 16.6: material of the small fallback measurement (laptop, book data, numpy).
 
 For each known hard exit of the skeleton: its X parent p, the admissible book moves of p (best score
 first, inside the floor), the skeleton rebuilt with the rule's first fallback step (move 2 at p, all

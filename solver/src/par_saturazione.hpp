@@ -1,5 +1,5 @@
 // Measurement build only (-DSOLVER_PAR_PROFILE=ON), switched on by DAMA_SATURA=1: what the full
-// shared table costs in redone work (docs/SATURAZIONE_TABELLA.md). For a sample of whole keys chosen
+// shared table costs in redone work (docs/worklog/TABLE_SATURATION.md). For a sample of whole keys chosen
 // by their hash (DAMA_SATURA_BITS, default 12: 1 key in 4096; 0 = every key) a separate registry,
 // which never evicts, follows every event of the key:
 //   expanded (and how the table saw it: first time, re-expansion with its ESPANSO mark kept, or

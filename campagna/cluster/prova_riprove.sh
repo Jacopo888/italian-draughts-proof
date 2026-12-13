@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# docs/CAMPAGNA.md 30: REPEATED attempts at the same threshold (ripetizioni) with an expansion cap (espansioni2p, the real
+# docs/CAMPAIGN.md 30: REPEATED attempts at the same threshold (ripetizioni) with an expansion cap (espansioni2p, the real
 # worker with --resoconto finale), guide on socket 0 and helper on socket 1 (14 cores each, sizes 6 / 12 / 12), fan C028,
 # checked by the UNMODIFIED checker; then ONE measurement of the proposed retry size on a whole socket (26 cores, table
 # 96 GiB, archive 32 GiB, 15 minutes or 8 G expansions) on the first exit of the White campaign still open.

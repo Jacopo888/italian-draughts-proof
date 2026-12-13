@@ -1,4 +1,4 @@
-"""Tables of docs/DIAGNOSI_ULTIMA_USCITA.md from the digests of tools/diagnosi/digest.py.
+"""Tables of docs/worklog/LAST_EXIT_DIAGNOSIS.md from the digests of tools/diagnosi/digest.py.
 
 python3 tools/diagnosi/riassunto.py <statistiche dir or -> <digest.json>...
 Prints, per attempt: time accounting of the threads, rate and repeat share over time, expansions by root move and

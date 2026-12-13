@@ -1,4 +1,4 @@
-# docs/GESTORE_PER_IL_PILOTA.md, job 3 (label gestore2): manager/tests/run_all.sh in
+# docs/worklog/MANAGER_FOR_THE_PILOT.md, job 3 (label gestore2): manager/tests/run_all.sh in
 # several modes at once (each suite at most 2 workers, its own HOME and scratch), and the
 # restart benchmark (bench/riavvio.py) on a large synthetic log.  Binaries of job 1.
 set -uo pipefail

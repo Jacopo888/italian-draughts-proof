@@ -1,10 +1,10 @@
-# docs/PUNTA_MOTORE.md: the whole test net on the working copy (label puntab or punta,
+# docs/worklog/ENGINE_DIAGNOSIS.md: the whole test net on the working copy (label puntab or punta,
 # SOL_FULLDB=1, 16-28 cores; no timing here).
 #   - builds checker, egdb_tool and solver (Release, -Wall -Wextra) from the copied sources;
 #   - solver suite (ctest; ablazione_A is allowed to fail only in the k = 5 PERDE strata, with
 #     the counts checked below), with the candidates list and the 2-10 database for the two
 #     continuation tests (`continuazione`, `resoconto_leggero`);
-#   - manager suite in the seven modes of docs/REVISIONE_LAVORATORE.md plus two with the options
+#   - manager suite in the seven modes of docs/worklog/WORKER_REVIEW.md plus two with the options
 #     of this pass (light reports; light reports, inherited archives and splits only when
 #     useful), with the new test `punta`;
 #   - ASan+UBSan on the quick solver tests (selftest, lavoratore, raccomandate, continuazione,

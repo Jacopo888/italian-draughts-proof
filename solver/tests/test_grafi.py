@@ -1,4 +1,4 @@
-"""Set V1 and cycle tests on abstract graphs (RISOLUTORE 10.1, 10.4, 10.6 in part, 10.4 C7).
+"""Set V1 and cycle tests on abstract graphs (SOLVER 10.1, 10.4, 10.6 in part, 10.4 C7).
 
 --insieme obbligatori : C1 (review counter-example, all listed variants), C2, C3 (trap
                         of 4.6 case 5, with the mutation that must be rejected), C4
@@ -259,7 +259,7 @@ def mandatory(wd):
     # The mutated solver writes its (wrong) certificate as certificato.rifiutato.*
     # when its own self-check catches it; dama_verify must refuse that file.
     # C3: random graphs and chains; C4: the family below (a sibling proved inside
-    # the subtree of a conditional node, then an ancestor truncated; RISOLUTORE
+    # the subtree of a conditional node, then an ancestor truncated; SOLVER
     # 4.4.2 rule 4, second case), with seeded random INIZ to vary the order.
     c4 = ("GRAFO 1\nnodo r0 W -> r s\nnodo r B -> p u\nnodo p W -> q w\nnodo q B -> x r\nnodo x B -> q w\n"
           "nodo w B ->\nnodo u W -> u2\nnodo u2 B -> u3\nnodo u3 W ->\nnodo s B -> x\nfine\n")

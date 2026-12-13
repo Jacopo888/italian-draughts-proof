@@ -1,4 +1,4 @@
-# docs/LIBRO_COME_GUIDA.md, part 4, second run: the targets that close (_libro_carico/bersagli2.txt),
+# docs/worklog/BOOK_AS_GUIDE.md, part 4, second run: the targets that close (_libro_carico/bersagli2.txt),
 # no pruning (so that jobs outside the final proof can be counted), four variants on L20_4_B
 # (base, senzaseme = hints without seed lines, libro = seed lines 6, semplifica = seed lines and
 # --libro-semplifica 40), three on the others.

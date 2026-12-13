@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tables of docs/ORDINE_DELLE_MOSSE.md from the extracts of estrai.py.
+"""Tables of docs/worklog/MOVE_ORDERING.md from the extracts of estrai.py.
 
     python -I -B tools/ordine_mosse/analizza.py [--estratti DIR] [--uscita FILE]
 

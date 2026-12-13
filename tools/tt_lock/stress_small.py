@@ -1,4 +1,4 @@
-"""Stress of the TT bucket gate on small cyclic graphs with tiny tables (docs/BLOCCO_TABELLA.md, review).
+"""Stress of the TT bucket gate on small cyclic graphs with tiny tables (docs/worklog/TABLE_LOCK.md, review).
 
 python3 -IB tools/tt_lock/stress_small.py <dama_solver_par> <dama_verify> [--reps N] [--threads T] [--seed S]
 

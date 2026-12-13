@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Laboratory 2 (docs/LABORATORIO_2_STIME_IMPARATE.md): single jobs on a cluster node.
+"""Laboratory 2 (docs/worklog/LAB_2_LEARNED_ESTIMATES.md): single jobs on a cluster node.
 
     banco.py --lista L --variante name=exe;opts [...] --verify V --paralleli N --json J --tmp T
              [--dump DIR [--dump-gruppi G]] [--max-espansioni B] [--escludi F1,F2]

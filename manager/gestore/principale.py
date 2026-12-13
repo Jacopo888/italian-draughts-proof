@@ -1,11 +1,11 @@
-"""The minimal proof manager of RISOLUTORE 11 (phase 4).
+"""The minimal proof manager of SOLVER 11 (phase 4).
 
     crea    <stato> ...    create a state folder (CONFIG)
     esegui  <stato> ...    run (or resume) until the root is solved or no job is possible
     stato   <stato>        progress, read-only (works while a manager runs)
 
 See manager/README.md for the state folder, the invariants M1-M7 and the
-algorithm; RISOLUTORE 11 (and its "Chiarimenti" section) is the specification.
+algorithm; SOLVER 11 (and its "Clarifications" sections) is the specification.
 """
 
 import argparse
@@ -56,7 +56,7 @@ class EsitoNonValido(Exception):
 def senza_database(percorso):
     """True for a text certificate that declares `database nessuno` and cites no other
     certificate: the checker needs no database for it (no `foglia` record is allowed,
-    CERTIFICATI 2.5), so dama_verify is run without --db and does not open it."""
+    CERTIFICATE_SPEC 2.5), so dama_verify is run without --db and does not open it."""
     if not percorso.endswith(".txt"):
         return False
     try:
@@ -81,10 +81,10 @@ def sha256_testo(s):
 
 
 def id_lavoro(fen, x, modo, budget, tentativo, lemmi=None, tabella=None, eredita=None):
-    """RISOLUTORE 11.1: SHA-256 of (FEN, goal, mode, budget, attempt); with a lemma
+    """SOLVER 11.1: SHA-256 of (FEN, goal, mode, budget, attempt); with a lemma
     file (policy pn, C6) its SHA-256 is part of the id too, with a table budget
-    (--espansioni-tabella, docs/CONTINUAZIONE_DEI_LAVORI.md) that budget, and with
-    inherited archives (docs/PUNTA_MOTORE.md) the SHA-256 of their list."""
+    (--espansioni-tabella, docs/worklog/JOB_CONTINUATION.md) that budget, and with
+    inherited archives (docs/worklog/ENGINE_DIAGNOSIS.md) the SHA-256 of their list."""
     t = "%s\n%s\n%s\n%d\n%d\n" % (fen, x, modo, budget, tentativo)
     if lemmi:
         t += "lemmi %s\n" % lemmi
@@ -111,13 +111,13 @@ class Lavoro:
             id_, nodo, modo, budget, tentativo, onda)
         self.lemmi = lemmi             # SHA-256 of the lemma file (policy pn) or None
         self.indice = indice           # position in the order of LAVORO lines (0-based)
-        # docs/CONTINUAZIONE_DEI_LAVORI.md (CONFIG continuazione si): the budget the worker's
+        # docs/worklog/JOB_CONTINUATION.md (CONFIG continuazione si): the budget the worker's
         # table is sized for (--espansioni-tabella), and the job this one continues (same
         # node, mode, lemmas and table budget, smaller budget).  Neither changes what the
         # job is: run from the start or continued, it gives the same files.
         self.tabella = tabella
         self.prec = prec
-        # docs/PUNTA_MOTORE.md (CONFIG eredita si): SHA-256 of the list file eredita/<sha>.txt
+        # docs/worklog/ENGINE_DIAGNOSIS.md (CONFIG eredita si): SHA-256 of the list file eredita/<sha>.txt
         # naming the archives (archivi/<sha>.bin) the job loads before its search, or None
         self.eredita = eredita
 
@@ -142,7 +142,7 @@ class Stato:
         self.ultimo_c = 0              # c of the last PASSO group: jobs consumed when it was decided
         self.c_lavoro = {}             # id -> c of the PASSO group that decided the job (pn)
         self.potati = set()            # certificates removed on purpose (POTATURA)
-        self.archivi = {}              # job id -> sha of the archive it wrote (ARCHIVIO, docs/PUNTA_MOTORE.md)
+        self.archivi = {}              # job id -> sha of the archive it wrote (ARCHIVIO, docs/worklog/ENGINE_DIAGNOSIS.md)
         self.richieste_rifiutate = set()  # (node, type, sha): a valid certificate reused for another request
         self.ultima_seq = 0            # seq of the last line applied
         self.config_sha = None        # optional third AVVIO field, retained through snapshots
@@ -288,9 +288,9 @@ class Gestore:
         self.memoria_gb = memoria_gb   # admission by estimated memory (0: off)
         from .memoria import Misura
         self.misura = Misura()         # measured job cgroup memory (None off a cgroup): max with the model
-        self.max_sessioni = 0          # paused sessions kept (GestoreContinuo, docs/CONTINUAZIONE_DEI_LAVORI.md)
+        self.max_sessioni = 0          # paused sessions kept (GestoreContinuo, docs/worklog/JOB_CONTINUATION.md)
         self.gestione_sessioni = "ordine"  # physical scheduling only; experimental cost-based alternative
-        # restart cost and disk (docs/GESTORE_PER_IL_PILOTA.md); none changes jobs, facts or the root:
+        # restart cost and disk (docs/worklog/MANAGER_FOR_THE_PILOT.md); none changes jobs, facts or the root:
         #   istantanea_ogni N: a snapshot of the state every N log lines, then log compaction
         #   controllo_completo: M2 re-hashes every certificate at start (else files whose size
         #     and mtime match the snapshot's signature are not re-read)
@@ -307,7 +307,7 @@ class Gestore:
         self.ultima_istantanea = 0
         self.processi_richiesti = processi
         self.tipo_esecutore = esecutore
-        # How certificates are checked (docs/PROFILO_CATENA.md); none of these changes
+        # How certificates are checked (docs/worklog/CHAIN_PROFILE.md); none of these changes
         # the facts available at an evaluation, hence the jobs and the root certificate:
         #   verifica "parallela": dama_verify runs in the same pool of P slots as the
         #     workers, without stopping the main loop (VERIFICA/FATTO lines may come in
@@ -701,7 +701,7 @@ class Gestore:
             for c in nuovi:
                 G.aggiungi(c, None, cl[c])
             livello = nuovi
-        if getattr(self.cfg, "libro", None) is not None:   # docs/LIBRO_COME_GUIDA.md: seed lines
+        if getattr(self.cfg, "libro", None) is not None:   # docs/worklog/BOOK_AS_GUIDE.md: seed lines
             from . import libro_guida
             libro_guida.semina_onda(self, G, righe, livello)
         for v in self.reg.gruppo_onda(0, righe):
@@ -778,7 +778,7 @@ class Gestore:
 
     def pacchetto_chiusura(self, sha):
         """A folder with hard links to the certificates reachable from `sha` through
-        `rif` lines (the closure that the checker visits, CERTIFICATI 4.3): the
+        `rif` lines (the closure that the checker visits, CERTIFICATE_SPEC 4.3): the
         package of the full check of a composition, instead of the whole
         certificati/ folder, every file of which the checker would hash.
         Under lavori/ with a .tmp name, so a restart removes a leftover one."""
@@ -934,9 +934,9 @@ class Gestore:
         if lav.tabella:
             a += ["--espansioni-tabella", str(lav.tabella)]
             if c.resoconto == "leggero":
-                # docs/PUNTA_MOTORE.md: a job that a later job of its chain can continue reports
+                # docs/worklog/ENGINE_DIAGNOSIS.md: a job that a later job of its chain can continue reports
                 # only its numbers; the last job of the chain reports in full and ends.  With a
-                # single chain (docs/CATENA_UNICA.md) the jobs at budget_max and beyond report in
+                # single chain (docs/worklog/SINGLE_CHAIN.md) the jobs at budget_max and beyond report in
                 # full but stay suspendable (`completo`): a longer attempt may still continue
                 # them.  A function of the LAVORO line and CONFIG, the same as resoconto_pieno.
                 a += ["--resoconto", "leggero" if not self.resoconto_pieno(lav) else
@@ -944,13 +944,13 @@ class Gestore:
         if lav.lemmi:
             a += ["--lemmi", self.p("lemmi", lav.lemmi + ".txt")]
         if lav.eredita:
-            # docs/PUNTA_MOTORE.md: what earlier jobs proved (the previous chain of the node, the
+            # docs/worklog/ENGINE_DIAGNOSIS.md: what earlier jobs proved (the previous chain of the node, the
             # last attempts of its split parents), loaded before the search
             a += ["--archivio-leggi", ",".join(self.p("archivi", s + ".bin") for s in self.archivi_eredita(lav.eredita))]
         if c.eredita == "si" and self.resoconto_pieno(lav):
             a += ["--archivio-scrivi", os.path.join(uscita, "archivio.bin")]
         if getattr(c, "libro", None) is not None and c.libro.lavoratore == "si":
-            # docs/LIBRO_COME_GUIDA.md: the same hints for the worker's initial numbers
+            # docs/worklog/BOOK_AS_GUIDE.md: the same hints for the worker's initial numbers
             a += ["--libro-suggerimenti", self.p("libro.txt"), "--libro-passo", str(c.libro.passo),
                   "--libro-fattore", str(c.libro.fattore), "--libro-livelli", str(c.libro.livelli)]
         a += c.opzioni_lavoratore
@@ -1251,14 +1251,14 @@ class Gestore:
     def occupati(self):
         return len(self.attivi) + len(self.in_verifica) + len(self.anticipati)
 
-    # Copy-on-write margin of the reporter (docs/CATENA_UNICA.md): a suspendable job that reports
+    # Copy-on-write margin of the reporter (docs/worklog/SINGLE_CHAIN.md): a suspendable job that reports
     # in full forks a reporter, which modifies a private copy of the search (final closure,
     # extraction).  Fraction of the table counted twice; 1.0 = the whole table (the worst case).
     COPIA_RELATORE = 1.0
 
     def memoria_lavoro(self, budget, tabella=None, pieno=False, copia=False):
         """Estimated peak memory (GB) of a worker with this budget: the model of
-        docs/LAVORATORE_PER_LAVORO.md section 6, M(B) = T(B) + R(B).  T is the table:
+        docs/worklog/WORKER_PER_JOB_COST.md section 6, M(B) = T(B) + R(B).  T is the table:
         with --mib-tabella-max M, 24 bytes per expansion in multiples of 16 MiB (at least
         16, at most M) of the table budget (`tabella`, --espansioni-tabella, else the
         budget); with --mib-tabella M, M.  R (archive, final closure, rest):
@@ -1272,7 +1272,7 @@ class Gestore:
         mx, mt, ma = opz("--mib-tabella-max"), opz("--mib-tabella"), opz("--mib-archivio", 1024)
         n_cresce = self.cfg.tabella_crescente()
         if n_cresce:
-            # docs/TABELLA_CHE_CRESCE.md: the table starts at the 24-byte rule on N (multiples
+            # docs/worklog/GROWING_TABLE.md: the table starts at the 24-byte rule on N (multiples
             # of 16 MiB) and doubles at N, 2N, 4N... expansions (before the next expansion),
             # up to the largest size of that sequence within the cap; a full report goes on
             # for the extraction (B + E expansions).  The table budget (`tabella`) plays no role.
@@ -1460,7 +1460,7 @@ class Gestore:
         lavorabili = [n for n, s in sit.items() if s[0] in ("lavoro", "dividi")]
         if self.G.radice not in self.G.punto_fisso_np(st, lavorabili):
             if self.cfg.perdite == "indizio":
-                # docs/PUNTA_MOTORE.md: the root can no longer be proved NON_PERDE; the run
+                # docs/worklog/ENGINE_DIAGNOSIS.md: the root can no longer be proved NON_PERDE; the run
                 # ends instead of certifying the loss (PERDE_INDIZIO when the hints refute
                 # the root, IGNOTO when blocked nodes stand in the way)
                 cattivi = self.G.punto_fisso_indizi(st, pe, indizi)
@@ -2082,11 +2082,11 @@ def comando_crea(a):
 # ====================================================================== CLI
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="dama_gestore", description="Gestore minimo (RISOLUTORE 11)")
+    ap = argparse.ArgumentParser(prog="dama_gestore", description="Gestore minimo (SOLVER 11)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("crea")
     c.add_argument("stato")
-    # docs/LIBRO_COME_GUIDA.md: book hints, untrusted guidance (CONFIG version 5); off by default
+    # docs/worklog/BOOK_AS_GUIDE.md: book hints, untrusted guidance (CONFIG version 5); off by default
     c.add_argument("--libro", help="pn, dama: hint file (tools/libro/libro.py suggerimenti), copied as libro.txt")
     c.add_argument("--libro-passo", type=int, default=30)
     c.add_argument("--libro-fattore", type=int, default=4)
@@ -2117,7 +2117,7 @@ def main(argv=None):
     c.add_argument("--risolutore", required=True)
     c.add_argument("--politica", choices=("onde", "pn"), default="onde",
                    help="onde: the minimal manager (waves, split by depth); pn: proof-number selection, "
-                        "continuous scheduling (docs/GESTORE_PER_IL_PILOTA.md)")
+                        "continuous scheduling (docs/worklog/MANAGER_FOR_THE_PILOT.md)")
     c.add_argument("--sequenza", choices=("fissa", "libera"), default="fissa",
                    help="pn: fissa = results consumed in launch order (same jobs and root certificate whatever "
                         "P and timing); libera = consumed on arrival (same outcome, certificate may differ)")
@@ -2130,22 +2130,22 @@ def main(argv=None):
                    help="pn: split a node whose job is in flight when no other node is free")
     c.add_argument("--continuazione", choices=("si", "no"), default="no",
                    help="pn: the attempts of a node form chains (same lemmas, same table budget), so that a "
-                        "retry can continue the paused previous attempt (docs/CONTINUAZIONE_DEI_LAVORI.md)")
+                        "retry can continue the paused previous attempt (docs/worklog/JOB_CONTINUATION.md)")
     c.add_argument("--catena", type=int, default=0,
                    help="pn with --continuazione si: the table of a chain is sized for catena x its first "
                         "budget (0: for budget-max)")
     c.add_argument("--catena-unica", choices=("si", "no"), default="no",
                    help="pn, --continuazione si, --catena 0, worker with --tabella-crescente: one chain per "
-                        "node for its whole life, also beyond budget-max (docs/CATENA_UNICA.md)")
+                        "node for its whole life, also beyond budget-max (docs/worklog/SINGLE_CHAIN.md)")
     c.add_argument('--ferma-anticipi', choices=('si', 'no'), default='no',
                    help='pn, continuazione si: stop unplanned run-ahead on a node that became useless')
     c.add_argument("--consumo", choices=("decisione", "stima"), default="decisione",
                    help="pn, sequenza fissa: decisione = results consumed in decision order; stima = in the "
                         "order of an estimated finishing time fixed at decision (still a function of the log: "
-                        "the same jobs and root certificate whatever P and timing; docs/BLOCCO_DEL_GESTORE.md)")
+                        "the same jobs and root certificate whatever P and timing; docs/worklog/MANAGER_STALL.md)")
     c.add_argument("--linea", choices=("allunga", "dividi"), default="allunga",
                    help="pn, dividi utile: a node at budget-max with one open child gets a longer attempt "
-                        "(allunga) or is split together with that child (dividi; docs/BLOCCO_DEL_GESTORE.md)")
+                        "(allunga) or is split together with that child (dividi; docs/worklog/MANAGER_STALL.md)")
     c.add_argument("--alternative-x", choices=ALTERNATIVE_X, default="parallele",
                    help="pn, sequenza fissa: prefer promising X moves, optionally expanding costly "
                         "unstarted replies (fronte)")
@@ -2153,19 +2153,19 @@ def main(argv=None):
     c.add_argument("--perdite", choices=("certifica", "indizio"), default="certifica",
                    help="certifica: a root that the hints say is lost is worked on in mode certo until a PERDE "
                         "certificate closes it; indizio: the run stops there with outcome PERDE_INDIZIO "
-                        "(docs/PUNTA_MOTORE.md)")
+                        "(docs/worklog/ENGINE_DIAGNOSIS.md)")
     c.add_argument("--resoconto", choices=("completo", "leggero"), default="completo",
                    help="pn with --continuazione si: leggero = an attempt that a later job of its chain can "
                         "continue reports only its numbers (no final closure, no children certificates); the "
-                        "last job of the chain reports in full (docs/PUNTA_MOTORE.md)")
+                        "last job of the chain reports in full (docs/worklog/ENGINE_DIAGNOSIS.md)")
     c.add_argument("--eredita", choices=("si", "no"), default="no",
                    help="pn: an unsolved job that reports in full also writes what it proved (archive records, "
                         "hints); the next chain of its node and the jobs of its children after a split load it "
-                        "(docs/PUNTA_MOTORE.md)")
+                        "(docs/worklog/ENGINE_DIAGNOSIS.md)")
     c.add_argument("--dividi", choices=("sempre", "utile"), default="sempre",
                    help="pn: sempre = a node unsolved at budget-max is split; utile = only if its last attempt "
                         "left at least two open children, otherwise it gets a longer attempt "
-                        "(docs/PUNTA_MOTORE.md)")
+                        "(docs/worklog/ENGINE_DIAGNOSIS.md)")
     e = sub.add_parser("esegui")
     e.add_argument("stato")
     e.add_argument("--processi", type=int)
@@ -2179,7 +2179,7 @@ def main(argv=None):
                    help="grafo: children certificates checked only for nodes of G; tutti: all of them")
     e.add_argument("--anticipa", choices=("no", "si"), default="no",
                    help="si: anticipate likely attempts (onde); run ahead within immutable session chains (pn)")
-    e.add_argument("--traccia", help="file of timing events (measurement only, docs/PROFILO_CATENA.md)")
+    e.add_argument("--traccia", help="file of timing events (measurement only, docs/worklog/CHAIN_PROFILE.md)")
     e.add_argument("--pacchi", choices=("si", "no"),
                    help="finished job folders packed into pacchi/ and removed (default: si with pn, no with onde)")
     e.add_argument("--istantanea", type=int, default=0, metavar="N",
@@ -2190,7 +2190,7 @@ def main(argv=None):
                    help="when the root is solved, prune every certificate outside its closure, packs, lemmas")
     e.add_argument("--memoria-gb", type=float, default=0,
                    help="start a job only if the estimated memory of the jobs and checks in flight stays "
-                        "under this many GB (model of docs/LAVORATORE_PER_LAVORO.md 6; 0: off)")
+                        "under this many GB (model of docs/worklog/WORKER_PER_JOB_COST.md 6; 0: off)")
     e.add_argument("--sessioni", type=int, default=0, metavar="N",
                    help="pn, CONFIG continuazione si, --esecutore servizio: keep up to N paused sessions of "
                         "unsolved jobs, so that the next attempt continues them (0: none; same results)")

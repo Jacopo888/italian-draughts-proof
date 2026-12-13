@@ -1,4 +1,4 @@
-# docs/CAMPAGNA.md 7.2: end-to-end test of the campaign driver on two small REAL sub-skeletons of
+# docs/CAMPAIGN.md 7.2: end-to-end test of the campaign driver on two small REAL sub-skeletons of
 # White's cost-optimal skeleton (book-derived, git-ignored: _libro_carico/campagna/prova_{A,B}.txt).
 # Label campagna, SOL_FULLDB=1 SOL_HOST=cpu02, 28 cores, 120 minutes, 190 GB, through sol_job.sh:
 #   A: 11 exits, all closed by a single job in the confirming sample (job 36946): stage 1 with a

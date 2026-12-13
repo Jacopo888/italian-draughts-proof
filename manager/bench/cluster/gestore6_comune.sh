@@ -1,6 +1,6 @@
 #!/bin/bash
-# Shared part of the gestore6 jobs (docs/BLOCCO_DEL_GESTORE.md). Sourced by gestore6_NN_*.sh.
-# Recommended configuration of docs/CATENA_UNICA.md section 5 (F off), 28 workers,
+# Shared part of the gestore6 jobs (docs/worklog/MANAGER_STALL.md). Sourced by gestore6_NN_*.sh.
+# Recommended configuration of docs/worklog/SINGLE_CHAIN.md section 5 (F off), 28 workers,
 # --memoria-gb 160 in a 190 GB job.  Binaries are built once per source hash in $BUILD/bin6.
 set -euo pipefail
 export HOME="$SCRATCH/home" CMAKE_BUILD_PARALLEL_LEVEL="$NCPUS"

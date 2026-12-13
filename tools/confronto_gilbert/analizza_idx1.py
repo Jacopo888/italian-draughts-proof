@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
-"""Lettura dei .idx1 con la grammatica di parseindexfile (egdb_tunstall.h, ramo testuale).
+"""Reading of the .idx1 files with the grammar of parseindexfile (egdb_tunstall.h, text branch).
 
-Uso:  python3 -I analizza_idx1.py <cartella_database> <colori.txt>
+Usage:  python3 -I analizza_idx1.py <database_folder> <colours.txt>
 
-Solo libreria standard; legge i .idx1 come testo e le dimensioni dei .cpr1.
-Riporta:
-  - righe a valore unico per carattere (+ - = .);
-  - colori presenti per ogni fetta, come li vede dblookup di Gilbert: una fetta
-    (bm,bk,wm,wk,c) e' "presente" se ha almeno una riga BASE con quel colore;
-    per le fette simmetriche il Bianco al tratto viene ribaltato sul Nero
-    (needs_reversal), quindi conta la presenza del Nero. Scrive <colori.txt> nel
-    formato di `confronto_gilbert colori` per il confronto con egdb_raw;
-  - fette con un solo colore memorizzato (non simmetriche);
-  - per ogni file l'ultimo sotto-database compresso: se occupa un solo
-    sotto-blocco da 64 byte di un solo blocco, la DLL prima del 14/11/2026 non
-    impostava single_subidx_block per lui (punto 5 del confronto);
-  - cataloghi e vmap usati.
+Standard library only; reads the .idx1 files as text and the sizes of the .cpr1 files.
+Reports:
+  - single-value lines per character (+ - = .);
+  - colours present for every slice, as Gilbert's dblookup sees them: a slice
+    (bm,bk,wm,wk,c) is "present" if it has at least one BASE line with that colour;
+    for the symmetric slices White to move is flipped onto Black
+    (needs_reversal), so what counts is the presence of Black. Writes <colours.txt> in the
+    format of `confronto_gilbert colori` for the comparison with egdb_raw;
+  - slices with a single stored colour (not symmetric);
+  - for every file the last compressed sub-database: if it occupies a single
+    64-byte sub-block of a single block, the DLL before 14 November 2026 did not
+    set single_subidx_block for it (point 5 of the comparison);
+  - catalogues and vmaps used.
 """
 import os
 import re

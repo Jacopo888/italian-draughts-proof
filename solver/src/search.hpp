@@ -1,4 +1,4 @@
-// search.hpp - the df-pn session of RISOLUTORE sections 2-6: MID (3.7), USCITA
+// search.hpp - the df-pn session of SOLVER sections 2-6: MID (3.7), USCITA
 // (3.8), RICERCA (3.9), TCA (4.2), stall guard and explicit closure (4.3),
 // conditional results in PEND (4.4), table (5), witness archive (6.1-6.3),
 // extraction (6.4-6.6). Not trusted: every certificate goes to dama_verify.
@@ -28,7 +28,7 @@
 namespace solver {
 
 // ---------------------------------------------------------------- laboratory 2
-// Learned initial estimates (docs/LABORATORIO_2_STIME_IMPARATE.md; the model files and the
+// Learned initial estimates (docs/worklog/LAB_2_LEARNED_ESTIMATES.md; the model files and the
 // fitting tools are in solver/lab2/). A model gives, for the features of a new node (seen
 // from X), three integer scores: c_p, c_d (log2 of the factor by which the proof / disproof
 // number of laboratory 1 should grow, in units of 1/256) and z (logit of "X does not lose",
@@ -86,7 +86,7 @@ struct Config {
     u64 mib_tabella = 256;
     u64 mib_tabella_max = 0;  // > 0: mib_tabella sized from max_espansioni (table_mib_for_budget), at most this
     // > 0: the budget (expansions) that sizes the table and decides its huge pages,
-    // instead of max_espansioni (--espansioni-tabella, docs/CONTINUAZIONE_DEI_LAVORI.md):
+    // instead of max_espansioni (--espansioni-tabella, docs/worklog/JOB_CONTINUATION.md):
     // one table for every attempt of a chain of attempts that may be continued
     u64 espansioni_tabella = 0;
     u64 tabella_crescente = 0; // first split after N expansions, then 2N, 4N, ...; 0 fixed
@@ -101,7 +101,7 @@ struct Config {
     bool immediate = true;       // valutazione immediata
     bool stati_incrementali = false; // experiment: stale open estimates in the active frame
     bool iniz_mobilita = false; // experiment: (1,bf) at OR, (bf,1) at AND
-    // ---- laboratory 1 (docs/LABORATORIO_1_STIME_INIZIALI.md). Every knob off
+    // ---- laboratory 1 (docs/worklog/LAB_1_INITIAL_ESTIMATES.md). Every knob off
     // by default: with all of them at their default the search is the spec's.
     // They change only the numbers that guide the search (INIZ, thresholds,
     // tie order), never a classification, a result or a certificate.
@@ -116,7 +116,7 @@ struct Config {
         u64 profondita = 0;       // D > 0: (p, q) * (1 + depth / D)
         u64 rimescolo = 0;        // R > 0: after R reversible plies on the path, dn *= rimescolo_fattore
         u64 rimescolo_fattore = 4;
-        // docs/PUNTA_MOTORE.md: pn * (pezzi_a / pezzi_b)^(pieces - pezzi_soglia) for a position
+        // docs/worklog/ENGINE_DIAGNOSIS.md: pn * (pezzi_a / pezzi_b)^(pieces - pezzi_soglia) for a position
         // with more than pezzi_soglia pieces (0: off). The proof number of a new node as an
         // estimate of the cost of proving it, which grows with the distance from the database.
         u64 pezzi_a = 0, pezzi_b = 1;
@@ -131,23 +131,23 @@ struct Config {
         bool any_iniz() const { return mobilita || valutazione || profondita || rimescolo || pezzi_a || pezzi_dn_a; }
         bool needs_path() const { return rimescolo || diagnosi; }
     } lab;
-    // ---- laboratory 2 (docs/LABORATORIO_2_STIME_IMPARATE.md), off by default
+    // ---- laboratory 2 (docs/worklog/LAB_2_LEARNED_ESTIMATES.md), off by default
     struct Lab2 {
         std::shared_ptr<const Lab2Model> modello;  // --lab2-modello: learned factors on INIZ
         std::int64_t tau_a = 1, tau_b = 1;         // --lab2-tau a/b: temperature of the factors
         std::string dump;                          // --lab2-dump: training rows written after the search
         u64 dump_gruppi = 2000;                    // --lab2-dump-gruppi: expanded nodes sampled for it
     } lab2;
-    // book hints (docs/LIBRO_COME_GUIDA.md, libro_guida.hpp), off by default: --libro-suggerimenti
+    // book hints (docs/worklog/BOOK_AS_GUIDE.md, libro_guida.hpp), off by default: --libro-suggerimenti
     std::shared_ptr<const struct LibroGuida> libro;
     bool invecchiamento_tt = false; // experiment: age-decayed replacement work
     bool tca = true;
-    u64 guardia = 10000;         // L (default 10^4: RISOLUTORE 13, decision 5)
+    u64 guardia = 10000;         // L (default 10^4: SOLVER 13, decision 5)
     u64 chiusura_periodica = 0; // experiment: first scheduled closure, then doubling intervals
     u64 max_attivazioni = 0;     // 0 = off: optional hard cap on MID activations (13, decision 3)
     u64 espansioni_forzate = 64; // Q
     bool chiusura_finale = true;
-    // What an attempt that exhausts its search budget writes (docs/PUNTA_MOTORE.md):
+    // What an attempt that exhausts its search budget writes (docs/worklog/ENGINE_DIAGNOSIS.md):
     //   0 completo: the final closure, the children certificates, every file (as always;
     //     a `sessione` forks a process that does it and stays paused);
     //   1 leggero: only its numbers, written at the stop point without touching the
@@ -157,7 +157,7 @@ struct Config {
     // It never changes the search: only what is reported when the budget ends.
     int resoconto = 0;
     bool certificati_figli = false;
-    // docs/PUNTA_MOTORE.md, results shared between jobs (experiment): files of NON_PERDE
+    // docs/worklog/ENGINE_DIAGNOSIS.md, results shared between jobs (experiment): files of NON_PERDE
     // archive records and of hint positions written by other jobs for the same goal and
     // database (comma separated), loaded before the search; and the file this job writes
     // at its end. Not trusted: a loaded record counts only through the job's certificate.
@@ -168,7 +168,7 @@ struct Config {
     bool controlli_interni = false;
     u64 max_profondita = 100000;
     u64 max_ricerche_supplementari = 1000;
-    // ---- test-only knobs (RISOLUTORE 10.4, 10.6, 10.7) ----
+    // ---- test-only knobs (SOLVER 10.4, 10.6, 10.7) ----
     std::int64_t iniz_casuale = -1;   // seed of a random INIZ in [1, 1000]
     double togli_archivio = 0;        // percentage of archive records removed before extraction
     u64 togli_seme = 1;
@@ -180,7 +180,7 @@ struct Config {
     u64 table_budget() const { return espansioni_tabella ? espansioni_tabella : max_espansioni; }
 };
 
-// Table sized from the job's budget (--mib-tabella-max, docs/LAVORATORE_PER_LAVORO.md):
+// Table sized from the job's budget (--mib-tabella-max, docs/worklog/WORKER_PER_JOB_COST.md):
 // TABLE_BYTES_PER_EXPANSION bytes of table per expansion of the budget, rounded
 // up to a multiple of TABLE_MIB_STEP MiB, at least TABLE_MIB_MIN, at most
 // max_mib; max_mib for a budget in seconds only. Measured with the recommended
@@ -444,7 +444,7 @@ struct ChildTrack {
 enum class Term : std::uint8_t { Internal, Good, BadCertain, Indizio };
 
 // ---------------------------------------------------------------- suspension
-// docs/CONTINUAZIONE_DEI_LAVORI.md. Called when the search-phase expansion budget
+// docs/worklog/JOB_CONTINUATION.md. Called when the search-phase expansion budget
 // is exhausted, at the exact point where the search would raise INTERRUZIONE.
 // false: the search raises INTERRUZIONE as always. true: the budget has been
 // raised (Session::continue_budget) and the search goes on from that very point,
@@ -454,7 +454,7 @@ struct Suspender {
     virtual ~Suspender() = default;
     virtual bool pause(Session& s) = 0;
 };
-// Config::resoconto leggero (docs/PUNTA_MOTORE.md): writes the files of an attempt whose
+// Config::resoconto leggero (docs/worklog/ENGINE_DIAGNOSIS.md): writes the files of an attempt whose
 // search budget is exhausted, at the stop point, reading the session only (the search
 // state, its counters and the instance are left exactly as they are).
 struct LightReport {
@@ -502,7 +502,7 @@ public:
     TT tt;
     Archive arch;
 #ifdef SOLVER_PARALLEL
-    // Archive of a parallel team, not merged into arch (docs/TRATTO_SERIALE_INTERNO.md): the
+    // Archive of a parallel team, not merged into arch (docs/worklog/SERIAL_TAIL.md): the
     // team's shards, kept by ParallelTeam::finish when the team ends with a proof. The
     // extraction reads it through archived(); merge_team_archive() (parallel.cpp) moves it into
     // arch before anything else uses arch. A key lives in exactly one shard.
@@ -533,7 +533,7 @@ public:
     Clock::time_point t_start;
     bool mode_certo;  // may switch to true with certifica_perde
 
-    // docs/PUNTA_MOTORE.md, results shared between jobs (experiment). load: the NON_PERDE
+    // docs/worklog/ENGINE_DIAGNOSIS.md, results shared between jobs (experiment). load: the NON_PERDE
     // records of the file become archive records (those already present are kept), its hint
     // positions go to a side set read when a node is seen for the first time; returns
     // records and hints loaded. save: the NON_PERDE archive records and the INDIZIO entries.
@@ -547,7 +547,7 @@ public:
     Classification classify_counted(const Key& k, std::uint8_t prepared = 255);
     u64 extraction_expansions_used() const { return ex_used_; }
 
-    // ---- suspension and continuation (docs/CONTINUAZIONE_DEI_LAVORI.md)
+    // ---- suspension and continuation (docs/worklog/JOB_CONTINUATION.md)
     Suspender* suspender = nullptr;
     LightReport* light_report = nullptr;
     // New search budget, once the owner of cfg has raised cfg.max_espansioni to it:
@@ -708,7 +708,7 @@ public:
     // Last member (Session::TeamArchive): placed after every member of the search, so that their
     // layout, and the team's rate, stay those of the build without it.
     std::unique_ptr<TeamArchive> team_archive;
-    // Root of the team's leader (docs/GARA_MOSSE_X.md), read only at the activation of path index 0
+    // Root of the team's leader (docs/worklog/X_MOVE_RACE.md), read only at the activation of path index 0
     // of the session the team marks as the leader's. root_only_: text of the only root move the
     // leader considers (measurement option, empty = every move); root_allow_: its mask over the root
     // frame's children, built at the first expansion; root_watch_: report the root's child numbers

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Runner of tools/foglie_db on a final closure of the campaign (docs/FOGLIE_9_10.md 3).
+# Runner of tools/foglie_db on a final closure of the campaign (docs/LEAVES_9_10.md 3).
 # Called by the job scripts job_*.sh inside scripts/cluster/sol_lungo.sh, where
 # SRC, BUILD, OUT, SCRATCH, NCPUS and DAMA_EGDB_FULL are defined.
 #

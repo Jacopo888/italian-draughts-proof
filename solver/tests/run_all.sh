@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds the solver in ~/dama-build/solver and runs every test of RISOLUTORE 10
+# Builds the solver in ~/dama-build/solver and runs every test of SOLVER 10
 # through CTest (at most 4 parallel jobs; the tests themselves use at most 4
 # processes). Tests that need the real database are SKIPPED (visibly) when
 # DAMA_EGDB_DIR is not set, e.g.

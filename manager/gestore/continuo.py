@@ -1,8 +1,8 @@
 """The continuous proof-number manager (CONFIG `politica pn`,
-docs/GESTORE_PER_IL_PILOTA.md).
+docs/worklog/MANAGER_FOR_THE_PILOT.md).
 
 Same state folder, invariants M1-M7, workers, checker and composition as the
-minimal manager (principale.Gestore, RISOLUTORE 11); what changes is which job
+minimal manager (principale.Gestore, SOLVER 11); what changes is which job
 runs next and when:
 
 * No waves.  Two loops share the process:
@@ -47,7 +47,7 @@ runs next and when:
   - its children certificates: facts once checked, if the child is or enters G
     (as before), and lemmas for the next attempts of the same node (CONFIG
     lemmi si): a later job cites them through `rif`/`uscita`, and its
-    certificate is checked together with them (CERTIFICATI 4.3, the checker
+    certificate is checked together with them (CERTIFICATE_SPEC 4.3, the checker
     re-checks the whole closure), so nothing unchecked can become a fact (M1).
 """
 
@@ -67,7 +67,7 @@ from .superiore import APERTO, INTERNO
 
 
 class Dati:
-    """figli.txt of a job (RISOLUTORE 2.6)."""
+    """figli.txt of a job (SOLVER 2.6)."""
     __slots__ = ("pn", "dn", "esp", "figli")
 
     def __init__(self):
@@ -121,7 +121,7 @@ class GestoreContinuo(Gestore):
         self.genitori = {}              # node -> [parents in NODO order]
         self.coda_fisica = collections.deque()
         self.da_consumare = collections.deque()   # sequenza libera: ESITO order
-        # CONFIG consumo stima (docs/BLOCCO_DEL_GESTORE.md): decided jobs not consumed yet, by their
+        # CONFIG consumo stima (docs/worklog/MANAGER_STALL.md): decided jobs not consumed yet, by their
         # estimated finishing time (V, decision index, id); V is fixed when the job is decided: the
         # V of the job consumed last (`orologio`) plus the expansions the job adds.
         self.coda_stima = []
@@ -130,7 +130,7 @@ class GestoreContinuo(Gestore):
         self.cache_val = None
         self.passi_scritti = 0
         self.esito_finale = None
-        # paused sessions (docs/CONTINUAZIONE_DEI_LAVORI.md): job id -> esecutore.Sessione.  Purely
+        # paused sessions (docs/worklog/JOB_CONTINUATION.md): job id -> esecutore.Sessione.  Purely
         # physical: whether a job continues a session or runs from the start, its files are
         # the same, so nothing here reaches the log, the facts or the root certificate.
         self.sessioni = {}
@@ -293,7 +293,7 @@ class GestoreContinuo(Gestore):
         return not self.mancano
 
     def consumo_stima(self):
-        """CONFIG consumo stima (docs/BLOCCO_DEL_GESTORE.md)."""
+        """CONFIG consumo stima (docs/worklog/MANAGER_STALL.md)."""
         return self.cfg.sequenza == "fissa" and getattr(self.cfg, "consumo", "decisione") == "stima"
 
     def costo_stimato(self, lav):
@@ -404,7 +404,7 @@ class GestoreContinuo(Gestore):
         base = self.attempts(n, "indizi")
         if base:
             return self.ultimo_esito(base[-1]) == "PERDE_INDIZIO"
-        # docs/PUNTA_MOTORE.md (CONFIG perdite indizio): a node never worked on that the job of
+        # docs/worklog/ENGINE_DIAGNOSIS.md (CONFIG perdite indizio): a node never worked on that the job of
         # a split parent found INDIZIO (figli.txt) is a hint as well: the same evidence as a
         # job of its own ended PERDE_INDIZIO (a loss for X if the database labels are right
         # does not depend on the path).  Without this its estimate would be the parent's
@@ -501,7 +501,7 @@ class GestoreContinuo(Gestore):
         return sha
 
     def eredita_per(self, n):
-        """CONFIG eredita si (docs/PUNTA_MOTORE.md): SHA-256 of the list file naming the archives a
+        """CONFIG eredita si (docs/worklog/ENGINE_DIAGNOSIS.md): SHA-256 of the list file naming the archives a
         new chain of node n loads, or None.  The archives: the one written by the latest
         consumed attempt of n itself that wrote one (its previous chain), then those of the
         latest such attempt of every parent of n in G (the node that was split), in the order
@@ -530,7 +530,7 @@ class GestoreContinuo(Gestore):
         return sha
 
     def stima_foglia(self):
-        """stima, scaled by the book hints when CONFIG has them (docs/LIBRO_COME_GUIDA.md)."""
+        """stima, scaled by the book hints when CONFIG has them (docs/worklog/BOOK_AS_GUIDE.md)."""
         g = libro_guida.guida_di(self)
         return self.stima if g is None else g.avvolgi(self.stima)
 
@@ -538,12 +538,12 @@ class GestoreContinuo(Gestore):
         if figli is None:
             figli = self.ist.successori(n)
         g = libro_guida.guida_di(self)
-        if g is not None:   # docs/LIBRO_COME_GUIDA.md: the book's choice first
+        if g is not None:   # docs/worklog/BOOK_AS_GUIDE.md: the book's choice first
             figli = g.ordina(n, figli)
         righe = [("NODO", [c, n]) for c in figli]
         aperto = self.linea_forzata(n) if al_tetto else None
         if aperto is not None and aperto in figli:
-            # CONFIG linea dividi (docs/BLOCCO_DEL_GESTORE.md): the only open child is split in the
+            # CONFIG linea dividi (docs/worklog/MANAGER_STALL.md): the only open child is split in the
             # same step, unless it is a terminal or already a node of G (a transposition keeps its
             # own history there)
             if aperto not in self.G.nodi:
@@ -560,7 +560,7 @@ class GestoreContinuo(Gestore):
         return righe
 
     def linea_forzata(self, n):
-        """CONFIG linea dividi (docs/BLOCCO_DEL_GESTORE.md): the only open child of node n when n is
+        """CONFIG linea dividi (docs/worklog/MANAGER_STALL.md): the only open child of node n when n is
         at budget_max or beyond, its last attempt ended unsolved at its budget, it does not
         converge (2.3) and its report left exactly one child APERTO or NON_VISITATO: a split of n
         alone would hand the same search to that child.  None otherwise.  A function of the
@@ -603,7 +603,7 @@ class GestoreContinuo(Gestore):
                     b = min(last.tabella, last.budget * c.crescita)
                 elif last.budget >= c.budget_max:
                     # at the cap: split, unless the node is converging (then at most two
-                    # more attempts beyond the cap) -- docs/GESTORE_PER_IL_PILOTA.md 2.3;
+                    # more attempts beyond the cap) -- docs/worklog/MANAGER_FOR_THE_PILOT.md 2.3;
                     # CONFIG dividi utile: unless a split gives no parallel work
                     if not self.oltre_il_tetto(storia):
                         return self.dividi(n, al_tetto=True)
@@ -619,7 +619,7 @@ class GestoreContinuo(Gestore):
         tabella = prec = None
         if cont and storia and storia[-1].tabella and self.ultimo_esito(storia[-1]) == "IGNOTO" \
                 and storia[-1].budget < b <= storia[-1].tabella:
-            # docs/CONTINUAZIONE_DEI_LAVORI.md: the next job of the chain.  Same lemmas and table
+            # docs/worklog/JOB_CONTINUATION.md: the next job of the chain.  Same lemmas and table
             # budget as the previous attempt, a larger budget: the job that the previous one,
             # paused at the end of its budget, becomes when continued.  Its lemmas are those of
             # the chain's first job: the children the chain has certified are in its archive.
@@ -642,7 +642,7 @@ class GestoreContinuo(Gestore):
         return [("LAVORO", righe)]
 
     def traccia_motivo_oltre(self, n, storia):
-        """docs/BLOCCO_DEL_GESTORE.md: why a node at budget_max or beyond gets a longer attempt
+        """docs/worklog/MANAGER_STALL.md: why a node at budget_max or beyond gets a longer attempt
         instead of a split -- converging (2.3) or, with dividi utile, fewer than two open
         children in its last report -- with the states of those children.  Measurement only."""
         if not traccia.attiva():
@@ -665,7 +665,7 @@ class GestoreContinuo(Gestore):
     def oltre_il_tetto(self, storia):
         """The latest attempt of a node, at budget_max or beyond, ended unsolved: True for one
         more, longer attempt instead of a split.  CONFIG dividi sempre: a converging node, at
-        most two attempts beyond the cap (2.3).  CONFIG dividi utile (docs/PUNTA_MOTORE.md):
+        most two attempts beyond the cap (2.3).  CONFIG dividi utile (docs/worklog/ENGINE_DIAGNOSIS.md):
         also every node whose last attempt left fewer than two open children: a split would
         hand the same search to one child, with nothing kept and nothing run in parallel.
         A function of the logical state."""
@@ -689,7 +689,7 @@ class GestoreContinuo(Gestore):
         converging node (2.3) start chains of their own."""
         c = self.cfg
         if self.catena_unica():
-            # docs/CATENA_UNICA.md: one table identity for the node's whole life; the worker's
+            # docs/worklog/SINGLE_CHAIN.md: one table identity for the node's whole life; the worker's
             # table grows with the expansions, whatever this number (it is only an identity)
             return TABELLA_UNICA
         cap = max(c.budget_max, b)
@@ -711,7 +711,7 @@ class GestoreContinuo(Gestore):
 
     def libero(self, n):
         if self.cfg.perdite == "indizio" and self.indizio(n):
-            return False   # docs/PUNTA_MOTORE.md: a hint is never worked on (no job in mode certo)
+            return False   # docs/worklog/ENGINE_DIAGNOSIS.md: a hint is never worked on (no job in mode certo)
         return self.in_volo[n] <= 0 and n not in self.esauriti
 
     def radice_senza_prova(self, st, np_, pe):
@@ -736,7 +736,7 @@ class GestoreContinuo(Gestore):
         return esito
 
     def traccia_radice(self, st, np_, pe, num=None):
-        """docs/BLOCCO_DEL_GESTORE.md: one trace line `radice` with the root's proof and disproof
+        """docs/worklog/MANAGER_STALL.md: one trace line `radice` with the root's proof and disproof
         numbers and the counts of the upper graph on every new logical state the machine
         evaluates, the first one and the one that closes the root included (so every run writes
         at least one; a decided root shows pn 0 or dn 0).  Calls on an unchanged state are not
@@ -771,7 +771,7 @@ class GestoreContinuo(Gestore):
         return self.st.ordine_lavori[self.c]
 
     def traccia_nessun_passo(self, st, np_, pe):
-        """docs/BLOCCO_DEL_GESTORE.md: the policy found no step while jobs are in flight.  One
+        """docs/worklog/MANAGER_STALL.md: the policy found no step while jobs are in flight.  One
         trace line `nessun_passo` per logical state: the head of the sequence and, for every open
         node reachable through undecided nodes, why it gets no job now (flagged by a decided job
         that has its result / is still running, a hint, exhausted, or skipped by the descent).
@@ -929,7 +929,7 @@ class GestoreContinuo(Gestore):
                 self.fine_risolta(tipo, sha, st)
                 return ESCE_RISOLTO
             if self.cfg.perdite == "indizio":
-                # docs/PUNTA_MOTORE.md: the hints say that the root cannot be proved NON_PERDE.
+                # docs/worklog/ENGINE_DIAGNOSIS.md: the hints say that the root cannot be proved NON_PERDE.
                 # The run ends here (a function of the logical state only); certifying the
                 # loss in mode `certo` is another problem, started on purpose (perdite certifica).
                 fine = self.radice_senza_prova(st, np_, pe)
@@ -1003,7 +1003,7 @@ class GestoreContinuo(Gestore):
         self.catene.chiudi()
 
     # ------------------------------------------------------------ paused sessions
-    # docs/CONTINUAZIONE_DEI_LAVORI.md.  A job whose budget may still grow within its chain runs
+    # docs/worklog/JOB_CONTINUATION.md.  A job whose budget may still grow within its chain runs
     # as a `sessione` of the fork server: at the end of its budget it writes its files as any
     # job and stays paused where its search stopped.  The next job of the chain (LAVORO with
     # `prec` = that job) continues it instead of starting again.  Which sessions are kept is a
@@ -1186,7 +1186,7 @@ class GestoreContinuo(Gestore):
         return uso
 
     def fuori_modello_gb(self):
-        """docs/CATENA_UNICA.md: without a memory cgroup of the job, the measured memory of the
+        """docs/worklog/SINGLE_CHAIN.md: without a memory cgroup of the job, the measured memory of the
         manager's process tree outside the processes the model charges (manager, fork server,
         reporters, checks): added to the model, sampled every few seconds."""
         if getattr(self, "fuori", None) is None:
@@ -1201,11 +1201,11 @@ class GestoreContinuo(Gestore):
 
     def budget_riservato(self, lav):
         """The budget whose memory a job (or the session it leaves) is charged at admission.
-        Without --anticipa: its own.  With --anticipa (the chain runs ahead, REVISIONE_GESTORE):
+        Without --anticipa: its own.  With --anticipa (the chain runs ahead, MANAGER_REVIEW):
         the chain's end, so that a new chain is opened only if it could be run to its end --
         the table budget of a chain, or with a single chain budget_max (the run-ahead stops
         there; beyond it each attempt is charged its own budget).  Charging only the next step
-        was tried and removed (docs/CATENA_UNICA.md 2.3, job 36834): the chains run ahead
+        was tried and removed (docs/worklog/SINGLE_CHAIN.md 2.3, job 36834): the chains run ahead
         filled the memory and starved the decided jobs."""
         if not (self.catene.attivo() and lav.tabella):
             return lav.budget
@@ -1330,7 +1330,7 @@ class GestoreContinuo(Gestore):
         libro_guida.guida_di(self)  # includes changes made after the initial cached read
         lav = self.st.lavori[id_]
         if lav.eredita:
-            # docs/PUNTA_MOTORE.md: the list file intact, every archive it names present.  (The
+            # docs/worklog/ENGINE_DIAGNOSIS.md: the list file intact, every archive it names present.  (The
             # archive must match its content address too: it can affect hints and decisions,
             # including a PERDE_INDIZIO with no certificate for the checker to reject.)
             f = self.p("eredita", lav.eredita + ".txt")

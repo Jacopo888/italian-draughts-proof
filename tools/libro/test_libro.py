@@ -3,7 +3,7 @@
 
     python3 -I -B tools/libro/test_libro.py            # fixtures only
     DAMA_LIBRO_KR=<kr_italian.odb> python3 -I -B tools/libro/test_libro.py --vero
-        also a few facts of the real file (docs/FORMATO_LIBRO.md 6); the file is read in place.
+        also a few facts of the real file (docs/worklog/BOOK_FORMAT.md 6); the file is read in place.
 """
 
 import os
@@ -127,7 +127,7 @@ class Lettura(unittest.TestCase):
 
 
 class Vero(unittest.TestCase):
-    """Facts of the real file (docs/FORMATO_LIBRO.md 6)."""
+    """Facts of the real file (docs/worklog/BOOK_FORMAT.md 6)."""
 
     def test_vero(self):
         lib = K.Libro()

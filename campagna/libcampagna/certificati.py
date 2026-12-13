@@ -1,4 +1,4 @@
-"""Certificate files (docs/CERTIFICATI.md 5): header, references, closure, the campaign's pool.
+"""Certificate files (docs/CERTIFICATE_SPEC.md 5): header, references, closure, the campaign's pool.
 
 Untrusted readers: they only find files and names; the checker decides validity.
 The pool is a folder `certificati/<sha256>.txt|.bin`, content addressed (as the manager's).

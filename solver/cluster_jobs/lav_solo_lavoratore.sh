@@ -1,7 +1,7 @@
 #!/bin/sh
 # lav_solo_lavoratore.sh <tree>: in <tree> (HEAD c2236c1 from lavoratore_base.tar with the
-# working copy's solver/ copied over it) keep only the changes of docs/LAVORATORE_PER_LAVORO.md:
-# the database-opening work of another agent (--indice-db, docs/APERTURA_DATABASE.md) is in
+# working copy's solver/ copied over it) keep only the changes of docs/worklog/WORKER_PER_JOB_COST.md:
+# the database-opening work of another agent (--indice-db, docs/worklog/DATABASE_OPENING.md) is in
 # the same working copy and needs its egdb/ changes, so its lines are taken out here.
 set -e
 T=$1

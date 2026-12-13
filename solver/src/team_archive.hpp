@@ -1,5 +1,5 @@
 // team_archive.hpp - parallel worker only: one shard of the team's archive in a compact form
-// (docs/TRATTO_SERIALE_INTERNO.md, "Archive memory").
+// (docs/worklog/SERIAL_TAIL.md, "Archive memory").
 //
 // A record of the archive is a proven node: its key, NON_PERDE or PERDE, `scelta` (one witness)
 // or `tutte`, the witness, and for PERDE its rank. Here a record takes 16 bytes plus one control

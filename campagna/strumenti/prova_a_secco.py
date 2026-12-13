@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""docs/CAMPAGNA.md 22: dry run of a campaign state, on a COPY, without any solver, checker or
+"""docs/CAMPAIGN.md 22: dry run of a campaign state, on a COPY, without any solver, checker or
 manager: the state loads, the ledger replays, the skeleton is checked, stage 1 is planned (which
 exits, the exact command line of the first ones), stage 2 is planned for one exit (parallel command
 line, sizes, threshold) and the lanes are computed on the topology of a cluster node.
@@ -52,11 +52,11 @@ def main():
     s = Stadio(c, c.risolutore_par, 28, "/nodo/indice.img")
     u = (da_fare or sorted(c.bersagli()))[0]
     if SO.ordine_soglie(cfg):
-        # docs/CAMPAGNA.md 28: the i-th threshold with the i-th size
+        # docs/CAMPAIGN.md 28: the i-th threshold with the i-th size
         soglie = SO.lista_soglie(cfg)
         print("  ordine soglie %s (nessun cambio automatico della mossa); esempio alla prima soglia:" % cfg["soglie"])
         print("  " + " ".join(shlex.quote(x) for x in s.argv_par(u, 1, soglie[0] * 60, 1)))
-        # docs/CAMPAGNA.md 30: each threshold with its size and its repetitions
+        # docs/CAMPAIGN.md 30: each threshold with its size and its repetitions
         prove = [(k + 1, t, r) for k, (t, r) in enumerate(zip(soglie, SO.ripetizioni(cfg)))]
     else:
         print("  esempio, tentativo 1 a soglia %g min:" % cfg["soglia0"])
@@ -69,7 +69,7 @@ def main():
               "--max-espansioni %s --resoconto %s" % (
                   k, minuti, rip, val("--threads"), val("--mib-tabella"), val("--mib-archivio"), val("--max-secondi"),
                   val("--max-espansioni"), val("--resoconto")))
-    # docs/CAMPAGNA.md 31: replacement lever and Kingsrow attempts
+    # docs/CAMPAIGN.md 31: replacement lever and Kingsrow attempts
     kt = int(cfg.get("kr_tentativo", 0))
     print("cancello della tabella (DAMA_TT_BUCKET_GATE): %s" % ("si" if int(cfg.get("cancello2p", 0)) else "no"))
     print("leva di rimpiazzo (DAMA_SATURA_RIMPIAZZO): %s; Kingsrow dal tentativo %s: profondita' per taglia %s, mosse per livello %s, "
@@ -79,7 +79,7 @@ def main():
               str(cfg.get("kr_salta", "0")),
               float(cfg.get("kr_secondi", 1)), "morbida" if int(cfg.get("kr_morbide", 1)) else "rigida",
               int(cfg.get("kr_riesame", 1000000)), float(cfg.get("kr_attesa", 300))))
-    # docs/CAMPAGNA.md 42
+    # docs/CAMPAIGN.md 42
     print("traccia della radice (DAMA_GARA_TRACCIA) per taglia: %s, ogni %g s" % (
         str(cfg.get("kr_traccia", "0")), float(cfg.get("kr_traccia_passo", 10.0))))
     if kt:
@@ -95,7 +95,7 @@ def main():
         for core in range(28):
             topo[2 * core + so] = (so, core)
             topo[56 + 2 * core + so] = (so, core)
-    # docs/CAMPAGNA.md 29: guide on socket 0 (--socket 0), helper on socket 1 (--socket 1), 28 physical cores each
+    # docs/CAMPAIGN.md 29: guide on socket 0 (--socket 0), helper on socket 1 (--socket 1), 28 physical cores each
     for chi, so in (("guida", 0), ("aiutante", 1)):
         ins = affinita.insieme_socket(28, topo, so)
         lanes, riserva = affinita.corsie_per_taglia(ins, [t[0] for t in taglie(cfg)], topo)

@@ -1,6 +1,6 @@
-"""End to end on real positions (RISOLUTORE 11.5, phase-4 exit; forced splitting).
+"""End to end on real positions (SOLVER 11.5, phase-4 exit; forced splitting).
 
-Sets (truth = `dama_solver banale`, the trivial fixed-point solver of RISOLUTORE
+Sets (truth = `dama_solver banale`, the trivial fixed-point solver of SOLVER
 10.5, on the same instance):
   due      a seeded sample of the positions with one piece per side, both goals,
            no database

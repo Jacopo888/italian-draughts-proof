@@ -1,7 +1,7 @@
 # Quick verification (minutes, no 400 GB)
 
 The full verification of the claim needs the two certificate closures (about 404 GB), the endgame database (about
-118 GB) and hours of computing (`docs/verification/VERIFICATION_GUIDE.md` 3.3–3.5). This page describes what you can
+127 GB) and hours of computing (`docs/verification/VERIFICATION_GUIDE.md` 3.3–3.5). This page describes what you can
 check in minutes without them, and states exactly what each step proves and what it does not.
 
 ## Step 1: build the checkers and run the example (no download)
@@ -25,9 +25,9 @@ KIT=tools/verification SRC=. BUILD=../build sh tools/verification/run_second_che
 `selftest` (also run by `build.sh`) checks that the rules digest compiled into `dama_verify` equals the digest of
 `docs/REGOLE.md` (`8bfb2ad7…`, the digest every certificate declares), runs the checker's self-test (move generator and certificate logic) and computes perft 6 of the initial position
 with the move generators of both checkers (36,473, the value recorded in the guides; the comparison with other
-programs is in `docs/en/CONFRONTO_PERFT_GILBERT.md`).
+programs is in `docs/PERFT_COMPARISON_GILBERT.md`).
 
-`example` runs `tools/verification/example/` (described in `VERIFICATION_GUIDE.md` 2.10):
+`example` runs `tools/verification/example/` (described in [`VERIFICATION_GUIDE.md`](verification/VERIFICATION_GUIDE.md) 2.10):
 
 | case | expected answer |
 |---|---|
@@ -84,16 +84,16 @@ the trailer, and the number of records.
   this repository, the note and the scripts), you know exactly which 2,097 or 3,912 files the closure must contain.
 
 **Does not prove** that the closures are valid proofs. Validity means: every move named is legal, every reply of the
-opponent is covered, every exit is covered by the file it names, every leaf agrees with the database, and no cycle
-lets the goal player lose. Only a checker run on the whole closure with the database establishes that:
-`VERIFICATION_GUIDE.md` 3.4 (`dama_verify`) and 3.5 (`sc5`). No smaller part of the proof is published as a
+opponent is covered, every exit is covered by the file it names, and every leaf agrees with the database, so
+that the goal player can stay inside the plan forever. Only a checker run on the whole closure with the database establishes that:
+[`VERIFICATION_GUIDE.md`](verification/VERIFICATION_GUIDE.md) 3.4 (`dama_verify`) and 3.5 (`sc5`). No smaller part of the proof is published as a
 self-contained sub-proof: the leaves of the files are database positions of up to 10 pieces, and the project has not
 identified which files, if any, can be checked with the 2–8 piece part alone.
 
 ## Optional: decode one binary file strictly
 
 With the build of step 1, `dama_verify converti <file.bin> <out.txt>` converts a binary certificate to the text form
-with the same strict readers as the checker (`CERTIFICATE_FORMAT.md` 5.7): it rejects any malformed field, any record
+with the same strict readers as the checker ([`CERTIFICATE_FORMAT.md`](verification/CERTIFICATE_FORMAT.md) 5.7): it rejects any malformed field, any record
 out of order and any invalid position key, and prints the content digest. On the smallest files the output is a few
 lines you can read. This checks the format of that file, still not the proof.
 

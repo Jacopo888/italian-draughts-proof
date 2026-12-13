@@ -66,7 +66,7 @@ struct Config {
     int walk_len = 30;
     bool checkpoints = true, buckets = true, huge = true;
     std::string accelerator;
-    std::string index_image;  // --index-image FILE: Options::index_image (docs/APERTURA_DATABASE.md)
+    std::string index_image;  // --index-image FILE: Options::index_image (docs/worklog/DATABASE_OPENING.md)
     bool image_copy = false;  // --index-image-huge-copy
     bool accelerator_copy = false;
     bool flat_copy = false;

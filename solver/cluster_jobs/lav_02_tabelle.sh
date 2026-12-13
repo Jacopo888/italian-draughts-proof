@@ -1,4 +1,4 @@
-# Worker per job (docs/LAVORATORE_PER_LAVORO.md), job 2, label lavoratore, SOL_FULLDB=1:
+# Worker per job (docs/worklog/WORKER_PER_JOB_COST.md), job 2, label lavoratore, SOL_FULLDB=1:
 # quick tests of the new code; fixed cost per job (huge pages for the server's
 # index, huge pages for small tables); table size against solved fraction and
 # time on hard roots (laboratory 1 set: openings, middle game, near the

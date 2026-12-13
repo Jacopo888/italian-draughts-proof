@@ -1,4 +1,4 @@
-"""A single chain per node with the worker's growing table (docs/CATENA_UNICA.md).
+"""A single chain per node with the worker's growing table (docs/worklog/SINGLE_CHAIN.md).
 
 `crea --catena 0 --catena-unica si` with `--tabella-crescente N` among the worker options:
 every attempt of a node carries the same table identity and continues the previous one,
@@ -80,7 +80,7 @@ def unitari():
                     f.write(c.testo())
                 self.assertEqual(Config.leggi(p).catena_unica, "si")
                 self.assertIn("libro -\n", c.testo())          # version 6 without a book
-                # both features on together (docs/CATENA_UNICA.md: book = version 5, single chain = 6)
+                # both features on together (docs/worklog/SINGLE_CHAIN.md: book = version 5, single chain = 6)
                 from gestore.config import Libro
                 c.libro = Libro("ab" * 32)
                 with open(p, "w") as f:

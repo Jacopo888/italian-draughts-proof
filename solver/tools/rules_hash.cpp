@@ -1,4 +1,4 @@
-// Build-time tool: writes a header with the rules hash (CERTIFICATI 5.1):
+// Build-time tool: writes a header with the rules hash (CERTIFICATE_SPEC 5.1):
 // SHA-256 of docs/REGOLE.md after replacing CR LF with LF.
 //   solver_rules_hash <REGOLE.md> <output header>
 #include "egdb_raw/format.hpp"

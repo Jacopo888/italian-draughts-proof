@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""docs/SCHELETRI_DEL_LIBRO.md: the proof skeleton of each goal under different rules for X's
+"""docs/worklog/BOOK_SKELETONS.md: the proof skeleton of each goal under different rules for X's
 choice among its book children, and its estimated cost.  Untrusted analysis tool (Python 3,
 standard library + numpy); the book never enters a proof.
 
@@ -529,7 +529,7 @@ def uscite_di(g, x, sch, fuori):
 
 class Modello:
     """Per-exit cost by cell (goal, stratum, kind[, forced capture]) from the single jobs of
-    USCITE_DAL_LIBRO 3 and the manager runs of 5.  An exit costs: the resolved part S/n (mean of
+    BOOK_EXITS 3 and the manager runs of 5.  An exit costs: the resolved part S/n (mean of
     the expansions of the resolved, unresolved counted 0), plus with probability p = unresolved/n
     the failed single job (1e8) and then: with q = 8/11 the manager closes it at 6.3e8, otherwise a
     hard exit at the charge H (parameter)."""
@@ -565,7 +565,7 @@ class Modello:
         self.dividi = dividi_presa
         self.min_cella = min_cella
 
-    # optional refinements (docs/SCHELETRI_DEL_LIBRO.md 9): `nuove` = cells measured on the exits of
+    # optional refinements (docs/worklog/BOOK_SKELETONS.md 9): `nuove` = cells measured on the exits of
     # another skeleton, used for exits NOT in `base_h[goal]` (the current skeleton's exits);
     # `pessimista` = upper 95% bounds per cell (bootstrap of the mean, Wilson of the fraction);
     # `vietate` = exits whose cost is infinite (a PERDE_INDIZIO: the skeleton must avoid them)
@@ -621,7 +621,7 @@ class Modello:
         return m + p * (self.BUDGET + self.Q * self.M_GEST + (1 - self.Q) * H)
 
     def totale(self, x, uscite, Hs=(1e10, 1e11, 1e12), seme=7):
-        """Totals over a set of distinct exits, with intervals as in USCITE_DAL_LIBRO 4 (sum of
+        """Totals over a set of distinct exits, with intervals as in BOOK_EXITS 4 (sum of
         the per-cell extremes: bootstrap of the mean for the resolved part, Wilson for the
         fraction over 1e8, the manager's 43-90% for the hard ones).  Always the point model
         (never the pessimistic one): the intervals carry the uncertainty."""
@@ -968,9 +968,9 @@ PIANO_CONFERMA = {   # (goal, stratum, kind) -> positions (None = all); only exi
 
 
 def cmd_campione(a):
-    """The confirming sample of docs/SCHELETRI_DEL_LIBRO.md 6: exits of skeleton `--regola` that
+    """The confirming sample of docs/worklog/BOOK_SKELETONS.md 6: exits of skeleton `--regola` that
     are not exits of the baseline, by goal x stratum x kind (PIANO_CONFERMA), in the list format of
-    banco.py with the settings of USCITE_DAL_LIBRO 8.2 (1e8 expansions, table 4096 MiB)."""
+    banco.py with the settings of BOOK_EXITS 8.2 (1e8 expansions, table 4096 MiB)."""
     rng = random.Random(a.seme)
     base, pop = defaultdict(set), defaultdict(list)
     for riga in open(a.elenco):
@@ -1022,7 +1022,7 @@ def q_(xs, p):
 
 
 def cmd_conferma(a):
-    """docs/SCHELETRI_DEL_LIBRO.md 9: the confirming sample, the decision rule, the optimisation
+    """docs/worklog/BOOK_SKELETONS.md 9: the confirming sample, the decision rule, the optimisation
     redone with (a) the sample's rates for the new exits and (b) upper bounds per cell."""
     rs = leggi_conferma(a.conferma)
     mod = Modello(a.risultati, a.popolazione)

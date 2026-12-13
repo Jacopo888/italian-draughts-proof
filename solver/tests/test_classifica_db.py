@@ -1,7 +1,7 @@
-"""Equivalence of `classifica` with the checker's valid-leaf predicate (RISOLUTORE 8.5).
+"""Equivalence of `classifica` with the checker's valid-leaf predicate (SOLVER 8.5).
 
 8.5.2 counts per number of pieces (2, 3; 4 with DAMA_SOLVER_SCALA >= 1) against
-      docs/RISULTATI_SCANSIONE.md "Dettagli" (exercises the core -> egdb_raw
+      docs/COHERENCE_SCAN_RESULTS.md "Details" (exercises the core -> egdb_raw
       conversion: squares, colours, side to move);
 8.5.1 a seeded sample of positions with 2-8 pieces against
       `dama_verify scansione dettaglio` (class, reason, value);
@@ -20,7 +20,7 @@ from common import Report, parse_args, run, scale  # noqa: E402
 A = parse_args(lambda ap: ap.add_argument("--seme", type=int, default=3))
 R = Report("classifica_database")
 
-# docs/RISULTATI_SCANSIONE.md, "Dettagli": positions (both sides), no moves,
+# docs/COHERENCE_SCAN_RESULTS.md, "Details": positions (both sides), no moves,
 # capture to move, opponent capture, leaves V / P / S.
 EXPECTED = {
     2: (6976, 16, 360, 210, 1318, 4048, 1024),

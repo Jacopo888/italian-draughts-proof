@@ -1,7 +1,7 @@
-# Part 2 measurements of docs/REVISIONE_GESTORE.md (label gestore4, cpu05, 28 CPU, 190 GB):
+# Part 2 measurements of docs/worklog/MANAGER_REVIEW.md (label gestore4, cpu05, 28 CPU, 190 GB):
 # the recommended configuration (O: sessions in decided order) against the two candidates of
 # the first reviewer (B: --gestione-sessioni costo; X: B plus --anticipa si), all on the final
-# code, in the order O B X X B O on the full-frontier target of PUNTA_MOTORE 6.2-6.3 (P20_0W,
+# code, in the order O B X X B O on the full-frontier target of ENGINE_DIAGNOSIS 6.2-6.3 (P20_0W,
 # 13 minutes each instead of 20 to fit two repeats of three configurations), --memoria-gb 160.
 # Then the manager's own cost on synthetic graphs (gestore3_profilo.py), one core, after the
 # runs (never during them).

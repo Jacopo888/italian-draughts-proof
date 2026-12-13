@@ -1,4 +1,4 @@
-"""Breakdown of one mini-pilot run (docs/PROFILO_CATENA.md, section 2).
+"""Breakdown of one mini-pilot run (docs/worklog/CHAIN_PROFILE.md, section 2).
 
     analizza(stato, traccia, campioni, meta) -> dict    (used by minipilota.py)
     python3 -I -B analizza.py <riassunti.json | riassunto.json> ...   -> table
@@ -185,7 +185,7 @@ def analizza(stato, traccia, campioni, meta):
                              int(_num(s, "memoria_picco_rss")),
                              fl.kv(lid, "esito.txt").get("motivo", "-")])
         esp16[i16] = r["espansioni"]
-    # ---------------------------------------------------------------- continuation (docs/CONTINUAZIONE_DEI_LAVORI.md)
+    # ---------------------------------------------------------------- continuation (docs/worklog/JOB_CONTINUATION.md)
     # A job whose last run continued a paused session did only its budget minus the expansions
     # of the attempt it continued; a job run from the start after an unsolved attempt of the
     # same node and mode redid the expansions of that attempt (at most its own).

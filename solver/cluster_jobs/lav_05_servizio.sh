@@ -1,4 +1,4 @@
-# Worker per job (docs/LAVORATORE_PER_LAVORO.md), job 5, label lavoratore, SOL_FULLDB=1:
+# Worker per job (docs/worklog/WORKER_PER_JOB_COST.md), job 5, label lavoratore, SOL_FULLDB=1:
 # the final worker (job 3 plus: the server wakes on SIGCHLD instead of a 20 ms tick):
 # counters test and worker test, the manager's suite in the three modes of job 36609, and
 # the short classes (10^4, 10^5) before / job 3 / final, interleaved under the same load.

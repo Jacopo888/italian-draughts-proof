@@ -1,13 +1,13 @@
 // sc5 -- independent second checker of the certificate format (audit 5, "secondo_controllo").
 //
-// Written from docs/CERTIFICATI.md (format, local conditions), docs/REGOLE.md (move generator) and
-// docs/INTERFACCIA_CLI.md (FEN). Nothing is taken from verify/, core/ or ref/.
+// Written from docs/CERTIFICATE_SPEC.md (format, local conditions), docs/REGOLE.md (move generator) and
+// docs/MOVE_GENERATOR_CLI.md (FEN). Nothing is taken from verify/, core/ or ref/.
 // Shared with the project's checker: the database reader egdb_raw/ (Database::open/coverage/lookup,
 // called directly), the documentation, the rules file. Own: SHA-256, move generator, FEN, text and
 // binary parsers, leaf predicate, local conditions, closure traversal.
 //
 // Modes:
-//   sc5 batch                          lines "succ <fen>" on stdin -> successors (INTERFACCIA_CLI 2)
+//   sc5 batch                          lines "succ <fen>" on stdin -> successors (MOVE_GENERATOR_CLI 2)
 //   sc5 perft <fen> <depth>
 //   sc5 sha <file>                     own SHA-256 of a file (test against sha256sum)
 //   sc5 check [options]                see usage()
@@ -134,7 +134,7 @@ static bool unhex(const std::string& s, u8* out, size_t n) {
 }
 
 // =====================================================================================  board and rules
-// Square n (1..32) <-> bit n-1 (same as the certificate key, CERTIFICATI 5.5.2).
+// Square n (1..32) <-> bit n-1 (same as the certificate key, CERTIFICATE_SPEC 5.5.2).
 // Coordinates (REGOLE 2.2): r = (n-1) div 4, c = 2*((n-1) mod 4) + (r mod 2); row 0 = Black's side.
 static int NB[33][4];  // direction 0 = up-left, 1 = up-right, 2 = down-left, 3 = down-right; 0 = off board
 static int ROW[33];
@@ -166,7 +166,7 @@ static inline void to_key(const Pos& p, u8 key[13]) {
 static inline u32 be32(const u8* p) { return (u32)p[0] << 24 | (u32)p[1] << 16 | (u32)p[2] << 8 | p[3]; }
 static inline u64 be64(const u8* p) { u64 v = 0; for (int i = 0; i < 8; i++) v = v << 8 | p[i]; return v; }
 static inline Pos from_key(const u8* key) { Pos p; p.stm = key[0]; p.w = be32(key + 1); p.b = be32(key + 5); p.k = be32(key + 9); return p; }
-// CERTIFICATI 5.5.2 validity
+// CERTIFICATE_SPEC 5.5.2 validity
 static bool key_valid(const u8* key) {
     if (key[0] > 1) return false;
     u32 w = be32(key + 1), b = be32(key + 5), k = be32(key + 9);
@@ -305,7 +305,7 @@ static bool has_jump(const Pos& p, int side) {
     return false;
 }
 
-// ---- FEN (INTERFACCIA_CLI 1)
+// ---- FEN (MOVE_GENERATOR_CLI 1)
 static std::string fen(const Pos& p) {
     std::string s = p.stm == 0 ? "W" : "B";
     for (int c = 0; c < 2; c++) {
@@ -564,7 +564,7 @@ struct Report {
 };
 static Report REP;
 
-// ---- binary reading (CERTIFICATI 5.5)
+// ---- binary reading (CERTIFICATE_SPEC 5.5)
 static u64 section_bytes(u64 n, u64 L) { return n * L + ((n + 65535) / 65536) * 32; }
 
 static bool map_file(Cert& c) {
@@ -712,7 +712,7 @@ static void integrity_bin(Cert& c, Stats& st) {
     c.integrity_ok = true;
 }
 
-// ---- text reading (CERTIFICATI 5.3), draughts instance only
+// ---- text reading (CERTIFICATE_SPEC 5.3), draughts instance only
 static bool split_ws(const std::string& line, std::vector<std::string>& tok) {
     tok.clear();
     std::string cur;

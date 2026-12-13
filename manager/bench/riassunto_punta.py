@@ -1,6 +1,6 @@
-"""Tables of docs/PUNTA_MOTORE.md from the folders written by minipilota.py.
+"""Tables of docs/worklog/ENGINE_DIAGNOSIS.md from the folders written by minipilota.py.
 
-    python3 -I -B manager/bench/riassunto_punta.py <cartella con riassunti.json> [...]
+    python3 -I -B manager/bench/riassunto_punta.py <folder with riassunti.json> [...]
 
 One line per (target, run): outcome, wall seconds, jobs, expansions done (a continued
 job counts only what it added), expansions redone (jobs run again from the start after an

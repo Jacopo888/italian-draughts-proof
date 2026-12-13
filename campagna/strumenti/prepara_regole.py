@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""docs/CAMPAGNA.md 19: the cases of the fallback-rule comparison (laptop, book data, numpy).
+"""docs/CAMPAIGN.md 19: the cases of the fallback-rule comparison (laptop, book data, numpy).
 
 A case = an X node P of the White skeleton with at least 3 admissible book moves (inside the
 floor: only there do the move orders differ), a start sub-skeleton rooted at P, and the exit known

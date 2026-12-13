@@ -1,4 +1,4 @@
-"""Book hints as untrusted guidance of the manager (docs/LIBRO_COME_GUIDA.md, gestore/libro_guida.py).
+"""Book hints as untrusted guidance of the manager (docs/worklog/BOOK_AS_GUIDE.md, gestore/libro_guida.py).
 
 1. `crea --libro F` (policy pn, dama): CONFIG version 5 with the line
    `libro <sha256> passo T fattore F livelli K lavoratore si|no`, the file copied as libro.txt

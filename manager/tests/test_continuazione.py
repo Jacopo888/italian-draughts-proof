@@ -1,4 +1,4 @@
-"""Continuation of paused jobs under the pn policy (docs/CONTINUAZIONE_DEI_LAVORI.md).
+"""Continuation of paused jobs under the pn policy (docs/worklog/JOB_CONTINUATION.md).
 
 With `crea --continuazione si` the attempts of a node form chains (same lemmas,
 same table budget); `esegui --esecutore servizio --sessioni N` keeps the jobs
@@ -42,7 +42,7 @@ CATENE = [0]   # jobs that continue another one, over all the scenarios
 ANTICIPI = [0]
 # physical execution variants of the kill scenarios (suffix, extra esegui options)
 FISICHE = [("", []), ("_anticipo", ["--anticipa", "si", "--gestione-sessioni", "costo"])]
-# docs/PUNTA_MOTORE.md: with `--resoconto leggero` in DAMA_GESTORE_CREA every scenario below runs
+# docs/worklog/ENGINE_DIAGNOSIS.md: with `--resoconto leggero` in DAMA_GESTORE_CREA every scenario below runs
 # with light reports (the attempts that a later job can continue report only their numbers):
 # the same properties must hold, sessions or not.
 # With `--eredita si` there, every scenario runs with inherited archives as well (an unsolved
@@ -50,7 +50,7 @@ FISICHE = [("", []), ("_anticipo", ["--anticipa", "si", "--gestione-sessioni", "
 # its children load it).
 LEGGERO = "leggero" in comune.CREA
 EREDITA = "--eredita" in comune.CREA
-DIVIDI = ["--dividi", "utile"] if "--dividi" in comune.CREA else []   # split only when useful (docs/PUNTA_MOTORE.md)
+DIVIDI = ["--dividi", "utile"] if "--dividi" in comune.CREA else []   # split only when useful (docs/worklog/ENGINE_DIAGNOSIS.md)
 FERMA = ['--ferma-anticipi', 'si'] if '--ferma-anticipi' in comune.CREA else []
 comune.CREA = []      # this file sets policy and executor itself
 comune.ESEGUI = []

@@ -1,4 +1,4 @@
-# docs/PUNTA_MOTORE.md, job 7 (label punta, SOL_FULLDB=1, 28 cores, idle node): the manager's
+# docs/worklog/ENGINE_DIAGNOSIS.md, job 7 (label punta, SOL_FULLDB=1, 28 cores, idle node): the manager's
 # options one on top of the other, on targets that close within minutes.
 #   base    solver before this pass, configuration recommended before it;
 #   nuovo   solver of the working copy: --resoconto leggero --perdite indizio;

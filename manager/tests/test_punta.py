@@ -1,4 +1,4 @@
-"""The two manager options of docs/PUNTA_MOTORE.md.
+"""The two manager options of docs/worklog/ENGINE_DIAGNOSIS.md.
 
 1. `crea --perdite indizio`: a run stops with outcome PERDE_INDIZIO as soon as the hints
    (database labels of loss that no certificate backs, jobs ended PERDE_INDIZIO) say that

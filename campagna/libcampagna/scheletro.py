@@ -1,4 +1,4 @@
-"""The skeleton of one goal (docs/CAMPAGNA.md 2): the upper part of the proof.
+"""The skeleton of one goal (docs/CAMPAIGN.md 2): the upper part of the proof.
 
 Text format (one file, LF, comments from '#'):
 

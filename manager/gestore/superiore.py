@@ -1,14 +1,14 @@
-"""Upper graph G, its evaluation and the composition certificate (RISOLUTORE 11.3).
+"""Upper graph G, its evaluation and the composition certificate (SOLVER 11.3).
 
 Status of a node of G for G_X (in this order):
-  TERM_BUONO / TERM_CATTIVO  terminal of RISOLUTORE 3.1 (record in a composition)
+  TERM_BUONO / TERM_CATTIVO  terminal of SOLVER 3.1 (record in a composition)
   FATTO_NP / FATTO_PE        verified fact (exit towards its certificate)
   INTERNO                    expanded: evaluated through its successors
   APERTO                     frontier without fact, or an unexpanded hint leaf
 
 Evaluation (step 4): greatest fixed point NON_PERDE and least fixed point
 PERDE with height ranks, open nodes being neither good nor bad (as the closure
-of RISOLUTORE 4.3.2).  Composition (step 5, CERTIFICATI 4.7): one record per
+of SOLVER 4.3.2).  Composition (step 5, CERTIFICATE_SPEC 4.7): one record per
 upper node reached from the root through the strategy, one exit per node
 solved by a fact.
 """
@@ -83,7 +83,7 @@ class Superiore:
 
     # The three fixed points are worklists over the expanded nodes: linear in the size of G,
     # where the scans they replace (manager/bench/gestore3_punti.py, kept as the reference of
-    # the equivalence test) were quadratic on long chains (docs/REVISIONE_GESTORE.md, part 2).
+    # the equivalence test) were quadratic on long chains (docs/worklog/MANAGER_REVIEW.md, part 2).
     # Same sets and the same ranks (test_revisione: 1000 random graphs with transpositions,
     # duplicates, self loops and cycles).
 
@@ -150,7 +150,7 @@ class Superiore:
         return rango
 
     def punto_fisso_indizi(self, st, pe, indizi):
-        """Least fixed point of "lost for X if the hints are right" (docs/PUNTA_MOTORE.md):
+        """Least fixed point of "lost for X if the hints are right" (docs/worklog/ENGINE_DIAGNOSIS.md):
         the decided PERDE nodes (pe) and the open hint nodes (indizi) are bad; an expanded
         node where X moves is bad when every successor is, one where the opponent moves
         when some successor is.  Only a guide: nothing here enters a certificate."""
@@ -191,7 +191,7 @@ class Superiore:
     # ------------------------------------------------------------ composition
 
     def componi(self, tipo, st, np_, pe, fatti, intestazione):
-        """Text of the composition certificate (CERTIFICATI 5.3).
+        """Text of the composition certificate (CERTIFICATE_SPEC 5.3).
 
         intestazione: dict with istanza, regole (dama only), database_foglia
         (the `database` value to declare when there is a `foglia` record).

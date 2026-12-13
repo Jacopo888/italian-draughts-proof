@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""docs/CAMPAGNA.md 16.6: the small fallback measurement.  NOT the campaign.
+"""docs/CAMPAIGN.md 16.6: the small fallback measurement.  NOT the campaign.
 
 Material (book-derived, git-ignored, made on the laptop by campagna/strumenti/prepara_ripiego.py):
 <elenco.json> and <dir>/<name>/sotto.txt: for a known hard exit, the sub-skeleton rooted at its X
@@ -122,7 +122,7 @@ def main():
             risultati[r["nome"]]["censura"] = "fase 2 interrotta dalla fine del lavoro"
         riassumi(risultati[r["nome"]], d)
         # per exit: core-seconds of every manager run (cpu.tsv: exit, wall s, cpu s, workers) and the
-        # `radice` trace lines along every run (to calibrate raddoppio_avanza, docs/CAMPAGNA.md 16.7)
+        # `radice` trace lines along every run (to calibrate raddoppio_avanza, docs/CAMPAIGN.md 16.7)
         per_uscita = {}
         with open(out / (r["nome"] + ".radice.tsv"), "w") as rad:
             for cg in sorted(glob.glob(str(d / "gestori" / "*"))):

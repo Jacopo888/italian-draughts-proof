@@ -12,7 +12,7 @@
 #   -j <jobs>          files hashed in parallel (default 4)
 #
 # Needs only POSIX sh and GNU coreutils/findutils (sha256sum, head -c -32, stat, xargs -P): no build.
-# Reads every byte of what it checks (white 134.8 GB, black 269.1 GB, database about 118 GB) and
+# Reads every byte of what it checks (white 134.8 GB, black 269.1 GB, database about 127 GB) and
 # writes nothing. Each check prints PASS or FAIL; the last line is "INTEGRITY: PASS" (exit code 0)
 # or "INTEGRITY: FAIL (<n> problems)" (exit code 1). Exit code 2: wrong usage.
 #
@@ -22,7 +22,7 @@
 #    for every .bin file the last 32 bytes are the SHA-256 of all the bytes before them and equal
 #    its name (the "content digest"); the principal's `rif` lines name exactly the .bin files.
 #  * database: every file listed in SHA256SUMS.database is present, has the size written in the
-#    manifest, and has the listed SHA-256; no other file is in the folder; the manifest text hashes
+#    manifest, and has the listed SHA-256; no other database file is in it; the manifest text hashes
 #    to the identity 98caf23f... that the certificates declare.
 set -u
 JOBS=4

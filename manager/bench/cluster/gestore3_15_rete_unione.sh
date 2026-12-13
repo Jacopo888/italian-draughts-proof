@@ -1,4 +1,4 @@
-# docs/CATENA_UNICA.md, after merging main (c425e9f, book hints) into insieme/catena: the final
+# docs/worklog/SINGLE_CHAIN.md, after merging main (c425e9f, book hints) into insieme/catena: the final
 # checks of the book pass (tools/libro/cluster/libro_03_rete.sh: gestore3_04_finale.sh, i.e.
 # RETE VERDE ... REVISIONE VERDE with test_catena_unica in the tenth mode, plus test_libro),
 # then two runs of the recommended configuration whose counters (jobs, expansions, redone)

@@ -1,4 +1,4 @@
-# Common part of the probe jobs of tools/progetto_db (docs/PROGETTO_VERIFICA_DB_9_10.md 7).
+# Common part of the probe jobs of tools/progetto_db (docs/DESIGN_DB_9_10_VERIFICATION.md 7).
 # Sourced inside scripts/cluster/sol_lungo.sh, where SRC, BUILD, OUT, SCRATCH, NCPUS, DAMA_EGDB_FULL are defined.
 set -u
 [ -n "${DAMA_EGDB_FULL:-}" ] || { echo "DAMA_EGDB_FULL non definita: serve un nodo con il database 2-10"; exit 1; }

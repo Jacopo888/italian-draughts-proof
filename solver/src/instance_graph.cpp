@@ -1,4 +1,4 @@
-// Abstract instance: graph in the text format of CERTIFICATI 5.2 (RISOLUTORE 8.1).
+// Abstract instance: graph in the text format of CERTIFICATE_SPEC 5.2 (SOLVER 8.1).
 #include "instance.hpp"
 
 #include <unordered_map>

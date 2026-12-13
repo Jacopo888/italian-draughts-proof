@@ -1,6 +1,6 @@
-# Worker per job (docs/LAVORATORE_PER_LAVORO.md), job 4, label lavoratore, SOL_FULLDB=1:
+# Worker per job (docs/worklog/WORKER_PER_JOB_COST.md), job 4, label lavoratore, SOL_FULLDB=1:
 # the manager's suite (manager/tests/run_all.sh, the committed manager) with the final
-# worker in the three modes of PROFILO_CATENA job 36609, then the base mini-pilot
+# worker in the three modes of CHAIN_PROFILE job 36609, then the base mini-pilot
 # (manager/bench/minipilota.txt) before (HEAD worker, table 4096 MiB) and after (this
 # worker, table from the budget) with the fork server, end to end.
 set -uo pipefail

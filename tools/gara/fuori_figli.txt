@@ -1,4 +1,4 @@
-# out-of-sample exits (docs/GARA_MOSSE_X.md section 7): "exit <name> <root>" then its children, one per line
+# out-of-sample exits (docs/worklog/X_MOVE_RACE.md section 7): "exit <name> <root>" then its children, one per line
 exit F1 W:W15,18,21,22,25,27,28,29,30,31,32:B1,2,3,4,6,7,8,9,10,16,17
 B:W11,18,21,22,25,27,28,29,30,31,32:B1,2,3,4,6,7,8,9,10,16,17
 B:W12,18,21,22,25,27,28,29,30,31,32:B1,2,3,4,6,7,8,9,10,16,17

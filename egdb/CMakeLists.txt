@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.21)
 project(egdb LANGUAGES CXX)
 
 # Fast, UNTRUSTED reader of the Kingsrow Italian WLD database (README.md,
-# docs/EGDB_VELOCE.md). Depends on egdb_raw/ (trusted reader: .idx1 parser,
+# docs/worklog/FAST_EGDB_READER.md). Depends on egdb_raw/ (trusted reader: .idx1 parser,
 # format constants, Tunstall tables; differential tests) and on core/ (move
 # generator: positions, capture detection). Linux / POSIX (mmap).
 
@@ -64,7 +64,7 @@ if(PROJECT_IS_TOP_LEVEL)
   add_executable(egdb_index_native tool/egdb_index.cpp)
   target_include_directories(egdb_index_native PRIVATE src ${DAMA_ROOT}/egdb_raw/src)
   target_link_libraries(egdb_index_native PRIVATE egdb_native)
-  # What opening the database costs, for both readers (docs/APERTURA_DATABASE.md).
+  # What opening the database costs, for both readers (docs/worklog/DATABASE_OPENING.md).
   add_executable(egdb_apertura tool/egdb_apertura.cpp)
   target_compile_options(egdb_apertura PRIVATE -Wall -Wextra -Wpedantic)
   target_link_libraries(egdb_apertura PRIVATE egdb)

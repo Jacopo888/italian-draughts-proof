@@ -1,4 +1,4 @@
-"""Runs of the tail after the parallel team (docs/TRATTO_SERIALE_INTERNO.md).
+"""Runs of the tail after the parallel team (docs/worklog/SERIAL_TAIL.md).
 
 usage: sera_run.py OUT SCRATCH VERIFIER DB PLAN
 PLAN lines: label binary cores manifest [NAME=VALUE ...] [-- extra solver options...]

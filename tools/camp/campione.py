@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""docs/CAMPIONE_PARALLELO.md: the hard exits of the pilot queue, each as ONE parallel job
+"""docs/worklog/PARALLEL_SAMPLE.md: the hard exits of the pilot queue, each as ONE parallel job
 (dama_solver_par), in the campaign configuration.
 
     campione.py PIANO.json

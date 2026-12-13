@@ -45,8 +45,8 @@ class Revisione(unittest.TestCase):
         self.assertFalse(self.g.resoconto_pieno(Lavoro("c", "a", "indizi", 512, 10, 1, tabella=768)))
 
     def test_worker_report_mode_follows_resoconto_pieno(self):
-        """docs/CATENA_UNICA.md: the worker's --resoconto must be the manager's decision.  With
-        a chain not aligned with the growth factor (finding 14 of REVISIONE_GESTORE) the last
+        """docs/worklog/SINGLE_CHAIN.md: the worker's --resoconto must be the manager's decision.  With
+        a chain not aligned with the growth factor (finding 14 of MANAGER_REVIEW) the last
         attempt was full for the manager but `leggero` on the worker's command line."""
         self.g.cfg.resoconto = "leggero"
         self.g.cfg.crescita = 2

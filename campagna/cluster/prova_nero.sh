@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# docs/CAMPAGNA.md 31: ONE bounded path test of the Black campaign, NOT the campaign.  It runs the REAL launch scripts
+# docs/CAMPAIGN.md 31: ONE bounded path test of the Black campaign, NOT the campaign.  It runs the REAL launch scripts
 # (campagna_nero.sh as the guide on socket 0, aiutante_nero.sh as the helper on socket 1, 14 cores each, both with their
 # own Kingsrow) on a small Black sample: the sub-skeleton under an opponent node of scheletro_B.txt (14 exits, root with
 # White to move), prepared on the laptop in _libro_carico/campagna/provanero (git-ignored).  Scaled sizes (6 / 12 cores,
@@ -7,7 +7,7 @@
 # Exercised: stage 1, a plain parallel attempt with the lever, Kingsrow attempts (both rounds, cached lists), background
 # verification, helper claims, a clean stop of the guide during one of its Kingsrow rounds (SIGTERM to its whole session,
 # as a qdel) and its resume with the same command, then the composition and its single check from the opponent's root
-# as their own step (componi_nero.sh, docs/CAMPAGNA.md 32).
+# as their own step (componi_nero.sh, docs/CAMPAIGN.md 32).
 #   SOL_FULLDB=1 SOL_HOST=<node> scripts/cluster/sol_job.sh provanero 28 120 200 campagna/cluster/prova_nero.sh \
 #       solver core egdb egdb_raw verify ref manager scripts tools docs campagna _libro_carico solver_par
 # Writes only under its OUT, its SCRATCH and /scratch_local/<user>/dama/campagna/provanero (removed at the end).
@@ -100,7 +100,7 @@ if [ "$FERMATA" = 1 ]; then
 fi
 for _ in $(seq 1 60); do kill -0 "$H" 2>/dev/null || break; sleep 5; done
 pkill -TERM -s "$H" 2>/dev/null; wait "$H"; echo "aiutante codice $?"
-# docs/CAMPAGNA.md 32: the composition and its single check, as their own step (componi_nero.sh)
+# docs/CAMPAIGN.md 32: the composition and its single check, as their own step (componi_nero.sh)
 mkdir -p "$OUT/componi" "$SCRATCH/componi"
 env BIN_PRONTI="$SCRATCH/bin" SCRATCH="$SCRATCH/componi" OUT="$OUT/componi" bash "$SRC/campagna/cluster/componi_nero.sh" \
     > "$OUT/componi/job.log" 2>&1

@@ -1,4 +1,4 @@
-# SOLO COMANDO FUTURO, NON ESEGUITO. docs/CAMPAGNA.md 12: ONE job of the campaign (NOT RUN: the owner has not given the go-ahead).
+# FUTURE COMMAND ONLY, NOT RUN (when written). docs/CAMPAIGN.md 12: ONE job of the campaign (NOT RUN: the owner has not given the go-ahead).
 # Sent with scripts/cluster/sol_lungo.sh under the labels campagna-1 .. campagna-4 (one label per
 # job slot: the wrappers allow one job per label), SOL_FULLDB=1 SOL_HOST=<the node of the shard>,
 # 28 cores, up to 1800 minutes, 190 GB.  Restartable: sending the same job again resumes it.
@@ -8,7 +8,7 @@
 #     fase 1|2
 #     processi <n>                      (stage 1: parallel single jobs; stage 2: ignored, 28)
 #
-# NEEDS (docs/CAMPAGNA.md 8, not in the wrappers today): a folder on the node's scratch that the
+# NEEDS (docs/CAMPAIGN.md 8, not in the wrappers today): a folder on the node's scratch that the
 # wrapper does not delete at the end of the job, here $CAMPAGNA_DIR
 # (proposed: /scratch_local/<user>/dama/campagna).  Without it the pool of certificates would be
 # deleted with $SCRATCH at the end of every job.
@@ -17,7 +17,7 @@ export ARCHIVIO=${ARCHIVIO:-/scratch_local/${DAMA_CLUSTER_USER:?cluster account 
 export HOME="$SCRATCH/home" CMAKE_BUILD_PARALLEL_LEVEL="$NCPUS"
 mkdir -p "$HOME" "$BUILD/bin"
 FULL=${DAMA_EGDB_FULL:?manca DAMA_EGDB_FULL: lanciare con SOL_FULLDB=1}
-KD=${ARCHIVIO:?manca ARCHIVIO: usare sol_campagna o definirlo come in docs/CAMPAGNA.md 12}
+KD=${ARCHIVIO:?manca ARCHIVIO: usare sol_campagna o definirlo come in docs/CAMPAIGN.md 12}
 T0=$(date +%s)
 MINUTI_LAVORO=${MINUTI_LAVORO:-120}
 TAG=campagna2

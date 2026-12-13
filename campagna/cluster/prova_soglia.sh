@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# docs/CAMPAGNA.md 24: the THRESHOLD rule with the real parallel worker, concurrent lanes, on fan C028,
+# docs/CAMPAIGN.md 24: the THRESHOLD rule with the real parallel worker, concurrent lanes, on fan C028,
 # checked by the UNMODIFIED checker. ONE bounded measurement job, NOT the campaign.
 # SOL_FULLDB=1 SOL_HOST=<empty node> scripts/cluster/sol_lungo.sh provasoglia 28 60 200 #     campagna/cluster/prova_soglia.sh solver manager core egdb egdb_raw verify ref corpus scripts docs tools campagna _libro_carico
 set -euo pipefail

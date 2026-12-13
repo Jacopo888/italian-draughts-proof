@@ -1,8 +1,8 @@
-# docs/SCHELETRI_DEL_LIBRO.md 7.1, confirming sample (label scheletri, SOL_FULLDB=1, SOL_HOST=cpu02):
+# docs/worklog/BOOK_SKELETONS.md 7.1, confirming sample (label scheletri, SOL_FULLDB=1, SOL_HOST=cpu02):
 # single jobs on the exits of the cost-optimal skeleton (closed floor -3) that are not exits of the
 # current skeleton. Same as tools/libro/cluster/uscite_01_singoli.sh (mode indizi, recommended worker
 # options + growing table, budget and table cap from the list: 10^8 and 4096 MiB as in
-# USCITE_DAL_LIBRO 8.2, database 2-10, NON_PERDE certificates to the unmodified checker), with its
+# BOOK_EXITS 8.2, database 2-10, NON_PERDE certificates to the unmodified checker), with its
 # own binary names and 24 parallel jobs by default (about 4 GiB of table + 2 GiB of archive each).
 # Lists: tools/libro/_carico_uscite/liste_singoli (names, one per line; book-derived, git-ignored).
 # A guard stops the bench USCITE_GUARDIA seconds after the start (the json is rewritten after

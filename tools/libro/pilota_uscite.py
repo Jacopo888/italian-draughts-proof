@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""docs/USCITE_DAL_LIBRO.md, "Prova pilota sulle uscite dure": the fixed queue of hard exits,
+"""docs/worklog/BOOK_EXITS.md, "Pilot test on the hard exits": the fixed queue of hard exits,
 the enlarged sample, the trajectory sampler run beside the manager, and the trajectory tables.
 
     pilota_uscite.py coda --non-risolti NR.txt --gestore G1.txt [G2 ...] --seme S --uscita Q.txt
@@ -82,7 +82,7 @@ def cmd_coda(a):
 
 
 def cmd_coda2(a):
-    """docs/USCITE_DAL_LIBRO.md 9: the fixed queue of hard exits of the cost-optimal skeleton
+    """docs/worklog/BOOK_EXITS.md 9: the fixed queue of hard exits of the cost-optimal skeleton
     (dama-scheletri candidati_gestore.txt: name goal kind pieces 'pezzi' FEN), drawn per cell with
     a seed, White first, the piece bands alternating."""
     celle = {}
@@ -280,7 +280,7 @@ def cmd_traiettoria(a):
 
 
 def cmd_sorveglia(a):
-    """At --a-minuti from its start, decide whether the run goes on (docs/USCITE_DAL_LIBRO.md 8.4,
+    """At --a-minuti from its start, decide whether the run goes on (docs/worklog/BOOK_EXITS.md 8.4,
     long job): it goes on if, in the last third of the run so far, the closed nodes of the manager's
     graph or its decided jobs grew (rows of the trajectory file); otherwise SIGTERM to the manager
     (`dama_gestore esegui <stato>`), which stops cleanly. The decision goes to --uscita."""
@@ -335,7 +335,7 @@ def cmd_sorveglia(a):
 
 def leggi_radice(traccia):
     """(epoch of the manager's start or None, [(s, fields...)] of the `radice` lines) of a trace
-    (docs/BLOCCO_DEL_GESTORE.md 4 of the dama-blocco copy: `<s> radice <pn> <dn> <aperti>
+    (docs/worklog/MANAGER_STALL.md 4 of the dama-blocco copy: `<s> radice <pn> <dn> <aperti>
     <aperti rilevanti> <dimostrati> <confutati> <divisi> <c> <n>`); an incomplete last line is
     ignored."""
     epoch, righe = None, []
@@ -360,7 +360,7 @@ def leggi_radice(traccia):
 
 
 def cmd_sorveglia2(a):
-    """Watchdog for the repaired manager (docs/USCITE_DAL_LIBRO.md 11):
+    """Watchdog for the repaired manager (docs/worklog/BOOK_EXITS.md 11):
     - early stop: no new `radice` line for --fermo-minuti (no change of the logical state): SIGTERM
       to the manager; active only after the first `radice` line (off with a manager without it);
     - at --a-minuti, if the run goes on: it goes on (up to the run's own ceiling) only if, in the
@@ -613,7 +613,7 @@ def cmd_analizza(a):
 
 
 def cmd_coda3(a):
-    """docs/USCITE_DAL_LIBRO.md 10: Black's hard exits, current skeleton (C: kind A unresolved at 1e8
+    """docs/worklog/BOOK_EXITS.md 10: Black's hard exits, current skeleton (C: kind A unresolved at 1e8
     in the enlarged sample at 4096 MiB, all of them) against the cost-optimal skeleton (N: kind A
     of candidati_gestore.txt, drawn per piece band to match C's count, minus pilot 2's targets);
     C and N alternating, bands rotating 21-22, 19-20, 17-18."""
@@ -657,7 +657,7 @@ def cmd_coda3(a):
 
 
 def cmd_grande(a):
-    """docs/USCITE_DAL_LIBRO.md 8.13: the enlarged sample (4096 MiB cap) per goal x stratum, the
+    """docs/worklog/BOOK_EXITS.md 8.13: the enlarged sample (4096 MiB cap) per goal x stratum, the
     40 old positions per stratum at 1024 vs 4096 MiB, and the revised count of exits over 1e8."""
     from libro import COLONNE_USCITE, strato
     from analizza_uscite import quantile, wilson

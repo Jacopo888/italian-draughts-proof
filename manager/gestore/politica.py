@@ -1,5 +1,5 @@
 """Proof and disproof numbers over the manager's upper graph G, and the choice
-of the next node to work on (docs/GESTORE_PER_IL_PILOTA.md, policy).
+of the next node to work on (docs/worklog/MANAGER_FOR_THE_PILOT.md, policy).
 
 For the goal G_X a node is an OR node when X is to move (one good successor
 is enough) and an AND node otherwise.  Over the undecided part of G:
@@ -167,7 +167,7 @@ def seleziona(G, st, np_, pe, num, libero, interno="INTERNO", aperto="APERTO", o
 def ordine_foglie(G, st, np_, pe, num, interno="INTERNO", aperto="APERTO"):
     """dict open leaf -> rank in the order seleziona would take the leaves if none were
     flagged (0 = the next one); leaves that cannot matter are absent.  Used only to
-    decide which paused sessions to keep (docs/CONTINUAZIONE_DEI_LAVORI.md)."""
+    decide which paused sessions to keep (docs/worklog/JOB_CONTINUATION.md)."""
     if G.radice in np_ or G.radice in pe:
         return {}
     return {c: i for i, c in enumerate(_visita(G, st, _ordinatore(G, np_, pe, num), interno, aperto))}

@@ -1,4 +1,4 @@
-"""Invariants M2-M6 (RISOLUTORE 11.2, 11.5 second point).
+"""Invariants M2-M6 (SOLVER 11.2, 11.5 second point).
 
   duplicati   a finished run gets, in a new generation, a copy of every LAVORO,
               ESITO, VERIFICA and FATTO line (jobs executed twice, results of an

@@ -1,4 +1,4 @@
-"""Light reports of unsolved attempts (docs/PUNTA_MOTORE.md, `--resoconto`).
+"""Light reports of unsolved attempts (docs/worklog/ENGINE_DIAGNOSIS.md, `--resoconto`).
 
 A job whose search budget ends can report in three ways:
   completo  final closure, children certificates, every file (as always);

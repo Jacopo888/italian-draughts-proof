@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Differential tester of the two certificate checkers (docs/CERTIFICATI.md).
+"""Differential tester of the two certificate checkers (docs/CERTIFICATE_SPEC.md).
 
 Every case is run through BOTH checkers with the command line of 7.3:
 
@@ -11,7 +11,7 @@ Every case is run through BOTH checkers with the command line of 7.3:
 
 and the two outputs are compared: exit code, first line (verdict; for
 NON_VALIDO code, certificate and node), the PREMESSA lines and the AVVISO
-lines (CERTIFICATI 9.4 fixes their format).  Python 3, standard library only.
+lines (CERTIFICATE_SPEC 9.4 fixes their format).  Python 3, standard library only.
 Run inside WSL.
 
 Sources of cases:

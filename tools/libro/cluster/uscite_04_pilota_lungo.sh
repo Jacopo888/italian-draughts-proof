@@ -1,7 +1,7 @@
-# docs/USCITE_DAL_LIBRO.md 8, the rest of the pilot as ONE long job (label uscite, sent with
+# docs/worklog/BOOK_EXITS.md 8, the rest of the pilot as ONE long job (label uscite, sent with
 # scripts/cluster/sol_lungo.sh, SOL_FULLDB=1 SOL_HOST=cpu05, 28 cores, 1800 minutes, 190 GB): the
 # remaining fixed queue tools/libro/_carico_uscite/pilota.txt (book-derived, git-ignored), one target
-# at a time, the manager with the configuration recommended for the pilot (docs/CATENA_UNICA.md 5 of
+# at a time, the manager with the configuration recommended for the pilot (docs/worklog/SINGLE_CHAIN.md 5 of
 # the dama-insieme copy; --memoria-gb 160; no --catena-unica, no --libro).
 #   - each target runs up to 100 minutes; at 100 minutes, if it is open and its trajectory was still
 #     moving in the last third (closed nodes of the manager's graph or decided jobs growing), the same
@@ -37,7 +37,7 @@ else
 fi
 S="$X/pilota-solver"; V="$X/pilota-verify"; E="$X/pilota-egdb_tool"
 # the queue depends on the label (BUILD=/work/.../sol/<label>/build): uscite -> pilota.txt (current
-# skeleton), uscite2 -> pilota2.txt (cost-optimal skeleton, docs/USCITE_DAL_LIBRO.md 9)
+# skeleton), uscite2 -> pilota2.txt (cost-optimal skeleton, docs/worklog/BOOK_EXITS.md 9)
 TAG=$(basename "$(dirname "$BUILD")")
 L=tools/libro/_carico_uscite/pilota${TAG#uscite}.txt
 echo "etichetta $TAG, coda $L"

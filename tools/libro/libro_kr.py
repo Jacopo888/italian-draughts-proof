@@ -3,10 +3,10 @@
 UNTRUSTED TOOL (docs/DESIGN.md 2.4): what it reads only orders the proof search,
 it never enters a certificate.  The format is undocumented by its author; what is
 known, how sure we are of each field and how it was checked is in
-docs/FORMATO_LIBRO.md.  Python 3, standard library only.  The book is read in
+docs/worklog/BOOK_FORMAT.md.  Python 3, standard library only.  The book is read in
 place and never copied.
 
-Layout (little endian; docs/FORMATO_LIBRO.md):
+Layout (little endian; docs/worklog/BOOK_FORMAT.md):
 
   header  32 bytes, plain: b"4.01", u32 0, u32 ?, u32 1, u32 positions,
           u32 slots, u32 ?, u32 masks
@@ -115,7 +115,7 @@ def chiave(nero, bianco, dame, tratto_bianco):
 
 
 def chiave_da_fen(f):
-    """Key of a FEN in the canonical form of docs/INTERFACCIA_CLI.md (also accepts any order)."""
+    """Key of a FEN in the canonical form of docs/MOVE_GENERATOR_CLI.md (also accepts any order)."""
     t, wl, bl = f.strip().split(":")
     if not (wl.startswith("W") and bl.startswith("B")) or t not in ("W", "B"):
         raise ValueError("FEN non valido: %r" % f)

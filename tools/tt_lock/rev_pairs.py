@@ -1,4 +1,4 @@
-"""Gate off against gate on, side by side on the two sockets of one node (docs/BLOCCO_TABELLA.md, review).
+"""Gate off against gate on, side by side on the two sockets of one node (docs/worklog/TABLE_LOCK.md, review).
 
 python3 -IB tools/tt_lock/rev_pairs.py <dama_solver_par> <dama_verify> <db> <out> <scratch> [--cores 26]
     [--pairs 3] [--keep-certs DIR] [--only EXIT,...]

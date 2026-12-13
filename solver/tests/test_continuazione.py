@@ -1,4 +1,4 @@
-"""Continuation of a paused job (docs/CONTINUAZIONE_DEI_LAVORI.md).
+"""Continuation of a paused job (docs/worklog/JOB_CONTINUATION.md).
 
 The property: a job continued from budget B1 to B2, ..., Bk in k - 1 steps is,
 expansion for expansion, the job run from the start with Bk.  Checked file by

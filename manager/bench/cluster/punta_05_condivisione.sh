@@ -1,4 +1,4 @@
-# docs/PUNTA_MOTORE.md, job 5 (label puntab or punta, SOL_FULLDB=1, 28 cores): how much work do
+# docs/worklog/ENGINE_DIAGNOSIS.md, job 5 (label puntab or punta, SOL_FULLDB=1, 28 cores): how much work do
 # the jobs of a target repeat?  manager/bench/condivisione.py on the targets of the ladder
 # that one job does not solve: every node two plies below the root is one job of 8 10^6
 # expansions, alone (`senza`) and loading what the jobs before it proved (`con`).

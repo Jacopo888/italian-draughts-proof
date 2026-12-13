@@ -1,4 +1,4 @@
-"""Table of the Kingsrow measure (docs/ALTERNATIVE_DI_X.md, "Kingsrow sulle uscite dure").
+"""Table of the Kingsrow measure (docs/worklog/ALTERNATIVES_OF_X.md, "Kingsrow on the hard exits").
 
     python3 manager/bench/gestore7_kr_tabella.py --larghezza 7 _cluster/gestore7/37096 \
         --larghezza 28 _cluster/gestore7b/37073 [--oracolo FILE]

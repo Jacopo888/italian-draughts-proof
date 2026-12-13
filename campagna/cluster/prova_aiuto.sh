@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# docs/CAMPAGNA.md 26: guide + HELPER (campagna.py aiuta) in one job, threshold rule, real parallel worker, fan C028,
+# docs/CAMPAIGN.md 26: guide + HELPER (campagna.py aiuta) in one job, threshold rule, real parallel worker, fan C028,
 # checked by the UNMODIFIED checker. ONE bounded measurement job, NOT the campaign.
 # SOL_FULLDB=1 SOL_HOST=<empty node> scripts/cluster/sol_lungo.sh provaaiuto 28 60 200 #     campagna/cluster/prova_aiuto.sh solver manager core egdb egdb_raw verify ref corpus scripts docs tools campagna _libro_carico
 set -euo pipefail

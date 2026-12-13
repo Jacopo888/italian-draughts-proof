@@ -1,5 +1,5 @@
 #!/bin/bash
-# docs/BLOCCO_DEL_GESTORE.md: final correctness net on the code kept.
+# docs/worklog/MANAGER_STALL.md: final correctness net on the code kept.
 #   1. test_blocco at full scale (trace lines measurement only; CONFIG 8 round trip; consumo
 #      stima, linea dividi, both, alternative una through test_continuazione's scenario);
 #   2. the previous pass's whole net, unchanged (gestore5_04_rete.sh: SPRECO VERDE needs

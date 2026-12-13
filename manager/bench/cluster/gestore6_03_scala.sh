@@ -1,11 +1,11 @@
 #!/bin/bash
-# docs/BLOCCO_DEL_GESTORE.md: the closing ladder and L20_4_B, accounting on.
+# docs/worklog/MANAGER_STALL.md: the closing ladder and L20_4_B, accounting on.
 #   V0  the manager frozen before this pass (gestore6_base.tar), recommended configuration
 #   B1  this manager, recommended configuration: must decide the same jobs and give the same
 #       root certificate as V0 (the default is unchanged)
 #   SL  --consumo stima --linea dividi
 # (job 36993 also ran U = --alternative una and SLU = SL + U: negative, code not kept; see
-#  docs/BLOCCO_DEL_GESTORE.md section 3)
+#  docs/worklog/MANAGER_STALL.md section 3)
 # GESTORE6_VARIANTI selects the variants (default all), GESTORE6_SCALA the targets.
 source manager/bench/cluster/gestore6_comune.sh
 export DAMA_GESTORE_CONTABILITA=1

@@ -1,4 +1,4 @@
-"""Second stage with the parallel worker (docs/CAMPAGNA.md 21).  CONFIG stadio2 = parallelo.
+"""Second stage with the parallel worker (docs/CAMPAIGN.md 21).  CONFIG stadio2 = parallelo.
 
 An exit beyond stage 1 goes to ONE `dama_solver_par risolvi --threads N` job per attempt (attempts =
 CONFIG core2p / tabella2p / secondi2p / picco2p_gb, in order).  Decisions of 18 November:
@@ -20,7 +20,7 @@ CONFIG core2p / tabella2p / secondi2p / picco2p_gb, in order).  Decisions of 18 
   the next attempt runs, from zero), PERDE_INDIZIO (to confirm).
 
 Threshold rule (CONFIG ripiego soglia): the threshold is the job's time cap; the worker keeps no state,
-so a doubled threshold starts again from zero.  Order "soglie" (docs/CAMPAGNA.md 28): the size of an
+so a doubled threshold starts again from zero.  Order "soglie" (docs/CAMPAIGN.md 28): the size of an
 attempt is the one of its threshold (i-th threshold, i-th size), written in `taglia.txt` of the folder;
 the folder of attempt k keeps its name (`cartella`).  A collected job keeps its folder (esito,
 statistics, configuration) with `u/parallel.tsv` compressed (zstd, else gzip) once its process has
@@ -84,14 +84,14 @@ def pacchetto(d):
 
 
 def nome_cartella(cfg, u, k):
-    """Folder name of attempt k of exit u under CONFIG cfg (the formula of docs/CAMPAGNA.md 21)."""
+    """Folder name of attempt k of exit u under CONFIG cfg (the formula of docs/CAMPAIGN.md 21)."""
     t = taglie(cfg)
     s = "par\n%s\n%s\n%d\n%s\n%s\n" % (u, cfg["obiettivo"], k, cfg["opzioni2p"], t[min(k, len(t)) - 1])
     return hashlib.sha256(s.encode()).hexdigest()[:24] + "-t%d" % k
 
 
 def configurazioni_storiche(cartella):
-    """The CONFIGs in force before every explicit change (docs/CAMPAGNA.md 28: config_storia/<sha>.json):
+    """The CONFIGs in force before every explicit change (docs/CAMPAIGN.md 28: config_storia/<sha>.json):
     folders of attempts launched under them keep the names those CONFIGs gave."""
     import json
     d = os.path.join(cartella, "config_storia")
@@ -122,11 +122,11 @@ class Stadio:
         self.indice_db = indice_db
         self.in_volo = {}            # folder -> (exit, attempt, process, start, cores, peak)
         # processes past a NON_PERDE esito.txt, collected but still alive: they still hold their cores
-        # and memory and COUNT for the admission until they exit (hard cap, docs/CAMPAGNA.md 21.5)
+        # and memory and COUNT for the admission until they exit (hard cap, docs/CAMPAIGN.md 21.5)
         self.residenti = {}          # pid -> (process, cores, peak)
         self.coda_verifiche = []     # (exit, sha, certificate path, folder)
         self.verifica = None         # (process, exit, sha, cert, folder, log)
-        # docs/CAMPAGNA.md 21.6: fixed lanes, one socket each, inside the job's own physical cores; the
+        # docs/CAMPAIGN.md 21.6: fixed lanes, one socket each, inside the job's own physical cores; the
         # background checks on the cores left.  None: no topology (laptop tests), admission by counts.
         self.corsie, self.riserva = None, None
         self.cpu_vivi = {}           # pid -> lane index
@@ -134,12 +134,12 @@ class Stadio:
         self.da_comprimere = []      # job folders whose parallel.tsv is compressed once their process exited
         self.compressione = None     # (process, folder) of the compression running (one at a time)
         self.storiche = configurazioni_storiche(camp.cartella)
-        camp._stadio = self                # docs/CAMPAGNA.md 31: Kingsrow runs on the reserve cores (kingsrow.ambiente)
-        # docs/CAMPAGNA.md 33: Kingsrow attempts whose lists are being prepared in a background thread on their own
+        camp._stadio = self                # docs/CAMPAIGN.md 31: Kingsrow runs on the reserve cores (kingsrow.ambiente)
+        # docs/CAMPAIGN.md 33: Kingsrow attempts whose lists are being prepared in a background thread on their own
         # (reserved) lane: folder -> dict; they count for admission and lanes like a live team
         self.preparazioni = {}
         self.avviate, self.annullate = [], []   # folders started / dropped by the last avanza_preparazioni
-        # docs/CAMPAGNA.md 29: lanes for every team size (core2p), each inside one socket; a team starts only on a
+        # docs/CAMPAIGN.md 29: lanes for every team size (core2p), each inside one socket; a team starts only on a
         # lane disjoint from every live team (no core given twice); the helper tries the sockets from the last
         # one (with a single search per job, guide and helper never pick the same socket)
         if getattr(camp, "cpus", None):
@@ -160,7 +160,7 @@ class Stadio:
         return t[min(k, len(t)) - 1]
 
     def indice_taglia(self, k, secondi=None, u=None, j=None):
-        """Which size an attempt uses: order "soglie" (docs/CAMPAGNA.md 28, 30) the size of its place in the plan of
+        """Which size an attempt uses: order "soglie" (docs/CAMPAIGN.md 28, 30) the size of its place in the plan of
         attempts (from the ledger: the i-th threshold has the i-th size), or `j` when the guide says it (helper
         queue); otherwise the size of attempt k."""
         from . import soglia as SO
@@ -194,7 +194,7 @@ class Stadio:
         sec = secondi if secondi is not None else sec
         a = [self.exe, "risolvi", "--obiettivo", self.c.cfg["obiettivo"]] + self.c.istanza_argv(u)
         if self.gemelli():
-            core *= 2                                  # docs/CAMPAGNA.md 34: one thread per hardware thread of the lane
+            core *= 2                                  # docs/CAMPAIGN.md 34: one thread per hardware thread of the lane
         a += ["--modo", "indizi", "--threads", str(core), "--mib-tabella", str(tab),
               "--max-secondi", "%d" % sec, "--max-secondi-totali", "%d" % (sec + 600)]
         if self.indice_db:
@@ -203,7 +203,7 @@ class Stadio:
         cap = [x for x in str(self.c.cfg.get("espansioni2p") or "").split(",") if x.strip()]
         cap = int(float(cap[min(j, len(cap)) - 1])) if cap else 0
         if cap > 0:
-            # docs/CAMPAGNA.md 30: expansion cap of this size; --resoconto finale, because the light report of an
+            # docs/CAMPAIGN.md 30: expansion cap of this size; --resoconto finale, because the light report of an
             # exhausted expansion budget merges the compact team archive into arch (5 times the bytes per record)
             out, i = [], 0
             while i < len(opz):
@@ -221,7 +221,7 @@ class Stadio:
         return a + ["--uscita", os.path.join(self.cartella(u, k), "u")]
 
     def gemelli(self):
-        """docs/CAMPAGNA.md 34: CONFIG gemelli2p 1 and a known topology (on a node; never on the laptop tests)."""
+        """docs/CAMPAIGN.md 34: CONFIG gemelli2p 1 and a known topology (on a node; never on the laptop tests)."""
         return bool(int(self.c.cfg.get("gemelli2p", 0)) and getattr(self.c, "topo", None) and self.corsie is not None)
 
     def vivi(self):
@@ -280,7 +280,7 @@ class Stadio:
 
     def guardia(self):
         """Stop the driver if the live worker processes exceed what the admission allows, or the node's
-        load is far beyond this job's cores (a runaway launch, docs/CAMPAGNA.md 21.5)."""
+        load is far beyond this job's cores (a runaway launch, docs/CAMPAIGN.md 21.5)."""
         vivi = self.vivi()
         figli = 0
         try:
@@ -329,7 +329,7 @@ class Stadio:
         cpus = self.corsie[corsia][1] if isinstance(corsia, int) else None
         from . import kingsrow
         if kingsrow.da_preparare(self.c, u, k, core, j):
-            # docs/CAMPAGNA.md 33: the lists are prepared in a thread on this lane (reserved meanwhile: a negative key
+            # docs/CAMPAIGN.md 33: the lists are prepared in a thread on this lane (reserved meanwhile: a negative key
             # in cpu_vivi); the driver's loop goes on collecting results; the team starts in avanza_preparazioni
             import threading
             self._chiave = getattr(self, "_chiave", 0) - 1
@@ -346,7 +346,7 @@ class Stadio:
         return self._avvia(d, u, k, secondi, j, core, picco, corsia, cpus)
 
     def avanza_preparazioni(self):
-        """docs/CAMPAGNA.md 33: preparations whose thread ended: the team starts with the lists on disk (or the plain
+        """docs/CAMPAIGN.md 33: preparations whose thread ended: the team starts with the lists on disk (or the plain
         worker with the reason), or, if the driver is stopping, nothing starts and the folder goes.  Sets
         self.avviate / self.annullate (folders)."""
         self.avviate, self.annullate = [], []
@@ -385,7 +385,7 @@ class Stadio:
         from . import affinita, kingsrow
         _, tab, sec, _ = self.taglia(j)
         padre = os.getpid()
-        # docs/CAMPAGNA.md 31: replacement lever and Kingsrow's root order (computed once per exit on the lane's own
+        # docs/CAMPAIGN.md 31: replacement lever and Kingsrow's root order (computed once per exit on the lane's own
         # cores before the team starts: here, or in the background, docs 33); any failure gives the plain worker
         extra, nota_kr = kingsrow.ambiente(self.c, u, k, core, cpus, calcola, motivo, j, uscita=os.path.join(d, "u"))
         if nota_kr:
@@ -402,7 +402,7 @@ class Stadio:
         env.update(extra)
 
         if cpus and self.gemelli():
-            cpus = affinita.gemelli(cpus, self.c.topo)  # docs/CAMPAGNA.md 34: the lane's cores and their twins
+            cpus = affinita.gemelli(cpus, self.c.topo)  # docs/CAMPAIGN.md 34: the lane's cores and their twins
 
         def prima():
             _muori_col_padre(padre)
@@ -430,7 +430,7 @@ class Stadio:
         """A job folder with a complete esito.txt -> PARALLELO + ESITO P (+ the background check)."""
         c = self.c
         core = self.taglia(k)[0]
-        try:                                    # the size the job really had (docs/CAMPAGNA.md 28)
+        try:                                    # the size the job really had (docs/CAMPAIGN.md 28)
             core = int(open(os.path.join(d, "taglia.txt")).read().split()[3])
         except (OSError, ValueError, IndexError):
             pass
@@ -509,7 +509,7 @@ class Stadio:
             finiti.append((u, k, es, kv))
         return finiti
 
-    # ------------------------------------------------------------ parallel.tsv (docs/CAMPAGNA.md 28)
+    # ------------------------------------------------------------ parallel.tsv (docs/CAMPAIGN.md 28)
 
     def avanza_compressioni(self, attendi=False):
         """Compress u/parallel.tsv of collected folders whose worker process has exited, one at a time, on
@@ -577,7 +577,7 @@ class Stadio:
             v = verdetto(pr.returncode, out)
             if v == "INTERROTTA":
                 # no verdict (killed, internal error, empty log): the exit stays "closed, to be verified"
-                # and the check runs again (now, or at the restart): never a refusal (docs/CAMPAGNA.md 25)
+                # and the check runs again (now, or at the restart): never a refusal (docs/CAMPAIGN.md 25)
                 c.interrotta("verifica in sottofondo di %s %s (codice %s)" % (u, sha[:16], pr.returncode))
                 if not c.fermati:
                     self.coda_verifiche.append((u, sha, cert, d))
@@ -642,7 +642,7 @@ class Stadio:
             fatti = [x for x in c.st.parallelo.get(u, []) if x[0] == k]
             kv = esito_completo(os.path.join(d, "u", "esito.txt"))
             if fatti:
-                # docs/CAMPAGNA.md 28: an attempt that did not close keeps its parallel.tsv, compressed
+                # docs/CAMPAIGN.md 28: an attempt that did not close keeps its parallel.tsv, compressed
                 if not c.st.prova(u) and os.path.exists(os.path.join(d, "u", "parallel.tsv")):
                     self.da_comprimere.append(d)
                 continue
@@ -763,7 +763,7 @@ class Stadio:
         return es
 
     def esegui_soglia(self, lavoro, max_bersagli=None):
-        """Threshold rule with the parallel stage (docs/CAMPAGNA.md 23): every exit due gets a job whose
+        """Threshold rule with the parallel stage (docs/CAMPAIGN.md 23): every exit due gets a job whose
         time cap is its threshold, from zero; jobs run together as far as the admission allows (free
         lane, cores, worst-case memory, live processes counted until they exit).  Two exits of the same
         unit (the active fan holding them, else their X parent) never run together: a unit stops at its
@@ -860,7 +860,7 @@ class Stadio:
                 v[2].terminate()
                 if self.aiuto and v[0] in unita_in_volo:
                     self.aiuto.rilascia(chiave_unita(unita_in_volo[v[0]]))
-            for u, _ in self.chiudi_preparazioni():            # docs/CAMPAGNA.md 33
+            for u, _ in self.chiudi_preparazioni():            # docs/CAMPAIGN.md 33
                 if self.aiuto and u in unita_in_volo:
                     self.aiuto.rilascia(chiave_unita(unita_in_volo[u]))
             self.finisci_verifiche_dopo_arresto()
@@ -888,7 +888,7 @@ class Stadio:
         self.c.evento("CORSA2", u, "%g" % t, "%.3f" % t, 0, "FERMA" if es == "PERDE_INDIZIO" else "APERTA")
 
     def aiuto_su(self, u, k):
-        """A helper (alive or not) holds a claim on this exit and attempt (docs/CAMPAGNA.md 26)."""
+        """A helper (alive or not) holds a claim on this exit and attempt (docs/CAMPAIGN.md 26)."""
         a = getattr(self, "aiuto", None)
         if a is None:
             from .aiuto import Aiuto
@@ -974,7 +974,7 @@ class Stadio:
 
 
 def aiuta(camp, risolutore_par, core_totali, indice_db=None, chi=None, attesa_fine=1800.0):
-    """docs/CAMPAGNA.md 26: the helper.  Never writes the ledger nor ARRESTO.txt: runs the guide's
+    """docs/CAMPAIGN.md 26: the helper.  Never writes the ledger nor ARRESTO.txt: runs the guide's
     published threshold jobs into the guide's own folders, writes secondi.txt and fine.txt when a worker
     exits.  Starts nothing while ARRESTO.txt exists or the queue is empty; ends at SIGTERM (its workers
     terminated, unfinished folders and claims removed) or when aiuto/fine stays for `attesa_fine` s."""
@@ -993,10 +993,10 @@ def aiuta(camp, risolutore_par, core_totali, indice_db=None, chi=None, attesa_fi
     camp.nota, camp.ferma = nota, ferma
     s = Stadio(camp, risolutore_par, core_totali, indice_db)
     mie = {}                       # folder -> (claim key, process, start)
-    attese = {}                    # folder -> claim key: Kingsrow lists being prepared (docs/CAMPAGNA.md 33)
+    attese = {}                    # folder -> claim key: Kingsrow lists being prepared (docs/CAMPAIGN.md 33)
     t_fine = None
     nota("aiutante %s pid %d avviato su %s" % (a.chi, os.getpid(), camp.cartella))
-    # docs/CAMPAGNA.md 28: the folder names and sizes come from CONFIG; after an explicit change the helper
+    # docs/CAMPAIGN.md 28: the folder names and sizes come from CONFIG; after an explicit change the helper
     # launches nothing more and ends when its own jobs are over (it is restarted with the new CONFIG)
     config_avvio = durevole.sha256_file(camp.p("CONFIG.json"))
     while not camp.fermati:
@@ -1059,7 +1059,7 @@ def aiuta(camp, risolutore_par, core_totali, indice_db=None, chi=None, attesa_fi
                     durevole.scrivi(os.path.join(d, "inizio.txt"), ("%.3f" % time.time()).encode())
                     mie[d] = (chiave, s.in_volo[d][2], time.time())
                 else:
-                    attese[d] = chiave                # docs/CAMPAGNA.md 33: Kingsrow lists being prepared
+                    attese[d] = chiave                # docs/CAMPAIGN.md 33: Kingsrow lists being prepared
                 prese = a.prese()
         time.sleep(0.5)
     s.chiudi_preparazioni()

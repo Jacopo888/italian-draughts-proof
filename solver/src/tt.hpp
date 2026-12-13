@@ -1,11 +1,11 @@
-// tt.hpp - transposition table of RISOLUTORE section 5: buckets of
+// tt.hpp - transposition table of SOLVER section 5: buckets of
 // 4 entries, full key compared, locked entries (nodes on the path) never replaced.
-// Fixed by default; optional deterministic splits: docs/TABELLA_CHE_CRESCE.md.
+// Fixed by default; optional deterministic splits: docs/worklog/GROWING_TABLE.md.
 //
 // Entries are reached through TTEntry, a small handle, never through a pointer
 // to a struct, so that two memory layouts can be compared on the same code
-// (docs/OTTIMIZZAZIONE_RISOLUTORE.md, E3):
-//   default: the 40-byte records of RISOLUTORE 5.2, 4 per 160-byte bucket;
+// (docs/worklog/SOLVER_OPTIMISATION.md, E3):
+//   default: the 40-byte records of SOLVER 5.2, 4 per 160-byte bucket;
 //   SOLVER_TT_RIGHE (experiment): the fields of a bucket split by use into a
 //     64-byte key/state/md line, a 64-byte pn/dn line and the `lavoro` words
 //     (144 bytes per bucket). Fewer lines per lookup in theory, but slower on
@@ -115,13 +115,13 @@ struct TTLocal {
     TTEntry entry() { return TTEntry(&r, &work); }
 };
 #elif !defined(SOLVER_TT_RIGHE)
-// Default layout (as the baseline and RISOLUTORE 5.2): one
+// Default layout (as the baseline and SOLVER 5.2): one
 // 40-byte record per entry, 4 records per 160-byte bucket. The split-line layout
-// below (CMake SOLVER_TT_RIGHE=ON) was slower on the cluster (docs/OTTIMIZZAZIONE_RISOLUTORE.md, E3).
+// below (CMake SOLVER_TT_RIGHE=ON) was slower on the cluster (docs/worklog/SOLVER_OPTIMISATION.md, E3).
 //
 // The state byte `st` also carries the table's generation in bits 3-7 (bits
 // 0-2: TTState). A table whose memory is reused by the next job of a fork
-// server (TTStorage, docs/LAVORATORE_PER_LAVORO.md) starts a new generation
+// server (TTStorage, docs/worklog/WORKER_PER_JOB_COST.md) starts a new generation
 // instead of being zeroed: an entry is *live* only if its generation is the
 // table's current one and its state is not Empty (TT::live); every other
 // entry is, for every reader of the table, an Empty entry. A fresh (zeroed)
@@ -282,7 +282,7 @@ struct TTLocal {
 class TT {
 public:
     static constexpr int BUCKET = 4;
-    // Bytes per entry used to size the table from --mib-tabella (RISOLUTORE 5.2,
+    // Bytes per entry used to size the table from --mib-tabella (SOLVER 5.2,
     // 5.5): the 40 bytes of the specified entry, whatever the memory layout.
     static constexpr u64 NOMINAL_ENTRY_BYTES = 40;
 #ifdef SOLVER_TT_COMPATTA
@@ -484,7 +484,7 @@ public:
     }
     // Removes every INDIZIO entry (used when a session switches to mode `certo`).
     void drop_indizi();
-    // The keys of the INDIZIO entries, in table order (docs/PUNTA_MOTORE.md, shared
+    // The keys of the INDIZIO entries, in table order (docs/worklog/ENGINE_DIAGNOSIS.md, shared
     // results; the experimental layouts give none).
     void indizi(std::vector<Key>& out) const;
     // Transparent huge pages, requested lazily (tt.cpp): called by the search
@@ -599,7 +599,7 @@ private:
     // instead derive it from per-worker insertion and replacement counts after the join.
     // Returns the victim's class (0 empty, 1 archive copy, 2 terminal, 3 open); *evicted, when given,
     // receives the victim's record when it is open or terminal (measurement build: saturation registry).
-    // keep_expanded (lever, docs/SATURAZIONE_TABELLA.md §12): while a bucket holds at most half its slots of
+    // keep_expanded (lever, docs/worklog/TABLE_SATURATION.md §12): while a bucket holds at most half its slots of
     // open and INDIZIO entries of positions already expanded (ESPANSO), those form a last class, taken only when
     // the bucket holds nothing else; with more of them they compete as before (a table full of expanded entries
     // would otherwise evict every new child at once). Without the lever the order is the old one (open entries
@@ -792,7 +792,7 @@ private:
 };
 
 // Memory that a fork server lends to the table of the next job (main.cpp,
-// servizio; docs/LAVORATORE_PER_LAVORO.md): a shared anonymous mapping that
+// servizio; docs/worklog/WORKER_PER_JOB_COST.md): a shared anonymous mapping that
 // survives the job, with its generation byte. TT::init uses it, instead of
 // fresh zeroed memory, when the table fits: the generation is advanced (mod 32,
 // the memory is zeroed when it wraps) and every entry of earlier jobs becomes an

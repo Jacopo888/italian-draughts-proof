@@ -1,4 +1,4 @@
-"""Reader and summary of saturazione.tsv (the saturation registry, docs/SATURAZIONE_TABELLA.md).
+"""Reader and summary of saturazione.tsv (the saturation registry, docs/worklog/TABLE_SATURATION.md).
 
 usage: riassunto.py FILE [FILE ...]      one line per run (and per 0.5 G stretch with --tratti)
 

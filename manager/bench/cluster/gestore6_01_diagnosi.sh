@@ -1,5 +1,5 @@
 #!/bin/bash
-# docs/BLOCCO_DEL_GESTORE.md, part 1: one instrumented reproduction of the stall on AB_21_22_10
+# docs/worklog/MANAGER_STALL.md, part 1: one instrumented reproduction of the stall on AB_21_22_10
 # (recommended configuration, F off), 75 minutes: the stall starts at about minute 49.
 # The trace carries `radice`, `nessun_passo`, `diag_foglia` and `motivo_oltre`; the accounting
 # hook is on (measurement only); `stato` every 3 minutes; figli.txt of every job at the end.

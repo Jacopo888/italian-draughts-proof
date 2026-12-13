@@ -1,5 +1,5 @@
 #!/bin/bash
-# Job of docs/GARA_MOSSE_X.md, through scripts/cluster/sol_lungo.sh (label `gara`). Builds this tree's
+# Job of docs/worklog/X_MOVE_RACE.md, through scripts/cluster/sol_lungo.sh (label `gara`). Builds this tree's
 # dama_solver_par and the verifier; checks that dama_solver is byte-identical to main's (same source and
 # build paths); runs the release fixtures, the forced-root fixtures and the replay test (GARA_TSAN=1: also
 # under ThreadSanitizer); then the plan GARA_PLAN (default tools/gara/plan1.txt) with two teams, one per

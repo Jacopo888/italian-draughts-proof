@@ -1,14 +1,14 @@
 #!/bin/bash
-# 2_compila_ospite.sh -- dal PC (Git Bash): compila kr_ospite.exe nel contenitore, sul nodo di LOGIN
-# (tre file C piccoli: pochi secondi, nessun download, nessuna esecuzione di Wine o del motore).
+# 2_compila_ospite.sh -- from the PC (Git Bash): builds kr_ospite.exe in the container, on the LOGIN node
+# (three small C files: a few seconds, no download, no run of Wine or of the engine).
 #
 #   tools/ordine_mosse/wine/cluster/2_compila_ospite.sh
 #
-# Uscita: /work/<user>/dama/wine/bin/{kr_ospite.exe, kr_ospite_prova.exe, prova/, impronte.txt},
-# la copia persistente per gli usi successivi (gestore).  Il lavoro di validazione ricompila comunque
-# dai sorgenti copiati, nel suo disco locale, e registra le impronte: cosi' l'eseguibile provato e'
-# sempre quello dei sorgenti di quel lavoro.
-# Criterio di uscita: codice 0 e impronte.txt con quattro righe.
+# Output: /work/<user>/dama/wine/bin/{kr_ospite.exe, kr_ospite_prova.exe, prova/, impronte.txt},
+# the persistent copy for later uses (manager).  The validation job rebuilds anyway
+# from the copied sources, on its local disk, and records the digests: so the executable tested is
+# always that of the sources of that job.
+# Exit criterion: code 0 and impronte.txt with four lines.
 set -euo pipefail
 QUI=$(cd "$(dirname "$0")" && pwd)
 # shellcheck source=comune.sh

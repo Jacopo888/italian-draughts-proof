@@ -1,4 +1,4 @@
-# solver/ — baseline solver (worker) of `docs/RISOLUTORE.md`
+# solver/ — baseline solver (worker) of `docs/SOLVER.md`
 
 Serial, instrumented df-pn solver for the goals G_X of `docs/DESIGN.md` 2.2.
 It is **not trusted**: a result counts only through a certificate accepted by
@@ -8,7 +8,7 @@ It is **not trusted**: a result counts only through a certificate accepted by
 never `verify/` nor `ref/` (those are used only as external processes / Python
 modules by the tests). `-Wall -Wextra` clean.
 
-Sections 1–10 of RISOLUTORE are implemented; the minimal manager (section 11)
+Sections 1–10 of SOLVER are implemented; the minimal manager (section 11)
 is out of scope (the command line below is meant to be driven by it).
 
 ## Build, run, test (WSL)
@@ -62,7 +62,7 @@ python3 -I -B solver/tests/benchmark.py --solver <dama_solver> [--tsv out.tsv] [
   C3/C4), `--estrazione-ingenua` (missing pieces are just omitted, to show what the
   checker refuses). `DAMA_SOLVER_TRACE=1` prints every MID entry and exit on stderr.
 
-## Worker per job (docs/LAVORATORE_PER_LAVORO.md)
+## Worker per job (docs/worklog/WORKER_PER_JOB_COST.md)
 
 ```
 dama_solver risolvi ... --mib-tabella-max M ...      table sized from --max-espansioni
@@ -112,7 +112,7 @@ dama_solver servizio [--db ...] [--ablazione k] [--grafo f] [--lettore-db r] [--
   trials), `tools/misura_pagine.cpp` (first-touch and teardown cost of 4 KiB and
   2 MiB pages, private or shared). Cluster jobs `cluster_jobs/lav_0*.sh`.
 
-## Continuation of a job (docs/CONTINUAZIONE_DEI_LAVORI.md)
+## Continuation of a job (docs/worklog/JOB_CONTINUATION.md)
 
 ```
 dama_solver risolvi ... --espansioni-tabella N ...   table (with --mib-tabella-max) and huge pages sized for N
@@ -179,7 +179,7 @@ servizio requests: sessione <tag> <out> <err> <options>        a job that pauses
   every continuation file-by-file equal to the job run from the start; protocol
   refusals and faults.
 
-## Light reports and search guidance by pieces (docs/PUNTA_MOTORE.md)
+## Light reports and search guidance by pieces (docs/worklog/ENGINE_DIAGNOSIS.md)
 
 ```
 dama_solver risolvi ... --resoconto completo|leggero|finale   what a job writes when its search budget ends
@@ -219,9 +219,9 @@ dama_solver risolvi ... --lab-pezzi a/b [--lab-pezzi-soglia P]  pn of a new node
 
 ## Structure
 
-Round 2 experiments and measurements: [OTTIMIZZAZIONE_RISOLUTORE_2](../docs/OTTIMIZZAZIONE_RISOLUTORE_2.md);
+Round 2 experiments and measurements: [SOLVER_OPTIMISATION_2](../docs/worklog/SOLVER_OPTIMISATION_2.md);
 round 3 (core's solver-facing generator in the search, realistic benchmark):
-[OTTIMIZZAZIONE_RISOLUTORE_3](../docs/OTTIMIZZAZIONE_RISOLUTORE_3.md).
+[SOLVER_OPTIMISATION_3](../docs/worklog/SOLVER_OPTIMISATION_3.md).
 
 The search expands nodes through `Instance::ordered_children(k, key_hash(k), keys, hashes)`;
 the dama instance implements it with core's `generate_solver_successors`
@@ -254,7 +254,7 @@ Additional options (all algorithmic options are off by default):
 | `--invecchiamento-tt si|no` | algorithmic age decay of replacement work; four extra bytes per entry |
 | `--chiusura-periodica N` | algorithmic closure after N expansions, then doubling intervals; 0 disables |
 
-Laboratory 1 (`docs/LABORATORIO_1_STIME_INIZIALI.md`): every option is off by
+Laboratory 1 (`docs/worklog/LAB_1_INITIAL_ESTIMATES.md`): every option is off by
 default and changes only the numbers that guide the search (never a terminal,
 a result or a certificate).
 
@@ -305,9 +305,9 @@ compares raw, fast scalar and fast batch through the actual solver Instance.
 
 | File | Content |
 |---|---|
-| `src/common.hpp/.cpp` | `Key` (13-byte key of CERTIFICATI 5.5.2 as integers), INF/MAXF and saturated sum (3.3), values, `non_perde`/`perde`, classification type, SHA-256 (egdb_raw's), atomic writes, text tokenizer |
+| `src/common.hpp/.cpp` | `Key` (13-byte key of CERTIFICATE_SPEC 5.5.2 as integers), INF/MAXF and saturated sum (3.3), values, `non_perde`/`perde`, classification type, SHA-256 (egdb_raw's), atomic writes, text tokenizer |
 | `src/instance.hpp` | abstract instance interface (8.1, S16) |
-| `src/instance_graph.cpp` | abstract graph of CERTIFICATI 5.2 |
+| `src/instance_graph.cpp` | abstract graph of CERTIFICATE_SPEC 5.2 |
 | `src/instance_dama.cpp`, `src/dama_keys.hpp` | dama instance: `ordered_children` from core's `generate_solver_successors` (3.11 order, hashes), `successors` = old path sorted by key, `classifica` (8.2) with kingsrow2 / finta / nessuno and ablation (8.4), core→egdb_raw conversion |
 | `src/lemmas.*` | lemma file (2.5) |
 | `src/tt.*` | transposition table (5): 40-byte entries, buckets of 4, replacement order of 5.3, locks; entries reached through a handle (`TTEntry`) so that the split-line layout can be compared (`-DSOLVER_TT_RIGHE=ON`, experiment); bucket index without division (`FastMod`), prefetch, transparent huge pages chosen by budget |
@@ -316,17 +316,17 @@ compares raw, fast scalar and fast batch through the actual solver Instance.
 | `src/search.hpp/.cpp` | session, `stato` (3.5), numbers/outcome/choice/thresholds (3.6), `MID` (3.7), `USCITA` (3.8), `RICERCA` (3.9), TCA (4.2), guard (4.3.1), PEND (4.4), archive writes (6.2), budgets (2.4), internal checks (10.6) |
 | `src/closure.cpp` | `CHIUSURA` (4.3.2): explicit graph, greatest fixed point, least fixed points with ranks and with hints, forced expansions |
 | `src/extract.cpp` | `ESTRAI_NP`/`ESTRAI_PE` (6.4, 6.5), `MANCANTE` + supplementary searches + `RICOSTRUZIONE_PE` (6.6), per-child data (2.6), `indizio.txt` |
-| `src/certio.*` | certificate text writer/reader (CERTIFICATI 5.3), binary writer/reader (5.5, canonical form) |
+| `src/certio.*` | certificate text writer/reader (CERTIFICATE_SPEC 5.3), binary writer/reader (5.5, canonical form) |
 | `src/selfcheck.*` | self-check (6.8) from the written file, with `core` and `classifica` |
 | `src/output.cpp`, `src/job.hpp` | a whole job: search, extraction, writing, self-check, children certificates (6.9), `esito.txt`, `statistiche.txt` (9), `configurazione.txt` (9.5) |
 | `src/stats.*` | all counters of 9.1–9.4, in a fixed order |
 | `src/simple_solver.*` | the trivial solver of 10.5 (separate library, no shared code with MID/table/archive/PEND) |
 | `src/main.cpp` | command line; runs on a thread with a 1 GiB stack (3.7) |
 | `src/selftest.cpp` | unit tests (`dama_solver selftest`) |
-| `tools/rules_hash.cpp` | build-time rules hash (CERTIFICATI 5.1) |
+| `tools/rules_hash.cpp` | build-time rules hash (CERTIFICATE_SPEC 5.1) |
 | `tests/*.py`, `tests/run_all.sh` | test sets of section 10 (below) |
 
-## RISOLUTORE.md → code
+## SOLVER.md → code
 
 | Section | Where |
 |---|---|
@@ -369,7 +369,7 @@ compares raw, fast scalar and fast batch through the actual solver Instance.
 
 ## Tests
 
-| CTest name | Script | RISOLUTORE |
+| CTest name | Script | SOLVER |
 |---|---|---|
 | `selftest` | `dama_solver selftest vectors.tsv` | units: `FastMod` against `%` (edge and random cases), `FlatMap` against `std::map` (200 000 random operations, erase while iterating), table handle (side bit, flags, fresh entry = baseline default), keys, saturation, core→egdb_raw conversion (bijection + the 377 vectors of `egdb_raw/tests/data/vectors.tsv`: Gilbert's bitboards and side to move), PEND, table replacement/locks, certificate I/O, 4.6 case 1 step by step (incl. step 6 in the same session) and case 2, trivial solver on case 5 |
 | `figli_generatore` | `dama_solver confronta-figli 10000000 20261113` | the search generator (core's `generate_solver_successors` through the dama Instance) against the old conversion path (same keys, same order) and `key_hash` of every child, on 10^7 positions from random games and thinned-out variants |
@@ -407,10 +407,10 @@ absolute times are pessimistic.
 | differenziale | 38 212 comparisons | 36 579 (dama_verify) | df-pn = trivial solver everywhere; 64 real cases skipped (explicit graph > 5·10^4); fixed point = recursion on 6 312 checks; = oracle on 310 |
 | reali_V (all 6 976 2-piece positions + 155 sample 3/4-piece + R1–R5, both goals and modes, no database and certified 2-piece table) | 57 024 | 57 024 (dama_verify), 29 938 (ref) | all equal to the oracle |
 | robustezza | ~47 000 | 38 942 + 24 binary + 130 with lemmas | all valid; determinism 1 497 files identical; budgets 1–200 clean; 906 recoveries by supplementary search, 1 RICOSTRUZIONE_PE, no invalid certificate; injected errors found by the self-check and refused by dama_verify with the expected codes; binary writer = `dama_verify converti` (12/12) |
-| classifica_database | — | — | 8.5.2 counts equal to RISULTATI_SCANSIONE for 2, 3, 4 pieces (e.g. 4 pieces: 12 418 632 positions, 30 974 / 1 916 258 / 1 118 308 / 3 464 698 / 2 690 306 / 3 198 088); 8.5.1 21 positions (3 per piece count 2–8) equal to `dama_verify scansione dettaglio`; 8.5.3, 8.5.4 OK |
+| classifica_database | — | — | 8.5.2 counts equal to COHERENCE_SCAN_RESULTS for 2, 3, 4 pieces (e.g. 4 pieces: 12 418 632 positions, 30 974 / 1 916 258 / 1 118 308 / 3 464 698 / 2 690 306 / 3 198 088); 8.5.1 21 positions (3 per piece count 2–8) equal to `dama_verify scansione dettaglio`; 8.5.3, 8.5.4 OK |
 | ablazione_A (k = 3–5, 20 cases per stratum, m = 1, 2, cap 60 s per job, guard 10^4) | 720 | 681, all `VALIDO` with `--db kingsrow2` | quotas met everywhere except 3 strata at k = 5 (below) |
 
-**Rerun after the errata of RISOLUTORE 13** (default guard 10^4, `--max-attivazioni`,
+**Rerun after the errata of SOLVER 13** (default guard 10^4, `--max-attivazioni`,
 zero-cost terminals; at most 2 processes): selftest 2004/0; obbligatori OK (2 982
 certificates, both mutations refused, C5 with TCA off solved through 2 stalls);
 corpus OK (146); casuali at `DAMA_SOLVER_SCALA=0.2` (600 + 100 graphs, 58 960 jobs,
@@ -506,7 +506,7 @@ deterministic, times are not; b12–b14 end IGNOTO: budget, budget, `profondita`
 | b14 | IGNOTO | 599360 | 15.415 | 38881 | 91766 | 88889 | 138267 | 0 | 100000 |
 | **totale** | | 5082073 | 91.735 | 55399 | | | | | |
 
-### Optimisation work (docs/OTTIMIZZAZIONE_RISOLUTORE.md)
+### Optimisation work (docs/worklog/SOLVER_OPTIMISATION.md)
 
 Pure-speed changes only (same expansions in the same order, same certificates);
 the record of every experiment, the profile and the cluster commands are in the
@@ -544,23 +544,23 @@ is the PGO training set (positions different from the benchmark).
   results until the guard (L = 10^6) fired; the closure then solved it. With
   L = 10^3 / 10^4 / 10^5 the same job takes 12 604 / 32 955 / 139 005 expansions.
   The former reference L = 10^6 was far too large for these positions; the default
-  is now 10^4 (RISOLUTORE 13, decision 5).
+  is now 10^4 (SOLVER 13, decision 5).
 - `tests/grafi/c5_ciclo_senza_tca.txt` (8 nodes, a random graph): with TCA off df-pn
   cycles forever (n0, goal W, mode `certo`) and is solved only through STALLO +
   CHIUSURA; with TCA on it takes 7 expansions.
 
 ## Choices where the specification was silent (or that deviate from it)
 
-1. **Executable name** `dama_solver` (now also in RISOLUTORE 1.4/2.8). Options and files are those of 2.8.
-2. **Lemma at the root** is not used; the root is searched normally (now RISOLUTORE 2.5/3.9, section 13 decision 2).
-3. **Lemma usage** follows the type/goal of the cited certificate C (it is C that the exit must be compatible with, CERTIFICATI 4.2); a lemma line whose type/goal is not implied by C's is refused as a usage error.
+1. **Executable name** `dama_solver` (now also in SOLVER 1.4/2.8). Options and files are those of 2.8.
+2. **Lemma at the root** is not used; the root is searched normally (now SOLVER 2.5/3.9, section 13 decision 2).
+3. **Lemma usage** follows the type/goal of the cited certificate C (it is C that the exit must be compatible with, CERTIFICATE_SPEC 4.2); a lemma line whose type/goal is not implied by C's is refused as a usage error.
 4. **`certifica_perde`**: before relaunching in mode `certo` the INDIZIO entries of the table are dropped (they mean "refuted by a hint", which mode `certo` must never return, 3.10); NON_PERDE / PERDE archive records stay (valid in both modes).
 5. **Budget check before the expansion**: `BUDGET.espansione()` is called after the path push and lock (as in 3.7) but *before* generating the successors, so `max_espansioni` is never exceeded. Forced expansions of the final closure and supplementary searches use the extraction budget (counted in `espansioni` and `espansioni_supplementari`).
 6. **Archive full / PEND full** are checked at every expansion and before additions. MID checks before leaving its protected activation, so an interruption still truncates PEND and unlocks the path. An NP component enters the archive whole or not at all; closure checks before inserting it.
 7. **MID on an entry not classified** (deferred mode, or an immediate-mode entry replaced between `stato` and `MID`) classifies it first and returns the terminal outcome if it is one; the precondition of 3.7 is thus enforced, not assumed.
 8. **Stale archive copies** (TT state `DIM`/`CONF` without the archive record — possible only with injected missing records, 10.7) are reset to `APERTO` with INIZ: only the archive is trusted.
 9. **Table full**: when a bucket is all locked, `MID` works on a local entry for that activation (`inserimenti_falliti`).
-10. **Table entries**: 40 bytes as in 5.2 (16-byte key field with padding, state, flags, md, lavoro, pn, dn); zero-filled anonymous mappings aligned to 2 MiB for large tables, aligned heap memory for small ones; occupancy counted incrementally. Transparent huge pages (`MADV_HUGEPAGE`) from the start when the job has a long budget (`max_espansioni` 0 or >= 4*10^6, and `max_secondi` unset or >= 30), never otherwise, so that a short job never pays the zeroing of 2 MiB pages (a later in-place promotion with `MADV_COLLAPSE` exists but did not pay on the cluster); `DAMA_SOLVER_PAGINE_GRANDI` overrides (0 never, 1 at once, N after N expansions). `--voci-tabella N` (test only) overrides `--mib-tabella` to get 4, 16, 256 entries (10.6). The state byte of the default layout also holds a 5-bit generation (0 in a fresh table, where nothing changes); it lets the fork server reuse a table's memory for the next job without zeroing it (docs/LAVORATORE_PER_LAVORO.md).
+10. **Table entries**: 40 bytes as in 5.2 (16-byte key field with padding, state, flags, md, lavoro, pn, dn); zero-filled anonymous mappings aligned to 2 MiB for large tables, aligned heap memory for small ones; occupancy counted incrementally. Transparent huge pages (`MADV_HUGEPAGE`) from the start when the job has a long budget (`max_espansioni` 0 or >= 4*10^6, and `max_secondi` unset or >= 30), never otherwise, so that a short job never pays the zeroing of 2 MiB pages (a later in-place promotion with `MADV_COLLAPSE` exists but did not pay on the cluster); `DAMA_SOLVER_PAGINE_GRANDI` overrides (0 never, 1 at once, N after N expansions). `--voci-tabella N` (test only) overrides `--mib-tabella` to get 4, 16, 256 entries (10.6). The state byte of the default layout also holds a 5-bit generation (0 in a fresh table, where nothing changes); it lets the fork server reuse a table's memory for the next job without zeroing it (docs/worklog/WORKER_PER_JOB_COST.md).
 11. **Closure**: `md` of entries created by the closure = BFS depth; `max_nodi_chiusura` default = `mib_archivio`·2^20/256; the ranks of A are computed by stages (each node enters after all the successors it needs), witness of a Y node = successor of minimal rank. E3 also counts a terminal-hint leaf the first time it enters the table.
 12. **Supplementary searches (6.6)**: each gets the whole residual extraction budget (the "equal parts" of 6.6 are not defined when the number of missing pieces is unknown in advance), at most `max_ricerche_supplementari`.
 13. **Database line**: `nessuno` when no `foglia` record (S13); in ablation the identity of the full database opened (8.4, DESIGN 8 ter 4). The self-check refuses a declared database without `foglia` records.
@@ -569,13 +569,13 @@ is the PGO training set (positions different from the benchmark).
 16. **`indizio.txt`**: hint leaves reached from the root by following refuted children (no witnesses are stored in the table), plus a principal variation.
 17. **`database_indice_byte`**: RSS growth while opening the selected database reader; this includes resident mappings and is not an exact allocation count.
 18. **Deep recursion**: the whole program runs on a thread with a 1 GiB stack (address space; pages touched as needed) and `max_profondita` (100 000) is an `INTERRUZIONE(profondita)`, i.e. IGNOTO with reason `profondita` unless the final closure solves the root.
-19. **Guard**: the default is now L = 10^4 (RISOLUTORE 13 decision 5; it was 10^6). `DAMA_SOLVER_GUARDIA` overrides it in the real-position tests.
-20. **Terminal children that cannot be stored**: when `MID(c)` returns a terminal found by classification and the table could not keep it (bucket full), the parent remembers it for the rest of its activation (terminals are path-independent, 3.1). Without this, deferred evaluation with a 4-entry table looped: 1 114 780 activations for 5 004 expansions in one job. The clock is also checked every 1024 MID iterations and every 1024 closure nodes; `--max-attivazioni N` (default off) is a hard cap on MID activations (`IGNOTO budget_attivazioni`). All now in RISOLUTORE 2.4/3.7 (section 13 decision 3).
+19. **Guard**: the default is now L = 10^4 (SOLVER 13 decision 5; it was 10^6). `DAMA_SOLVER_GUARDIA` overrides it in the real-position tests.
+20. **Terminal children that cannot be stored**: when `MID(c)` returns a terminal found by classification and the table could not keep it (bucket full), the parent remembers it for the rest of its activation (terminals are path-independent, 3.1). Without this, deferred evaluation with a 4-entry table looped: 1 114 780 activations for 5 004 expansions in one job. The clock is also checked every 1024 MID iterations and every 1024 closure nodes; `--max-attivazioni N` (default off) is a hard cap on MID activations (`IGNOTO budget_attivazioni`). All now in SOLVER 2.4/3.7 (section 13 decision 3).
 
 ## Problems found in the specification (resolved)
 
 The findings of the first implementation were decided by the coordinator and are
-now in `docs/RISOLUTORE.md`, section 13 ("Errata e decisioni dopo l'implementazione
+now in `docs/SOLVER.md`, section 13 ("Errata e decisioni dopo l'implementazione
 di base"), with the body text corrected: (1) walk-through of 4.6 case 5 vs the
 thresholds of 3.6 (corrected; new case 6 = the C4 graph); (2) lemma at the root
 ignored; (3) zero-cost terminal activations, clock on iterations, `max_attivazioni`;

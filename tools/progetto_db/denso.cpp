@@ -1,4 +1,4 @@
-// denso -- probes for docs/PROGETTO_VERIFICA_DB_9_10.md. NOT trusted, not part of any proof.
+// denso -- probes for docs/DESIGN_DB_9_10_VERIFICATION.md. NOT trusted, not part of any proof.
 //
 //   denso risolvi --db <dir> --uscita <dir> [--tutte <N>] [--bersagli a,b,..] [--thread T]
 //                 [--db-pezzi P] [--campione K] [--scrivi a,b,..] [--lavoro <dir>]
@@ -11,7 +11,7 @@
 //          positions stay unknown;
 //       B  sweeps over the unknown positions (win if a successor is lost for
 //          the opponent, value known when every successor is known) until a
-//          sweep changes nothing; the rest is drawn (exact value, SCANSIONE 3.2);
+//          sweep changes nothing; the rest is drawn (exact value, COHERENCE_SCAN 3.2);
 //       D  the LOCAL CHECK the design would trust: for every position, the
 //          table agrees with the rule / the database (K0), every leaf label is
 //          preserved by the table (K1 = the scan's violations), every excluded
@@ -473,7 +473,7 @@ SliceRow solve_slice(const Material& m, Db& db, int T, std::uint64_t sample, con
         }
     }
 
-    // The lines of the slice report that do not depend on the engine (SCANSIONE 5.1).
+    // The lines of the slice report that do not depend on the engine (COHERENCE_SCAN 5.1).
     std::ofstream f(out_dir + "/nostro_" + std::to_string(m.pieces()) + "_" + m.name() + ".txt");
     const Counters& a = row.a;
     const Counters& d = row.d;

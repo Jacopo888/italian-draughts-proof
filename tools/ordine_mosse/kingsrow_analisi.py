@@ -1,4 +1,4 @@
-"""Tables of "Kingsrow come oracolo" (docs/ORDINE_DELLE_MOSSE.md) from the logs of the driver.
+"""Tables of "Kingsrow as an oracle" (docs/worklog/MOVE_ORDERING.md) from the logs of the driver.
 
     python -I -B tools/ordine_mosse/analizza.py --kingsrow [--uscita FILE]
 
@@ -473,7 +473,7 @@ def classe(c, unita):
 def tabelle(tutte, out, cartella=L.CARTELLA):
     p = lambda *a: print(*a, file=out)  # noqa: E731
     sc, conv = punteggi(cartella)
-    p("\n# Kingsrow come oracolo\n")
+    p("\n# Kingsrow as an oracle\n")
     if not sc:
         p("Nessun dato: mancano convenzioni.json (da `valida`) o lotto.jsonl (da `lotto`).")
         return

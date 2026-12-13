@@ -1,4 +1,4 @@
-"""Tests of the per-job worker changes (docs/LAVORATORE_PER_LAVORO.md).
+"""Tests of the per-job worker changes (docs/worklog/WORKER_PER_JOB_COST.md).
 
 1. Table sized from the budget (--mib-tabella-max M): configurazione.txt shows
    the size given by the rule (re-implemented here from the constants that the

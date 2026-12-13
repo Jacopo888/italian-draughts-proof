@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""docs/CAMPAGNA.md 19: the book reconstructor for a campaign whose skeleton is the SUB-skeleton
+"""docs/CAMPAIGN.md 19: the book reconstructor for a campaign whose skeleton is the SUB-skeleton
 rooted at a node P of the full skeleton (the fallback-rule comparison works node by node).
 
     ricostruttore_sotto.py --pieno FULL --radice P -- <arguments of scheletro_libro.py>

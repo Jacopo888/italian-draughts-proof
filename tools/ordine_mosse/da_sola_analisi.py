@@ -1,4 +1,4 @@
-"""Tables of docs/ORDINE_DELLE_MOSSE.md 8.8 from the registries of da_sola.py (no engine, no cluster).
+"""Tables of docs/worklog/MOVE_ORDERING.md 8.8 from the registries of da_sola.py (no engine, no cluster).
 
     python -I -B tools/ordine_mosse/analizza.py --da-sola _cluster/ordine [--uscita FILE]
 

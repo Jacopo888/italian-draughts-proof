@@ -1,4 +1,4 @@
-"""Per-section breakdown of the benchmark (docs/OTTIMIZZAZIONE_RISOLUTORE.md).
+"""Per-section breakdown of the benchmark (docs/worklog/SOLVER_OPTIMISATION.md).
 Needs a solver built with -DSOLVER_PROFILE=ON (rdtsc section timers, prof.hpp):
 runs every job of the list serially, collects the `PROFILO` lines printed on
 stderr at the end of each job, and prints the table per job (--per-lavoro) and

@@ -1,4 +1,4 @@
-// selfcheck.hpp - self-check of a written certificate (RISOLUTORE 6.8), with
+// selfcheck.hpp - self-check of a written certificate (SOLVER 6.8), with
 // core/ and classifica only. Not trusted, and not a substitute for dama_verify.
 #pragma once
 

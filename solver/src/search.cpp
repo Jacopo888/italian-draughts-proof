@@ -48,7 +48,7 @@ Session::Session(const Config& c, Instance& i, const Lemmas* l, Stats& s)
     if (cfg.cache_profondita > 2) throw UsageError("cache_profondita fuori da 0..2");
     batch_classification_ = inst.db_batch();
     trace_ = std::getenv("DAMA_SOLVER_TRACE") != nullptr;
-    // Huge pages for the table (docs/OTTIMIZZAZIONE_RISOLUTORE.md, E2): from the
+    // Huge pages for the table (docs/worklog/SOLVER_OPTIMISATION.md, E2): from the
     // start for a job with a long budget (the zeroing of 2 MiB pages is then
     // negligible and every lookup saves TLB misses), never otherwise, so that
     // a short job never pays the zeroing. Promoting in place later
@@ -155,7 +155,7 @@ u64 Session::child_run(const Key& c) const {
 
 // ---------------------------------------------------------------- numbers
 std::pair<u64, u64> Session::iniz(const Key& k, int depth, u64 run) const {
-    if (cfg.libro && cfg.iniz_casuale < 0) {  // docs/LIBRO_COME_GUIDA.md: book hints on top of INIZ
+    if (cfg.libro && cfg.iniz_casuale < 0) {  // docs/worklog/BOOK_AS_GUIDE.md: book hints on top of INIZ
         const auto [p, q] = iniz_base(k, depth, run);
         const auto [p2, q2] = cfg.libro->applica(k, cfg.goal, p, q);
         return {std::clamp<u64>(p2, 1, MAXF), std::clamp<u64>(q2, 1, MAXF)};
@@ -178,7 +178,7 @@ std::pair<u64, u64> Session::iniz_base(const Key& k, int depth, u64 run) const {
     return {1 + h % 1000, 1 + (h >> 20) % 1000};
 }
 
-// INIZ of laboratory 1 (docs/LABORATORIO_1_STIME_INIZIALI.md). Soundness: the
+// INIZ of laboratory 1 (docs/worklog/LAB_1_INITIAL_ESTIMATES.md). Soundness: the
 // result is a pair of finite numbers in [1, MAXF] (3.4, "aggancio"); it never
 // says "solved" (0 or INF), it is never stored as a result and it is never
 // read by classification, repetition, archive, PEND, closure or extraction.
@@ -219,7 +219,7 @@ std::pair<u64, u64> Session::iniz_lab(const Key& k, int depth, u64 run) const {
     }
     if (L.rimescolo && run >= L.rimescolo) q = u64(std::min<u128>(MAXF, u128(q) * L.rimescolo_fattore));
     if (L.pezzi_a && !inst.abstract()) {
-        // docs/PUNTA_MOTORE.md: the cost of a proof grows with the pieces above the database
+        // docs/worklog/ENGINE_DIAGNOSIS.md: the cost of a proof grows with the pieces above the database
         for (u64 i = L.pezzi_soglia; i < u64(pieces) && p < MAXF; ++i)
             p = u64(std::min<u128>(MAXF, (u128(p) * L.pezzi_a + L.pezzi_b - 1) / L.pezzi_b));
     }
@@ -507,11 +507,11 @@ void Session::budget_expansion() {
 #endif
     if (!extraction_phase_) {
         if (exp_used_ >= exp_limit_) {
-            // docs/CONTINUAZIONE_DEI_LAVORI.md: the pause point. A suspender may keep
+            // docs/worklog/JOB_CONTINUATION.md: the pause point. A suspender may keep
             // the whole state as it is here and later raise the budget; the search
             // then goes on exactly as a search started with the larger budget.
             if (cfg.resoconto == 1 && light_report) {
-                // docs/PUNTA_MOTORE.md: the attempt's files are written here, from the state
+                // docs/worklog/ENGINE_DIAGNOSIS.md: the attempt's files are written here, from the state
                 // as it is (nothing of the search changes); then the job pauses, or ends.
                 light_report->write(*this);
                 if (!suspender || !suspender->pause(*this)) throw LightStop{};
@@ -653,7 +653,7 @@ void Session::arch_add_pe(const Key& n, bool scelta, const Key& w, std::int64_t 
 }
 
 // ---------------------------------------------------------------- results shared between jobs
-// docs/PUNTA_MOTORE.md (experiment). File: "ARCHPUNTA1\n", goal (1 byte), count of NON_PERDE
+// docs/worklog/ENGINE_DIAGNOSIS.md (experiment). File: "ARCHPUNTA1\n", goal (1 byte), count of NON_PERDE
 // records and of hints (two u64, little endian), then per record the 13-byte key, 1 byte
 // (1 = `scelta`), the 13-byte witness; then the 13-byte keys of the hints.
 namespace {
@@ -880,7 +880,7 @@ ChildState Session::child_state(const Key& c, u64 h, int dc, std::uint8_t prepar
     if (cfg.immediate) {
         tt.prefetch_aux(h);  // read by the insertion below: overlap it with the classification
         if (!ext_hints_.empty() && !mode_certo && ext_hints_.get(c, h)) {
-            // docs/PUNTA_MOTORE.md: a hint found by another job (a loss for X if the
+            // docs/worklog/ENGINE_DIAGNOSIS.md: a hint found by another job (a loss for X if the
             // database labels are right: path independent). It guides as an INDIZIO
             // leaf does and, like it, never enters a certificate.
             ++ext_hint_hits_;
@@ -1197,9 +1197,9 @@ Outcome Session::mid(const Key& n, u64 hn, int d, u64 thp, u64 thd, bool inc) {
         const bool orn = inst.side(n) == cfg.goal;
 #ifdef SOLVER_PARALLEL
         ParallelTeam::Choice parallel_choice;
-        // Root of the leader (docs/GARA_MOSSE_X.md): path index 0 of the session marked as the leader's.
+        // Root of the leader (docs/worklog/X_MOVE_RACE.md): path index 0 of the session marked as the leader's.
         const std::uint8_t* root_allow = team && pi == 0 && !root_only_.empty() ? root_filter(n, F, orn) : nullptr;
-        // Second level (docs/GARA_MOSSE_X.md §6): an X node listed in DAMA_GARA_LIVELLO2, not the leader's root.
+        // Second level (docs/worklog/X_MOVE_RACE.md §6): an X node listed in DAMA_GARA_LIVELLO2, not the leader's root.
         bool level2 = team && orn && team->level2_on() && !(pi == 0 && root_watch_) && team->level2_listed(n);
         std::vector<std::uint8_t> node_allow;
         const bool root_watch = team && pi == 0 && root_watch_;
@@ -1261,7 +1261,7 @@ Outcome Session::mid(const Key& n, u64 hn, int d, u64 thp, u64 thd, bool inc) {
             }
 #ifdef SOLVER_PARALLEL
             if (root_watch && root_only_.empty() && team->split_on()) {
-                // Moves given to other lines of the team (docs/GARA_MOSSE_X.md §3); all of them when
+                // Moves given to other lines of the team (docs/worklog/X_MOVE_RACE.md §3); all of them when
                 // no open move is left to the leader.
                 root_allow = team->root_mask(root_allow_);
                 bool any = false;
@@ -1567,7 +1567,7 @@ RootResult Session::search_root(const Key& r) {
     if (t == Term::BadCertain) return RootResult{Esito::Perde, ""};
     if (t == Term::Indizio) return RootResult{Esito::PerdeIndizio, ""};
     // A lemma at the root is not used: a certificate cannot have its root as an
-    // exit (CERTIFICATI 2.5, E_RADICE_ASSENTE); the root is searched normally.
+    // exit (CERTIFICATE_SPEC 2.5, E_RADICE_ASSENTE); the root is searched normally.
     if (resolved(r, out)) return out;
     guard_count_ = 0;
     for (;;) {
@@ -1649,7 +1649,7 @@ RootResult Session::solve(const Key& r) {
     return res;
 }
 
-// Laboratory 2 (docs/LABORATORIO_2_STIME_IMPARATE.md, solver/lab2/README.md): training rows.
+// Laboratory 2 (docs/worklog/LAB_2_LEARNED_ESTIMATES.md, solver/lab2/README.md): training rows.
 // A text header line, then fixed 88-byte little-endian rows: for the root and for two samples
 // of the expanded nodes left in the table (chosen by a hash of the position and by their work,
 // so the same job gives the same file), one row for the node and one for each of its children,

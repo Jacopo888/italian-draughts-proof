@@ -1,6 +1,6 @@
-# docs/USCITE_DAL_LIBRO.md, manager part (label uscite, SOL_FULLDB=1, SOL_HOST=cpu04, 28 cores,
+# docs/worklog/BOOK_EXITS.md, manager part (label uscite, SOL_FULLDB=1, SOL_HOST=cpu04, 28 cores,
 # 190 GB): exits and in-book controls of 20-22 pieces that a single job did not resolve, each run
-# by the manager with the configuration recommended for the pilot (docs/CATENA_UNICA.md 5 of the
+# by the manager with the configuration recommended for the pilot (docs/worklog/SINGLE_CHAIN.md 5 of the
 # dama-insieme copy: catena 0, growing table, no --catena-unica, no --libro) for a fixed time.
 # List: tools/libro/_carico_uscite/gestore.txt (minipilota format; book-derived, git-ignored).
 # Load-independent quantities: closed or not, outcome, expansions, jobs.

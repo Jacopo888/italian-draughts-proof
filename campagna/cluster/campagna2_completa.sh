@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# docs/CAMPAGNA.md 15.3: targeted completion of measurement 37034. ONE bounded measurement job, NOT the campaign.
+# docs/CAMPAIGN.md 15.3: targeted completion of measurement 37034. ONE bounded measurement job, NOT the campaign.
 # sol_lungo.sh campagna2 28 360 190 campagna/cluster/campagna2_completa.sh solver manager core egdb egdb_raw verify ref corpus scripts docs tools campagna
 set -euo pipefail
 export HOME="$SCRATCH/home" CMAKE_BUILD_PARALLEL_LEVEL="$NCPUS"

@@ -16,7 +16,7 @@ run() {  # name expected args...
   printf '%-34s %-10s %s%s\n' "$n" "$e" "$out" "$flag"
 }
 ROOT=W:WK14:B13
-# the valid base (CERTIFICATI R3): White wins with quiet moves
+# the valid base (CERTIFICATE_SPEC R3): White wins with quiet moves
 { H NON_PERDE W $ROOT nessuno; printf 'scelta W:WK14:B13 B:WK18:B13\ntutte B:WK18:B13\nscelta W:WK18:B17 B:WK21:B17\ntutte B:WK21:B17\nfine\n'; } > base.txt
 run base VALIDO --richiesta NON_PERDE W $ROOT base.txt
 # 1. the opponent's only reply removed

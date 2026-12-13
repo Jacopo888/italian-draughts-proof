@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Builds the small test package of tools/foglie_db (docs/FOGLIE_9_10.md 2.3).
+"""Builds the small test package of tools/foglie_db (docs/LEAVES_9_10.md 2.3).
 
-Uso: python3 -I genera.py <dama_verify> <cartella>
+Usage: python3 -I genera.py <dama_verify> <folder>
 
 Writes, with positions found by a seeded search over the trusted generator
 (`dama_verify batch`: succ, maschere):

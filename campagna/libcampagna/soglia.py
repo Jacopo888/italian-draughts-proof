@@ -1,4 +1,4 @@
-"""The threshold fallback of the campaign (docs/CAMPAGNA.md 16): a pure function of the skeleton,
+"""The threshold fallback of the campaign (docs/CAMPAIGN.md 16): a pure function of the skeleton,
 the ledger replay and CONFIG.  No clock, no file other than the ones passed in: the same ledger
 gives the same plan.
 
@@ -15,13 +15,13 @@ Rule (the owner's, 17 November 2026):
 Parameters left to data: soglia0, giri, raddoppio_avanza (an advancing exit gets the doubled
 threshold at once instead of passing through the other moves).
 
-CONFIG ordine_ripiego (docs/CAMPAGNA.md 28, decision of 19 November): the rule above is the order "mosse".
+CONFIG ordine_ripiego (docs/CAMPAIGN.md 28, decision of 19 November): the rule above is the order "mosse".
 The order "soglie" (default) has no records and changes no move: every exit of the current skeleton tries
 the thresholds of CONFIG `soglie` in order (15, 30, 60 minutes), each attempt from zero; an exit beyond
 the last one stays open ("oltre soglia") and is reported; its siblings are not blocked.  A move changes
 only by the coordinator's explicit `campagna.py cambia-mossa`.
 
-CONFIG ordine_ripiego (docs/CAMPAGNA.md 28, decision of 19 November): the rule above is the order "mosse".
+CONFIG ordine_ripiego (docs/CAMPAIGN.md 28, decision of 19 November): the rule above is the order "mosse".
 The order "soglie" (default) has no records and changes no move: every exit of the current skeleton tries
 the thresholds of CONFIG `soglie` in order (15, 30, 60 minutes), each attempt from zero; an exit beyond
 the last one stays open ("oltre soglia") and is reported; its siblings are not blocked.  A move changes
@@ -63,7 +63,7 @@ def ventaglio(sk, p):
 
 
 def ordine_soglie(cfg):
-    """docs/CAMPAGNA.md 28: the threshold rule in the order "soglie" (no automatic move change).  A CONFIG
+    """docs/CAMPAIGN.md 28: the threshold rule in the order "soglie" (no automatic move change).  A CONFIG
     written before the key existed keeps the old order."""
     return cfg.get("ripiego") == "soglia" and cfg.get("ordine_ripiego", "mosse") == "soglie"
 
@@ -87,13 +87,13 @@ def soglie_fallite(st, u):
 
 
 def ripetizioni(cfg):
-    """docs/CAMPAGNA.md 30: how many attempts at each threshold (CONFIG ripetizioni, aligned to soglie; empty: 1 each)."""
+    """docs/CAMPAIGN.md 30: how many attempts at each threshold (CONFIG ripetizioni, aligned to soglie; empty: 1 each)."""
     r = [int(x) for x in str(cfg.get("ripetizioni") or "").split(",") if x.strip()]
     return r if r else [1] * len(lista_soglie(cfg))
 
 
 def piano_tentativi(cfg):
-    """docs/CAMPAGNA.md 30: the attempts of an exit in order, [(minutes, size index)]: threshold i (its size is the
+    """docs/CAMPAIGN.md 30: the attempts of an exit in order, [(minutes, size index)]: threshold i (its size is the
     i-th of core2p, tabella2p, ...) repeated ripetizioni[i] times, each attempt from zero."""
     out = []
     for i, (t, n) in enumerate(zip(lista_soglie(cfg), ripetizioni(cfg))):
@@ -114,7 +114,7 @@ def passo(st, cfg, u):
 
 
 def prossima_soglia(st, cfg, u):
-    """docs/CAMPAGNA.md 28, 30: the threshold (minutes) of the next attempt of exit u, or None: after the last
+    """docs/CAMPAIGN.md 28, 30: the threshold (minutes) of the next attempt of exit u, or None: after the last
     repetition of the last threshold, or stopped as FERMA (a PERDE_INDIZIO of the parallel worker, to be looked at
     by a person)."""
     if any(x[4] == "FERMA" for x in st.corse2.get(u, [])):
@@ -201,7 +201,7 @@ def esito_prova(sk, st, cfg, p, fan=None):
     cadute = [u for u in fan if fallita_dopo(st, u, pr["seq"], pr["soglia"], cfg["max_errori"])]
     if cadute:
         return "FALLITA", cadute[0]
-    # docs/CAMPAGNA.md 28: an EMPTY fan (the node left the skeleton when a move above it changed) is not a
+    # docs/CAMPAIGN.md 28: an EMPTY fan (the node left the skeleton when a move above it changed) is not a
     # success: nothing was proved there (in gen 2 of the White campaign 8 records "succeeded" that way)
     if fan and all(st.prova(u) for u in fan):
         return "RIUSCITA", None
@@ -211,13 +211,13 @@ def esito_prova(sk, st, cfg, p, fan=None):
 def altro_giro(cfg, g):
     """giri 0 = no limit (decision of 18 November: the threshold keeps doubling, the node never stops)."""
     if cfg.get("soglia_max", 0) and soglia_giro(cfg, g + 1) > cfg["soglia_max"]:
-        return False                # docs/CAMPAGNA.md 22: no threshold beyond soglia_max (exhausted)
+        return False                # docs/CAMPAIGN.md 22: no threshold beyond soglia_max (exhausted)
     return cfg["giri"] == 0 or g + 1 < cfg["giri"]
 
 
 def prossima(st, cfg, p, colpevole, duri=None):
     """Next (round, index) after the failure of the test at p, or None: exhausted.
-    duri (ordine_mosse assaggio, docs/CAMPAGNA.md 18.4): {index: exits beyond the single-job budget in
+    duri (ordine_mosse assaggio, docs/CAMPAIGN.md 18.4): {index: exits beyond the single-job budget in
     that move's fan after stage 1}; the untried move of this round with the fewest goes first (ties
     and untasted moves: book order).  Without it: book order (the owner's rule)."""
     pr = st.prove[p]
@@ -279,7 +279,7 @@ def forzate(st):
 
 def unita(sk, st, u, fans=None, pd=None, cfg=None):
     """The unit that fails together with u: the active fan holding it, else its X parent.  In the order
-    "soglie" (docs/CAMPAGNA.md 28) nothing fails together: the unit is the exit itself."""
+    "soglie" (docs/CAMPAIGN.md 28) nothing fails together: the unit is the exit itself."""
     if cfg is not None and ordine_soglie(cfg):
         return u
     fans = {p: ventaglio(sk, p) for p in attive(st)} if fans is None else fans

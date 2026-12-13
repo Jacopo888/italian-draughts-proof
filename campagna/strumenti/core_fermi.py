@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Quota of idle cores (docs/CAMPAGNA.md 15): core-seconds NOT used / core-seconds available.
+"""Quota of idle cores (docs/CAMPAIGN.md 15): core-seconds NOT used / core-seconds available.
 
 Reads only results already produced; no search, no timing on the laptop.
 

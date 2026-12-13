@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Confronto delle tabelle di Gilbert con le nostre (punti 2 e 3 di CONFRONTO_SORGENTI_GILBERT.md).
+"""Comparison of Gilbert's tables with ours (points 2 and 3 of SOURCE_COMPARISON_GILBERT.md).
 
-Uso:  python3 -I confronta_tabelle.py <egdb_8x8> <analisi> <egdb_raw/src/generated> [<egdb_intl>]
+Usage:  python3 -I confronta_tabelle.py <egdb_8x8> <analysis> <egdb_raw/src/generated> [<egdb_intl>]
 
-Tutti i file sono letti come DATI: niente viene compilato, importato o eseguito.
+All the files are read as DATA: nothing is compiled, imported or run.
   Gilbert:  egdb/tunstall_decompress_v2.txt, egdb/wld_v2_crcs.h, egdb/egdb_identify.cpp
-  nostri:   analisi/kr_tun_tables.py (estratto dalla DLL; letto con ast, non importato),
+  ours:     analisi/kr_tun_tables.py (extracted from the DLL; read with ast, not imported),
             analisi/crc_italian_wld_tun.txt,
-            generated/tunstall_tables.cpp e crc_table.cpp (le tabelle compilate in egdb_raw)
-Uscita 0 se tutto coincide (salvo le differenze dichiarate nel rapporto), 1 altrimenti.
+            generated/tunstall_tables.cpp and crc_table.cpp (the tables compiled into egdb_raw)
+Exit 0 if everything matches (except the differences declared in the report), 1 otherwise.
 """
 import ast
 import re
@@ -32,7 +32,7 @@ def strip_c_comments(text):
 
 
 def c_arrays(text):
-    """{nome: [interi]} per ogni 'static unsigned (short|char) nome[] = { ... };'."""
+    """{name: [integers]} for every 'static unsigned (short|char) nome[] = { ... };'."""
     out = {}
     for m in re.finditer(r"static\s+unsigned\s+(?:short|char)\s+(\w+)\s*\[\]\s*=\s*\{(.*?)\};", text, flags=re.S):
         out[m.group(1)] = [int(x, 0) for x in re.findall(r"0x[0-9a-fA-F]+|\d+", m.group(2))]
@@ -57,7 +57,7 @@ def ours_from_py(path):
     for node in tree.body:
         if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
             name = node.targets[0].id
-            if isinstance(node.value, ast.Call):  # bytes.fromhex('...'): si prende solo la stringa
+            if isinstance(node.value, ast.Call):  # bytes.fromhex('...'): only the string is taken
                 f = node.value.func
                 if isinstance(f, ast.Attribute) and f.attr == "fromhex" and isinstance(node.value.args[0], ast.Constant):
                     vals[name] = list(bytes.fromhex(node.value.args[0].value))
@@ -78,7 +78,7 @@ def ours_from_cpp(path):
 
 
 def check_runs(name, rl, vo, vr):
-    """Per ogni codice: la lista di run da vo sommi a rl; valori virtuali usati; byte raggiungibili."""
+    """For every code: the list of runs from vo adds up to rl; virtual values used; reachable bytes."""
     maxv, last_used, bad = 0, 0, 0
     for c in range(30):
         for code in range(256):
@@ -147,7 +147,7 @@ def main():
             say(f"  egdb_intl: {len(ipairs)} cataloghi; si confrontano i primi 30")
             d = compare_tables("(informativo) Gilbert 8x8 vs egdb_intl 10x10", gil, (irl, ivo, ivr))
             if any(d):
-                problems.pop()  # informativo: non e' un errore
+                problems.pop()  # informative: not an error
         except (OSError, AttributeError, KeyError) as e:
             say(f"  egdb_intl non confrontato: {e}")
 
@@ -169,7 +169,7 @@ def main():
             fail(f"CRC: {label} diverso da Gilbert in {len(diff)} nomi")
     if len(set(n for n, _ in g)) != len(g):
         fail("nomi ripetuti nella tabella di Gilbert")
-    # egdb_identify.cpp: le righe italiane di tipo 10 devono avere gli stessi CRC della tabella
+    # egdb_identify.cpp: the Italian lines of type 10 must have the same CRCs as the table
     ident = open(g8 + "/egdb/egdb_identify.cpp", encoding="latin-1").read()
     rows = re.findall(r'\{EGDB_KINGSROW32_ITALIAN_WLD_TUN,\s*"([^"]+)",\s*(\d+),\s*0x([0-9a-fA-F]+)\}', ident)
     dg = dict(g)

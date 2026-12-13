@@ -1,4 +1,4 @@
-# docs/GESTORE_PER_IL_PILOTA.md, job 2 (label gestore2): the large targets with the
+# docs/worklog/MANAGER_FOR_THE_PILOT.md, job 2 (label gestore2): the large targets with the
 # recommended search options (minipilota_pilota_grandi.txt), the minimal manager (onde)
 # against the continuous one (pn with longer jobs).  Binaries of job 1 in $BUILD/bin.
 # Run with SOL_FULLDB=1.  CONFS (environment of the job script, default "onde pn_lungo").

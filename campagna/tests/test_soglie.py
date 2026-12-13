@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""docs/CAMPAGNA.md 28: the order "soglie" of the threshold fallback (decision of 19 November), the return to
+"""docs/CAMPAIGN.md 28: the order "soglie" of the threshold fallback (decision of 19 November), the return to
 an earlier skeleton, the explicit CONFIG change and move change, the data kept for the attempts that do not
 close.  Fake parallel worker (the real serial worker inside for the closures), real checker.  No database."""
 import json
@@ -131,7 +131,7 @@ class Soglie(Base):
         self.componi(ok=(1,))
 
     def test_ventaglio_vuoto_non_riuscito(self):
-        """docs/CAMPAGNA.md 28 (gen 2 of the White campaign): a record whose node left the skeleton has an
+        """docs/CAMPAIGN.md 28 (gen 2 of the White campaign): a record whose node left the skeleton has an
         EMPTY fan; the old order took it as a success.  Now nothing is decided there."""
         st = registro.Stato([["MOSSE", "p", "2", "m0;m1"], ["PROVA", "p", "0", "1", "15"]])
         cfg = dict(config.PREDEFINITI, ordine_ripiego="mosse")
@@ -283,7 +283,7 @@ def cpu_set(p):
 
 
 class Disposizione(Soglie):
-    """docs/CAMPAGNA.md 29: where the teams of the parallel stage run."""
+    """docs/CAMPAIGN.md 29: where the teams of the parallel stage run."""
 
     def cfg(self, core2p):
         n = len(core2p.split(","))
@@ -392,7 +392,7 @@ class Disposizione(Soglie):
 
 
 class Ripetizioni(Soglie):
-    """docs/CAMPAGNA.md 30: attempts repeated at the same threshold, each from zero."""
+    """docs/CAMPAIGN.md 30: attempts repeated at the same threshold, each from zero."""
     R = ("--soglie", "0.02,0.04", "--ripetizioni", "1,3")
 
     def test_piano_e_passo(self):

@@ -1,13 +1,13 @@
-# docs/LABORATORIO_2_STIME_IMPARATE.md, job 4 (label lab2, SOL_FULLDB=1, SOL_HOST=cpu04, 28 cores,
+# docs/worklog/LAB_2_LEARNED_ESTIMATES.md, job 4 (label lab2, SOL_FULLDB=1, SOL_HOST=cpu04, 28 cores,
 # idle node): the learned model inside the manager, against the recommended configuration of
-# docs/PUNTA_MOTORE.md 7.3, on the ladder targets for the manager (template:
+# docs/worklog/ENGINE_DIAGNOSIS.md 7.3, on the ladder targets for the manager (template:
 # manager/bench/cluster/punta_09_finale.sh, punta_08_grana.sh).
-#   finale   PUNTA_MOTORE 7.3: worker options --lab-pezzi 3/2 --lab-pezzi-dn 3/2; manager
+#   finale   ENGINE_DIAGNOSIS 7.3: worker options --lab-pezzi 3/2 --lab-pezzi-dn 3/2; manager
 #            --resoconto leggero --perdite indizio --dividi utile, largest budget 256 B0,
 #            --memoria-gb 160;
 #   modello  the same, with the worker options --lab2-modello solver/lab2/modello.txt
 #            --lab2-tau TAU instead of the guide by pieces.
-# GIRO=1: the targets of up to 22 pieces that close in minutes (PUNTA_MOTORE 7.1, with P18_0W, the
+# GIRO=1: the targets of up to 22 pieces that close in minutes (ENGINE_DIAGNOSIS 7.1, with P18_0W, the
 #         one the guide by pieces made slower), per target finale then modello;
 # GIRO=2: the targets that do not close (P20_0W, 20 minutes; P22_3B, 25 minutes).
 # Second iteration: MODELLO / TAU choose the model; ORDINE the order of the two configurations

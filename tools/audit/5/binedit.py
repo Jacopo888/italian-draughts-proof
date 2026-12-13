@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read / write binary certificates (CERTIFICATI 5.5) and make mutated copies (audit 5).
+"""Read / write binary certificates (CERTIFICATE_SPEC 5.5) and make mutated copies (audit 5).
 
 Own writer (from the documentation only), used to build mutated certificates whose block hashes, header
 hash and trailer are recomputed, so that a checker must find the semantic defect, not a checksum.

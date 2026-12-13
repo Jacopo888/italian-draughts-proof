@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Random positions without captures for either side, with moves (seeded).
 
-Uso: python3 -I posizioni.py <dama_verify> <numero> <pezzi_bianchi> <pezzi_neri> [seme] [probabilita di una dama]
+Usage: python3 -I posizioni.py <dama_verify> <number> <white_pieces> <black_pieces> [seed] [probability of a king]
 Prints one canonical FEN per line; the side to move alternates; about one
 piece in four is a king (default).
 """

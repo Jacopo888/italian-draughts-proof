@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# docs/CAMPAGNA.md 28: ONE bounded measurement job (not the campaign): the merged worker at the 15-minute size
+# docs/CAMPAIGN.md 28: ONE bounded measurement job (not the campaign): the merged worker at the 15-minute size
 # (table 24 GiB, archive 16 GiB) on two lanes together, then the 30-minute size (table 48 GiB, archive 28 GiB)
 # next to a 15-minute one; exits of the White campaign that did not close in 15 minutes.
 #   SOL_FULLDB=1 SOL_HOST=cpu05 scripts/cluster/sol_lungo.sh misurab 28 90 200 campagna/cluster/misura_soglie_b.sh solver core egdb egdb_raw verify ref corpus scripts docs tools campagna

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Local compilation only (WSL, under nice -n 19); no database. docs/BLOCCO_DEL_GESTORE.md.
+# Local compilation only (WSL, under nice -n 19); no database. docs/worklog/MANAGER_STALL.md.
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
 mkdir -p "$HOME/dama-build/blocco-tmp"

@@ -1,5 +1,5 @@
 // misura_pagine.cpp - cost of the first touch and of the teardown of anonymous
-// memory, as the transposition table uses it (docs/LAVORATORE_PER_LAVORO.md).
+// memory, as the transposition table uses it (docs/worklog/WORKER_PER_JOB_COST.md).
 // Measurement tool only, not part of the solver.
 //
 //   g++ -O2 -std=c++20 -o misura_pagine misura_pagine.cpp

@@ -1,7 +1,7 @@
-# Worker per job (docs/LAVORATORE_PER_LAVORO.md), job 3, label lavoratore, SOL_FULLDB=1:
+# Worker per job (docs/worklog/WORKER_PER_JOB_COST.md), job 3, label lavoratore, SOL_FULLDB=1:
 # the final worker against the one before, interleaved under the same load, with
 # the recommended options and the 2-10 database:
-#   prima    HEAD c2236c1, --mib-tabella 4096 (the campaign configuration of PROFILO_CATENA)
+#   prima    HEAD c2236c1, --mib-tabella 4096 (the campaign configuration of CHAIN_PROFILE)
 #   dopo     this work: --mib-tabella-max 4096 (table from the budget), pool of tables of
 #            the server (reuse with generations), huge pages for the server's index
 #   dopoNP   the same without the pool (DAMA_SOLVER_SERVIZIO_TABELLE_MIB=0): must give

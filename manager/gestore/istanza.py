@@ -3,12 +3,12 @@
 The manager is not trusted: these answers only shape the upper graph G and
 the composition certificate, which `dama_verify cert` checks in full.
 
-- GrafoAstratto: the abstract graph of CERTIFICATI 5.2, parsed here.
+- GrafoAstratto: the abstract graph of CERTIFICATE_SPEC 5.2, parsed here.
 - Dama: successors from the trusted generator (`dama_verify batch`, one
   persistent process), classification from `dama_solver classifica` (the
-  same function the worker uses, RISOLUTORE 3.1 / 8.2, with the database and
+  same function the worker uses, SOLVER 3.1 / 8.2, with the database and
   the ablation of CONFIG).  Successors are ordered by the 13-byte key
-  (RISOLUTORE 3.11, CERTIFICATI 5.5.2).
+  (SOLVER 3.11, CERTIFICATE_SPEC 5.5.2).
 """
 
 import re
@@ -67,7 +67,7 @@ def perde(tratto, v, x):
     return (tratto == x and v == "S") or (tratto != x and v == "V")
 
 
-# Terminal kinds of RISOLUTORE 3.1 for G_X in a mode.
+# Terminal kinds of SOLVER 3.1 for G_X in a mode.
 BUONO, CATTIVO, INDIZIO = "BUONO", "CATTIVO", "INDIZIO"
 
 
@@ -148,7 +148,7 @@ class GrafoAstratto:
 # ---------------------------------------------------------------- dama
 
 def chiave_fen(fen):
-    """13-byte key of CERTIFICATI 5.5.2 as a tuple (side, white, black, kings)."""
+    """13-byte key of CERTIFICATE_SPEC 5.5.2 as a tuple (side, white, black, kings)."""
     lato, bianchi, neri = fen.split(":")
     mw = mb = mk = 0
     for parte, nome in ((bianchi, "W"), (neri, "B")):

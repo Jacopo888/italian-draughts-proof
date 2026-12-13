@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# SOLO COMANDO FUTURO, NON ESEGUITO (docs/CAMPAGNA.md 26): a HELPER job for the White campaign, on the SAME
-# node as the guide, on the other socket (--socket 1; docs/CAMPAGNA.md 29).  It never writes
+# FUTURE COMMAND ONLY, NOT RUN (when written) (docs/CAMPAIGN.md 26): a HELPER job for the White campaign, on the SAME
+# node as the guide, on the other socket (--socket 1; docs/CAMPAIGN.md 29).  It never writes
 # the ledger: it runs the threshold jobs the guide publishes (aiuto/coda.txt) into the guide's own job
 # folders; the guide (started with CON_AIUTO=1) collects and checks them.  Stopping it (qdel) is safe at
 # any time: its unfinished jobs are deleted and done again by whoever comes next.

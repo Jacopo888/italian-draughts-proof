@@ -1,4 +1,4 @@
-"""Set A: ablation on the real 2-8 piece database (RISOLUTORE 10.3, 10.8; DESIGN 8 ter 3).
+"""Set A: ablation on the real 2-8 piece database (SOLVER 10.3, 10.8; DESIGN 8 ter 3).
 
 Roots: valid leaves of the full database with k pieces (seeded sample), both goals,
 stratified by goal x label (non_perde_X / perde_X) x k. Each root is solved with
@@ -18,7 +18,7 @@ Environment (defaults in brackets):
   DAMA_SOLVER_A_M             values of m                              [1,2]
   DAMA_SOLVER_A_MAX_SECONDI   time cap per job, seconds; 0 = none      [60]
   DAMA_SOLVER_A_MAX_ESPANSIONI expansions per job; "spec" = 10^7 for m=1,
-                              10^8 for m >= 2 (RISOLUTORE 10.8)        [spec]
+                              10^8 for m >= 2 (SOLVER 10.8)        [spec]
   DAMA_SOLVER_A_PROCESSI      parallel solver processes (and checkers) [2]
   DAMA_SOLVER_A_USCITA        folder for the TSV reports               [~/dama-build/solver/ablazione_report]
   DAMA_SOLVER_GUARDIA         guard L                                  [solver default]

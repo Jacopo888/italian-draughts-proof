@@ -1,9 +1,9 @@
-# docs/PUNTA_MOTORE.md, job 9 (label punta, SOL_FULLDB=1, 28 cores, idle node): the final
+# docs/worklog/ENGINE_DIAGNOSIS.md, job 9 (label punta, SOL_FULLDB=1, 28 cores, idle node): the final
 # before/after of this pass on the manager runs.
 #   base    solver before this pass ($BUILD/bin/punta-base, built by punta_01_diagnosi.sh on the
 #           starting commit), the configuration recommended before it: pn, window 168, chains of
 #           factor 4, largest budget of a job 32 B0, every attempt reports in full;
-#   finale  solver of the working copy with the recommended configuration of docs/PUNTA_MOTORE.md 7:
+#   finale  solver of the working copy with the recommended configuration of docs/worklog/ENGINE_DIAGNOSIS.md 7:
 #           worker options `--lab-pezzi 3/2 --lab-pezzi-dn 3/2`; manager options
 #           `--resoconto leggero --perdite indizio --dividi utile`, largest budget F_FINALE B0.
 # Parts: 1. the mini-pilot targets that close (base finale finale base); 2. l2, twice with finale;

@@ -1,4 +1,4 @@
-# docs/CAMPIONE_PARALLELO.md: the pilot's hard exits as single parallel jobs (label camp, SOL_FULLDB=1,
+# docs/worklog/PARALLEL_SAMPLE.md: the pilot's hard exits as single parallel jobs (label camp, SOL_FULLDB=1,
 # 28 cores, 200 GB, sent with scripts/cluster/sol_lungo.sh). Parameters in tools/camp/_carico/parametri.json
 # and queue in tools/camp/_carico/coda.txt (book-derived, git-ignored). Builds dama_solver_par and
 # dama_verify of this tree into $BUILD/camp (reused while the sources do not change), then runs

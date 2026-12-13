@@ -1,4 +1,4 @@
-"""Crash points for the kill tests (RISOLUTORE 11.5).
+"""Crash points for the kill tests (SOLVER 11.5).
 
 DAMA_GESTORE_UCCIDI="<punto>:<n>[,<punto>:<n>...]" makes the manager kill
 itself with SIGKILL the n-th time (1-based) it reaches the named point in this

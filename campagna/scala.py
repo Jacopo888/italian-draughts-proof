@@ -21,7 +21,7 @@ from libcampagna import config, durevole
 from libcampagna.esegui import Campagna, Eseguibili, installa_segnali
 
 
-# docs/CAMPAGNA.md 17.1 (decision of 18 November): ONE small rung, then straight to 28 workers, a
+# docs/CAMPAIGN.md 17.1 (decision of 18 November): ONE small rung, then straight to 28 workers, a
 # single promotion (each promotion restarts the manager and loses its sessions: 37070).
 GRADINI = ("7,4,15,38", "28,1,100,160")
 
@@ -78,7 +78,7 @@ def main():
     ladder = sub.add_parser("scala")
     ladder.add_argument("lista")
     ladder.add_argument("--gradino", type=gradino, action="append",
-                        help="workers,targets,minutes,GiB; default %s (docs/CAMPAGNA.md 17.1)" % " then ".join(GRADINI))
+                        help="workers,targets,minutes,GiB; default %s (docs/CAMPAIGN.md 17.1)" % " then ".join(GRADINI))
     ladder.add_argument("--out", required=True)
     for cmd in (run, ladder):
         cmd.add_argument("--risolutore", required=True)

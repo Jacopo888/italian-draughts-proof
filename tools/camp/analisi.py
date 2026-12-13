@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""docs/CAMPIONE_PARALLELO.md 5: tables of the wide sample (registry of tools/camp/campione.py) against
+"""docs/worklog/PARALLEL_SAMPLE.md 5: tables of the wide sample (registry of tools/camp/campione.py) against
 today's manager on the same exits.
 
     analisi.py REGISTRO.jsonl CODA.txt GESTORE.tsv
