@@ -128,7 +128,7 @@ prove that the closures are valid; that requires the full path (see
 
 ### Full path: hours, about 404 GB of certificates and 127 GB of database
 
-1. Download the certificates (`white/`, `black/`) from the data location below, and the **WLD** database from Ed
+1. Download the certificates and extract them into `white/` and `black/` ([`docs/DATA_HOSTING.md`](docs/DATA_HOSTING.md)), and the **WLD** database from Ed
    Gilbert's page (<http://www.edgilbert.org/ItalianCheckers/KingsRowItalian.htm>), extracted into one folder of 192
    files ([`VERIFICATION_GUIDE.md`](docs/verification/VERIFICATION_GUIDE.md) 3.3).
 2. Run, with the folders mounted read-only:
@@ -150,7 +150,7 @@ the database premise (rung 5).
 ## Where the data is
 
 - **Certificates:** Internet Archive, <https://archive.org/details/italian-draughts-proof-certificates>.
-  **The upload started on 13 December 2026 and is in progress; until it finishes, some files are not yet available.**
+  All 6,011 files are there, packed in 104 tar archives (folder `tar/`).
   The list of all 6,011 files with their sizes and record counts is in this repository: [`certificates/MANIFEST.tsv`](certificates/MANIFEST.tsv) (see
   [`certificates/README.md`](certificates/README.md)). Every file name is the file's own content digest, so each
   downloaded file can be checked on its own.

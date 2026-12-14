@@ -168,6 +168,9 @@ The repository's first commit is the generator's output with these changes, made
   `egdb_raw/`, `core/` and `ref/` were not touched; they still cite documents by their earlier names. The comment edits
   were checked by the test suite, but the search programs here are no longer byte-identical to those that ran.
 - **Version 1.0.0, 13 December 2026:** `.zenodo.json` added, `CITATION.cff` updated, and the wording of the documents revised.
+- **14 December 2026:** `certificates/ARCHIVES.tsv` added (the tar archives on the Internet Archive) and the download
+  instructions updated (README, `certificates/README.md`, `docs/DATA_HOSTING.md`, `docs/QUICK_VERIFICATION.md`,
+  `docs/verification/README.md`).
   Claims, figures and commands are the same.
 
 Nothing in `verify/`, `egdb_raw/`, `docs/REGOLE.md`, `core/` or `ref/` was changed: their ids are those in the table

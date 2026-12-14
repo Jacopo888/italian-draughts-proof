@@ -2,7 +2,7 @@
 
 The certificates themselves (about 404 GB) are hosted outside this repository, on the Internet Archive:
 <https://archive.org/details/italian-draughts-proof-certificates>.
-This folder lists them. The certificates are licensed under CC BY 4.0: see [`../LICENSE-DATA.md`](../LICENSE-DATA.md).
+This folder lists them; [`docs/DATA_HOSTING.md`](../docs/DATA_HOSTING.md) explains how to download them. The certificates are licensed under CC BY 4.0: see [`../LICENSE-DATA.md`](../LICENSE-DATA.md).
 
 [`MANIFEST.tsv`](MANIFEST.tsv) is a tab-separated file with one line per certificate (6,011 lines after the header):
 
@@ -20,6 +20,15 @@ This folder lists them. The certificates are licensed under CC BY 4.0: see [`../
 
 To get the SHA-256 of `MANIFEST.tsv` itself, run `sha256sum certificates/MANIFEST.tsv` on a clone (git also fixes it
 through the commit id).
+
+## The archives
+
+On the Internet Archive the certificates are packed in 104 uncompressed tar archives. [`ARCHIVES.tsv`](ARCHIVES.tsv) has one
+line per archive: `archive` (name, in the folder `tar/` of the item), `files` (certificates inside), `bytes`, `md5`,
+`sha256`, and `first` and `last`, the digests that name the first and the last binary file in the archive (the files of
+a closure are packed in order of name). On 14 December 2026 the sizes and MD5 values computed by the Internet Archive
+were equal to these for all 104. The archives are only packaging: what counts for the proof are the certificates inside,
+which are checked by their own names.
 
 ## Where the list comes from
 

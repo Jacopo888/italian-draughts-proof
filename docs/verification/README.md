@@ -25,7 +25,7 @@ example/                   tiny real closures and broken variants that check in 
 tools/                     check_integrity.sh, build.sh, run_verifier.sh, run_second_checker.sh, database.manifest
 ```
 
-`white/` and `black/` are hosted on the Internet Archive
+`white/` and `black/` are hosted on the Internet Archive, packed in tar archives
 (<https://archive.org/details/italian-draughts-proof-certificates>, see [`docs/DATA_HOSTING.md`](../DATA_HOSTING.md));
 everything else is in this repository, and a clone of it takes the place of `source/`. From a clone, this command
 assembles the folder with links, copying nothing:

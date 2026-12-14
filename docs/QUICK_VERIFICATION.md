@@ -64,7 +64,7 @@ python3 tools/verification/quick_check.py <folder>
 # or: docker run --rm -v <folder>:/data/quick:ro italian-draughts-proof quick
 ```
 
-It needs only Python 3 (any OS). You can include any other files from the closures; the run time grows with their size (every byte is hashed once).
+It needs only Python 3 (any OS). You can include any other files from the closures ([`DATA_HOSTING.md`](DATA_HOSTING.md) says how to get them); the run time grows with their size (every byte is hashed once).
 
 For every file it checks the name, the size against [`certificates/MANIFEST.tsv`](../certificates/MANIFEST.tsv), and
 the content digest (the name is the file's own SHA-256 digest, `certificates/README.md`). For a **principal**, the script also
