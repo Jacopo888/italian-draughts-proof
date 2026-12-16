@@ -57,6 +57,12 @@ read from the endgame database, or at exits that point by SHA-256 digest to othe
 files in a closure combine into one proof whose fingerprint is the digest of its principal file. Cycles are allowed (a
 game that never ends is a draw, which is enough for "does not lose").
 
+In this example, White opens with 23–19 (gold). The tree branches into all seven legal replies for Black (blue).
+White then chooses one move in each resulting position, and the pattern repeats. The moves were chosen for
+illustration, independently of the certificate.
+
+![A strategy tree showing one move for White and every legal reply for Black at each turn](docs/images/white-strategy.gif)
+
 The checkers are small and separate from the code that searched for the proofs:
 
 - **`dama_verify`** ([`verify/`](verify/)): the project's checker, single-threaded, with its own move generator
