@@ -2,6 +2,13 @@
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25159885-blue)](https://doi.org/10.5281/zenodo.25159885)
 
+<p align="center">
+  <img src="docs/images/white-strategy.gif" width="660" alt="White opens with 23–19. The tree branches into all seven legal replies for Black, then White chooses one move on each branch.">
+  <br>
+  <em>One move for White (gold), every legal reply for Black (blue).</em><br>
+  <small>The moves illustrate the <a href="#what-the-proof-is">proof structure</a> and were chosen independently of the certificate.</small>
+</p>
+
 Italian draughts is a draw under perfect play. From the initial position, both White and Black have a strategy that
 never loses, so the game is weakly solved. Each half of this claim is proved by a machine-checkable certificate, and
 both certificates are accepted by a checker separate from the solver, subject to one stated premise about Ed Gilbert's
@@ -56,12 +63,6 @@ A certificate writes out a strategy for one side position by position. Where tha
 read from the endgame database, or at exits that point by SHA-256 digest to other certificate files. The thousands of
 files in a closure combine into one proof whose fingerprint is the digest of its principal file. Cycles are allowed (a
 game that never ends is a draw, which is enough for "does not lose").
-
-In this example, White opens with 23–19 (gold). The tree branches into all seven legal replies for Black (blue).
-White then chooses one move in each resulting position, and the pattern repeats. The moves were chosen for
-illustration, independently of the certificate.
-
-![A strategy tree showing one move for White and every legal reply for Black at each turn](docs/images/white-strategy.gif)
 
 The checkers are small and separate from the code that searched for the proofs:
 
